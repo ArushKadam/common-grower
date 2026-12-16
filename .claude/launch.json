@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "common-grower", "runtimeExecutable": "node", "runtimeArgs": [".claude/preview-server.js"], "port": 4173 }
+  ]
+}
