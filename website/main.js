@@ -58,9 +58,29 @@ const arrive = new IntersectionObserver((list) => {
   for (const s of list) if (s.isIntersecting) { s.target.classList.add("in"); arrive.unobserve(s.target); }
 }, { threshold: 0.2 });
 document.querySelectorAll(".rise, .shot").forEach((el) => {
-  el.querySelectorAll(".r").forEach((line, i) => line.style.setProperty("--n", i));
+  // a phone's top and bottom bars are there from the start; only the messages take turns
+  [...el.querySelectorAll(".r")].filter((line) => !line.closest(".i-top, .i-bar")).forEach((line, i) => line.style.setProperty("--n", i));
   arrive.observe(el);
 });
+
+// Thin lines draw across as you reach them
+const drawLine = new IntersectionObserver((list) => {
+  list.filter((s) => s.isIntersecting).forEach((s, i) => {
+    s.target.style.setProperty("--n", i);
+    s.target.classList.add("drawn");
+    drawLine.unobserve(s.target);
+  });
+}, { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".ruled, .asks details").forEach((el) => drawLine.observe(el));
+
+// The Google page fills in piece by piece: first result, questions, business card, second result
+const serp = document.querySelector(".serp");
+if (serp) {
+  const parts = [...serp.querySelectorAll(".hit:not(.hit--two), .paa > *"), serp.querySelector(".side"), serp.querySelector(".hit--two")];
+  parts.forEach((el) => el.classList.add("st"));
+  parts.filter((el) => el.offsetParent).forEach((el, i) => el.style.setProperty("--n", i));
+  if (!serp.closest(".stage")) requestAnimationFrame(() => requestAnimationFrame(() => serp.classList.add("play")));
+}
 
 // Floating menu: turns to glass when you scroll, and dark over dark sections
 const bar = document.querySelector(".bar");
@@ -93,10 +113,13 @@ if (stage) {
       mock.style.clipPath = `inset(${100 * (1 - ease(clamp((k - 0.45) / 0.45)))}% 0 0)`;
       page.classList.toggle("landed", k > 0.92);
       seen.style.opacity = clamp((k - 0.42) / 0.4);
+      if (k > 0.5) serp.classList.add("play");
+      else if (k < 0.3) serp.classList.remove("play");
       stage.classList.toggle("found-you", p > 0.6);
       stageDark = box.y * k > 38 && stage.getBoundingClientRect().bottom > 45;
     } else {
       shrink = 0;
+      serp.classList.add("play");
       const b = seen.getBoundingClientRect();
       stageDark = b.top < 45 && b.bottom > 45;
     }
@@ -106,6 +129,7 @@ if (stage) {
     // Short or zoomed-in screens, and people who ask for less motion, get the simple version
     on = !calm.matches && innerHeight >= 600;
     document.documentElement.classList.toggle("js-stage", on);
+    stage.classList.add("measuring");
     W = pin.clientWidth;
     H = on ? pin.clientHeight : innerHeight;
     slot.style.setProperty("--screen", W / H);
@@ -116,6 +140,7 @@ if (stage) {
     if (on && r.height > room) slot.style.width = `${(r.width * room) / r.height}px`;
     const p = pin.getBoundingClientRect(), s = slot.getBoundingClientRect();
     box = { x: s.left - p.left, y: s.top - p.top, w: s.width };
+    stage.classList.remove("measuring");
     draw();
   };
   addEventListener("scroll", draw, { passive: true });
@@ -181,6 +206,7 @@ if (app && !calm.matches) {
   btn.hidden = false;
   btn.addEventListener("click", () => {
     paused = !paused;
+    document.documentElement.classList.toggle("paused", paused);
     btn.textContent = paused ? "Play motion" : "Pause motion";
   });
 }
@@ -191,6 +217,17 @@ const PLAN = { audit: "I would like the free Visibility Audit.", starter: "I am 
 const planBox = document.getElementById("f-msg");
 if (PLAN && planBox && !planBox.value) planBox.value = PLAN + " ";
 
+
+// "Services" clicked on another page: open Home at the top, then glide down to the section
+const toServices = document.getElementById("services");
+if (toServices && location.hash === "#services" && !calm.matches && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  history.replaceState(null, "", location.pathname + location.search);
+  scrollTo({ top: 0, behavior: "instant" });
+  addEventListener("load", () => setTimeout(() => {
+    history.replaceState(null, "", "#services");
+    if (scrollY < 60) toServices.scrollIntoView({ behavior: "smooth" });
+  }, 250));
+}
 // Booking form: checks the details, then opens the visitor's email app
 const form = document.getElementById("call-form");
 if (form) {

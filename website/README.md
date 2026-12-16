@@ -1,6 +1,6 @@
 # Common Grower website
 
-Three pages: index.html, services.html and answers.html. Plain HTML, CSS and JavaScript. No
+Three pages: index.html, pricing.html and answers.html. Plain HTML, CSS and JavaScript. No
 build step.
 
 ## Replace before publishing
@@ -31,14 +31,18 @@ free consultation", the message box is filled in for them.
 ## The moving parts
 
 Everything that moves is made in `main.js` and `style.css`. There are no videos
-and no outside libraries. The phone on the 24/7 card uses Apple's own font on Apple
-devices and Inter, a close free match, everywhere else. The only picture is the house on the example roofer's
+and no outside libraries. The site uses San Francisco on Apple
+devices and Inter everywhere else. The closing section on Pricing and Answers uses
+Playfair Display and Karla. The Google screens use Arial and Roboto so they look real. The only picture is the house on the example roofer's
 website (`assets/img/oakridge.jpg`, `oakridge-tall.jpg` for phones, and the
-small `roof-thumb.jpg` in the blog card). It is a
+cropped `roof-banner.jpg` in the content card). It is a
 3D model rendered for this site, not a photo of a real home.
 
 - On the home page the opening screen shrinks as you scroll and lands inside a
   search result.
+- Headings, lines, chat bubbles and cards arrive with short, small movements as you reach
+  them. The timings are in the "Motion" block of `style.css`.
+- "Services" in the menu scrolls to the services section on the home page, from any page.
 - The leads board at the top works by itself. Visitors can stop it with "Pause
   motion" at the bottom of the page.
 - People who ask their device for less motion get a still version. So do very

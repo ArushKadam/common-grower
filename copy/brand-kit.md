@@ -43,8 +43,11 @@ are real. Anything marked PLACEHOLDER must be replaced before publishing.
 | Second accent | `#2F6B52` | leaf, glows and focus outlines |
 | Line | `#DDDED5` | dividers |
 
-- **Headings:** Schibsted Grotesk, medium weight, large and tightly set
-- **Body:** Figtree
+- **One stack everywhere:** -apple-system, BlinkMacSystemFont, SF Pro Display, Inter
+  (Apple devices show San Francisco, all others show Inter from Google Fonts)
+- **Headlines:** weight 700, -0.03em tracking. **Menu, body, buttons:** 400 and 500
+- **Example screens** keep their own fonts: Arial and Roboto for Google, SF Pro Text
+  for iMessage
 
 ## 5. Goal and call to action
 
@@ -64,15 +67,18 @@ page until it lands inside a search result ("They search. You show up."). Then
 a dark section with the other six services, and light again for the Free check,
 About, Client reviews, Quick answers, the booking form and the Footer.
 
-**Services (services.html):** headline, then seven cards in soft colors, each
-with an example screen: SEO (search results), AEO (AI chat), Google and Yelp
-profiles (map), AI-powered content (blog draft), Review systems (texts), 24/7
-lead follow-up (late-night texts), Live dashboard. Ends with the consultation
-button.
+**Services:** no separate page (the owner removed it). "Services" in the menu scrolls
+to the dark services section on Home (#services), also from other pages. The "Try the free check" button
+under the cards scrolls to the free check (#free-check).
+
+**Closing section (Pricing and Answers):** open cream area (#FAF8F5) with a soft amber
+glow, "Start with a free consultation." in Playfair Display (#0E1F18), a second line in
+#4A5D54, one amber pill button (#E5A93B) and one small line in Karla. From the owner.
+These two fonts are used only there.
 
 **Pricing (pricing.html):** "Start free. Grow from there." Then the Free
 Visibility Audit with an example report, the three plans side by side, the 90-day
-guarantee with the map, and the consultation button. From the owner:
+guarantee with the map, and the closing section. From the owner:
 Starter $997 a month + $500 setup; Growth $2,497 a month + $1,000 setup, waived
 with a 6-month commitment (marked most popular); Dominate $4,997 a month + $2,000
 setup, ad spend extra, with the top 3 on Google Maps in 90 days guarantee. The
@@ -82,7 +88,7 @@ made general at the owner's request, so the plans fit any local service business
 **Answers (answers.html):** white page. The top has the words on the left (45%)
 and a Google-style browser window on the right (55%). Then eleven short questions that open when clicked, on
 Google, AI search, reviews and working with us. Honest, no promises of
-rankings. Ends with the free check.
+rankings. Ends with the closing section.
 
 **Reviews:** no real ones yet. The section holds marked empty spots, shows only
 in the local preview, and stays hidden on the live site. Never invent reviews.
@@ -111,9 +117,10 @@ in the local preview, and stays hidden on the live site. Never invent reviews.
   customer, a colored source badge and a green visit time, plus a text thread with
   the made-up lead Nathan Miller. All names are made up.
   **Three cards on Home (content, reviews, dashboard):** screens fit fully inside
-  cards in #13221C. A blog editor with a roof thumbnail (roof-thumb.jpg, cropped
-  from the 3D house), a light iPhone thread with Sam (blue
-  thumbs-up reaction, Google G on the review link at the owner's request), and a small leads board.
+  cards in #13221C. A content editor with a roof banner (roof-banner.jpg, cropped
+  from the 3D house), an SEO score and a five-point checklist, a light iPhone thread with Sam (blue
+  thumbs-up reaction, Google G on the review link at the owner's request), and a leads board with search, job
+  values that add up to $14,200, and New 3, Talking 2, Booked 3.
   **Search page:** Oakridge first, a made-up competitor (Summit Ridge Roofing)
   below it, a made-up phone number (512) 555-0194 and
   a made-up customer quote. Shorter screens show fewer rows so it ends cleanly.
@@ -133,6 +140,11 @@ in the local preview, and stays hidden on the live site. Never invent reviews.
   staff.
 
 ## 9. Design notes
+
+- **Motion:** short (0.4 to 0.65 seconds), small and once only. Headline, then the
+  screen 0.15 seconds later; search results 80 milliseconds apart; chat bubbles in order
+  with the booked pill last; thin lines draw left to right; headings slide up from a
+  mask; buttons and cards lift 2px. All off for people who ask for less motion.
 
 - **Signature element:** the page that shrinks and lands inside a search
   result, which shows what the business does. The owner asked for a look like
