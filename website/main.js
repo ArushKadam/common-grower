@@ -91,6 +91,7 @@ if (stage) {
       page.style.borderRadius = k ? `${((14 + 20 * (1 - k)) * Math.min(1, k * 8)) / scale}px` : "0";
       page.style.pointerEvents = k > 0.4 ? "none" : "";
       mock.style.clipPath = `inset(${100 * (1 - ease(clamp((k - 0.45) / 0.45)))}% 0 0)`;
+      page.classList.toggle("landed", k > 0.92);
       seen.style.opacity = clamp((k - 0.42) / 0.4);
       stage.classList.toggle("found-you", p > 0.6);
       stageDark = box.y * k > 38 && stage.getBoundingClientRect().bottom > 45;
@@ -109,6 +110,10 @@ if (stage) {
     H = on ? pin.clientHeight : innerHeight;
     slot.style.setProperty("--screen", W / H);
     for (const el of [page, mock, seen]) el.removeAttribute("style");
+    slot.style.width = "";
+    // keep the landing spot inside the browser window on short screens
+    const r = slot.getBoundingClientRect(), room = slot.closest(".serp").getBoundingClientRect().bottom - 14 - r.top;
+    if (on && r.height > room) slot.style.width = `${(r.width * room) / r.height}px`;
     const p = pin.getBoundingClientRect(), s = slot.getBoundingClientRect();
     box = { x: s.left - p.left, y: s.top - p.top, w: s.width };
     draw();
@@ -125,15 +130,19 @@ if (stage) {
   paintBar();
 }
 
-// The leads board at the top works on its own: new, talking, booked
+// The leads board at the top works on its own: new, talking, booked.
+// Steps run last to first, so a lead always arrives before one moves on
 const app = document.querySelector(".app");
 if (app && !calm.matches) {
   const col = (name) => app.querySelector(`[data-col="${name}"]`);
-  const waiting = [["Metal roof", "Google"], ["Flat roof", "Yelp"], ["Broken tiles", "ChatGPT"], ["Roof cleaning", "Google"], ["Chimney leak", "Yelp"], ["New shingles", "ChatGPT"]];
+  const waiting = [
+    ["Metal roof", "Sam W.", "Google", "Wed 3:00 PM"], ["Flat roof", "Tina B.", "Yelp", "Thu 8:30 AM"], ["Broken tiles", "Omar H.", "ChatGPT", "Thu 1:00 PM"],
+    ["Roof cleaning", "Beth C.", "Google", "Fri 9:00 AM"], ["Chimney leak", "Luis G.", "Yelp", "Fri 11:30 AM"], ["New shingles", "Kim D.", "ChatGPT", "Fri 2:00 PM"]];
   let turn = 0, next = 0, paused = false;
   const move = (change) => {
     const was = new Map([...app.querySelectorAll(".job")].map((c) => [c, c.getBoundingClientRect()]));
     change();
+    app.querySelectorAll(".col").forEach((c) => (c.querySelector(".count").textContent = c.querySelectorAll(".job").length));
     app.querySelectorAll(".job").forEach((c) => {
       const a = was.get(c), b = c.getBoundingClientRect();
       if (!a) {
@@ -153,17 +162,20 @@ if (app && !calm.matches) {
     },
     () => col("talking").prepend(col("new").lastElementChild),
     () => {
-      const [name, from] = waiting[next++ % waiting.length];
-      const c = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
+      const [name, who, from, when] = waiting[next++ % waiting.length];
+      const c = app.querySelector(".job").cloneNode(true), tag = c.querySelector(".from");
       c.className = "job";
-      b.textContent = name;
-      s.textContent = "From " + from;
-      c.append(b, s);
+      c.querySelector("b").textContent = name;
+      c.querySelector(".job__who").firstChild.textContent = who;
+      c.querySelector(".job__ago").textContent = "Just now";
+      tag.className = "from from--" + from.toLowerCase();
+      tag.textContent = from;
+      c.querySelector(".job__when").textContent = when;
       col("new").prepend(c);
     },
   ];
   setInterval(() => {
-    if (!paused && !document.hidden && shrink < 0.02 && scrollY < innerHeight) move(steps[turn++ % steps.length]);
+    if (!paused && !document.hidden && shrink < 0.02 && scrollY < innerHeight) move(steps[2 - (turn++ % 3)]);
   }, 1900);
   const btn = document.getElementById("pause-motion");
   btn.hidden = false;
@@ -172,6 +184,12 @@ if (app && !calm.matches) {
     btn.textContent = paused ? "Play motion" : "Pause motion";
   });
 }
+
+
+// "Ask about Growth" on the Pricing page opens the form with the plan filled in
+const PLAN = { audit: "I would like the free Visibility Audit.", starter: "I am interested in the Starter plan.", growth: "I am interested in the Growth plan.", dominate: "I am interested in the Dominate plan." }[new URLSearchParams(location.search).get("plan")];
+const planBox = document.getElementById("f-msg");
+if (PLAN && planBox && !planBox.value) planBox.value = PLAN + " ";
 
 // Booking form: checks the details, then opens the visitor's email app
 const form = document.getElementById("call-form");

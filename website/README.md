@@ -30,8 +30,12 @@ free consultation", the message box is filled in for them.
 
 ## The moving parts
 
-Everything that moves is made in `main.js` and `style.css`. There are no
-pictures or videos to load and no outside libraries.
+Everything that moves is made in `main.js` and `style.css`. There are no videos
+and no outside libraries. The phone on the 24/7 card uses Apple's own font on Apple
+devices and Inter, a close free match, everywhere else. The only picture is the house on the example roofer's
+website (`assets/img/oakridge.jpg`, `oakridge-tall.jpg` for phones, and the
+small `roof-thumb.jpg` in the blog card). It is a
+3D model rendered for this site, not a photo of a real home.
 
 - On the home page the opening screen shrinks as you scroll and lands inside a
   search result.
@@ -46,8 +50,20 @@ The reviews section has empty spots and shows only in the preview on your own
 computer. To show it on the live site, replace the text in each spot with a real
 review, then delete `hidden data-preview-only` from that section.
 
+## Pricing page
+
+`pricing.html` holds the free audit, the three plans and the guarantee. Prices are
+plain text in that file. Each plan's button opens the contact form with the plan's
+name already typed in.
+
 ## Good to know
 
 - The screens (search, AI chat, map, texts, leads board, the roofer's website)
-  are made-up examples. They say "Your Business" and show no real client or result.
+  are made-up examples. They all use one made-up roofer, "Oakridge Roofing Co.",
+  with a
+  made-up rating, phone number and customer quote. The search page also shows a
+  made-up competitor, Summit Ridge Roofing. The review text on the Review systems
+  card shows Google's G icon; it is the one real company logo on the site. The footer tells visitors these are examples.
+- The chat and map cards are drawn to look like ChatGPT and Google Maps. They do
+  not use either company's logo, and the map shows a made-up town.
 - The logo files are in `assets/img/`.
