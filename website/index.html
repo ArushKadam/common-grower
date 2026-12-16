@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Common Grower | Get found on Google, Yelp and AI search</title>
 <meta name="description" content="Common Grower helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.">
-<meta name="theme-color" content="#E9EFE8">
+<meta name="theme-color" content="#F3F2EC">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Common Grower | Get found. Get booked.">
 <meta property="og:description" content="Common Grower helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.">
@@ -15,20 +15,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2066%2066%22%3E%3Cpath%20d%3D%22M40.2%2016.100A21%2021%200%201%200%2045.5%2050.8%22%20fill%3D%22none%22%20stroke%3D%22%2317332B%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M36.5%2020.800C32.5%207.5%2044%20.5%2063.5%202%2065%2018%2053%2027.5%2036.5%2020.800z%22%20fill%3D%22%23F4B23C%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Schibsted+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Schibsted+Grotesk:wght@500;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="style.css">
-<link rel="preload" as="image" href="assets/trip/puff.webp">
-<link rel="preload" as="image" href="assets/trip/stalk.webp">
 </head>
-<body class="sky-page">
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="top">
-  <div class="wrap nav__in">
-    <a class="wordmark" href="#top"><svg viewBox="0 0 66 66" aria-hidden="true"><path d="M40.2 16.100A21 21 0 1 0 45.5 50.8" fill="none" stroke="#17332B" stroke-width="9" stroke-linecap="round"/><path d="M36.5 20.800C32.5 7.5 44 .5 63.5 2 65 18 53 27.5 36.5 20.800z" fill="#F4B23C"/></svg>Common Grower</a>
+<header class="bar">
+  <div class="bar__in">
+    <a class="wordmark" href="#top" aria-current="page"><svg viewBox="0 0 66 66" aria-hidden="true"><path d="M40.2 16.100A21 21 0 1 0 45.5 50.8" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M36.5 20.800C32.5 7.5 44 .5 63.5 2 65 18 53 27.5 36.5 20.800z" fill="#F4B23C"/></svg>Common Grower</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
     <nav class="menu" id="menu" aria-label="Main">
-      <a href="#top" aria-current="page">Home</a>
       <a href="services.html">Services</a>
       <a href="#check">Free check</a>
       <a href="answers.html">Answers</a>
@@ -38,60 +35,66 @@
   </div>
 </header>
 
-<main id="main" class="trip-main"><div id="trip" class="trip">
-  <div class="ruler" aria-hidden="true"></div>
-  <div class="sky sky--far" aria-hidden="true"></div>
-  <canvas id="stalk" aria-hidden="true"></canvas>
-  <div class="sky sky--near" aria-hidden="true"></div>
-
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero__copy">
-        <h1>Get found.<br>Get booked.</h1>
-        <p>We help local service businesses show up online and turn searches into jobs.</p>
-        <a class="btn btn--primary btn--big" href="#contact">Book a free consultation</a>
+<main id="main">
+  <section class="stage">
+    <div class="stage__pin">
+      <div class="page">
+        <div class="page__copy">
+          <h1>Get found.<br>Get booked.</h1>
+          <p>We help local service businesses show up online and turn searches into jobs.</p>
+          <a class="btn btn--primary btn--big" href="#contact">Book a free consultation</a>
+        </div>
+        <div class="page__app" aria-hidden="true"><div class="app"><div class="app__top"><i></i><i></i><i></i><b>Your leads</b><span>This week</span></div>
+          <div class="app__body">
+            <div class="app__cols">
+              <div class="col"><p>New</p><div class="col__in" data-col="new"><div class="job"><b>Leaking roof</b><span>From Google</span></div><div class="job"><b>New gutters</b><span>From Yelp</span></div></div></div>
+              <div class="col"><p>Talking</p><div class="col__in" data-col="talking"><div class="job"><b>Roof check</b><span>From ChatGPT</span></div><div class="job"><b>Attic leak</b><span>From Google</span></div></div></div>
+              <div class="col"><p>Booked</p><div class="col__in" data-col="booked"><div class="job job--booked"><b>Storm repair</b><span>From Google</span></div><div class="job job--booked"><b>Skylight</b><span>From ChatGPT</span></div><div class="job job--booked"><b>Shingles</b><span>From Yelp</span></div></div></div>
+            </div>
+            <div class="app__side"><p class="app__who"><span class="who">N</span><b>New lead</b></p><p class="bub-in">Hi, my roof is leaking. Can you help today?</p><p class="bub-out">Yes! Is everyone safe? We have 2:00 PM open.</p><p class="bub-in">2 works. Thank you!</p><p class="booked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Booked for 2:00 PM</p></div>
+          </div></div></div>
+        <div class="page__yours" aria-hidden="true"><div class="yours"><div class="yours__bar"><svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2F6B52"/><path d="M8 17l8-7 8 7M10.5 16v7h11v-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Your Business</b><span>Call now</span></div><p class="yours__h">Roof repair in your town</p><p class="yours__p">Local crew. Clear quotes.</p><span class="yours__btn">Book online</span><svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice"><circle cx="820" cy="92" r="46" fill="#F9D68A"/><path d="M40 150h230v160H40z" fill="#F3E7D6"/><path d="M26 154L155 62 284 154z" fill="#8C4330"/><path d="M640 160h270v150H640z" fill="#EBDCC8"/><path d="M626 164L775 64 924 164z" fill="#7A3B2C"/><path d="M250 120h430v190H250z" fill="#FBF3E6"/><path d="M236 124L465 2 694 124z" fill="#B4553A"/><path d="M540 34h44v70l-44-28z" fill="#8C4330"/><g fill="#6E93A6"><path d="M310 160h70v64h-70zM548 160h70v64h-70zM100 190h50v44h-50zM740 196h60v46h-60z"/></g><path d="M426 168h78v142h-78z" fill="#2F6B52"/><path d="M0 286h1000v24H0z" fill="#7FA387"/></svg></div></div>
+      </div>
+      <div class="seen">
+        <div class="seen__say">
+          <h2><span>They search.</span> <span>You show up.</span></h2>
+          <p>SEO helps people nearby find you on Google.</p>
+        </div>
+        <div class="serp" aria-hidden="true">
+          <div class="s-search"><span>roofer near me</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500l5 5"/></svg></div>
+          <div class="s-tabs"><b>All</b><span>Maps</span><span>Images</span><span>Videos</span></div>
+          <div class="serp__grid">
+            <div class="serp__hit"><div class="s-site"><svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2F6B52"/><path d="M8 17l8-7 8 7M10.5 16v7h11v-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Your Business</b><small>yourbusiness.com</small></span></div><p class="s-title">Roof Repair in Your Town | Your Business</p><p class="serp__p">Leaks, storm damage and new roofs. Local crew, clear quotes.</p></div>
+            <div class="slot"><div class="yours"><div class="yours__bar"><svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2F6B52"/><path d="M8 17l8-7 8 7M10.5 16v7h11v-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Your Business</b><span>Call now</span></div><p class="yours__h">Roof repair in your town</p><p class="yours__p">Local crew. Clear quotes.</p><span class="yours__btn">Book online</span><svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice"><circle cx="820" cy="92" r="46" fill="#F9D68A"/><path d="M40 150h230v160H40z" fill="#F3E7D6"/><path d="M26 154L155 62 284 154z" fill="#8C4330"/><path d="M640 160h270v150H640z" fill="#EBDCC8"/><path d="M626 164L775 64 924 164z" fill="#7A3B2C"/><path d="M250 120h430v190H250z" fill="#FBF3E6"/><path d="M236 124L465 2 694 124z" fill="#B4553A"/><path d="M540 34h44v70l-44-28z" fill="#8C4330"/><g fill="#6E93A6"><path d="M310 160h70v64h-70zM548 160h70v64h-70zM100 190h50v44h-50zM740 196h60v46h-60z"/></g><path d="M426 168h78v142h-78z" fill="#2F6B52"/><path d="M0 286h1000v24H0z" fill="#7FA387"/></svg></div></div>
+            <div class="serp__rest"><div class="ghost"><i style="width:38%"></i><i class="t" style="width:78%"></i><i style="width:92%"></i></div><div class="ghost"><i style="width:30%"></i><i class="t" style="width:64%"></i><i style="width:86%"></i></div></div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="puff-spot" aria-hidden="true"></div>
   </section>
 
-  <section class="say-big" aria-labelledby="say-h" data-bend="83" data-bend-s="89" data-hold=".5">
-    <div class="say-big__in wrap">
-      <h2 id="say-h"><span>Get</span> <span>your</span> <span>name</span> <span>out</span> <span>there.</span></h2>
-      <p>Here is how we do it.</p>
+  <section class="dark" data-dark aria-label="Our services">
+    <div class="wrap">
+      <a class="card card--wide card--mist" href="services.html#aeo"><div class="card__text"><h3>AEO</h3><p>Get noticed when people ask ChatGPT who to call.</p></div><div class="card__shot" aria-hidden="true"><div class="shot shot--chat"><p class="me r">My roof is leaking. Who should I call in my town?</p><div class="ai r"><p>A good place to start is <mark>Your Business</mark>. They are local, they repair leaks, and you can book online.</p><p>Before you call:</p><ul><li>Take a few photos of the leak</li><li>Put a bucket under it</li></ul><span class="src"><svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2F6B52"/><path d="M8 17l8-7 8 7M10.5 16v7h11v-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>yourbusiness.com</span></div><div class="ask r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Ask anything</span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></em></div></div></div></a>
+      <a class="card card--wide card--flip card--green" href="services.html#profiles"><div class="card__text"><h3>Google and Yelp profiles</h3><p>Look sharp and stay up to date on the map.</p></div><div class="card__shot" aria-hidden="true"><div class="shot shot--map"><svg class="map" viewBox="0 0 440 230" preserveAspectRatio="xMidYMid slice"><path fill="#EEF0EC" d="M0 0h440v230H0z"/><path fill="#CBE6C9" d="M300 0h140v88l-92 22-60-52zM0 150l92-18 26 98H0z"/><path fill="#A9D7F2" d="M0 0h74c10 34-12 62-30 78-16 14-30 16-44 18z"/><g fill="none" stroke="#fff"><path stroke-width="15" d="M-10 128C90 96 160 150 250 122s130-60 210-58"/><path stroke-width="11" d="M128-10c-6 70 34 140 22 250M286-10c10 60-16 160 10 250"/><path stroke-width="6" d="M70 240c10-60-16-120 20-250M206-10l8 250M372-10c-14 80 26 170 6 250M-10 190h460M-10 44c120 12 320-12 460 8"/></g><g font-size="10" fill="#7C8780" font-weight="600"><text x="322" y="40">River Park</text><text x="20" y="200">Oak Hill</text></g><path d="M222 136c-22-29-33-42-33-59a33 33 0 0 1 66 0c0 17-11 30-33 59z" fill="#D93A2B"/><circle cx="222" cy="77" r="12" fill="#7E1A12"/></svg>
+            <div class="m-sheet"><p class="m-name r">Your Business</p><p class="r"><svg class="five" viewBox="0 0 100 20"><path d="M10.0 1.5L12.4 7.2L18.6 7.7L13.9 11.8L15.3 17.8L10.0 14.6L4.7 17.8L6.1 11.8L1.4 7.7L7.6 7.2z" fill="#F5B400"/><path d="M30.0 1.5L32.4 7.2L38.6 7.7L33.9 11.8L35.3 17.8L30.0 14.6L24.7 17.8L26.1 11.8L21.4 7.7L27.6 7.2z" fill="#F5B400"/><path d="M50.0 1.5L52.4 7.2L58.6 7.7L53.9 11.8L55.3 17.8L50.0 14.6L44.7 17.8L46.1 11.8L41.4 7.7L47.6 7.2z" fill="#F5B400"/><path d="M70.0 1.5L72.4 7.2L78.6 7.7L73.9 11.8L75.3 17.8L70.0 14.6L64.7 17.8L66.1 11.8L61.4 7.7L67.6 7.2z" fill="#F5B400"/><path d="M90.0 1.5L92.4 7.2L98.6 7.7L93.9 11.8L95.3 17.8L90.0 14.6L84.7 17.8L86.1 11.8L81.4 7.7L87.6 7.2z" fill="#F5B400"/></svg> Roofing contractor</p><p class="r"><b class="open">Open now</b> Serves your town</p><div class="m-acts r"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2.5 1.500a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A14 14 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>Call</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 9-9 9-9-9z"/><path d="M9 14v-2.500h6M13 9l2.5 2.500L13 14"/></svg>Directions</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Website</span></div></div></div></div></a>
+      <a class="card card--wide card--gold" href="services.html#follow-up"><div class="card__text"><h3>24/7 lead follow-up</h3><p>New leads hear back, day or night.</p></div><div class="card__shot" aria-hidden="true"><div class="shot shot--sms shot--night"><div class="t-top r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="who">N</span><b>New lead</b></div><p class="t-time r">Tonight 9:47 PM</p><p class="bub-in r">Hi, is anyone there? My roof just started leaking.</p><p class="t-time r">9:47 PM</p><p class="bub-out r">Yes, we can help. Is everyone safe? We have 8:00 AM tomorrow open.</p><p class="bub-in r">8 works. Thank you!</p><p class="booked r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Booked for 8:00 AM</p></div></div></a>
+      <h2 class="dark__h rise">Getting found is the start. Getting booked is the goal.</h2>
+      <div class="trio">
+        <a class="card card--tall" href="services.html#content"><div class="card__text"><h3>AI-powered content</h3><p>Fresh pages and posts that sound like you.</p></div><div class="card__shot" aria-hidden="true"><div class="shot shot--doc"><div class="d-bar r"><i></i><i></i><i></i><span>yourbusiness.com/blog</span></div><div class="d-body"><p class="d-tag r">Draft, ready for you to read</p><p class="d-title r">5 signs your roof needs a repair</p><p class="r">You do not need to climb a ladder to spot trouble. Walk around your house after the next rain and look for these.</p><p class="d-sub r">1. Dark spots on the ceiling</p><p class="r">A brown ring usually means water got in above it. Note where it is and how big<span class="caret"></span></p></div></div></div></a>
+        <a class="card card--tall" href="services.html#reviews"><div class="card__text"><h3>Review systems</h3><p>Ask every customer, without the awkward part.</p></div><div class="card__shot" aria-hidden="true"><div class="shot shot--sms"><div class="t-top r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="who">S</span><b>Sam</b></div><p class="t-time r">Today 4:12 PM</p><p class="bub-out r">Hi Sam, thanks for having us today! Would you leave us a quick review? It helps neighbors find us.</p><p class="bub-out t-link r"><svg class="five" viewBox="0 0 100 20"><path d="M10.0 1.5L12.4 7.2L18.6 7.7L13.9 11.8L15.3 17.8L10.0 14.6L4.7 17.8L6.1 11.8L1.4 7.7L7.6 7.2z" fill="#F5B400"/><path d="M30.0 1.5L32.4 7.2L38.6 7.7L33.9 11.8L35.3 17.8L30.0 14.6L24.7 17.8L26.1 11.8L21.4 7.7L27.6 7.2z" fill="#F5B400"/><path d="M50.0 1.5L52.4 7.2L58.6 7.7L53.9 11.8L55.3 17.8L50.0 14.6L44.7 17.8L46.1 11.8L41.4 7.7L47.6 7.2z" fill="#F5B400"/><path d="M70.0 1.5L72.4 7.2L78.6 7.7L73.9 11.8L75.3 17.8L70.0 14.6L64.7 17.8L66.1 11.8L61.4 7.7L67.6 7.2z" fill="#F5B400"/><path d="M90.0 1.5L92.4 7.2L98.6 7.7L93.9 11.8L95.3 17.8L90.0 14.6L84.7 17.8L86.1 11.8L81.4 7.7L87.6 7.2z" fill="#F5B400"/></svg><b>Review Your Business</b></p><p class="bub-in r">Happy to! The roof looks great.</p><p class="bub-out r">Thank you, Sam!</p></div></div></a>
+        <a class="card card--tall" href="services.html#dashboard"><div class="card__text"><h3>Live dashboard</h3><p>See every lead and booked job in one place.</p></div><div class="card__shot" aria-hidden="true"><div class="shot shot--dash"><div class="b-top r"><b>Your leads</b><span>This week</span></div><div class="b-cols"><div class="b-col"><p>New</p><div class="b-card r"><b>Leaking roof</b><span>From Google</span></div><div class="b-card r"><b>New gutters</b><span>From Yelp</span></div></div><div class="b-col"><p>Talking</p><div class="b-card r"><b>Roof check</b><span>From ChatGPT</span></div></div><div class="b-col"><p>Booked</p><div class="b-card r"><b>Storm repair</b><span>From Google</span></div><div class="b-card r"><b>Skylight</b><span>From ChatGPT</span></div><div class="b-card r"><b>Shingles</b><span>From Yelp</span></div></div></div></div></div></a>
+      </div>
+      <p class="dark__more"><a class="btn btn--light btn--big" href="services.html">See our services</a></p>
     </div>
   </section>
 
-  <section class="leaves" aria-label="Our services">
-    <ul class="wrap">
-      <li class="leafy leafy--right" data-leaf="left" data-bend="38" data-bend-s="89">
-        <a href="services.html#seo"><h3>SEO</h3><p>Show up when people nearby search on Google.</p></a>
-      </li>
-      <li class="leafy leafy--left" data-leaf="right" data-bend="53" data-bend-s="89">
-        <a href="services.html#aeo"><h3>AEO</h3><p>Get noticed when people ask ChatGPT who to call.</p></a>
-      </li>
-      <li class="leafy leafy--right" data-leaf="left" data-bend="46" data-bend-s="89">
-        <a href="services.html#profiles"><h3>Google and Yelp profiles</h3><p>Look sharp and stay up to date on the map.</p></a>
-      </li>
-      <li class="leafy leafy--left" data-leaf="right" data-bend="53" data-bend-s="89">
-        <a href="services.html#content"><h3>AI-powered content</h3><p>Fresh pages and posts that sound like you.</p></a>
-      </li>
-      <li class="leafy leafy--right" data-leaf="left" data-bend="46" data-bend-s="89">
-        <a href="services.html#reviews"><h3>Review systems</h3><p>Ask every customer, without the awkward part.</p></a>
-      </li>
-      <li class="leafy leafy--left" data-leaf="right" data-bend="53" data-bend-s="89">
-        <a href="services.html#follow-up"><h3>24/7 lead follow-up</h3><p>New leads hear back, day or night.</p></a>
-      </li>
-      <li class="leafy leafy--right" data-leaf="left" data-bend="38" data-bend-s="89" data-hold=".3">
-        <a href="services.html#dashboard"><h3>Live dashboard</h3><p>See every lead and booked job in one place.</p></a>
-      </li>
-    </ul>
-  </section>
-
-  <section class="check" id="check" aria-labelledby="check-h" data-bend="94" data-bend-s="101" data-hold=".5">
+  <div class="sheet">
+  <section class="check" id="check" aria-labelledby="check-h">
     <div class="wrap">
-      <h2 id="check-h">Can customers find you?</h2>
-      <p class="check__line">Search the way they do. It is free and takes a minute.</p>
+      <h2 id="check-h" class="rise">Can customers find you?</h2>
+      <p class="lead">Search the way they do. It is free and takes a minute.</p>
+      <div class="check__card">
       <form id="check-form" novalidate>
         <p class="say"><label for="c-trade">We do</label> <input id="c-trade" name="trade" placeholder="roofing" autocomplete="off" aria-describedby="e-check"> <label for="c-town">in</label> <input id="c-town" name="town" placeholder="your town" autocomplete="off" aria-describedby="e-check"></p>
         <p class="err" id="e-check" hidden>Add your service and your town to see the searches.</p>
@@ -106,41 +109,57 @@
         </ul>
         <div class="found__next"><p>Not there, or hard to find? We can tell you why.</p><a class="btn btn--primary btn--big" href="#contact" id="check-book">Book a free consultation</a></div>
       </div>
+      </div>
     </div>
   </section>
 
-  <section class="about" id="about" aria-labelledby="about-h" data-bend="84" data-bend-s="88" data-hold=".4">
+  <section class="about" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
-      <div class="flower-spot" aria-hidden="true"></div>
-      <div class="about__text">
-        <h2 id="about-h">A calm guide for your next step</h2>
-        <p>We help small, local businesses grow online, one clear step at a time.</p>
-        <a class="btn btn--dark btn--big" href="services.html">See our services</a>
-      </div>
+      <h2 id="about-h" class="rise">A calm guide for your next step</h2>
+      <p>We help small, local businesses grow online, one clear step at a time.</p>
     </div>
   </section>
 
   <!-- CLIENT REVIEWS: waiting for real ones. This section only shows in the preview on
        your own computer. When you have real reviews, replace the text in each figure and
        delete the words: hidden data-preview-only -->
-  <section class="reviews" aria-labelledby="rev-h" data-bend="80" data-bend-s="89" hidden data-preview-only>
+  <section class="reviews" aria-labelledby="rev-h" hidden data-preview-only>
     <div class="wrap">
-      <h2 id="rev-h">What clients say</h2>
+      <h2 id="rev-h" class="rise">What clients say</h2>
       <div class="reviews__grid">
-        <figure class="review"><svg viewBox="0 0 150 30" aria-hidden="true"><path d="M15.0 2.0L18.4 10.3L27.4 11.0L20.6 16.8L22.6 25.5L15.0 20.9L7.4 25.5L9.4 16.8L2.6 11.0L11.6 10.3z" fill="#A9C2AF"/><path d="M45.0 2.0L48.4 10.3L57.4 11.0L50.6 16.8L52.6 25.5L45.0 20.9L37.4 25.5L39.4 16.8L32.6 11.0L41.6 10.3z" fill="#A9C2AF"/><path d="M75.0 2.0L78.4 10.3L87.4 11.0L80.6 16.8L82.6 25.5L75.0 20.9L67.4 25.5L69.4 16.8L62.6 11.0L71.6 10.3z" fill="#A9C2AF"/><path d="M105.0 2.0L108.4 10.3L117.4 11.0L110.6 16.8L112.6 25.5L105.0 20.9L97.4 25.5L99.4 16.8L92.6 11.0L101.6 10.3z" fill="#A9C2AF"/><path d="M135.0 2.0L138.4 10.3L147.4 11.0L140.6 16.8L142.6 25.5L135.0 20.9L127.4 25.5L129.4 16.8L122.6 11.0L131.6 10.3z" fill="#A9C2AF"/></svg><blockquote>A real client review goes here.</blockquote><figcaption>Client name, business</figcaption></figure>
-        <figure class="review"><svg viewBox="0 0 150 30" aria-hidden="true"><path d="M15.0 2.0L18.4 10.3L27.4 11.0L20.6 16.8L22.6 25.5L15.0 20.9L7.4 25.5L9.4 16.8L2.6 11.0L11.6 10.3z" fill="#A9C2AF"/><path d="M45.0 2.0L48.4 10.3L57.4 11.0L50.6 16.8L52.6 25.5L45.0 20.9L37.4 25.5L39.4 16.8L32.6 11.0L41.6 10.3z" fill="#A9C2AF"/><path d="M75.0 2.0L78.4 10.3L87.4 11.0L80.6 16.8L82.6 25.5L75.0 20.9L67.4 25.5L69.4 16.8L62.6 11.0L71.6 10.3z" fill="#A9C2AF"/><path d="M105.0 2.0L108.4 10.3L117.4 11.0L110.6 16.8L112.6 25.5L105.0 20.9L97.4 25.5L99.4 16.8L92.6 11.0L101.6 10.3z" fill="#A9C2AF"/><path d="M135.0 2.0L138.4 10.3L147.4 11.0L140.6 16.8L142.6 25.5L135.0 20.9L127.4 25.5L129.4 16.8L122.6 11.0L131.6 10.3z" fill="#A9C2AF"/></svg><blockquote>A real client review goes here.</blockquote><figcaption>Client name, business</figcaption></figure>
-        <figure class="review"><svg viewBox="0 0 150 30" aria-hidden="true"><path d="M15.0 2.0L18.4 10.3L27.4 11.0L20.6 16.8L22.6 25.5L15.0 20.9L7.4 25.5L9.4 16.8L2.6 11.0L11.6 10.3z" fill="#A9C2AF"/><path d="M45.0 2.0L48.4 10.3L57.4 11.0L50.6 16.8L52.6 25.5L45.0 20.9L37.4 25.5L39.4 16.8L32.6 11.0L41.6 10.3z" fill="#A9C2AF"/><path d="M75.0 2.0L78.4 10.3L87.4 11.0L80.6 16.8L82.6 25.5L75.0 20.9L67.4 25.5L69.4 16.8L62.6 11.0L71.6 10.3z" fill="#A9C2AF"/><path d="M105.0 2.0L108.4 10.3L117.4 11.0L110.6 16.8L112.6 25.5L105.0 20.9L97.4 25.5L99.4 16.8L92.6 11.0L101.6 10.3z" fill="#A9C2AF"/><path d="M135.0 2.0L138.4 10.3L147.4 11.0L140.6 16.8L142.6 25.5L135.0 20.9L127.4 25.5L129.4 16.8L122.6 11.0L131.6 10.3z" fill="#A9C2AF"/></svg><blockquote>A real client review goes here.</blockquote><figcaption>Client name, business</figcaption></figure>
+        <figure class="review"><svg viewBox="0 0 150 30" aria-hidden="true"><path d="M15.0 2.0L18.4 10.3L27.4 11.0L20.6 16.8L22.6 25.5L15.0 20.9L7.4 25.5L9.4 16.8L2.6 11.0L11.6 10.3z" fill="#B9BFB6"/><path d="M45.0 2.0L48.4 10.3L57.4 11.0L50.6 16.8L52.6 25.5L45.0 20.9L37.4 25.5L39.4 16.8L32.6 11.0L41.6 10.3z" fill="#B9BFB6"/><path d="M75.0 2.0L78.4 10.3L87.4 11.0L80.6 16.8L82.6 25.5L75.0 20.9L67.4 25.5L69.4 16.8L62.6 11.0L71.6 10.3z" fill="#B9BFB6"/><path d="M105.0 2.0L108.4 10.3L117.4 11.0L110.6 16.8L112.6 25.5L105.0 20.9L97.4 25.5L99.4 16.8L92.6 11.0L101.6 10.3z" fill="#B9BFB6"/><path d="M135.0 2.0L138.4 10.3L147.4 11.0L140.6 16.8L142.6 25.5L135.0 20.9L127.4 25.5L129.4 16.8L122.6 11.0L131.6 10.3z" fill="#B9BFB6"/></svg><blockquote>A real client review goes here.</blockquote><figcaption>Client name, business</figcaption></figure>
+        <figure class="review"><svg viewBox="0 0 150 30" aria-hidden="true"><path d="M15.0 2.0L18.4 10.3L27.4 11.0L20.6 16.8L22.6 25.5L15.0 20.9L7.4 25.5L9.4 16.8L2.6 11.0L11.6 10.3z" fill="#B9BFB6"/><path d="M45.0 2.0L48.4 10.3L57.4 11.0L50.6 16.8L52.6 25.5L45.0 20.9L37.4 25.5L39.4 16.8L32.6 11.0L41.6 10.3z" fill="#B9BFB6"/><path d="M75.0 2.0L78.4 10.3L87.4 11.0L80.6 16.8L82.6 25.5L75.0 20.9L67.4 25.5L69.4 16.8L62.6 11.0L71.6 10.3z" fill="#B9BFB6"/><path d="M105.0 2.0L108.4 10.3L117.4 11.0L110.6 16.8L112.6 25.5L105.0 20.9L97.4 25.5L99.4 16.8L92.6 11.0L101.6 10.3z" fill="#B9BFB6"/><path d="M135.0 2.0L138.4 10.3L147.4 11.0L140.6 16.8L142.6 25.5L135.0 20.9L127.4 25.5L129.4 16.8L122.6 11.0L131.6 10.3z" fill="#B9BFB6"/></svg><blockquote>A real client review goes here.</blockquote><figcaption>Client name, business</figcaption></figure>
+        <figure class="review"><svg viewBox="0 0 150 30" aria-hidden="true"><path d="M15.0 2.0L18.4 10.3L27.4 11.0L20.6 16.8L22.6 25.5L15.0 20.9L7.4 25.5L9.4 16.8L2.6 11.0L11.6 10.3z" fill="#B9BFB6"/><path d="M45.0 2.0L48.4 10.3L57.4 11.0L50.6 16.8L52.6 25.5L45.0 20.9L37.4 25.5L39.4 16.8L32.6 11.0L41.6 10.3z" fill="#B9BFB6"/><path d="M75.0 2.0L78.4 10.3L87.4 11.0L80.6 16.8L82.6 25.5L75.0 20.9L67.4 25.5L69.4 16.8L62.6 11.0L71.6 10.3z" fill="#B9BFB6"/><path d="M105.0 2.0L108.4 10.3L117.4 11.0L110.6 16.8L112.6 25.5L105.0 20.9L97.4 25.5L99.4 16.8L92.6 11.0L101.6 10.3z" fill="#B9BFB6"/><path d="M135.0 2.0L138.4 10.3L147.4 11.0L140.6 16.8L142.6 25.5L135.0 20.9L127.4 25.5L129.4 16.8L122.6 11.0L131.6 10.3z" fill="#B9BFB6"/></svg><blockquote>A real client review goes here.</blockquote><figcaption>Client name, business</figcaption></figure>
       </div>
       <p class="reviews__note">Only you can see this section. It stays hidden on the live site until real reviews are added.</p>
     </div>
   </section>
 
-  <section class="contact" aria-labelledby="contact-h">
-    <img class="soil" src="assets/trip/soil.webp" width="2400" height="1112" alt="">
-    <div class="wrap contact__grid" id="contact">
+  <section class="quick" aria-labelledby="quick-h">
+    <div class="wrap">
+      <h2 id="quick-h" class="rise">Quick answers</h2>
+      <div class="asks">
+        <details><summary>How long does SEO take?<span aria-hidden="true"></span></summary><p>Usually months, not days. Fixes to your profile can show sooner than new pages on your website.</p></details>
+        <details><summary>Can you promise me the top spot?<span aria-hidden="true"></span></summary><p>No, and nobody honestly can. We work on what helps people find you and show you what changes.</p></details>
+        <details><summary>What is AEO?<span aria-hidden="true"></span></summary><p>Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it.</p></details>
+        <details><summary>What happens on the free consultation?<span aria-hidden="true"></span></summary><p>You tell us about your business. We talk through how people find you and suggest a first step.</p></details>
+      </div>
+      <p class="quick__more"><a class="btn btn--quiet btn--big" href="answers.html">See all answers</a></p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact__grid">
       <div class="contact__side">
-        <h2 id="contact-h">Book a free consultation</h2>
-        <p>Tell us about your business. We will write back to set a time.</p>
+        <h2 id="contact-h" class="rise">Book a free consultation</h2>
+        <p class="lead">Tell us about your business. We will write back to set a time.</p>
+        <!-- PLACEHOLDER details: replace every item in this list before publishing. The form address is in main.js. -->
+        <dl class="details">
+          <div><dt>Email</dt><dd><a href="mailto:hello@commongrower.example">hello@commongrower.example</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+15555550100">(555) 555-0100</a></dd></div>
+          <div><dt>Service area</dt><dd>Your service area here</dd></div>
+          <div><dt>Hours</dt><dd>Your hours here</dd></div>
+        </dl>
       </div>
       <div class="contact__form">
         <form id="call-form" novalidate>
@@ -158,27 +177,19 @@
           <button class="btn btn--dark" type="button" id="call-back">Edit my details</button>
         </div>
       </div>
-      <!-- PLACEHOLDER details: replace every item in this list before publishing. The form address is in main.js. -->
-      <dl class="details">
-        <div><dt>Email</dt><dd><a href="mailto:hello@commongrower.example">hello@commongrower.example</a></dd></div>
-        <div><dt>Phone</dt><dd><a href="tel:+15555550100">(555) 555-0100</a></dd></div>
-        <div><dt>Service area</dt><dd>Your service area here</dd></div>
-        <div><dt>Hours</dt><dd>Your hours here</dd></div>
-      </dl>
     </div>
   </section>
-</div></main>
+  </div>
+</main>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <p class="foot__mark"><svg viewBox="0 0 66 66" aria-hidden="true"><path d="M40.2 16.100A21 21 0 1 0 45.5 50.8" fill="none" stroke="#F8FAF6" stroke-width="9" stroke-linecap="round"/><path d="M36.5 20.800C32.5 7.5 44 .5 63.5 2 65 18 53 27.5 36.5 20.800z" fill="#F4B23C"/></svg>Common Grower</p>
+<footer class="foot" data-dark>
+  <div class="wrap">
     <nav aria-label="Footer"><a href="#top">Home</a><a href="services.html">Services</a><a href="#check">Free check</a><a href="answers.html">Answers</a><a href="#about">About</a><a href="#contact">Contact</a><button class="foot__btn" id="pause-motion" type="button" hidden>Pause motion</button></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> Common Grower. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us.</p>
   </div>
+  <p class="foot__name" aria-hidden="true">Common Grower</p>
 </footer>
 
 <script src="main.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="journey.js"></script>
 </body>
 </html>

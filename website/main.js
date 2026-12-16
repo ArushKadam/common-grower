@@ -53,15 +53,123 @@ if (["localhost", "127.0.0.1"].includes(location.hostname)) {
   document.querySelectorAll("[data-preview-only]").forEach((el) => { el.hidden = false; });
 }
 
-// Example screens on the Services page fill in as you reach them
-const shots = document.querySelectorAll(".shot");
-if (shots.length) {
-  const seen = new IntersectionObserver((list) => {
-    for (const s of list) if (s.isIntersecting) { s.target.classList.add("in"); seen.unobserve(s.target); }
-  }, { threshold: 0.3 });
-  shots.forEach((s) => {
-    s.querySelectorAll(".r").forEach((line, i) => line.style.setProperty("--n", i));
-    seen.observe(s);
+// Headings and example screens arrive as you reach them
+const arrive = new IntersectionObserver((list) => {
+  for (const s of list) if (s.isIntersecting) { s.target.classList.add("in"); arrive.unobserve(s.target); }
+}, { threshold: 0.2 });
+document.querySelectorAll(".rise, .shot").forEach((el) => {
+  el.querySelectorAll(".r").forEach((line, i) => line.style.setProperty("--n", i));
+  arrive.observe(el);
+});
+
+// Floating menu: turns to glass when you scroll, and dark over dark sections
+const bar = document.querySelector(".bar");
+const darkParts = [...document.querySelectorAll("[data-dark]")];
+let stageDark = false;
+function paintBar() {
+  const under = (el) => { const b = el.getBoundingClientRect(); return b.top < 45 && b.bottom > 45; };
+  bar.classList.toggle("stuck", scrollY > 24);
+  bar.classList.toggle("on-dark", stageDark || darkParts.some(under));
+}
+
+// Home page: the opening page shrinks and lands inside a search result
+const stage = document.querySelector(".stage");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let shrink = 0;
+if (stage) {
+  const page = stage.querySelector(".page"), slot = stage.querySelector(".slot"), seen = stage.querySelector(".seen");
+  const pin = stage.querySelector(".stage__pin"), mock = stage.querySelector(".page__yours");
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const ease = (v) => v * v * (3 - 2 * v);
+  let W = 1, H = 1, box = { x: 0, y: 0, w: 1 }, on = false;
+  const draw = () => {
+    if (on) {
+      const p = clamp((scrollY - stage.offsetTop) / (stage.offsetHeight - H));
+      const k = ease(clamp(p / 0.62)), scale = 1 + (box.w / W - 1) * k;
+      shrink = k;
+      page.style.transform = k ? `translate3d(${box.x * k}px,${box.y * k}px,0) scale(${scale})` : "none";
+      page.style.borderRadius = k ? `${((14 + 20 * (1 - k)) * Math.min(1, k * 8)) / scale}px` : "0";
+      page.style.pointerEvents = k > 0.4 ? "none" : "";
+      mock.style.clipPath = `inset(${100 * (1 - ease(clamp((k - 0.45) / 0.45)))}% 0 0)`;
+      seen.style.opacity = clamp((k - 0.42) / 0.4);
+      stage.classList.toggle("found-you", p > 0.6);
+      stageDark = box.y * k > 38 && stage.getBoundingClientRect().bottom > 45;
+    } else {
+      shrink = 0;
+      const b = seen.getBoundingClientRect();
+      stageDark = b.top < 45 && b.bottom > 45;
+    }
+    paintBar();
+  };
+  const measure = () => {
+    // Short or zoomed-in screens, and people who ask for less motion, get the simple version
+    on = !calm.matches && innerHeight >= 600;
+    document.documentElement.classList.toggle("js-stage", on);
+    W = pin.clientWidth;
+    H = on ? pin.clientHeight : innerHeight;
+    slot.style.setProperty("--screen", W / H);
+    for (const el of [page, mock, seen]) el.removeAttribute("style");
+    const p = pin.getBoundingClientRect(), s = slot.getBoundingClientRect();
+    box = { x: s.left - p.left, y: s.top - p.top, w: s.width };
+    draw();
+  };
+  addEventListener("scroll", draw, { passive: true });
+  addEventListener("resize", measure);
+  calm.addEventListener("change", measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  // Someone using the keyboard should see what they are on
+  page.addEventListener("focusin", () => { if (shrink > 0.05) scrollTo({ top: stage.offsetTop }); });
+  measure();
+} else {
+  addEventListener("scroll", paintBar, { passive: true });
+  paintBar();
+}
+
+// The leads board at the top works on its own: new, talking, booked
+const app = document.querySelector(".app");
+if (app && !calm.matches) {
+  const col = (name) => app.querySelector(`[data-col="${name}"]`);
+  const waiting = [["Metal roof", "Google"], ["Flat roof", "Yelp"], ["Broken tiles", "ChatGPT"], ["Roof cleaning", "Google"], ["Chimney leak", "Yelp"], ["New shingles", "ChatGPT"]];
+  let turn = 0, next = 0, paused = false;
+  const move = (change) => {
+    const was = new Map([...app.querySelectorAll(".job")].map((c) => [c, c.getBoundingClientRect()]));
+    change();
+    app.querySelectorAll(".job").forEach((c) => {
+      const a = was.get(c), b = c.getBoundingClientRect();
+      if (!a) {
+        c.animate([{ opacity: 0, transform: "translateY(-16px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: "cubic-bezier(.2,.8,.2,1)" });
+        return;
+      }
+      const dx = a.left - b.left, dy = a.top - b.top, top = { zIndex: dx ? 3 : 1, position: "relative" };
+      if (dx || dy) c.animate([{ transform: `translate(${dx}px,${dy}px)`, ...top }, { transform: "none", ...top }], { duration: 800, easing: "cubic-bezier(.5,0,.1,1)" });
+    });
+  };
+  const steps = [
+    () => {
+      const c = col("talking").lastElementChild;
+      c.classList.add("job--booked");
+      col("booked").prepend(c);
+      if (col("booked").children.length > 4) col("booked").lastElementChild.remove();
+    },
+    () => col("talking").prepend(col("new").lastElementChild),
+    () => {
+      const [name, from] = waiting[next++ % waiting.length];
+      const c = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
+      c.className = "job";
+      b.textContent = name;
+      s.textContent = "From " + from;
+      c.append(b, s);
+      col("new").prepend(c);
+    },
+  ];
+  setInterval(() => {
+    if (!paused && !document.hidden && shrink < 0.02 && scrollY < innerHeight) move(steps[turn++ % steps.length]);
+  }, 1900);
+  const btn = document.getElementById("pause-motion");
+  btn.hidden = false;
+  btn.addEventListener("click", () => {
+    paused = !paused;
+    btn.textContent = paused ? "Play motion" : "Pause motion";
   });
 }
 

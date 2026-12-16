@@ -28,17 +28,17 @@ open on Google, Yelp and ChatGPT. Nothing is sent to you or stored. It does not
 score anyone; the visitor looks for their own name. If they then press "Book a
 free consultation", the message box is filled in for them.
 
-## The trip down the dandelion
+## The moving parts
 
-All three pages travel from above the clouds to the soil. `journey.js` draws the
-stalk, leaves, seeds and clouds behind the words, using the pictures in
-`assets/trip/`. The words, links and forms are normal page content in
-`index.html`, `services.html` and `answers.html`, so you can edit them there.
+Everything that moves is made in `main.js` and `style.css`. There are no
+pictures or videos to load and no outside libraries.
 
-- Smooth scrolling uses a small library called Lenis, loaded from the web. If
-  it does not load, the page still scrolls normally.
-- People who ask their device for less motion get a still version. Everyone
-  else can use "Pause motion" at the bottom of the page.
+- On the home page the opening screen shrinks as you scroll and lands inside a
+  search result.
+- The leads board at the top works by itself. Visitors can stop it with "Pause
+  motion" at the bottom of the page.
+- People who ask their device for less motion get a still version. So do very
+  short screens.
 
 ## Client reviews
 
@@ -48,6 +48,6 @@ review, then delete `hidden data-preview-only` from that section.
 
 ## Good to know
 
-- The screens on the Services page (search, AI chat, map, texts, dashboard) are
-  made-up examples. They say "Your Business" and show no real client or result.
+- The screens (search, AI chat, map, texts, leads board, the roofer's website)
+  are made-up examples. They say "Your Business" and show no real client or result.
 - The logo files are in `assets/img/`.

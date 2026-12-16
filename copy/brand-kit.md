@@ -33,15 +33,16 @@ are real. Anything marked PLACEHOLDER must be replaced before publishing.
 
 | Role | Hex | Use |
 |---|---|---|
-| Background | `#E9EFE8` | morning mist, page canvas |
-| Surface | `#F8FAF6` | panels and cards |
-| Text | `#17332B` | deep pine |
-| Muted | `#4E655C` | secondary text |
-| Accent | `#F4B23C` | marigold, main buttons and highlights only, with Text color on top |
-| Second accent | `#2F6B52` | leaf, links, the growing line |
-| Line | `#C9D5CA` | borders and dividers |
+| Background | `#F3F2EC` | page canvas, with faint gold and pale blue glows |
+| Light surface | `#FCFCFA` | light sections, forms |
+| Text | `#10211B` | near-black green |
+| Muted | `#5A665F` | secondary text |
+| Night | `#0B1310` | dark sections and footer, cards on it use `#16211C` |
+| Accent | `#F4B23C` | marigold, main buttons and booked jobs only, with Text color on top |
+| Second accent | `#2F6B52` | leaf, glows and focus outlines |
+| Line | `#DDDED5` | dividers |
 
-- **Headings:** Schibsted Grotesk
+- **Headings:** Schibsted Grotesk, medium weight, large and tightly set
 - **Body:** Figtree
 
 ## 5. Goal and call to action
@@ -57,20 +58,20 @@ Updated from the owner's second brief. Clean and quick to scan: each page opens
 with one big headline, one short line and one button. No small labels, badges
 or extra notes there. Paragraphs are one or two short lines.
 
-**Home (index.html):** one trip down a giant dandelion. Above the clouds
-(welcome), "Get your name out there", seven leaves (one per service), Free
-check, About, Client reviews, then the roots (Contact), Footer.
+**Home (index.html):** headline above a live leads board. Scrolling shrinks the
+page until it lands inside a search result ("They search. You show up."). Then
+a dark section with the other six services, and light again for the Free check,
+About, Client reviews, Quick answers, the booking form and the Footer.
 
-**Services (services.html):** the same trip. Headline above a centered
-dandelion, then seven leaves, each holding up an example screen: SEO (search
-results), AEO (AI chat), Google and Yelp profiles (map), AI-powered content
-(blog draft), Review systems (texts), 24/7 lead follow-up (late-night texts),
-Live dashboard. Ends at the roots with the consultation button.
+**Services (services.html):** headline, then seven cards in soft colors, each
+with an example screen: SEO (search results), AEO (AI chat), Google and Yelp
+profiles (map), AI-powered content (blog draft), Review systems (texts), 24/7
+lead follow-up (late-night texts), Live dashboard. Ends with the consultation
+button.
 
-**Answers (answers.html):** eleven short questions and answers on Google, AI
-search, reviews and working with us. Honest, no promises of rankings. Same sky
-and seeds, but the stalk leaves the screen so nothing competes with the words.
-It returns at the end with the yellow flower, then the roots and the free check.
+**Answers (answers.html):** eleven short questions that open when clicked, on
+Google, AI search, reviews and working with us. Honest, no promises of
+rankings. Ends with the free check.
 
 **Reviews:** no real ones yet. The section holds marked empty spots, shows only
 in the local preview, and stays hidden on the live site. Never invent reviews.
@@ -86,13 +87,10 @@ in the local preview, and stays hidden on the live site. Never invent reviews.
 
 ## 8. Media plan
 
-- **Home page:** six realistic pictures made with Higgsfield (9 credits):
-  dandelion puff, yellow flower, twisted stalk, leaf, clouds, soil with roots.
-  Originals are in assets/images/, web versions in website/assets/trip/. All
-  movement is made in code.
-- **Services and Answers pages:** the same six pictures. The seven screens on
-  Services are built in code,
-  with the made-up name "Your Business" and no real logos.
+- **All pages:** no pictures or videos. Every screen is built in code, with the
+  made-up name "Your Business" and no real logos.
+- **Not in use:** the six dandelion pictures from the earlier design, kept in
+  assets/images/.
 - **Not in use:** the marigold video, kept in assets/videos/. The owner did not
   like it.
 - **Logo:** a C with a marigold leaf, in assets/logo/ (PNG with the name, plus
@@ -104,10 +102,10 @@ in the local preview, and stays hidden on the live site. Never invent reviews.
 
 ## 9. Design notes
 
-- **Signature element:** the dandelion as a beanstalk. Scrolling travels down
-  it, from the clouds to the roots. Inspired by the falling feel of Applied
-  Imagination, with our own pictures, words and layout. On the
-  Services page each leaf holds up a screen.
-- **Feel:** open, unhurried, light. Dark pine text on misty surfaces.
+- **Signature element:** the page that shrinks and lands inside a search
+  result, which shows what the business does. The owner asked for a look like
+  Screentune: floating menu, big centered headlines, light and near-dark
+  sections, product screens doing the work. Our own words, colors and screens.
+- **Feel:** clean, confident, unhurried.
 - **Avoid:** neon tech gradients, robot or AI imagery, rocket and chart
   cliches, stock handshake photos, walls of identical cards, fake statistics.
