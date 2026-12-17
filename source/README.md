@@ -12,6 +12,7 @@ rewrites the four pages, `style.css` and `main.js`. Pictures, `website/README.md
 
 ## Saved versions
 
+- `remove-elements`: the booking page added, the "top spot" question removed, "bookings" in the opening line
 - `tangerine-v1`: the Tangerine look, with booking buttons that scroll down Home
 - `dark-v2`: the dark blue site just before the Tangerine look, with its source files
 - `dark-v1`: the dark blue site, with the opening page that shrinks into the search

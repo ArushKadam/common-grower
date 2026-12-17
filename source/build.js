@@ -260,7 +260,7 @@ const index=head("Common Grower | Get found on Google, Yelp and AI search","Comm
       <div class="page">
         <div class="page__copy">
           <h1>Get found.<br>Get booked.</h1>
-          <p>We help local service businesses show up online and turn searches into jobs.</p>
+          <p>We help local service businesses show up online and turn searches into bookings.</p>
           <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         </div>
         <div class="page__app" aria-hidden="true">${app}</div>
