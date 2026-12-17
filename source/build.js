@@ -83,7 +83,8 @@ dash:`<div class="shot shot--dash"><div class="l-top r"><p><b>Overview</b> &midd
 const QA=[
  ["Google",[
   ["Why isn't my business on Google Maps?","You may not have a Google Business Profile, or it may not be verified yet. Claim it, verify it, then fill in every detail."],
-  ["How long does SEO take?","Usually months, not days. Fixes to your profile can show sooner than new pages on your website."]]],
+  ["How long does SEO take?","Usually a couple of weeks. Fixes to your profile can show sooner than new pages on your website."],
+  ["What is SEO?","SEO (Search Engine Optimization) is how your business shows up higher on Google when people nearby search for your services, turning local searches into calls and booked jobs."]]],
  ["AI search",[
   ["What is AEO?","Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it."],
   ["How do I show up in ChatGPT?","Be clear and consistent online about what you do and where. Good reviews and a simple website help too."],
@@ -346,7 +347,7 @@ const index=head("Common Grower | Get found on Google, Yelp and AI search","Comm
     <div class="wrap">
       <h2 id="quick-h" class="rise"><span>Questions, answered.</span></h2>
       <div class="asks">
-        ${["How long does SEO take","What is AEO","What happens on"].map(t=>ask(find(t))).join("\n        ")}
+        ${["How long does SEO take","What is SEO","What is AEO","What happens on"].map(t=>ask(find(t))).join("\n        ")}
       </div>
       <p class="quick__more"><a class="btn btn--quiet btn--big" href="answers.html">See all answers</a></p>
     </div>
