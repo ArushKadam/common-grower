@@ -48,11 +48,6 @@ if (checkForm) {
   });
 }
 
-// Waiting-for-content sections show only in the preview on your own computer
-if (["localhost", "127.0.0.1"].includes(location.hostname)) {
-  document.querySelectorAll("[data-preview-only]").forEach((el) => { el.hidden = false; });
-}
-
 // Headings and example screens arrive as you reach them
 const arrive = new IntersectionObserver((list) => {
   for (const s of list) if (s.isIntersecting) { s.target.classList.add("in"); arrive.unobserve(s.target); }

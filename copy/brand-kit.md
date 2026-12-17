@@ -43,11 +43,16 @@ are real. Anything marked PLACEHOLDER must be replaced before publishing.
 | Second accent | `#2F6B52` | leaf, glows and focus outlines |
 | Line | `#DDDED5` | dividers |
 
-- **One stack everywhere:** -apple-system, BlinkMacSystemFont, SF Pro Display, Inter
-  (Apple devices show San Francisco, all others show Inter from Google Fonts)
-- **Headlines:** weight 700, -0.03em tracking. **Menu, body, buttons:** 400 and 500
-- **Example screens** keep their own fonts: Arial and Roboto for Google, SF Pro Text
-  for iMessage
+- **Geist Serif** (weight 400 only, never faked bold): headlines, the Common Grower
+  name, plan prices, the free check sentence, the closing section. Tracking about
+  -0.028em when large, close to 0 when small
+- **Geist** (400, 500, 600): body, menu, buttons, FAQ questions, our own dashboard screens
+- The owner chose this pair after seeing it on markov.co. Both are free under the SIL
+  Open Font License: Geist from Google Fonts, Geist Serif from the makers' official
+  package (geist 1.10.0, on jsDelivr)
+- Tried and turned down: Sansita for headlines
+- **Example screens** keep their own fonts: Arial and Roboto for Google, SF Pro Text or
+  Inter for iMessage
 
 ## 5. Goal and call to action
 
@@ -65,15 +70,14 @@ or extra notes there. Paragraphs are one or two short lines.
 **Home (index.html):** headline above a three-pane workspace. Scrolling shrinks the
 page until it lands inside a search result ("They search. You show up."). Then
 a dark section with the other six services, and light again for the Free check,
-About, Client reviews, Quick answers, the booking form and the Footer.
+About, Quick answers, the booking form and the Footer.
 
 **Services:** no separate page (the owner removed it). "Services" in the menu scrolls
 to the dark services section on Home (#services), also from other pages.
 
 **Closing section (Pricing and Answers):** open cream area (#FAF8F5) with a soft amber
-glow, "Start with a free consultation." in Playfair Display (#0E1F18), a second line in
-#4A5D54, one amber pill button (#E5A93B) and one small line in Karla. From the owner.
-Playfair Display is also used for the wordmark in the workspace, and nowhere else.
+glow, "Start with a free consultation." in Geist Serif (#0E1F18), a second line in
+#4A5D54, one amber pill button (#E5A93B) and one small line in Geist. From the owner.
 
 **Pricing (pricing.html):** "Start free. Grow from there." Then the Free
 Visibility Audit with an example report, the three plans side by side, the 90-day
@@ -89,8 +93,8 @@ and a Google-style browser window on the right (55%). Then eleven short question
 Google, AI search, reviews and working with us. Honest, no promises of
 rankings. Ends with the closing section.
 
-**Reviews:** no real ones yet. The section holds marked empty spots, shows only
-in the local preview, and stays hidden on the live site. Never invent reviews.
+**Reviews:** none. The owner removed the section with empty spots. Add one only when
+there are real client reviews. Never invent reviews.
 
 ## 7. Contact details and hours
 
@@ -118,7 +122,7 @@ in the local preview, and stays hidden on the live site. Never invent reviews.
   and the amber "Updated today" dot pulses once.
   **Workspace (top of Home):** calm and editorial, cream panels (#FAF8F5, #F9F8F6),
   1px hairlines (#E6E3DC), forest green ink, amber only for the booking and the booked
-  jobs line. Left: logo with a Playfair Display wordmark, recent leads, links. Middle:
+  jobs line. Left: logo with a Geist Serif wordmark, recent leads, links. Middle:
   the conversation with Nathan Miller, ending in the booking. Right: three numbers, a
   0 to 90 day chart and recent bookings for Oakridge Roofing Co. Small laptops and tablets drop the
   left pane, phones show only the conversation. Every name and number is made up.

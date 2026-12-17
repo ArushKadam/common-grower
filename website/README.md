@@ -31,9 +31,10 @@ free consultation", the message box is filled in for them.
 ## The moving parts
 
 Everything that moves is made in `main.js` and `style.css`. There are no videos
-and no outside libraries. The site uses San Francisco on Apple
-devices and Inter everywhere else. The closing section on Pricing and Answers uses
-Playfair Display and Karla. The Google screens use Arial and Roboto so they look real. The only picture is the house on the example roofer's
+and no outside libraries. Headlines use Geist Serif and everything else uses Geist.
+Both are free under the SIL Open Font License. Geist loads from Google Fonts and Geist
+Serif from jsDelivr, so the fonts need an internet connection. The Google screens use
+Arial and Roboto so they look real. The only picture is the house on the example roofer's
 website (`assets/img/oakridge.jpg`, `oakridge-tall.jpg` for phones, and the
 cropped `roof-banner.jpg` in the content card). It is a
 3D model rendered for this site, not a photo of a real home.
@@ -54,12 +55,6 @@ cropped `roof-banner.jpg` in the content card). It is a
 - "Pause motion" at the bottom of the page shows the Google search finished and still.
 - People who ask their device for less motion get a still version. So do very
   short screens.
-
-## Client reviews
-
-The reviews section has empty spots and shows only in the preview on your own
-computer. To show it on the live site, replace the text in each spot with a real
-review, then delete `hidden data-preview-only` from that section.
 
 ## Pricing page
 
