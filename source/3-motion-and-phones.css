@@ -7,8 +7,8 @@
   .js .page__copy > :nth-child(3), .js .top .wrap > :nth-child(3), .js .duo__copy > :nth-child(3) { animation-delay: .16s; }
   .js .page__app, .js .duo .serp { animation-delay: .23s; }
   .js .proof, .js .cue { animation-delay: .34s; }
-  /* the arrow in the scroll pill dips a little, slowly */
-  .cue svg { animation: dip 2.4s ease-in-out infinite; }
+  /* the arrow in the scroll button dips a little, slowly */
+  .cue__arrow svg { animation: dip 2.4s ease-in-out infinite; }
   @keyframes dip { 0%, 100% { transform: translateY(-1.5px); } 50% { transform: translateY(2.5px); } }
   /* then one short story: the chart draws, Nathan says yes, the job is booked */
   .js .plot svg { animation: draw 1.1s .55s cubic-bezier(.4,0,.2,1) both; }
@@ -191,7 +191,7 @@
   .duo__copy { padding-right: 0; max-width: 36rem; }
 }
 
-/* the opening page on computer screens: the workspace is drawn a little smaller, so the scroll pill
+/* the opening page on computer screens: the workspace is drawn a little smaller, so the scroll button
    below it still shows on the first screen under a headline of two rows */
 @media (max-height: 1040px) and (min-width: 1200px) { .app { zoom: .9; } }
 @media (max-height: 990px) and (min-width: 681px) {

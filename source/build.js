@@ -268,7 +268,7 @@ const index=head("StrideUp | Get found on Google, Yelp and AI search","StrideUp 
         <div class="page__app" aria-hidden="true">${app}</div>
         <ul class="proof">${["Top 3 Local Pack","Google &amp; Yelp Synced","Instant 24/7 SMS"].map(t=>`<li>${I("check").replace("<svg",'<svg aria-hidden="true"')}${t}</li>`).join("")}</ul>
         <div class="cue">
-          <a href="#free-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.500 12.500L12 19l6.500-6.500"/></svg>Scroll to try a free search</a>
+          <a href="#free-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg><span>Scroll to try a free search</span><span class="cue__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.5 12.5L12 19l6.5-6.5"/></svg></span></a>
           <p>Search the way they do. It is free and takes a minute.</p>
         </div>
         <div class="page__yours" aria-hidden="true">${yours}</div>

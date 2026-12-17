@@ -44,7 +44,7 @@ picked it from 20 style tiles. Solid colors only: no gradients, no glows, no hea
 | Line | `#CDD2D6` | borders and dividers |
 | Text and buttons | `#1B1E22`, hover `#3A4047` | headlines, main buttons with white text, our chat bubbles |
 | Muted | `#51575E` | body copy |
-| Tangerine | `#FF9254` | means "this comes next": the scroll pill (`#FF8C4B`, hover `#FF7A30`), the search section, the next box or button in the Free check, the closing section. Also the Most popular plan and the Booked pill. Always with graphite text on top |
+| Tangerine | `#FF9254` | means "this comes next": the arrow in the scroll button (hover `#FF7A30`), the search section, the next box or button in the Free check, the closing section. Also the Most popular plan and the Booked pill. Always with graphite text on top |
 | Leaf | `#E06A24` | the second chart line and the lines under links. Never for small text |
 | Warning | `#B3341B` | form errors and the low scores in the Visibility report only |
 
@@ -71,7 +71,7 @@ with one big headline, one short line and one button. No small labels, badges
 or extra notes there. Paragraphs are one or two short lines.
 
 **Home (index.html):** an opening page (headline, one line, one button, the whole workspace, three short
-points with checkmarks, then a small tangerine pill, "Scroll to try a free search", that goes to the Free check).
+points with checkmarks, then a small white search bar with a tangerine arrow, "Scroll to try a free search", that goes to the Free check).
 Scrolling shrinks the page until it lands in the Oakridge business card on the Google page ("They search. You show
 up."), on solid tangerine. Then large cards with plain grey stages
 (AEO wide; profiles and 24/7 follow-up side by side) and a row of three smaller cards (content, reviews, dashboard). Then the Free check, About,
@@ -170,8 +170,8 @@ there are real client reviews. Never invent reviews.
 
 - **Menu:** a plain full-width bar in the page color, always at the top, with a solid Menu button on
   phones. It gets a little slimmer after 60px.
-- **Scroll pill:** replaced the full-width tangerine block, which cut off the workspace (the owner's request).
-  The workspace is always whole, with the three points and the pill under it. The headline and the line under it
+- **Scroll button:** a small search bar, so it looks like the Free check it leads to. An orange pill stood here first; that pill replaced the full-width tangerine block, which cut off the workspace (the owner's request).
+  The workspace is always whole, with the three points and the button under it. The headline and the line under it
   always take two rows each (the owner's choice).
 - **Opening to search:** the grey behind the page turns tangerine softly while the page shrinks, and stays as
   the color of the search section.

@@ -69,17 +69,19 @@ a { color: inherit; text-underline-offset: .2em; }
 .stage { position: relative; background: var(--bg); }
 .page { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: max(100vh, 640px); min-height: max(100svh, 640px); padding-top: clamp(5.8rem, 11.2vh, 8.5rem);
   background: var(--bg); }
-/* under the workspace: three short points, then the pill that says scroll */
+/* under the workspace: three short points, then a small search bar that says scroll */
 .proof { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1rem; width: min(94%, 1040px); margin: clamp(1.4rem, calc(12vh - 5.1rem), 3rem) auto 0; font-size: .75rem; line-height: 1.45; font-weight: 500; color: var(--muted); }
 .proof li { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
 .proof svg { width: 13px; height: 13px; stroke-width: 2.6; }
 .cue { flex: none; width: min(94%, 1040px); margin: clamp(.9rem, 2.2vh, 1.6rem) auto 0; padding-bottom: clamp(1rem, 2.6vh, 2.2rem); text-align: center; }
-.cue a { display: inline-flex; align-items: center; gap: .5rem; padding: .625rem 1.25rem; border-radius: 99px; background: #FF8C4B; color: #000; font-size: .875rem; line-height: 1.25rem; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.06); transition: background-color .2s; }
-.cue a:hover { background: #FF7A30; }
+/* it looks like the free check it leads to: a glass, the words, and the arrow in tangerine */
+.cue a { display: inline-flex; align-items: center; gap: .7rem; width: min(100%, 430px); min-height: 52px; padding: 4px 4px 4px 1.1rem; border: 2px solid #767E86; border-radius: 99px; background: #FFFFFF; color: var(--text); font-size: 1.0625rem; line-height: 1.2; font-weight: 500; letter-spacing: -.01em; text-align: left; text-decoration: none; transition: border-color .2s; }
+.cue a:hover { border-color: var(--text); }
 .cue a:focus-visible { border-radius: 99px; }
-.cue svg { width: 16px; height: 16px; }
+.cue svg { flex: none; width: 20px; height: 20px; }
+.cue__arrow { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-left: auto; border-radius: 50%; background: var(--next); transition: background-color .2s; }
+.cue a:hover .cue__arrow { background: #FF7A30; }
 .cue p { margin-top: .45rem; font-size: .8125rem; line-height: 1.45; color: var(--muted); }
-@media (pointer: coarse) { .cue a { min-height: 44px; } }
 @media (min-width: 681px) { .proof li + li::before { content: "\00B7"; margin-right: .6rem; } }
 @media (min-width: 1024px) { .proof { font-size: .875rem; } .proof svg { width: 15px; height: 15px; } }
 /* a thin edge, so the page reads as a window while it shrinks */
