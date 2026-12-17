@@ -77,20 +77,17 @@ document.querySelectorAll(".ruled, .asks details").forEach((el) => drawLine.obse
 const serp = document.querySelector(".serp");
 if (serp) {
   const parts = [...serp.querySelectorAll(".hit:not(.hit--two), .paa > *"), serp.querySelector(".side"), serp.querySelector(".hit--two")];
-  parts.forEach((el) => el.classList.add("st"));
+  const home = serp.closest(".stage"); // on Home the business card never moves: the opening page lands in it
+  parts.filter((el) => !home || !el.matches(".side")).forEach((el) => el.classList.add("st"));
   parts.filter((el) => el.offsetParent).forEach((el, i) => el.style.setProperty("--n", i));
-  if (!serp.closest(".stage")) requestAnimationFrame(() => requestAnimationFrame(() => serp.classList.add("play")));
+  // Home: the first result, then the rest 50ms later
+  if (home) parts.forEach((el) => el.style.setProperty("--d", el.matches(".hit--two") || el.closest(".paa") ? 50 : 0));
+  else requestAnimationFrame(() => requestAnimationFrame(() => serp.classList.add("play")));
 }
 
-// Floating menu: turns to glass when you scroll, and dark over dark sections
+// Floating menu: clear at the top, a dark glass pill after 60px
 const bar = document.querySelector(".bar");
-const darkParts = [...document.querySelectorAll("[data-dark]")];
-let stageDark = false;
-function paintBar() {
-  const under = (el) => { const b = el.getBoundingClientRect(); return b.top < 45 && b.bottom > 45; };
-  bar.classList.toggle("stuck", scrollY > 24);
-  bar.classList.toggle("on-dark", stageDark || darkParts.some(under));
-}
+const paintBar = () => bar.classList.toggle("stuck", scrollY > 60);
 
 // Home page: the opening page shrinks and lands inside a search result
 const stage = document.querySelector(".stage");
@@ -101,7 +98,71 @@ if (stage) {
   const pin = stage.querySelector(".stage__pin"), mock = stage.querySelector(".page__yours");
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const ease = (v) => v * v * (3 - 2 * v);
+  // cream, then sage, then the dark green of the next section
+  const SKY = [[243, 242, 236], [124, 153, 137], [10, 19, 15]];
+  const dusk = (t) => {
+    const i = t < 0.5 ? 0 : 1, f = t * 2 - i;
+    return `rgb(${SKY[i].map((c, n) => Math.round(c + (SKY[i + 1][n] - c) * f)).join()})`;
+  };
   let W = 1, H = 1, box = { x: 0, y: 0, w: 1 }, on = false;
+
+  // The search: types the words, presses the magnifying glass, loads, then shows the results
+  const WORDS = "roofer near me", TYPE_FROM = -20, PER_LETTER = 30, PRESS = 400, RESULTS = 550, END = 850; // in milliseconds; END leaves time for the results to settle
+  const query = serp.querySelector(".goog__q span"), address = serp.querySelector(".addr__url span"), title = serp.querySelector(".tab span");
+  let state = "empty", frame = 0, inView = 0; // state: empty, running or done. inView: how much of the section is on screen
+  const say = (text) => {
+    query.textContent = text;
+    address.textContent = text ? "google.com/search?q=" + text.replaceAll(" ", "+") : "google.com";
+    title.textContent = text === WORDS ? WORDS + " - Google Search" : "Google";
+    serp.classList.toggle("empty", !text);
+  };
+  const reset = () => {
+    cancelAnimationFrame(frame);
+    state = "empty";
+    serp.classList.remove("play", "press", "load", "warm");
+    serp.classList.add("typing");
+    say("");
+  };
+  const finish = () => {
+    cancelAnimationFrame(frame);
+    state = "done";
+    say(WORDS);
+    serp.classList.remove("typing", "press", "load", "warm");
+    serp.classList.add("play");
+    watch();
+  };
+  const search = () => {
+    if (still()) return finish();
+    reset();
+    state = "running";
+    const from = performance.now();
+    let typed = 0;
+    const step = (now) => {
+      const t = now - from;
+      const letters = Math.min(WORDS.length, Math.max(0, Math.floor((t - TYPE_FROM) / PER_LETTER)));
+      if (letters !== typed) say(WORDS.slice(0, (typed = letters)));
+      if (t >= PRESS && !serp.classList.contains("press")) {
+        serp.classList.remove("typing");
+        serp.classList.add("press", "load");
+      }
+      if (t >= RESULTS && !serp.classList.contains("play")) {
+        serp.classList.add("play", "warm");
+        draw();
+      }
+      if (t < END) frame = requestAnimationFrame(step);
+      else finish();
+    };
+    frame = requestAnimationFrame(step);
+  };
+  // Plays each time the section comes into view. Goes back to empty only once it is fully
+  // out of sight, and never in the middle of a search
+  const still = () => calm.matches || document.documentElement.classList.contains("paused");
+  const watch = () => {
+    if (state === "running" || still()) return;
+    const faded = on ? Number(seen.style.opacity) : 1;
+    if (state === "empty" && inView >= 0.35 && faded >= 0.35) search();
+    else if (state === "done" && (!inView || !faded)) reset();
+  };
   const draw = () => {
     if (on) {
       const p = clamp((scrollY - stage.offsetTop) / (stage.offsetHeight - H));
@@ -113,21 +174,22 @@ if (stage) {
       mock.style.clipPath = `inset(${100 * (1 - ease(clamp((k - 0.45) / 0.45)))}% 0 0)`;
       page.classList.toggle("landed", k > 0.92);
       seen.style.opacity = clamp((k - 0.42) / 0.4);
-      if (k > 0.5) serp.classList.add("play");
-      else if (k < 0.3) serp.classList.remove("play");
-      stage.classList.toggle("found-you", p > 0.6);
-      stageDark = box.y * k > 38 && stage.getBoundingClientRect().bottom > 45;
+      // light behind the page fades to dark before the search page shows
+      const night = ease(clamp(k / 0.42));
+      pin.style.setProperty("--dawn", 1 - night);
+      pin.style.backgroundColor = dusk(night);
+      watch();
+      stage.classList.toggle("found-you", p > 0.5 && serp.classList.contains("play"));
     } else {
       shrink = 0;
-      serp.classList.add("play");
-      const b = seen.getBoundingClientRect();
-      stageDark = b.top < 45 && b.bottom > 45;
+      pin.style.backgroundColor = "";
     }
     paintBar();
   };
   const measure = () => {
     // Short or zoomed-in screens, and people who ask for less motion, get the simple version
     on = !calm.matches && innerHeight >= 600;
+    if (calm.matches && state !== "done") finish();
     document.documentElement.classList.toggle("js-stage", on);
     stage.classList.add("measuring");
     W = pin.clientWidth;
@@ -143,6 +205,17 @@ if (stage) {
     stage.classList.remove("measuring");
     draw();
   };
+  if (calm.matches) finish();
+  else reset();
+  new IntersectionObserver((list) => {
+    const s = list[list.length - 1], part = s.intersectionRect.height / innerHeight;
+    // a section taller than the screen counts once it fills half of the screen
+    inView = s.isIntersecting ? Math.max(s.intersectionRatio, part >= 0.5 ? 0.35 : 0.01) : 0;
+    watch();
+  }, { threshold: [0, 0.1, 0.2, 0.35, 0.5] }).observe(seen);
+  // Leaving for another page and coming back with the Back button starts clean
+  addEventListener("pagehide", () => { if (!still()) reset(); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { measure(); watch(); } });
   addEventListener("scroll", draw, { passive: true });
   addEventListener("resize", measure);
   calm.addEventListener("change", measure);
@@ -155,59 +228,68 @@ if (stage) {
   paintBar();
 }
 
-// The leads board at the top works on its own: new, talking, booked.
-// Steps run last to first, so a lead always arrives before one moves on
-const app = document.querySelector(".app");
-if (app && !calm.matches) {
-  const col = (name) => app.querySelector(`[data-col="${name}"]`);
-  const waiting = [
-    ["Metal roof", "Sam W.", "Google", "Wed 3:00 PM"], ["Flat roof", "Tina B.", "Yelp", "Thu 8:30 AM"], ["Broken tiles", "Omar H.", "ChatGPT", "Thu 1:00 PM"],
-    ["Roof cleaning", "Beth C.", "Google", "Fri 9:00 AM"], ["Chimney leak", "Luis G.", "Yelp", "Fri 11:30 AM"], ["New shingles", "Kim D.", "ChatGPT", "Fri 2:00 PM"]];
-  let turn = 0, next = 0, paused = false;
-  const move = (change) => {
-    const was = new Map([...app.querySelectorAll(".job")].map((c) => [c, c.getBoundingClientRect()]));
-    change();
-    app.querySelectorAll(".col").forEach((c) => (c.querySelector(".count").textContent = c.querySelectorAll(".job").length));
-    app.querySelectorAll(".job").forEach((c) => {
-      const a = was.get(c), b = c.getBoundingClientRect();
-      if (!a) {
-        c.animate([{ opacity: 0, transform: "translateY(-16px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: "cubic-bezier(.2,.8,.2,1)" });
-        return;
-      }
-      const dx = a.left - b.left, dy = a.top - b.top, top = { zIndex: dx ? 3 : 1, position: "relative" };
-      if (dx || dy) c.animate([{ transform: `translate(${dx}px,${dy}px)`, ...top }, { transform: "none", ...top }], { duration: 800, easing: "cubic-bezier(.5,0,.1,1)" });
-    });
+// Screens that play each time they come into view. They go back to the start only once they
+// are fully out of sight, never in the middle and never on a loop. The steps are in the CSS
+const replays = (el, length) => {
+  let seen = 0, busy = 0;
+  const reset = () => {
+    clearTimeout(busy);
+    busy = 0;
+    el.classList.remove("run");
   };
-  const steps = [
-    () => {
-      const c = col("talking").lastElementChild;
-      c.classList.add("job--booked");
-      col("booked").prepend(c);
-      if (col("booked").children.length > 4) col("booked").lastElementChild.remove();
-    },
-    () => col("talking").prepend(col("new").lastElementChild),
-    () => {
-      const [name, who, from, when] = waiting[next++ % waiting.length];
-      const c = app.querySelector(".job").cloneNode(true), tag = c.querySelector(".from");
-      c.className = "job";
-      c.querySelector("b").textContent = name;
-      c.querySelector(".job__who").firstChild.textContent = who;
-      c.querySelector(".job__ago").textContent = "Just now";
-      tag.className = "from from--" + from.toLowerCase();
-      tag.textContent = from;
-      c.querySelector(".job__when").textContent = when;
-      col("new").prepend(c);
-    },
-  ];
-  setInterval(() => {
-    if (!paused && !document.hidden && shrink < 0.02 && scrollY < innerHeight) move(steps[2 - (turn++ % 3)]);
-  }, 1900);
-  const btn = document.getElementById("pause-motion");
-  btn.hidden = false;
-  btn.addEventListener("click", () => {
-    paused = !paused;
-    document.documentElement.classList.toggle("paused", paused);
-    btn.textContent = paused ? "Play motion" : "Pause motion";
+  const check = () => {
+    if (busy) return;
+    if (!seen) reset();
+    else if (seen >= 0.35 && !el.classList.contains("run")) {
+      el.classList.add("run");
+      busy = setTimeout(() => { busy = 0; check(); }, length);
+    }
+  };
+  el.classList.add("live");
+  new IntersectionObserver((list) => {
+    const s = list[list.length - 1];
+    seen = s.isIntersecting ? Math.max(s.intersectionRatio, 0.01) : 0;
+    check();
+  }, { threshold: [0, 0.35] }).observe(el);
+  // Coming back with the Back button starts it again
+  addEventListener("pagehide", reset);
+  addEventListener("pageshow", (e) => e.persisted && check());
+};
+// The map: pin, verified badge, stars, then the two profiles check off
+document.querySelectorAll(".shot--map").forEach((map) => replays(map, 1350));
+// The late-night texts: question, typing dots, reply, yes, booked
+document.querySelectorAll(".shot--night").forEach((phone) => replays(phone, 2450));
+// The ChatGPT answer streams in word by word, so each word gets a number
+document.querySelectorAll(".shot--chat").forEach((chat) => {
+  let n = 0;
+  const split = (node) => {
+    for (const kid of [...node.childNodes]) {
+      if (kid.nodeType === 1) {
+        if (kid.matches("li")) kid.style.setProperty("--w", n);
+        split(kid);
+      } else if (kid.nodeType === 3) {
+        kid.replaceWith(...kid.data.split(/(\s+)/).filter(Boolean).map((part) => {
+          if (!part.trim()) return part;
+          const word = document.createElement("span");
+          word.className = "w";
+          word.textContent = part;
+          word.style.setProperty("--w", n++);
+          return word;
+        }));
+      }
+    }
+  };
+  chat.querySelectorAll(".ai p, .ai ul").forEach(split);
+  replays(chat, 1900);
+});
+
+// "Pause motion" at the bottom of Home shows everything finished and still
+const pauseBtn = document.getElementById("pause-motion");
+if (pauseBtn && !calm.matches) {
+  pauseBtn.hidden = false;
+  pauseBtn.addEventListener("click", () => {
+    const paused = document.documentElement.classList.toggle("paused");
+    pauseBtn.textContent = paused ? "Play motion" : "Pause motion";
   });
 }
 

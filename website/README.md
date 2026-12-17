@@ -1,6 +1,6 @@
 # Common Grower website
 
-Three pages: index.html, pricing.html and answers.html. Plain HTML, CSS and JavaScript. No
+Three pages: index.html, pricing.html and answers.html ("FAQ" in the menu). Plain HTML, CSS and JavaScript. No
 build step.
 
 ## Replace before publishing
@@ -43,8 +43,15 @@ cropped `roof-banner.jpg` in the content card). It is a
 - Headings, lines, chat bubbles and cards arrive with short, small movements as you reach
   them. The timings are in the "Motion" block of `style.css`.
 - "Services" in the menu scrolls to the services section on the home page, from any page.
-- The leads board at the top works by itself. Visitors can stop it with "Pause
-  motion" at the bottom of the page.
+- The Google search on the home page types itself each time it comes into view. It goes back to
+  empty only once it is fully out of sight. The business card
+  on the right stays in place the whole time. The words and timings are in `main.js` (search for
+  `WORDS`).
+- The ChatGPT answer, the Google and Yelp map card and the 24/7 text messages play each time
+  they come into view, the same way.
+- The workspace at the top tells one short story as the page opens (about 2.5 seconds): the
+  chart draws, Nathan replies, and the job is booked. Then it stays still.
+- "Pause motion" at the bottom of the page shows the Google search finished and still.
 - People who ask their device for less motion get a still version. So do very
   short screens.
 
@@ -62,7 +69,7 @@ name already typed in.
 
 ## Good to know
 
-- The screens (search, AI chat, map, texts, leads board, the roofer's website)
+- The screens (search, AI chat, map, texts, workspace, the roofer's website)
   are made-up examples. They all use one made-up roofer, "Oakridge Roofing Co.",
   with a
   made-up rating, phone number and customer quote. The search page also shows a
