@@ -41,9 +41,11 @@ and no outside libraries. Everything uses Geist, which
 is free under the SIL Open Font License. It loads from Google Fonts, so it needs an internet
 connection. The Google screens use
 Arial and Roboto so they look real. The only picture is the house on the example roofer's
-website (`assets/img/oakridge.jpg`, and the cropped `roof-banner.jpg` in the content card). It is a
+website (`assets/img/oakridge.jpg`, `oakridge-tall.jpg` for phones, and the cropped `roof-banner.jpg` in the content card). It is a
 3D model rendered for this site, not a photo of a real home.
 
+- On the home page the opening page shrinks as you scroll and lands in the roofer's
+  business card on the Google page.
 - Headings, lines, chat bubbles and cards arrive with short, small movements as you reach
   them. The timings are in the "Motion" block of `style.css`.
 - "Services" in the menu scrolls to the services section on the home page, from any page.

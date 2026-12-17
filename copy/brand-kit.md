@@ -31,7 +31,8 @@ are real. Anything marked PLACEHOLDER must be replaced before publishing.
 
 ## 4. Palette and fonts
 
-Dark studio look, from the owner's brief (reference: viewport.theresonance.studio).
+Dark studio look on every page, from the owner's brief (reference:
+viewport.theresonance.studio).
 
 | Role | Value | Use |
 |---|---|---|
@@ -66,9 +67,9 @@ Updated from the owner's second brief. Clean and quick to scan: each page opens
 with one big headline, one short line and one button. No small labels, badges
 or extra notes there. Paragraphs are one or two short lines.
 
-**Home (index.html):** centered headline, one line, one button, then the wide three-pane
-workspace lit from behind. Then "They search. You show up." with the Google search page on
-its own, full width (the owner's choice over a card). Then large cards with blue-lit stages
+**Home (index.html):** an opening page lit from behind (headline, one line, one button, the
+workspace). Scrolling shrinks it until it lands in the Oakridge business card on the dark
+Google page ("They search. You show up."), full width. Then large cards with blue-lit stages
 (AEO wide; profiles and 24/7 follow-up side by side) and a row of three smaller cards (content, reviews, dashboard). Then the Free check, About,
 "Questions, answered.", the booking form and the Footer.
 
@@ -110,7 +111,7 @@ there are real client reviews. Never invent reviews.
   one made-up roofer, Oakridge Roofing Co., 4.9 (142 Google reviews), chosen by
   the owner. The footer says screens are examples.
 - **Oakridge website banner (Home and Answers):** website/assets/img/oakridge.jpg
-  (oakridge-tall.jpg is only for the light version). A 3D house made by Claude in code, no credits:
+  (oakridge-tall.jpg for phones). A 3D house made by Claude in code, no credits:
   shingle roof, brick and siding, green lawn, blue sky, fading to pale blue and
   cream on the left. Originals in assets/images/. The words are real text on top.
 - **AEO card:** ChatGPT-style dark window with a plain stand-in icon. The answer
@@ -119,8 +120,8 @@ there are real client reviews. Never invent reviews.
   time it comes into view (about 1.3 seconds): the pin drops with one ripple, the Google
   Verified badge and five stars light up, then Google Business and Yelp Profile check off
   and the blue "Updated today" dot pulses once.
-  **Workspace (top of Home):** charcoal panels, 1px hairlines, blue for the booking and
-  the visibility line. Left: logo, recent leads, links. Middle:
+  **Workspace (top of Home):** charcoal panels, 1px hairlines, blue for the booking
+  and the visibility line. Left: logo, recent leads, links. Middle:
   the conversation with Nathan Miller, ending in the booking. Right: three numbers, a
   0 to 90 day chart and recent bookings for Oakridge Roofing Co. Small laptops and tablets drop the
   left pane, phones show only the conversation. Every name and number is made up.
@@ -156,6 +157,8 @@ there are real client reviews. Never invent reviews.
 
 - **Menu:** a floating dark glass pill (#0D1117 at 80%, blurred) on every page. It tightens
   a little after 60px.
+- **Opening to search:** a deep blue fills the space behind the page while it shrinks, then
+  fades to near-black as the search page appears.
 - **Google search section:** plays each time it comes into view: types "roofer near me", presses
   search, loads, and shows Oakridge first. Under 0.9 seconds. "You show up." lights up with the
   results. The business card on the right stays whole throughout. Finished results show at once for people who ask for less motion.
@@ -165,6 +168,6 @@ there are real client reviews. Never invent reviews.
   with the booked pill last; thin lines draw left to right; headings slide up from a
   mask; buttons lift 2px. All off for people who ask for less motion.
 
-- **Signature element:** product screens on deep blue stages, lit from behind, doing the
-  explaining. The owner asked for the look of viewport.theresonance.studio. Our own words,
+- **Signature element:** the opening page that shrinks and lands inside a search result. After
+  that, product screens on deep blue stages do the explaining. The owner asked for the look of viewport.theresonance.studio. Our own words,
   layout details and screens; nothing copied from that site.
