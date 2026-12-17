@@ -64,26 +64,34 @@ a { color: inherit; text-underline-offset: .2em; }
 .menu .btn { min-height: 44px; margin-left: .5rem; }
 .menu-btn { display: none; }
 
-/* Home: the opening page, with a tangerine block at the bottom that says scroll. It shrinks into the search result as you scroll */
+/* Home: the opening page. It is as tall as it needs to be, so the workspace is never cut off. It shrinks into the search result as you scroll */
 .stage { position: relative; background: var(--bg); }
 .page { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: max(100vh, 640px); min-height: max(100svh, 640px); padding-top: clamp(5.8rem, 11.2vh, 8.5rem);
   background: var(--bg); }
-/* the scroll block: the whole band is one big arrow button, in the color of the section it leads to */
-.next { position: relative; z-index: 1; flex: none; display: grid; place-items: center; height: 112px; background: var(--next); color: var(--text); }
-.next svg { width: 88px; height: 88px; transition: transform .25s var(--soft); }
-@media (hover: hover) { .next:hover svg { transform: translateY(6px); } }
-.next:focus-visible { outline-offset: -8px; }
+/* under the workspace: three short points, then the pill that says scroll */
+.proof { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1rem; width: min(94%, 1040px); margin: clamp(1.4rem, calc(12vh - 5.1rem), 3rem) auto 0; font-size: .75rem; line-height: 1.45; font-weight: 500; color: var(--muted); }
+.proof li { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+.proof svg { width: 13px; height: 13px; stroke-width: 2.6; }
+.cue { flex: none; width: min(94%, 1040px); margin: clamp(.9rem, 2.2vh, 1.6rem) auto 0; padding-bottom: clamp(1rem, 2.6vh, 2.2rem); text-align: center; }
+.cue a { display: inline-flex; align-items: center; gap: .5rem; padding: .625rem 1.25rem; border-radius: 99px; background: #FF8C4B; color: #000; font-size: .875rem; line-height: 1.25rem; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.06); transition: background-color .2s; }
+.cue a:hover { background: #FF7A30; }
+.cue a:focus-visible { border-radius: 99px; }
+.cue svg { width: 16px; height: 16px; }
+.cue p { margin-top: .45rem; font-size: .8125rem; line-height: 1.45; color: var(--muted); }
+@media (pointer: coarse) { .cue a { min-height: 44px; } }
+@media (min-width: 681px) { .proof li + li::before { content: "\00B7"; margin-right: .6rem; } }
+@media (min-width: 1024px) { .proof { font-size: .875rem; } .proof svg { width: 15px; height: 15px; } }
 /* a thin edge, so the page reads as a window while it shrinks */
 .page::after { content: ""; position: absolute; z-index: 3; inset: 0 var(--trim-x, 0) var(--trim-y, 0); border: var(--edge, 0) solid rgba(27,30,34,.3); border-radius: var(--turn, 0); pointer-events: none; }
 .page__copy { width: min(94%, 1040px); margin-inline: auto; text-align: center; }
 .page h1 { font-size: clamp(3rem, 5.6vw, 5.2rem); }
 .page__copy p { max-width: 25em; margin: .9rem auto 1.3rem; font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.5; color: var(--muted); text-wrap: balance; }
-.page__app { flex: 1; display: flex; width: var(--wide); min-height: 250px; margin: clamp(1.6rem, 3.4vh, 3.4rem) auto 0; padding-top: 1px; }
+.page__app { flex: 1 0 auto; display: flex; width: var(--wide); max-height: 600px; margin: clamp(1.6rem, 3.4vh, 3.4rem) auto 0; padding-top: 1px; }
 .page__yours { z-index: 2; position: absolute; inset: 0; clip-path: inset(100% 0 0); pointer-events: none; }
-.landed .page__app, .landed .page__copy p { visibility: hidden; }
+.landed .page__app, .landed .proof, .landed .cue, .landed .page__copy p { visibility: hidden; }
 
 /* the workspace: charcoal panels, 1px hairlines, graphite and tangerine for what matters */
-.app { --line: #CDD2D6; --hair: rgba(27,30,34,.13); --panel: #FAFBFB; --deep: #1B1E22; --soft-ink: #51575E; container: app / inline-size; display: flex; width: 100%; height: 100%; min-height: 460px; border-radius: var(--round) var(--round) 0 0; overflow: hidden; background: #FAFBFB; color: var(--deep); text-align: left; font: 400 13.5px/1.45 var(--font); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 1.5px var(--line); }
+.app { --line: #CDD2D6; --hair: rgba(27,30,34,.13); --panel: #FAFBFB; --deep: #1B1E22; --soft-ink: #51575E; container: app / inline-size; display: flex; width: 100%; min-height: 420px; border-radius: var(--round); overflow: hidden; background: #FAFBFB; color: var(--deep); text-align: left; font: 400 13.5px/1.45 var(--font); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 1.5px var(--line); }
 .app p { max-width: none; margin: 0; text-wrap: wrap; }
 .app b { font-weight: 600; }
 .app em, .app i { font-style: normal; }
@@ -339,11 +347,11 @@ a { color: inherit; text-underline-offset: .2em; }
   .yours__btn { padding: 3cqw 5cqw; font-size: 4.2cqw; }
 }
 
-/* the opening page is pinned while it shrinks */
-.js-stage .stage { height: 320vh; }
-.js-stage .stage__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.js-stage .page { position: absolute; inset: 0; z-index: 2; min-height: 0; transform-origin: 0 0; will-change: transform; }
-.js-stage .seen { position: absolute; inset: 0; min-height: 0; grid-template-rows: auto minmax(0, var(--fit)); align-content: center; gap: clamp(1rem, 2.2vh, 2rem); padding-bottom: 1.5rem; --fit: 690px; }
+/* the opening page scrolls to its end, then is pinned while it shrinks. --hero is its full height (motion.js) */
+.js-stage .stage { --hero: 100svh; height: calc(var(--hero) + 220vh); }
+.js-stage .stage__pin { position: sticky; top: calc(100svh - var(--hero)); height: var(--hero); overflow: hidden; }
+.js-stage .page { position: absolute; inset: 0 0 auto; z-index: 2; min-height: 100svh; transform-origin: 0 0; will-change: transform; }
+.js-stage .seen { position: absolute; inset: auto 0 0; height: 100svh; min-height: 0; grid-template-rows: auto minmax(0, var(--fit)); align-content: center; gap: clamp(1rem, 2.2vh, 2rem); padding-bottom: 1.5rem; --fit: 690px; }
 @media (min-height: 1040px) { .js-stage .seen { --fit: 792px; } }
 .js-stage .seen > .serp { container-type: size; height: 100%; }
 /* laptop screens: the same page, set tighter so both columns still finish inside the window */
@@ -381,7 +389,8 @@ a { color: inherit; text-underline-offset: .2em; }
 }
 
 /* Feature cards: words on top, a large flat stage below */
-.work { padding-block: clamp(2.5rem, 6vw, 5rem) var(--gap); }
+/* the scroll margin keeps the orange section above it behind the menu bar when a link opens it, also while it slides in */
+.work { scroll-margin-top: -48px; padding-block: clamp(2.5rem, 6vw, 5rem) var(--gap); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }

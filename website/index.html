@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="style.css">
+<script>if(/^#(services|free-check|about)$/.test(location.hash))document.head.insertAdjacentHTML("beforeend",'<link rel="expect" href="#page-ready" blocking="render">')</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -43,7 +44,7 @@
     <div class="stage__pin">
       <div class="page">
         <div class="page__copy">
-          <h1>Get found.<br>Get booked.</h1>
+          <h1>Get found.<br> Get booked.</h1>
           <p>We help local service businesses show up online and turn searches into bookings.</p>
           <a class="btn btn--primary btn--big" href="book.html">Book a free consultation</a>
         </div>
@@ -67,7 +68,11 @@
               <div class="book"><p class="book__h">Recent bookings</p><p class="book__r book__r--h"><span>Lead</span><span>Service</span><span>Value</span><span>Status</span></p>
               <p class="book__r"><b>Nathan M.</b><span>Leaking roof</span><span>$2,400</span><span><em class="open">Replying</em><em class="late">Booked</em></span></p><p class="book__r"><b>Alex T.</b><span>Storm repair</span><span>$4,500</span><span><em class="">Booked</em></span></p><p class="book__r"><b>Jo P.</b><span>Skylight</span><span>$2,100</span><span><em class="past">Completed</em></span></p></div></div></div>
         </div></div></div>
-        <a class="next" href="#search" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.5 12.500L12 19l6.5-6.5"/></svg></a>
+        <ul class="proof"><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Top 3 Local Pack</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Google &amp; Yelp Synced</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Instant 24/7 SMS</li></ul>
+        <div class="cue">
+          <a href="#free-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.5 12.500L12 19l6.5-6.5"/></svg>Scroll to try a free search</a>
+          <p>Search the way they do. It is free and takes a minute.</p>
+        </div>
         <div class="page__yours" aria-hidden="true"><div class="yours"><picture><source media="(max-width: 680px) and (max-aspect-ratio: 4/5)" srcset="assets/img/oakridge-tall.jpg"><img src="assets/img/oakridge.jpg" alt="" width="1760" height="1100" decoding="async"></picture><div class="yours__bar"><svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2F6B52"/><path d="M8 17l8-7 8 7M10.5 16v7h11v-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Oakridge Roofing Co.</b><span>Call now</span></div><p class="yours__h">Roof repair in your town</p><p class="yours__p">Local crew. Clear quotes.</p><span class="yours__btn">Book online</span></div></div>
       </div>
       <div class="seen" id="search">
@@ -183,8 +188,6 @@
         <dl class="details">
           <div><dt>Email</dt><dd><a href="mailto:hello@commongrower.example">hello@commongrower.example</a></dd></div>
           <div><dt>Phone</dt><dd><a href="tel:+15555550100">(555) 555-0100</a></dd></div>
-          <div><dt>Service area</dt><dd>Your service area here</dd></div>
-          <div><dt>Hours</dt><dd>Your hours here</dd></div>
         </dl>
       </div>
       <div class="contact__form">
@@ -216,5 +219,6 @@
 </footer>
 
 <script src="main.js"></script>
+<i id="page-ready" hidden></i>
 </body>
 </html>

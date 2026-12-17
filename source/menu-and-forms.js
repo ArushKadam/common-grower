@@ -110,12 +110,13 @@ if (form) {
   });
 }
 
-// The change of page fades only on the way to and from the booking page
+// The change of page fades on the way to and from the booking page, and to Services, Free check and About on Home
 addEventListener("pageswap", (e) => {
   if (!e.viewTransition) return;
   e.viewTransition.ready.catch(() => {}); // a fade that is skipped is not an error
-  const ends = [location.pathname, new URL(e.activation?.entry?.url || location.href).pathname];
-  if (!ends.some((path) => path.endsWith("/book.html"))) e.viewTransition.skipTransition();
+  const to = new URL(e.activation?.entry?.url || location.href);
+  const booking = [location.pathname, to.pathname].some((path) => path.endsWith("/book.html"));
+  if (!booking && !["#services", "#free-check", "#about"].includes(to.hash)) e.viewTransition.skipTransition();
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();

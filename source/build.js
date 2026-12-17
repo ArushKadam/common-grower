@@ -146,9 +146,12 @@ const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 </footer>
 
 <script src="main.js"></script>
+<i id="page-ready" hidden></i>
 </body>
 </html>
 `};
+// Opened at Services, Free check or About from another page: Home waits to show until main.js has put it at the section
+const ARRIVE=`<script>if(/^#(services|free-check|about)$/.test(location.hash))document.head.insertAdjacentHTML("beforeend",'<link rel="expect" href="#page-ready" blocking="render">')</script>\n`;
 // The booking page is fetched early, so it is ready when the button is pressed
 const END_FONTS=`<link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
@@ -163,8 +166,6 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
         <dl class="details">
           <div><dt>Email</dt><dd><a href="mailto:hello@commongrower.example">hello@commongrower.example</a></dd></div>
           <div><dt>Phone</dt><dd><a href="tel:+15555550100">(555) 555-0100</a></dd></div>
-          <div><dt>Service area</dt><dd>Your service area here</dd></div>
-          <div><dt>Hours</dt><dd>Your hours here</dd></div>
         </dl>
       </div>
       <div class="contact__form">
@@ -253,18 +254,22 @@ const ask=(q,open)=>`<details${open?" open":""}><summary>${q[0]}<span aria-hidde
 const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
 
 // ---------- home ----------
-const index=head("Common Grower | Get found on Google, Yelp and AI search","Common Grower helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","Common Grower | Get found. Get booked.",END_FONTS)+nav("home")+`
+const index=head("Common Grower | Get found on Google, Yelp and AI search","Common Grower helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","Common Grower | Get found. Get booked.",ARRIVE+END_FONTS)+nav("home")+`
 <main id="main">
   <section class="stage">
     <div class="stage__pin">
       <div class="page">
         <div class="page__copy">
-          <h1>Get found.<br>Get booked.</h1>
+          <h1>Get found.<br> Get booked.</h1>
           <p>We help local service businesses show up online and turn searches into bookings.</p>
           <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         </div>
         <div class="page__app" aria-hidden="true">${app}</div>
-        <a class="next" href="#search" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.500 12.500L12 19l6.500-6.500"/></svg></a>
+        <ul class="proof">${["Top 3 Local Pack","Google &amp; Yelp Synced","Instant 24/7 SMS"].map(t=>`<li>${I("check").replace("<svg",'<svg aria-hidden="true"')}${t}</li>`).join("")}</ul>
+        <div class="cue">
+          <a href="#free-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.500 12.500L12 19l6.500-6.500"/></svg>Scroll to try a free search</a>
+          <p>Search the way they do. It is free and takes a minute.</p>
+        </div>
         <div class="page__yours" aria-hidden="true">${yours}</div>
       </div>
       <div class="seen" id="search">

@@ -11,7 +11,6 @@ These are placeholders, not real details:
 - **Email:** `hello@commongrower.example`, in `index.html` and `book.html` (two places each) and at
   the top of `main.js`. Booking requests go to the address in `main.js`.
 - **Phone:** (555) 555-0100, in `index.html` and `book.html`.
-- **Service area and hours:** in the contact section of `index.html` and in `book.html`.
 - **`og:image` and `og:url`:** set to the GitHub Pages address on all four pages. Change
   them if the site moves to its own domain.
 
@@ -58,6 +57,7 @@ website (`assets/img/oakridge.jpg`, `oakridge-tall.jpg` for phones, and the crop
   they come into view, the same way.
 - The workspace at the top tells one short story as the page opens (about 2.5 seconds): the
   chart draws, Nathan replies, and the job is booked. Then it stays still.
+- "Services", "Free check" and "About" open their section of Home with the same quick fade as booking, with no scrolling.
 - Booking buttons open `book.html` with a quick fade while the menu bar stays still. Browsers that
   cannot do the fade simply change the page.
 - People who ask their device for less motion get a still version.

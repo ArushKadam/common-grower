@@ -2,10 +2,14 @@
 /* Motion: short, small and once only. People who ask for less motion get none of it */
 @media (prefers-reduced-motion: no-preference) {
   /* opening: headline, short line, button, then the screen .15s later */
-  .js .page__copy > *, .js .page__app, .js .top .wrap > *, .js .duo__copy > *, .js .duo .serp { animation: arrive .6s var(--soft) both; }
+  .js .page__copy > *, .js .page__app, .js .proof, .js .cue, .js .top .wrap > *, .js .duo__copy > *, .js .duo .serp { animation: arrive .6s var(--soft) both; }
   .js .page__copy > :nth-child(2), .js .top .wrap > :nth-child(2), .js .duo__copy > :nth-child(2) { animation-delay: .08s; }
   .js .page__copy > :nth-child(3), .js .top .wrap > :nth-child(3), .js .duo__copy > :nth-child(3) { animation-delay: .16s; }
   .js .page__app, .js .duo .serp { animation-delay: .23s; }
+  .js .proof, .js .cue { animation-delay: .34s; }
+  /* the arrow in the scroll pill dips a little, slowly */
+  .cue svg { animation: dip 2.4s ease-in-out infinite; }
+  @keyframes dip { 0%, 100% { transform: translateY(-1.5px); } 50% { transform: translateY(2.5px); } }
   /* then one short story: the chart draws, Nathan says yes, the job is booked */
   .js .plot svg { animation: draw 1.1s .55s cubic-bezier(.4,0,.2,1) both; }
   .js .plot i { animation: gone .3s 1.5s reverse both; }
@@ -115,9 +119,11 @@
 @keyframes text { from { opacity: 0; transform: translateY(8px) scale(.95); } }
 @keyframes typing { 0% { opacity: 0; transform: scale(.85); } 18%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes nod { from, to { opacity: .4; } 50% { opacity: 1; transform: translateY(-2px); } }
-/* To and from the booking page: the menu bar stays still and the page under it changes. main.js
-   keeps this to the booking page. Browsers that cannot do it simply change the page. It is switched
+/* To and from the booking page, and to Services, Free check and About: the menu bar stays still and the page
+   under it changes. main.js keeps this to those. Browsers that cannot do it simply change the page. It is switched
    on at the top of each page (build.js), because from here it can arrive too late to play */
+/* Services, Free check and About on Home open with the same fade (motion.js). Their headings do not arrive twice */
+.js .now.rise > span, .js .now.ruled::before { transition: none; }
 @media (prefers-reduced-motion: no-preference) {
   .bar { view-transition-name: bar; }
   ::view-transition-group(bar) { animation-duration: .2s; }
@@ -185,26 +191,34 @@
   .duo__copy { padding-right: 0; max-width: 36rem; }
 }
 
-/* the opening page on short laptops: smaller headline and a slimmer scroll block, so both fit */
-@media (max-height: 800px) and (min-width: 681px) {
-  .page { padding-top: 92px; }
-  .page h1 { font-size: 62px; }
-  .page__copy p { margin: .7rem auto 1rem; }
-  .page__app { margin-top: 22px; }
-  .next { height: 96px; }
-  .next svg { width: 72px; height: 72px; }
+/* the opening page on computer screens: the workspace is drawn a little smaller, so the scroll pill
+   below it still shows on the first screen under a headline of two rows */
+@media (max-height: 1040px) and (min-width: 1200px) { .app { zoom: .9; } }
+@media (max-height: 990px) and (min-width: 681px) {
+  .page { padding-top: clamp(78px, 9.6vh, 96px); }
+  .page h1 { font-size: 72px; line-height: 1; }
+  .page__copy p { margin: .6rem auto .9rem; line-height: 1.4; }
+  .page__app { margin-top: 20px; }
+  .proof { margin-top: 1.1rem; }
+  .cue { margin-top: .8rem; }
 }
+@media (max-height: 990px) and (min-width: 1200px) { .app { zoom: .86; } }
+@media (max-height: 860px) and (min-width: 681px) {
+  .page h1 { font-size: 68px; }
+  .page .btn--big { min-height: 50px; }
+  .page__app { margin-top: 16px; }
+  .proof { margin-top: .9rem; }
+  .cue { margin-top: .7rem; }
+}
+/* where it cannot all fit on one screen, the workspace gets its full space below */
+@media (max-height: 740px), (max-width: 900px) { .proof { margin-top: 3rem; } }
 
 @media (max-width: 680px) {
-  .next { height: 92px; }
-  .next svg { width: 66px; height: 66px; }
   .grid, .trio, .prices, .plans { gap: 14px; }
   .card--tall { display: flex; }
   .card--tall .card__text { align-self: auto; }
   .card--tall .card__shot { margin: 0 8px 8px; padding: 16px 12px; }
   .card__shot, .card--wide .card__shot { margin: 0 8px 8px; padding: 18px 12px; }
-  .page__app { min-height: 230px; }
-  .app { min-height: 420px; }
   /* the whole search page has to fit on one phone screen: the business card leads */
   .stage .hit { display: none; }
   .stage .side { grid-column: 1; grid-row: auto; display: grid; grid-template-columns: auto 1fr; }
@@ -267,19 +281,9 @@
 }
 @media (max-width: 360px) { .js-stage .stage .kp__type { display: none; } }
 
-/* the scroll block is always on the first screen. Where the page does not shrink (phones held sideways,
-   less motion), it stays at the bottom edge of the screen until you pass it */
-html:not(.js-stage) .page { overflow: clip; }
-html:not(.js-stage) .next { position: sticky; bottom: 0; }
 html:not(.js-stage) .seen { scroll-margin-top: -32px; }
-@media (max-height: 700px) {
-  .page__app { min-height: 120px; }
-  .next { height: 72px; }
-  .next svg { width: 54px; height: 54px; }
-}
 @media (max-height: 480px) and (min-width: 560px) {
   .page { padding-top: 74px; }
   .page h1 { font-size: 44px; }
   .page__copy p { margin: .4rem auto .6rem; }
-  .next { height: 60px; }
 }

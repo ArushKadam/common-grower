@@ -99,12 +99,9 @@ if (stage) {
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const ease = (v) => v * v * (3 - 2 * v);
   // behind the shrinking page: the page grey, then the tangerine of the search section
-  const SKY = [[233, 235, 237], [255, 146, 84], [255, 146, 84]];
-  const dusk = (t) => {
-    const i = t < 0.5 ? 0 : 1, f = t * 2 - i;
-    return `rgb(${SKY[i].map((c, n) => Math.round(c + (SKY[i + 1][n] - c) * f)).join()})`;
-  };
-  let W = 1, H = 1, box = { x: 0, y: 0, scale: 1, side: 0, below: 0 }, on = false;
+  const GREY = [233, 235, 237], TANGERINE = [255, 146, 84];
+  const dusk = (t) => `rgb(${GREY.map((c, n) => Math.round(c + (TANGERINE[n] - c) * t)).join()})`;
+  let W = 1, H = 1, P = 1, box = { x: 0, y: 0, scale: 1, side: 0, below: 0 }, on = false;
 
   // The search: types the words, presses the magnifying glass, loads, then shows the results
   const WORDS = "roofer near me", TYPE_FROM = -20, PER_LETTER = 30, PRESS = 400, RESULTS = 550, END = 850; // in milliseconds; END leaves time for the results to settle
@@ -168,7 +165,7 @@ if (stage) {
   };
   const draw = () => {
     if (on) {
-      const p = clamp((scrollY - stage.offsetTop) / (stage.offsetHeight - H));
+      const p = clamp((scrollY - stage.offsetTop - (P - H)) / (stage.offsetHeight - P));
       const k = ease(clamp(p / 0.62)), scale = 1 + (box.scale - 1) * k;
       shrink = k;
       page.style.transform = k ? `translate3d(${box.x * k}px,${box.y * k}px,0) scale(${scale})` : "none";
@@ -185,7 +182,7 @@ if (stage) {
       page.classList.toggle("landed", k > 0.92);
       seen.style.opacity = clamp((k - 0.42) / 0.4);
       // tangerine fills the space behind the page, and stays for the search section
-      const night = clamp(k / 0.5);
+      const night = ease(clamp(k / 0.45));
       pin.style.backgroundColor = dusk(night);
       watch();
     } else {
@@ -201,18 +198,21 @@ if (stage) {
     document.documentElement.classList.toggle("js-stage", on);
     stage.classList.add("measuring");
     W = pin.clientWidth;
-    H = on ? pin.clientHeight : innerHeight;
-    slot.style.setProperty("--screen", W / H);
     for (const el of [page, mock, seen]) el.removeAttribute("style");
+    // the screen, and the opening page, which can be taller than the screen
+    H = on ? seen.offsetHeight : innerHeight;
+    P = on ? page.offsetHeight : H;
+    stage.style.setProperty("--hero", `${P}px`);
+    slot.style.setProperty("--screen", W / H);
     slot.style.width = slot.style.marginInline = "";
     // keep the landing spot inside the browser window on short screens
     const r = slot.getBoundingClientRect(), room = slot.closest(".serp").getBoundingClientRect().bottom - 14 - r.top;
     if (on && r.height > room) slot.style.width = `${(r.width * room) / r.height}px`;
     const p = pin.getBoundingClientRect(), s = slot.getBoundingClientRect();
     // the smallest size at which the page still covers the picture, and what is left over
-    const size = Math.max(s.width / W, s.height / H), side = (W - s.width / size) / 2, below = H - s.height / size;
+    const size = Math.max(s.width / W, s.height / P), side = (W - s.width / size) / 2, below = P - s.height / size;
     box = { x: s.left - p.left - side * size, y: s.top - p.top, scale: size, side, below };
-    if (on) Object.assign(mock.style, { inset: `0 auto auto ${side}px`, width: `${W - 2 * side}px`, height: `${H - below}px` });
+    if (on) Object.assign(mock.style, { inset: `0 auto auto ${side}px`, width: `${W - 2 * side}px`, height: `${P - below}px` });
     stage.classList.remove("measuring");
     draw();
   };
@@ -233,12 +233,6 @@ if (stage) {
   if (document.fonts) document.fonts.ready.then(measure);
   // Someone using the keyboard should see what they are on
   page.addEventListener("focusin", () => { if (shrink > 0.05) scrollTo({ top: stage.offsetTop }); });
-  // The big arrow: glides down until the page has landed in the search and the results are showing
-  stage.querySelector(".next").addEventListener("click", (e) => {
-    if (!on) return; // the simple version is a normal link to the search section
-    e.preventDefault();
-    scrollTo({ top: stage.offsetTop + (stage.offsetHeight - H) * 0.8, behavior: "smooth" });
-  });
   measure();
 } else {
   addEventListener("scroll", paintBar, { passive: true });
@@ -375,6 +369,12 @@ if (find) {
       await wait(350);
       if (over()) return;
     }
+    // opening moves everything below it, so not while someone has scrolled on to the services. It tries again later
+    if (!sample.classList.contains("open") && find.getBoundingClientRect().bottom < innerHeight * 0.35) {
+      stop();
+      again = setTimeout(begin, 1500);
+      return;
+    }
     sample.classList.add("open", "lit");
     await wait(500);
     if (over()) return;
@@ -433,15 +433,41 @@ const planBox = document.getElementById("f-msg");
 if (PLAN && planBox && !planBox.value) planBox.value = PLAN + " ";
 
 
-// "Services" clicked on another page: open Home at the top, then glide down to the section
-const toServices = document.getElementById("services");
-if (toServices && location.hash === "#services" && !calm.matches && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
-  history.replaceState(null, "", location.pathname + location.search);
-  scrollTo({ top: 0, behavior: "instant" });
-  addEventListener("load", () => setTimeout(() => {
-    history.replaceState(null, "", "#services");
-    if (scrollY < 60) toServices.scrollIntoView({ behavior: "smooth" });
-  }, 250));
+// "Services", "Free check" and "About" open with the same quick fade as the booking page, with no long scroll.
+// The fade itself is in the CSS, next to the booking page's
+const FADES = ["#services", "#free-check", "#about"];
+const openAt = (hash) => {
+  const section = document.querySelector(hash), root = document.documentElement;
+  root.style.scrollBehavior = "auto";
+  if (location.hash !== hash) location.hash = hash;
+  section.scrollIntoView();
+  root.style.scrollBehavior = "";
+  // the headings and line on screen are already in place, so nothing arrives a second time after the fade
+  for (const el of document.querySelectorAll(".rise, .ruled")) {
+    const { top, bottom } = el.getBoundingClientRect();
+    if (bottom > 0 && top < innerHeight) el.classList.add("now", el.matches(".rise") ? "in" : "drawn");
+  }
+  paintBar();
+};
+if (stage) {
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a"), hash = link && link.getAttribute("href");
+    if (!FADES.includes(hash) || calm.matches || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (document.startViewTransition) document.startViewTransition(() => openAt(hash)).ready.catch(() => {});
+    else openAt(hash);
+  });
+  // coming from another page: be at the section before the first picture of Home is shown
+  const { hash } = location;
+  if (FADES.includes(hash) && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+    openAt(hash);
+    // the fonts can change heights above it, so line it up again unless the visitor has moved on
+    const moved = new AbortController();
+    for (const act of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(act, () => moved.abort(), { once: true, passive: true, signal: moved.signal });
+    const line = () => { if (!moved.signal.aborted) openAt(hash); };
+    if (document.fonts) document.fonts.ready.then(line);
+    addEventListener("load", () => { line(); setTimeout(() => moved.abort(), 300); });
+  }
 }
 // Booking form: checks the details, then opens the visitor's email app
 const form = document.getElementById("call-form");
@@ -488,12 +514,13 @@ if (form) {
   });
 }
 
-// The change of page fades only on the way to and from the booking page
+// The change of page fades on the way to and from the booking page, and to Services, Free check and About on Home
 addEventListener("pageswap", (e) => {
   if (!e.viewTransition) return;
   e.viewTransition.ready.catch(() => {}); // a fade that is skipped is not an error
-  const ends = [location.pathname, new URL(e.activation?.entry?.url || location.href).pathname];
-  if (!ends.some((path) => path.endsWith("/book.html"))) e.viewTransition.skipTransition();
+  const to = new URL(e.activation?.entry?.url || location.href);
+  const booking = [location.pathname, to.pathname].some((path) => path.endsWith("/book.html"));
+  if (!booking && !["#services", "#free-check", "#about"].includes(to.hash)) e.viewTransition.skipTransition();
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
