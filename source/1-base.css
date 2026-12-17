@@ -525,6 +525,48 @@ input:focus, textarea:focus { outline: 3px solid var(--next); outline-offset: 0;
 .contact .done p { margin-top: .9rem; }
 .contact .done pre { margin: 1rem 0 1.5rem; padding: 1rem; border: 1px solid var(--hair); background: var(--bg); border-radius: 10px; font: 400 1rem/1.5 var(--font); white-space: pre-wrap; overflow-wrap: anywhere; }
 
+/* Booking calendar, two steps in the form card: 1 pick a day and time, 2 the form. No step attribute means step 1; 3 is "press send".
+   Without JavaScript the steps and calendar stay hidden and the form shows as before */
+.steps { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.6rem; }
+.steps span { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .9rem .35rem .4rem; border-radius: 99px; background: var(--raised); color: var(--muted); font-size: .95rem; font-weight: 500; }
+.steps i { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 99px; background: var(--stage); font-style: normal; font-size: .85rem; }
+.steps .on { background: var(--text); color: var(--on-accent); }
+.steps .on i { background: var(--next); color: var(--text); }
+html:not(.js) .steps, html:not(.js) .pick, .contact__form[data-step] .pick, .contact__form[data-step="3"] .steps { display: none; }
+.js .contact__form:not([data-step]) #call-form { display: none; }
+.pick__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.6rem; }
+.cal { user-select: none; }
+.cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
+.cal__head p { font-weight: 600; font-size: 1.1rem; letter-spacing: -.02em; }
+.cal__head p span { color: var(--muted); font-weight: 500; }
+.cal__head div { display: flex; gap: .2rem; }
+.cal__go { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer; transition: background-color .2s; }
+.cal__go svg { width: 20px; height: 20px; }
+.cal__go:hover { background: var(--stage); }
+.cal__go:disabled { opacity: .3; background: none; cursor: default; }
+.cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.cal__wd { padding: .2rem 0 .4rem; text-align: center; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cal__day { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-height: 40px; padding: 0; border: 0; border-radius: 10px; background: none; color: #8A9198; font: 500 1rem/1 var(--font); font-variant-numeric: tabular-nums; }
+button.cal__day { background: var(--stage); color: var(--text); cursor: pointer; transition: background-color .15s; }
+button.cal__day:hover { background: #C6CDD2; }
+button.cal__day.on { background: var(--text); color: var(--on-accent); }
+.cal__day.today::after { content: ""; position: absolute; left: 50%; bottom: 14%; width: 4px; height: 4px; margin-left: -2px; border-radius: 99px; background: currentColor; }
+.pick__day { margin-bottom: .7rem; font-weight: 600; letter-spacing: -.01em; line-height: 44px; }
+.pick__list { display: grid; gap: .5rem; }
+.pick__time { min-height: 48px; padding: 0 .6rem; border: 1.5px solid #767E86; border-radius: 10px; background: #FFFFFF; color: var(--text); font: 500 1rem/1 var(--font); font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.pick__time:hover { border-color: var(--text); }
+.pick__time.on { border-color: var(--text); background: var(--next); }
+.pick__tz { margin-top: .7rem; font-size: .875rem; color: var(--muted); }
+.btn--next { background: var(--next); color: var(--text); }
+.btn--next:hover { background: #FFA675; }
+.btn--next:disabled { background: #D6DBDF; color: #6B737A; cursor: not-allowed; transform: none; }
+.contact__form .pick__next { width: 100%; margin-top: 1.6rem; }
+.chosen { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; padding: .3rem .4rem .3rem 1rem; border-radius: 12px; background: var(--next); font-weight: 500; }
+.chosen > span { display: flex; align-items: center; gap: .6rem; }
+.chosen svg { flex: none; width: 20px; height: 20px; }
+.chosen__change { min-height: 44px; padding: 0 .6rem; border: 0; border-radius: 8px; background: none; color: var(--text); font: 500 1rem/1 var(--font); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.chosen__change:hover { background: #FFA675; }
+
 /* Top of Pricing */
 .top { padding: clamp(8.5rem, 20vh, 12rem) 0 clamp(3.5rem, 8vh, 5.5rem); text-align: center; }
 .top h1 { max-width: 12em; margin-inline: auto; }

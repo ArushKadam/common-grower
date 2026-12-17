@@ -132,6 +132,9 @@
 }
 @keyframes leave { to { opacity: 0; } }
 @keyframes enter { from { opacity: 0; transform: translateY(18px); } }
+/* the booking card's two steps slide in from the right */
+@media (prefers-reduced-motion: no-preference) { .contact__form .slide { animation: stepin .35s var(--soft) both; } }
+@keyframes stepin { from { opacity: 0; transform: translateX(20px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -158,6 +161,8 @@
   .contact__side { display: contents; }
   .contact__side .lead { margin: 0 0 1rem; }
   .details { order: 3; margin-top: 1.5rem; }
+  .pick__grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .pick__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1060px) {
@@ -233,6 +238,8 @@
   .btn--big, .plan .btn { width: 100%; padding-inline: 1rem; }
   .plan .ticks { grid-template-columns: minmax(0, 1fr); }
   .line { display: inline; }
+  .pick__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps span { font-size: .875rem; }
   .details { grid-template-columns: 1fr; gap: 1rem; }
   .asks details p { padding-right: 1rem; }
   .m-sync span:last-child { margin-left: 0; }

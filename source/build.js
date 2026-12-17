@@ -170,7 +170,17 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
         </dl>
       </div>
       <div class="contact__form">
+        <!-- Step 1 picks a day and time (drawn by main.js, where the times are set). Without JavaScript only the form shows -->
+        <div class="steps" aria-hidden="true"><span class="on"><i>1</i>Pick a time</span><span><i>2</i>Your details</span></div>
+        <div class="pick" id="call-pick" role="group" aria-label="Pick a time">
+          <div class="pick__grid">
+            <div class="cal"></div>
+            <div class="pick__times"><p class="pick__day" id="call-day" aria-live="polite"></p><div class="pick__list" role="group" aria-labelledby="call-day"></div><p class="pick__tz">Pacific time</p></div>
+          </div>
+          <button class="btn btn--next btn--big pick__next" type="button" id="call-next" disabled>Next</button>
+        </div>
         <form id="call-form" novalidate>
+          <div class="chosen" id="call-chosen" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="call-when"></span></span><button class="chosen__change" type="button" id="call-change">Change</button></div>
           <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Add your name so we know who to ask for.</p></div>
           <div class="field"><label for="f-reach">Email or phone</label><input id="f-reach" name="reach" required aria-describedby="e-reach"><p class="err" id="e-reach" hidden>Add an email address or phone number so we can reply.</p></div>
           <div class="field"><label for="f-msg">What does your business do?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
