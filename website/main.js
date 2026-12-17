@@ -301,15 +301,15 @@ document.querySelectorAll(".shot--chat").forEach((chat) => {
   replays(chat, 1900);
 });
 
-// Free check: tangerine marks what to do next, the first empty box and then the button. The first
-// time it comes into view, the cursor types the sample words once, then waits in the first box
+// Free check: tangerine marks what to do next, the first empty box and then the button. While it is
+// in view, the cursor types the sample words, waits in the first box, and types them again until a box is clicked
 const find = document.querySelector(".find");
 if (find) {
   const form = find.closest("form"), button = find.querySelector(".btn");
   const boxes = [form.elements.trade, form.elements.town];
   const around = (box) => box.closest(".find__box");
   const typed = (box) => around(box).querySelector(".find__ink span");
-  let showing = false, sent = false, rested = false, rest = 0;
+  let showing = false, sent = false, rested = false, rest = 0, run = 0, again = 0, inView = false, touched = false;
   const mark = (next) => [...boxes.map(around), button].forEach((el) => el.classList.toggle("next-up", el === next));
   const guide = () => {
     if (showing) return;
@@ -321,30 +321,38 @@ if (find) {
   };
   const stop = () => {
     showing = false;
+    run++; // ends a round that is still typing
     find.classList.remove("showing");
     boxes.forEach((box) => { typed(box).textContent = ""; around(box).classList.remove("shown"); });
     guide();
   };
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
   const show = async () => {
+    const mine = ++run;
     showing = true;
     find.classList.add("showing");
     for (const box of boxes) {
       mark(around(box));
-      await wait(450);
+      await wait(600);
       for (const letter of box.placeholder) {
-        if (!showing) return;
+        if (mine !== run) return;
         typed(box).textContent += letter;
-        await wait(95);
+        await wait(120);
       }
-      await wait(500);
-      if (!showing) return;
+      await wait(700);
+      if (mine !== run) return;
       typed(box).textContent = "";
       around(box).classList.add("shown");
     }
     stop();
+    again = setTimeout(begin, 2500);
   };
-  form.addEventListener("focusin", () => { rested = false; showing ? stop() : guide(); });
+  const begin = () => {
+    clearTimeout(again);
+    const still = calm.matches || document.documentElement.classList.contains("paused");
+    if (inView && !showing && !touched && !still && boxes.every((box) => !box.value)) show();
+  };
+  form.addEventListener("focusin", () => { touched = true; rested = false; showing ? stop() : guide(); });
   form.addEventListener("focusout", () => setTimeout(guide));
   form.addEventListener("input", () => {
     sent = rested = false;
@@ -353,16 +361,14 @@ if (find) {
     rest = setTimeout(() => { rested = true; guide(); }, 900);
   });
   form.addEventListener("submit", () => { sent = boxes.every((box) => box.value.trim()); showing ? stop() : guide(); });
-  addEventListener("stillness", () => { if (showing) stop(); });
+  addEventListener("stillness", () => { if (showing) stop(); begin(); });
   // the browser may put earlier words back
   addEventListener("pageshow", () => { showing && boxes.some((box) => box.value) ? stop() : guide(); });
-  const seen = new IntersectionObserver((list) => {
-    if (!list.some((s) => s.isIntersecting)) return;
-    seen.disconnect();
-    const still = calm.matches || document.documentElement.classList.contains("paused");
-    if (!still && !form.contains(document.activeElement) && boxes.every((box) => !box.value)) show();
-  }, { threshold: 0.9 });
-  seen.observe(find);
+  new IntersectionObserver((list) => {
+    inView = list[list.length - 1].isIntersecting;
+    if (inView) begin();
+    else if (showing) stop();
+  }, { threshold: 0.6 }).observe(find);
   guide();
 }
 
