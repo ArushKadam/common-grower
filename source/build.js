@@ -9,7 +9,8 @@ const txt=(x,y,s,t,f=P,w=600)=>`<text x="${x}" y="${y}" font-size="${s}" font-we
 const petals=(cx,cy,off,rx,ry)=>[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="${cx}" cy="${cy-off}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${cx} ${cy})"/>`).join("");
 const g=(cls,inner)=>`<svg class="g ${cls}" viewBox="0 0 400 280" aria-hidden="true">${inner}</svg>`;
 
-const mark=(c="#1B1E22",leaf="#E06A24")=>`<path d="M40.200 16.100A21 21 0 1 0 45.500 50.800" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M36.500 20.800C32.500 7.500 44 .5 63.500 2 65 18 53 27.500 36.500 20.800z" fill="${leaf}"/>`;
+// the logo: a dark step, and an orange arrow going up from it
+const mark=(step="#1B1E22",arrow="#FF6829")=>`<path d="M39.500 44H84V72H56V114L45 125H0V97H28V55.500z" fill="${step}"/><path d="M84 0H129V44L101 72V28H56z" fill="${arrow}"/>`;
 
 const ic=(d)=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
 const services=[
@@ -22,7 +23,7 @@ const services=[
  {id:"dashboard",name:"Live dashboard",line:"See every lead and booked job in one place.",long:"Follow every lead from first search to booked job.",g:"dash",icon:ic(`<path d="M12 13h24v22H12zM20 13v22M28 13v22"/>`)}
 ];
 
-const icon="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66"><rect width="66" height="66" rx="15" fill="#1B1E22"/><g transform="translate(9.500 9.500) scale(.72)">${mark("#FFFFFF","#FF9254")}</g></svg>`).replace(/'/g,"%27");
+const icon="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66"><rect width="66" height="66" rx="15" fill="#1B1E22"/><g transform="translate(11.700 12.400) scale(.33)">${mark("#FFFFFF")}</g></svg>`).replace(/'/g,"%27");
 const CTA="Book a free consultation";
 const ico={
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500l5 5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
@@ -123,7 +124,7 @@ ${extra}</head>
 `;
 const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p?' aria-current="page"':"";return `<header class="bar">
   <div class="bar__in">
-    <a class="wordmark" href="${home?"#top":"index.html"}"${cur("home")}><svg viewBox="0 0 66 66" aria-hidden="true">${mark("currentColor")}</svg>Common Grower</a>
+    <a class="wordmark" href="${home?"#top":"index.html"}"${cur("home")}><svg viewBox="0 0 129 125" aria-hidden="true">${mark("currentColor")}</svg>StrideUp</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="${h}#services">Services</a>
@@ -140,9 +141,9 @@ const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 <footer class="foot">
   <div class="wrap">
     <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="pricing.html">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a></nav>
-    <p class="foot__legal">&copy; <span id="year">2026</span> Common Grower. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
+    <p class="foot__legal">&copy; <span id="year">2026</span> StrideUp. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
-  <p class="foot__name" aria-hidden="true">Common Grower</p>
+  <p class="foot__name" aria-hidden="true">StrideUp</p>
 </footer>
 
 <script src="main.js"></script>
@@ -229,7 +230,7 @@ const serp=`<div class="serp" aria-hidden="true">
 // the workspace at the top of Home: leads on the left, one conversation, then results. All made up
 const W2={inbox:ln('<path d="M4 13h4.5l1.5 3h4l1.5-3H20"/><path d="M6.5 5h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"/>'),star:ln('<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.500L4 9.700l5.600-.7z"/>'),rank:ln('<path d="M4 17l5-5 4 3 7-8"/><path d="M15.5 7H20v4.5"/>'),cal:ln('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>'),pin:ln('<path d="M12 21c4.500-4.800 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2 6.200 6.500 11z"/><circle cx="12" cy="10" r="2.300"/>')};
 const app=`<div class="app"><div class="app__in">
-          <div class="pane rail"><div class="rail__brand"><svg viewBox="0 0 66 66">${mark()}</svg><b>Common Grower</b></div>
+          <div class="pane rail"><div class="rail__brand"><svg viewBox="0 0 129 125">${mark()}</svg><b>StrideUp</b></div>
             <span class="rail__new">${I("plus")}New inquiry</span>
             <p class="rail__h">Recent leads</p>
             ${[["Nathan Miller","Leaking roof"],["Sam W.","Metal roof"],["Maria S.","New gutters"],["Dan R.","Roof check"]].map(([n,s],k)=>`<p class="rail__lead${k?"":" on"}"><b>${n}</b> &middot; ${s}</p>`).join("")}
@@ -254,7 +255,7 @@ const ask=(q,open)=>`<details${open?" open":""}><summary>${q[0]}<span aria-hidde
 const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
 
 // ---------- home ----------
-const index=head("Common Grower | Get found on Google, Yelp and AI search","Common Grower helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","Common Grower | Get found. Get booked.",ARRIVE+END_FONTS)+nav("home")+`
+const index=head("StrideUp | Get found on Google, Yelp and AI search","StrideUp helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","StrideUp | Get found. Get booked.",ARRIVE+END_FONTS)+nav("home")+`
 <main id="main">
   <section class="stage">
     <div class="stage__pin">
@@ -366,7 +367,7 @@ const missed=ln('<path d="M17 3l5 5M22 3l-5 5"/><path d="M20.500 15.800v2.600a1.
 const dash='<i class="au__dash"></i>';
 const cited=y=>y?`<b class="yes">${I("check")}Cited</b>`:`<b>${dash}Not cited</b>`;
 const audit=`<div class="shot shot--audit"><div class="au__top r"><p><b>Visibility report</b><span>Query: "roofer near me" &middot; Local &amp; AI Check</span></p><em>oakridgeroofing.com</em></div><div class="au__row au__head r"><span>Business</span><b>Google</b><b>Yelp</b><b>ChatGPT</b></div>${[["You (Oakridge)",9,6,0,1],["Summit Ridge Roofing",1,2,1],["Apex Roof &amp; Gutter",2,4,1],["Valley Home Exteriors",4,1,0]].map(([n,g,y,c,me])=>`<div class="au__row r${me?" au__me":""}"><span>${n}</span><b>#${g}</b><b>#${y}</b>${cited(c)}</div>`).join("")}<div class="au__call r"><i class="au__badge">${missed}</i><p><b>Missed call test &middot; 7:42 PM</b><span>Went to voicemail, no SMS reply</span></p></div><p class="au__fix r"><b>Priority #1</b> &middot; Fix first: add your hours, services, and instant SMS text-back.</p></div>`;
-const pri=head("Pricing | Common Grower","Start with a free visibility audit. Then plans from $997 a month for local service businesses that want to get found and booked.","Plans and pricing | Common Grower",END_FONTS)+nav("pricing")+`
+const pri=head("Pricing | StrideUp","Start with a free visibility audit. Then plans from $997 a month for local service businesses that want to get found and booked.","Plans and pricing | StrideUp",END_FONTS)+nav("pricing")+`
 <main id="main">
   <section class="top">
     <div class="wrap">
@@ -413,7 +414,7 @@ ${p.list.map(x=>`            <li>${I("check")}${x}</li>`).join("\n")}
 `+end()+foot("pricing");
 
 // ---------- answers ----------
-const ans=head("How to get found on Google and ChatGPT | Common Grower","Short, honest answers about Google Maps, SEO, AEO, showing up in ChatGPT and getting reviews, for local service businesses.","Straight answers about getting found",'<script type="application/ld+json">'+ld+"</script>\n"+END_FONTS)+nav("answers")+`
+const ans=head("How to get found on Google and ChatGPT | StrideUp","Short, honest answers about Google Maps, SEO, AEO, showing up in ChatGPT and getting reviews, for local service businesses.","Straight answers about getting found",'<script type="application/ld+json">'+ld+"</script>\n"+END_FONTS)+nav("answers")+`
 <main id="main">
   <section class="duo">
     <div class="duo__in">
@@ -438,7 +439,7 @@ ${q.map((x,i)=>"        "+ask(x)).join("\n")}
 `+end()+foot("answers");
 
 // ---------- booking ----------
-const book=head("Book a free consultation | Common Grower","Tell us about your business and book a free consultation with Common Grower. We will write back to set a time.","Book a free consultation | Common Grower")+nav("book")+`
+const book=head("Book a free consultation | StrideUp","Tell us about your business and book a free consultation with StrideUp. We will write back to set a time.","Book a free consultation | StrideUp")+nav("book")+`
 <main id="main" class="booking">
 ${contact(`<h1 id="contact-h">${CTA}</h1>`)}
 </main>

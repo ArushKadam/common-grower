@@ -1,12 +1,13 @@
-# Common Grower: brand kit
+# StrideUp: brand kit
 
 Everything on the site derives from this file. Facts marked "from the owner"
 are real. Anything marked PLACEHOLDER must be replaced before publishing.
 
 ## 1. Name, description, slogan
 
-- **Name:** Common Grower (from the owner)
-- **File-name form:** `common-grower`
+- **Name:** StrideUp (from the owner, 2026-12-17). It was Common Grower before; the web address and the
+  placeholder email still use that name.
+- **File-name form:** `strideup`
 - **One line:** A digital marketing agency that helps local service businesses
   get found on Google, Yelp and AI search, then turns that into booked jobs.
 - **Slogan (proposed):** From found to booked.
@@ -44,7 +45,7 @@ picked it from 20 style tiles. Solid colors only: no gradients, no glows, no hea
 | Text and buttons | `#1B1E22`, hover `#3A4047` | headlines, main buttons with white text, our chat bubbles |
 | Muted | `#51575E` | body copy |
 | Tangerine | `#FF9254` | means "this comes next": the scroll pill (`#FF8C4B`, hover `#FF7A30`), the search section, the next box or button in the Free check, the closing section. Also the Most popular plan and the Booked pill. Always with graphite text on top |
-| Leaf | `#E06A24` | the logo's leaf and the second chart line. Never for small text |
+| Leaf | `#E06A24` | the second chart line and the lines under links. Never for small text |
 | Warning | `#B3341B` | form errors and the low scores in the Visibility report only |
 
 - **Geist** (400 to 700) for everything: headlines at 500 with tight tracking (-0.04em),
@@ -156,8 +157,8 @@ there are real client reviews. Never invent reviews.
   assets/images/.
 - **Not in use:** the marigold video, kept in assets/videos/. The owner did not
   like it.
-- **Logo:** a C with a leaf. On the site the leaf is orange (`#E06A24`). The files in assets/logo/ still have the
-  marigold leaf.
+- **Logo:** a dark step with an orange arrow (`#FF6829`) going up from it, then "StrideUp" in Inter Semibold. Redrawn
+  from the owner's picture, which is kept as assets/logo/strideup-original.png. The C with a leaf is the old logo.
 - **Not in use:** an all-dark green version of the site, kept in assets/dark-version/.
   The owner tried it and went back to light.
 - **Later:** the owner will add their own photos to media/.

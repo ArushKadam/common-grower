@@ -10,7 +10,7 @@
   --accent-hover: #3A4047;
   --on-accent: #FFFFFF;
   --next: #FF9254;                    /* tangerine: always means "this comes next" */
-  --leaf: #E06A24;                    /* the logo's leaf and the second chart line */
+  --leaf: #E06A24;                    /* the second chart line and the lines under links */
   --font: "Geist", Arial, sans-serif;
   --wide: min(94%, 1360px);
   --gap: clamp(5rem, 10vw, 8.5rem);
@@ -55,8 +55,9 @@ a { color: inherit; text-underline-offset: .2em; }
 .bar { position: fixed; inset: 0 0 auto; z-index: 50; background: var(--bg); border-bottom: 1.5px solid var(--hair); }
 .bar__in { position: relative; display: flex; align-items: center; gap: 1.6rem; width: var(--wide); margin-inline: auto; padding-block: 12px; transition: padding .4s var(--soft); }
 .bar.stuck .bar__in { padding-block: 6px; }
-.wordmark { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font: 600 1.16rem/1 var(--font); letter-spacing: -.035em; text-decoration: none; white-space: nowrap; }
-.wordmark svg { width: 1.7rem; height: 1.7rem; }
+.wordmark { display: inline-flex; align-items: center; gap: .266em; min-height: 44px; font: 600 1.35rem/1 "Inter", var(--font); letter-spacing: -.0456em; text-decoration: none; white-space: nowrap; }
+/* sizes measured from the owner's logo, so the mark and the name keep its proportions */
+.wordmark svg { width: 1.185em; height: 1.148em; }
 .menu { display: flex; align-items: center; gap: .4rem; margin-left: auto; }
 .menu a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem; border-radius: 10px; font-size: 1.0625rem; font-weight: 500; color: var(--text); text-decoration: none; transition: background-color .2s, color .2s; }
 .menu a:not(.btn):hover { background: #DADEE2; }
@@ -104,8 +105,8 @@ a { color: inherit; text-underline-offset: .2em; }
 
 .rail { padding: 0 12px 12px; background: #FAFBFB; white-space: nowrap; }
 .rail__brand { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 6px; }
-.rail__brand svg { width: 20px; height: 20px; }
-.rail__brand b { font-size: 15px; letter-spacing: -.03em; }
+.rail__brand svg { width: 19px; height: 18.4px; }
+.rail__brand b { font: 600 16px/1 "Inter", var(--font); letter-spacing: -.0456em; }
 .rail__new { display: flex; align-items: center; gap: 7px; margin-top: 2px; padding: 6px 10px; border: 1px solid var(--hair); border-radius: 8px; background: #F0F2F3; font-weight: 500; }
 .app .rail__new svg { width: 14px; height: 14px; }
 .app .rail__h { margin: 14px 0 4px; padding: 0 8px; font-size: 12px; color: var(--soft-ink); }
@@ -583,7 +584,7 @@ input:focus, textarea:focus { outline: 3px solid var(--next); outline-offset: 0;
 .foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #33383F; font: inherit; text-decoration: none; cursor: pointer; }
 .foot nav a:hover { color: var(--text); text-decoration: underline; }
 .foot__legal { margin-top: 1.2rem; color: #51575E; font-size: 1rem; }
-.foot__name { margin: clamp(2rem, 6vw, 5rem) 0 -.17em; text-align: center; white-space: nowrap; font: 600 12.4vw/1 var(--font); letter-spacing: -.055em; color: #D3D8DC; user-select: none; }
+.foot__name { margin: clamp(1.5rem, 4vw, 3.5rem) 0 0; padding-bottom: .1em; text-align: center; white-space: nowrap; font: 600 22vw/1 "Inter", var(--font); letter-spacing: -.0456em; color: #D3D8DC; user-select: none; }
 
 /* The example screens themselves: plain app styling, so they read as screens */
 .shot { width: min(100%, 440px); margin-inline: auto; overflow: hidden; background: #FAFBFB; color: #1B1E22; border-radius: 22px; font: 400 15px/1.45 system-ui, "Segoe UI", Roboto, Arial, sans-serif;

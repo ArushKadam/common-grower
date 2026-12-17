@@ -1,4 +1,4 @@
-# Common Grower website
+# StrideUp website
 
 Four pages: index.html, pricing.html, answers.html ("FAQ" in the menu) and book.html (where every
 "Book a free consultation" button goes). Plain HTML, CSS and JavaScript. No
@@ -78,4 +78,4 @@ name already typed in.
   card shows Google's G icon; it is the one real company logo on the site. The footer tells visitors these are examples.
 - The chat and map cards are drawn to look like ChatGPT and Google Maps. They do
   not use either company's logo, and the map shows a made-up town.
-- The logo files are in `assets/img/`.
+- The StrideUp logo files are in `assets/img/` and, at full size, in the project's `assets/logo/`.
