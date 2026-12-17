@@ -12,6 +12,7 @@ rewrites the three pages, `style.css` and `main.js`. Pictures, `website/README.m
 
 ## Saved versions
 
+- `dark-v2`: the dark blue site just before the Tangerine look, with its source files
 - `dark-v1`: the dark blue site, with the opening page that shrinks into the search
 - `cream-v1`: the cream and amber site that came before it
 

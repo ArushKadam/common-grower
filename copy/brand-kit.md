@@ -31,26 +31,28 @@ are real. Anything marked PLACEHOLDER must be replaced before publishing.
 
 ## 4. Palette and fonts
 
-Dark studio look on every page, from the owner's brief (reference:
-viewport.theresonance.studio).
+"Tangerine": cool grey and graphite with one strong hit of tangerine, on every page. The owner
+picked it from 20 style tiles. Solid colors only: no gradients, no glows, no heavy shadows.
 
 | Role | Value | Use |
 |---|---|---|
-| Background | `#06080C` | every page |
-| Card | `#0D1117` | cards, plans, the form, our own screens |
-| Raised | `#151B24` | boxes inside cards |
-| Hairline | `rgba(255,255,255,.08)` | borders and dividers, 1px |
-| Text | `#F9FAFB` | headlines |
-| Muted | `#9CA3AF` | body copy |
-| Accent | `#60A5FA`, hover `#7BB5FC` | main buttons and small highlights, with `#06080C` text on top |
-| Glow | `rgba(59,130,246,.22)` and up | light behind the workspace and inside card stages |
-| Warning | `#FCA58F` | form errors and the low scores in the Visibility report only |
+| Page | `#E9EBED` | every page and the menu bar |
+| Panel | `#FAFBFB` | cards, plans, the form, our own screens |
+| Raised | `#F0F2F3` | boxes inside cards |
+| Stage | `#DADEE2` | behind the example screens |
+| Line | `#CDD2D6` | borders and dividers |
+| Text and buttons | `#1B1E22`, hover `#3A4047` | headlines, main buttons with white text, our chat bubbles |
+| Muted | `#51575E` | body copy |
+| Tangerine | `#FF9254` | means "this comes next": the scroll block, the search section it leads to, the closing section. Also the Most popular plan and the Booked pill. Always with graphite text on top |
+| Leaf | `#E06A24` | the logo's leaf and the second chart line. Never for small text |
+| Warning | `#B3341B` | form errors and the low scores in the Visibility report only |
 
 - **Geist** (400 to 700) for everything: headlines at 500 with tight tracking (-0.04em),
   card titles at 600. Free under the SIL Open Font License, from Google Fonts
 - Tried and turned down: an all-dark green, Dark Sunset, Earthy Green and Fresh Greens
   palettes, and Sansita for headlines
-- **The version before this one** (cream, amber, Geist Serif) is kept in assets/light-version/
+- **Versions before this one:** dark blue (Git tag `dark-v2`), and cream and amber with Geist Serif
+  (tag `cream-v1`, also in assets/light-version/)
 - **Example screens** keep their own fonts: Arial and Roboto for Google, SF Pro Text or
   Inter for iMessage
 
@@ -67,9 +69,10 @@ Updated from the owner's second brief. Clean and quick to scan: each page opens
 with one big headline, one short line and one button. No small labels, badges
 or extra notes there. Paragraphs are one or two short lines.
 
-**Home (index.html):** an opening page lit from behind (headline, one line, one button, the
-workspace). Scrolling shrinks it until it lands in the Oakridge business card on the dark
-Google page ("They search. You show up."), full width. Then large cards with blue-lit stages
+**Home (index.html):** an opening page (headline, one line, one button, the workspace) with a
+tangerine block and a big down arrow across the bottom. Scrolling, or pressing the arrow, shrinks
+the page until it lands in the Oakridge business card on the Google page ("They search. You show
+up."), on solid tangerine. Then large cards with plain grey stages
 (AEO wide; profiles and 24/7 follow-up side by side) and a row of three smaller cards (content, reviews, dashboard). Then the Free check, About,
 "Questions, answered.", the booking form and the Footer.
 
@@ -77,7 +80,7 @@ Google page ("They search. You show up."), full width. Then large cards with blu
 to the service cards on Home (#services), also from other pages.
 
 **Closing section (Pricing and Answers):** "Start with a free consultation.", a second
-line, one blue button and one small line, over a soft blue glow.
+line, one graphite button and one small line, on solid tangerine.
 
 **Pricing (pricing.html):** "Start free. Grow from there." Then the Free
 Visibility Audit with an example report, the three plans side by side, the 90-day
@@ -114,37 +117,37 @@ there are real client reviews. Never invent reviews.
   (oakridge-tall.jpg for phones). A 3D house made by Claude in code, no credits:
   shingle roof, brick and siding, green lawn, blue sky, fading to pale blue and
   cream on the left. Originals in assets/images/. The words are real text on top.
-- **AEO card:** ChatGPT-style dark window with a plain stand-in icon. The answer
+- **AEO card:** ChatGPT-style light window with a plain stand-in icon. The answer
   streams in word by word in about 1.85 seconds each time it comes into view.
-  **Profiles card:** Google Maps-style street map of a made-up town, with blue buttons. Each
+  **Profiles card:** Google Maps-style street map of a made-up town, with a graphite Call button. Each
   time it comes into view (about 1.3 seconds): the pin drops with one ripple, the Google
   Verified badge and five stars light up, then Google Business and Yelp Profile check off
-  and the blue "Updated today" dot pulses once.
-  **Workspace (top of Home):** charcoal panels, 1px hairlines, blue for the booking
-  and the visibility line. Left: logo, recent leads, links. Middle:
+  and the "Updated today" dot pulses once.
+  **Workspace (top of Home):** white panels, thin grey lines, graphite for the booking
+  and the visibility line, orange for booked jobs. Left: logo, recent leads, links. Middle:
   the conversation with Nathan Miller, ending in the booking. Right: three numbers, a
   0 to 90 day chart and recent bookings for Oakridge Roofing Co. Small laptops and tablets drop the
   left pane, phones show only the conversation. Every name and number is made up.
   **Live dashboard card and Visibility report (Pricing):** the same look as the
-  workspace, with a blue tint on the one row or status that matters. The dashboard is a list of five
+  workspace, with a light tangerine tint on the one row or status that matters. The dashboard is a list of five
   jobs; with two leads not shown, the values add up to $14,200. All names are made up.
   **Three cards on Home (content, reviews, dashboard):** screens fit fully inside
-  blue-lit stages. A content editor with a roof banner (roof-banner.jpg, cropped
-  from the 3D house), an SEO score and a five-point checklist, a dark iPhone thread with Sam (blue
+  grey stages. A content editor with a roof banner (roof-banner.jpg, cropped
+  from the 3D house), an SEO score and a five-point checklist, a light iPhone thread with Sam (graphite
   thumbs-up reaction, Google G on the review link at the owner's request), and the dashboard list.
   **Search page:** Oakridge first, a made-up competitor (Summit Ridge Roofing)
   below it (on wider screens), a made-up phone number (512) 555-0194 and
   a made-up customer quote. Shorter screens show fewer rows so it ends cleanly.
   **Audit report on Pricing:** Oakridge against three made-up roofers (Summit Ridge
   Roofing, Apex Roof & Gutter, Valley Home Exteriors). Its own row is the only one in the warning color.
-  **24/7 card:** dark iPhone message thread with a made-up lead, Nathan Miller. Each time
-  it comes into view (about 2.4 seconds): his question, three typing dots, the blue reply,
-  Delivered, his yes, then the blue Booked pill.
+  **24/7 card:** light iPhone message thread with a made-up lead, Nathan Miller. Each time
+  it comes into view (about 2.4 seconds): his question, three typing dots, the graphite reply,
+  Delivered, his yes, then the tangerine Booked pill.
 - **Not in use:** the six dandelion pictures from the earlier design, kept in
   assets/images/.
 - **Not in use:** the marigold video, kept in assets/videos/. The owner did not
   like it.
-- **Logo:** a C with a leaf. On the site the leaf is blue. The files in assets/logo/ still have the
+- **Logo:** a C with a leaf. On the site the leaf is orange (`#E06A24`). The files in assets/logo/ still have the
   marigold leaf.
 - **Not in use:** an all-dark green version of the site, kept in assets/dark-version/.
   The owner tried it and went back to light.
@@ -155,10 +158,12 @@ there are real client reviews. Never invent reviews.
 
 ## 9. Design notes
 
-- **Menu:** a floating dark glass pill (#0D1117 at 80%, blurred) on every page. It tightens
-  a little after 60px.
-- **Opening to search:** a deep blue fills the space behind the page while it shrinks, then
-  fades to near-black as the search page appears.
+- **Menu:** a plain full-width bar in the page color, always at the top, with a solid Menu button on
+  phones. It gets a little slimmer after 60px.
+- **Scroll block:** the full-width tangerine block with a big down arrow is on the first screen of
+  Home at every size. The whole block can be pressed and glides to the search section.
+- **Opening to search:** tangerine fills the space behind the page while it shrinks, and stays as
+  the color of the search section.
 - **Google search section:** plays each time it comes into view: types "roofer near me", presses
   search, loads, and shows Oakridge first. Under 0.9 seconds. "You show up." lights up with the
   results. The business card on the right stays whole throughout. Finished results show at once for people who ask for less motion.
@@ -169,5 +174,5 @@ there are real client reviews. Never invent reviews.
   mask; buttons lift 2px. All off for people who ask for less motion.
 
 - **Signature element:** the opening page that shrinks and lands inside a search result. After
-  that, product screens on deep blue stages do the explaining. The owner asked for the look of viewport.theresonance.studio. Our own words,
+  that, product screens on plain grey stages do the explaining. The owner first asked for the look of viewport.theresonance.studio. Our own words,
   layout details and screens; nothing copied from that site.

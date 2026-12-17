@@ -9,7 +9,7 @@ const txt=(x,y,s,t,f=P,w=600)=>`<text x="${x}" y="${y}" font-size="${s}" font-we
 const petals=(cx,cy,off,rx,ry)=>[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="${cx}" cy="${cy-off}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${cx} ${cy})"/>`).join("");
 const g=(cls,inner)=>`<svg class="g ${cls}" viewBox="0 0 400 280" aria-hidden="true">${inner}</svg>`;
 
-const mark=(c="#F9FAFB",leaf="#60A5FA")=>`<path d="M40.200 16.100A21 21 0 1 0 45.500 50.800" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M36.500 20.800C32.500 7.500 44 .5 63.500 2 65 18 53 27.500 36.500 20.800z" fill="${leaf}"/>`;
+const mark=(c="#1B1E22",leaf="#E06A24")=>`<path d="M40.200 16.100A21 21 0 1 0 45.500 50.800" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M36.500 20.800C32.500 7.500 44 .5 63.500 2 65 18 53 27.500 36.500 20.800z" fill="${leaf}"/>`;
 
 const ic=(d)=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
 const services=[
@@ -22,7 +22,7 @@ const services=[
  {id:"dashboard",name:"Live dashboard",line:"See every lead and booked job in one place.",long:"Follow every lead from first search to booked job.",g:"dash",icon:ic(`<path d="M12 13h24v22H12zM20 13v22M28 13v22"/>`)}
 ];
 
-const icon="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66"><rect width="66" height="66" rx="15" fill="#0D1117"/><g transform="translate(9.500 9.500) scale(.72)">${mark()}</g></svg>`).replace(/'/g,"%27");
+const icon="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66"><rect width="66" height="66" rx="15" fill="#1B1E22"/><g transform="translate(9.500 9.500) scale(.72)">${mark("#FFFFFF","#FF9254")}</g></svg>`).replace(/'/g,"%27");
 const CTA="Book a free consultation";
 const ico={
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500l5 5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
@@ -47,12 +47,12 @@ const town=(()=>{let sd=11;const R=()=>((sd=sd*16807%2147483647)-1)/2147483646;c
  const art="M-20 176C90 150 170 168 260 140S410 84 500 92M150-20C142 60 168 150 150 280M352-20C344 70 372 170 356 280",hw="M-20 62C70 70 120 34 210 30S380 52 500 18",river="M-20 252C60 236 96 214 170 214S300 244 372 214 450 150 500 148";
  const sh=(x,y,n)=>`<g transform="translate(${x} ${y})"><path d="M-7-7.500Q-3.500-6 0-7.800 3.500-6 7-7.500C10-1 7 6 0 8.500-7 6-10-1-7-7.500z" fill="#3B62B0" stroke="#fff" stroke-width="1.200"/><path d="M-7.600-4Q0-5.500 7.600-4L7-7.500Q3.500-6 0-7.800-3.500-6-7-7.500z" fill="#C5352B"/><text class="shield" y="4.500" fill="#fff">${n}</text></g>`;
  const us=(x,y,n)=>`<g transform="translate(${x} ${y})"><path d="M-7.500-6.500Q-4-5 0-7.500 4-5 7.500-6.500C6-3 10 1 6.500 5Q3 5.500 0 8-3 5.500-6.500 5C-10 1-6-3-7.500-6.500z" fill="#fff" stroke="#4A5560" stroke-width="1.300"/><text class="shield" y="3" fill="#2B333B">${n}</text></g>`;
- return `<svg class="map" viewBox="0 0 480 250" preserveAspectRatio="xMidYMid slice"><path fill="#131922" d="M0 0h480v250H0z"/><g transform="rotate(-9 240 125)"><path fill="#1C2430" d="${bl}"/><path d="${mi}" fill="none" stroke="#242D3B" stroke-width="5"/><path fill="#15302A" d="M310 138h84v62h-84zM-40 72h82v62h-82zM398 6h84v60h-84z"/><path d="M314 190c20-30 44-12 76-46M-36 124c30-8 34-34 74-44" fill="none" stroke="#2F5E4B" stroke-width="1.600" stroke-dasharray="4 3"/></g>
-  <path d="${river}" fill="none" stroke="#12335A" stroke-width="30"/><path d="${art}" fill="none" stroke="#151C27" stroke-width="12"/><path d="${art}" fill="none" stroke="#36425A" stroke-width="9.500"/><path d="${hw}" fill="none" stroke="#26344A" stroke-width="15"/><path d="${hw}" fill="none" stroke="#4B6288" stroke-width="12.500"/><path d="${hw}" fill="none" stroke="#8DA4C8" stroke-width="1.200"/>
+ return `<svg class="map" viewBox="0 0 480 250" preserveAspectRatio="xMidYMid slice"><path fill="#EDEFF0" d="M0 0h480v250H0z"/><g transform="rotate(-9 240 125)"><path fill="#DFE3E6" d="${bl}"/><path d="${mi}" fill="none" stroke="#FAFBFB" stroke-width="5"/><path fill="#CBE2CC" d="M310 138h84v62h-84zM-40 72h82v62h-82zM398 6h84v60h-84z"/><path d="M314 190c20-30 44-12 76-46M-36 124c30-8 34-34 74-44" fill="none" stroke="#93BC98" stroke-width="1.600" stroke-dasharray="4 3"/></g>
+  <path d="${river}" fill="none" stroke="#B5D2E1" stroke-width="30"/><path d="${art}" fill="none" stroke="#CDD2D6" stroke-width="12"/><path d="${art}" fill="none" stroke="#FFFFFF" stroke-width="9.500"/><path d="${hw}" fill="none" stroke="#AEB6BD" stroke-width="15"/><path d="${hw}" fill="none" stroke="#CDD4DA" stroke-width="12.500"/><path d="${hw}" fill="none" stroke="#97A0A8" stroke-width="1.200"/>
   ${sh(92,52,"40")}${sh(400,43,"40")}${us(151,104,"12")}${us(365,172,"12")}
-  <text x="376" y="184" font-size="9.500" font-weight="500" fill="#86CFA6">Oakridge Park</text><text x="12" y="113" font-size="9.500" font-weight="500" fill="#86CFA6">Hill Green</text><text x="182" y="220" font-size="9.500" font-style="italic" fill="#83BDEB" style="stroke:none">Mill River</text>
+  <text x="376" y="184" font-size="9.500" font-weight="500" fill="#2A6637">Oakridge Park</text><text x="12" y="113" font-size="9.500" font-weight="500" fill="#2A6637">Hill Green</text><text x="182" y="220" font-size="9.500" font-style="italic" fill="#235A7A" style="stroke:none">Mill River</text>
   <text class="road" transform="translate(66 163) rotate(-5)">W Main St</text><text class="road" transform="translate(405 92) rotate(-3)">E Main St</text><text class="road" transform="translate(283 78) rotate(-9)">Maple Ave</text><text class="road" transform="translate(36 208) rotate(-9)">Elm St</text>
-  <ellipse class="pin-ring" cx="240" cy="147" rx="13" ry="6.5" fill="none" stroke="#EA4335" stroke-width="2"/><ellipse cx="240" cy="147" rx="11" ry="3.500" fill="#000" opacity=".22"/><g class="pin"><path d="M240 147c-2.500-13-20-21-20-41a20 20 0 0 1 40 0c0 20-17.500 28-20 41z" fill="#EA4335" stroke="#B31412" stroke-width="1.300"/><circle cx="240" cy="106" r="7.200" fill="#B31412"/></g><text x="265" y="111" font-size="11.500" font-weight="600" fill="#FF9A8F" style="stroke-width:3.500px">Oakridge Roofing Co.</text></svg>`})();
+  <ellipse class="pin-ring" cx="240" cy="147" rx="13" ry="6.5" fill="none" stroke="#EA4335" stroke-width="2"/><ellipse cx="240" cy="147" rx="11" ry="3.500" fill="#000" opacity=".22"/><g class="pin"><path d="M240 147c-2.500-13-20-21-20-41a20 20 0 0 1 40 0c0 20-17.500 28-20 41z" fill="#EA4335" stroke="#B31412" stroke-width="1.300"/><circle cx="240" cy="106" r="7.200" fill="#B31412"/></g><text x="265" y="111" font-size="11.500" font-weight="600" fill="#A3271B" style="stroke-width:3.500px">Oakridge Roofing Co.</text></svg>`})();
 
 const TAP='<svg viewBox="0 0 24 24"><path fill="#fff" d="M2.500 10.500h3.600v10H2.500zM7.600 20V10.600l4-8.100c1.700 0 2.700 1.100 2.700 2.700 0 1.200-.4 2.600-.8 3.700h5.600c1.500 0 2.600 1.300 2.300 2.800l-1.400 6.700c-.3 1.300-1.300 2.100-2.600 2.100H10.200c-1 0-1.900-.2-2.600-.5z"/></svg>';
 const GG='<svg class="gg" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.100 24.500c0-1.600-.1-3.100-.4-4.500H24v8.500h11.800c-.5 2.800-2.100 5.100-4.400 6.700v5.500h7.100c4.200-3.800 6.600-9.500 6.600-16.200z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7.100-5.500c-2 1.300-4.500 2.100-7.400 2.100-5.700 0-10.600-3.900-12.300-9.100H4.300v5.700C7.900 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.700 28.200c-.4-1.300-.7-2.700-.7-4.200s.2-2.900.7-4.200v-5.700H4.300C2.800 17.100 2 20.400 2 24s.9 6.900 2.300 9.900z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300C34.900 4.200 29.900 2 24 2 15.400 2 7.900 6.900 4.300 14.100l7.400 5.700c1.700-5.200 6.600-9.100 12.300-9.100z"/></svg>';
@@ -105,7 +105,7 @@ const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-<meta name="theme-color" content="#06080C">
+<meta name="theme-color" content="#E9EBED">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${ogt}">
 <meta property="og:description" content="${desc}">
@@ -229,9 +229,10 @@ const index=head("Common Grower | Get found on Google, Yelp and AI search","Comm
           <a class="btn btn--primary btn--big" href="#contact">${CTA}</a>
         </div>
         <div class="page__app" aria-hidden="true">${app}</div>
+        <a class="next" href="#search" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.500 12.500L12 19l6.500-6.500"/></svg></a>
         <div class="page__yours" aria-hidden="true">${yours}</div>
       </div>
-      <div class="seen">
+      <div class="seen" id="search">
         <div class="seen__say">
           <h2><span>They search.</span> <span>You show up.</span></h2>
           <p>SEO helps people nearby find you on Google.</p>

@@ -30,7 +30,7 @@ if (serp) {
   else requestAnimationFrame(() => requestAnimationFrame(() => serp.classList.add("play")));
 }
 
-// Floating menu: a dark glass pill that tightens after 60px
+// Menu bar: gets slimmer after 60px
 const bar = document.querySelector(".bar");
 const paintBar = () => bar.classList.toggle("stuck", scrollY > 60);
 
@@ -43,8 +43,8 @@ if (stage) {
   const pin = stage.querySelector(".stage__pin"), mock = stage.querySelector(".page__yours");
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const ease = (v) => v * v * (3 - 2 * v);
-  // near-black, a deep blue behind the shrinking page, then near-black again
-  const SKY = [[6, 8, 12], [20, 42, 86], [6, 8, 12]];
+  // behind the shrinking page: the page grey, then the tangerine of the search section
+  const SKY = [[233, 235, 237], [255, 146, 84], [255, 146, 84]];
   const dusk = (t) => {
     const i = t < 0.5 ? 0 : 1, f = t * 2 - i;
     return `rgb(${SKY[i].map((c, n) => Math.round(c + (SKY[i + 1][n] - c) * f)).join()})`;
@@ -129,7 +129,7 @@ if (stage) {
       mock.style.clipPath = `inset(${100 * (1 - ease(clamp((k - 0.45) / 0.45)))}% 0 0)`;
       page.classList.toggle("landed", k > 0.92);
       seen.style.opacity = clamp((k - 0.42) / 0.4);
-      // a blue glow fills the space behind the page, then fades before the search page shows
+      // tangerine fills the space behind the page, and stays for the search section
       const night = clamp(k / 0.5);
       pin.style.backgroundColor = dusk(night);
       watch();
@@ -179,6 +179,12 @@ if (stage) {
   if (document.fonts) document.fonts.ready.then(measure);
   // Someone using the keyboard should see what they are on
   page.addEventListener("focusin", () => { if (shrink > 0.05) scrollTo({ top: stage.offsetTop }); });
+  // The big arrow: glides down until the page has landed in the search and the results are showing
+  stage.querySelector(".next").addEventListener("click", (e) => {
+    if (!on) return; // the simple version is a normal link to the search section
+    e.preventDefault();
+    scrollTo({ top: stage.offsetTop + (stage.offsetHeight - H) * 0.8, behavior: "smooth" });
+  });
   measure();
 } else {
   addEventListener("scroll", paintBar, { passive: true });
