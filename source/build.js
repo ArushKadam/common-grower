@@ -83,8 +83,7 @@ dash:`<div class="shot shot--dash"><div class="l-top r"><p><b>Overview</b> &midd
 const QA=[
  ["Google",[
   ["Why isn't my business on Google Maps?","You may not have a Google Business Profile, or it may not be verified yet. Claim it, verify it, then fill in every detail."],
-  ["How long does SEO take?","Usually months, not days. Fixes to your profile can show sooner than new pages on your website."],
-  ["Can you promise me the top spot?","No, and nobody honestly can. Our Dominate plan does put money behind it: top 3 on Google Maps in 90 days, or the next month is free."]]],
+  ["How long does SEO take?","Usually months, not days. Fixes to your profile can show sooner than new pages on your website."]]],
  ["AI search",[
   ["What is AEO?","Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it."],
   ["How do I show up in ChatGPT?","Be clear and consistent online about what you do and where. Good reviews and a simple website help too."],
@@ -102,6 +101,7 @@ const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
@@ -131,7 +131,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
       <a href="${h}#free-check">Free check</a>
       <a href="answers.html"${cur("answers")}>FAQ</a>
       <a href="${h}#about">About</a>
-      <a class="btn btn--primary" href="${h}#contact">${CTA}</a>
+      <a class="btn btn--primary" href="${page=="book"?"#contact":"book.html"}">${CTA}</a>
     </nav>
   </div>
 </header>
@@ -139,7 +139,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
 const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="pricing.html">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="${h}#about">About</a><a href="${h}#contact">Contact</a>${home?'<button class="foot__btn" id="pause-motion" type="button" hidden>Pause motion</button>':""}</nav>
+    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="pricing.html">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a>${home?'<button class="foot__btn" id="pause-motion" type="button" hidden>Pause motion</button>':""}</nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> Common Grower. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">Common Grower</p>
@@ -149,13 +149,48 @@ const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 </body>
 </html>
 `};
-const END_FONTS='';
+// The booking page is fetched early, so it is ready when the button is pressed
+const END_FONTS=`<link rel="prefetch" href="book.html">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
+`;
+// The booking form: at the bottom of Home, and on its own page (book.html)
+const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact__grid">
+      <div class="contact__side">
+        ${title}
+        <p class="lead">Tell us about your business. We will write back to set a time.</p>
+        <!-- PLACEHOLDER details: replace every item in this list before publishing. The form address is in main.js. -->
+        <dl class="details">
+          <div><dt>Email</dt><dd><a href="mailto:hello@commongrower.example">hello@commongrower.example</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+15555550100">(555) 555-0100</a></dd></div>
+          <div><dt>Service area</dt><dd>Your service area here</dd></div>
+          <div><dt>Hours</dt><dd>Your hours here</dd></div>
+        </dl>
+      </div>
+      <div class="contact__form">
+        <form id="call-form" novalidate>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Add your name so we know who to ask for.</p></div>
+          <div class="field"><label for="f-reach">Email or phone</label><input id="f-reach" name="reach" required aria-describedby="e-reach"><p class="err" id="e-reach" hidden>Add an email address or phone number so we can reply.</p></div>
+          <div class="field"><label for="f-msg">What does your business do?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+          <button class="btn btn--primary btn--big" type="submit">${CTA}</button>
+          <p class="note">This opens your email app with the message filled in.</p>
+        </form>
+        <div class="done" id="call-done" tabindex="-1" hidden>
+          <h3>One last step: press send</h3>
+          <p>Your request is ready in your email app.</p>
+          <p>Nothing opened? Copy this into an email to <a href="mailto:hello@commongrower.example">hello@commongrower.example</a>:</p>
+          <pre id="call-copy"></pre>
+          <button class="btn btn--quiet" type="button" id="call-back">Edit my details</button>
+        </div>
+      </div>
+    </div>
+  </section>`;
 const end=()=>`
   <section class="end">
     <div class="wrap">
       <h2 class="rise"><span>Start with a free consultation.</span></h2>
       <p class="end__sub">We will tell you what to do first.</p>
-      <a class="btn btn--primary btn--big" href="index.html#contact">${CTA}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--primary btn--big" href="book.html">${CTA}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="end__note">30-minute call &middot; No obligation</p>
     </div>
   </section>
@@ -218,7 +253,7 @@ const ask=(q,open)=>`<details${open?" open":""}><summary>${q[0]}<span aria-hidde
 const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
 
 // ---------- home ----------
-const index=head("Common Grower | Get found on Google, Yelp and AI search","Common Grower helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","Common Grower | Get found. Get booked.",'')+nav("home")+`
+const index=head("Common Grower | Get found on Google, Yelp and AI search","Common Grower helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","Common Grower | Get found. Get booked.",END_FONTS)+nav("home")+`
 <main id="main">
   <section class="stage">
     <div class="stage__pin">
@@ -226,7 +261,7 @@ const index=head("Common Grower | Get found on Google, Yelp and AI search","Comm
         <div class="page__copy">
           <h1>Get found.<br>Get booked.</h1>
           <p>We help local service businesses show up online and turn searches into jobs.</p>
-          <a class="btn btn--primary btn--big" href="#contact">${CTA}</a>
+          <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         </div>
         <div class="page__app" aria-hidden="true">${app}</div>
         <a class="next" href="#search" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.500 12.500L12 19l6.500-6.500"/></svg></a>
@@ -275,7 +310,7 @@ const index=head("Common Grower | Get found on Google, Yelp and AI search","Comm
           <li><a data-go="yelp" target="_blank" rel="noopener noreferrer"><b>Yelp</b><span></span></a></li>
           <li><a data-go="chatgpt" target="_blank" rel="noopener noreferrer"><b>ChatGPT</b><span></span></a></li>
         </ul>
-        <div class="found__next"><p>Not there, or hard to find? We can tell you why.</p><a class="btn btn--primary btn--big" href="#contact" id="check-book">${CTA}</a></div>
+        <div class="found__next"><p>Not there, or hard to find? We can tell you why.</p><a class="btn btn--primary btn--big" href="book.html" id="check-book">${CTA}</a></div>
       </div>
       </div>
     </div>
@@ -292,43 +327,13 @@ const index=head("Common Grower | Get found on Google, Yelp and AI search","Comm
     <div class="wrap">
       <h2 id="quick-h" class="rise"><span>Questions, answered.</span></h2>
       <div class="asks">
-        ${["How long does SEO take","Can you promise","What is AEO","What happens on"].map(t=>ask(find(t))).join("\n        ")}
+        ${["How long does SEO take","What is AEO","What happens on"].map(t=>ask(find(t))).join("\n        ")}
       </div>
       <p class="quick__more"><a class="btn btn--quiet btn--big" href="answers.html">See all answers</a></p>
     </div>
   </section>
 
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <div class="wrap contact__grid">
-      <div class="contact__side">
-        <h2 id="contact-h" class="rise"><span>${CTA}</span></h2>
-        <p class="lead">Tell us about your business. We will write back to set a time.</p>
-        <!-- PLACEHOLDER details: replace every item in this list before publishing. The form address is in main.js. -->
-        <dl class="details">
-          <div><dt>Email</dt><dd><a href="mailto:hello@commongrower.example">hello@commongrower.example</a></dd></div>
-          <div><dt>Phone</dt><dd><a href="tel:+15555550100">(555) 555-0100</a></dd></div>
-          <div><dt>Service area</dt><dd>Your service area here</dd></div>
-          <div><dt>Hours</dt><dd>Your hours here</dd></div>
-        </dl>
-      </div>
-      <div class="contact__form">
-        <form id="call-form" novalidate>
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Add your name so we know who to ask for.</p></div>
-          <div class="field"><label for="f-reach">Email or phone</label><input id="f-reach" name="reach" required aria-describedby="e-reach"><p class="err" id="e-reach" hidden>Add an email address or phone number so we can reply.</p></div>
-          <div class="field"><label for="f-msg">What does your business do?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
-          <button class="btn btn--primary btn--big" type="submit">${CTA}</button>
-          <p class="note">This opens your email app with the message filled in.</p>
-        </form>
-        <div class="done" id="call-done" tabindex="-1" hidden>
-          <h3>One last step: press send</h3>
-          <p>Your request is ready in your email app.</p>
-          <p>Nothing opened? Copy this into an email to <a href="mailto:hello@commongrower.example">hello@commongrower.example</a>:</p>
-          <pre id="call-copy"></pre>
-          <button class="btn btn--quiet" type="button" id="call-back">Edit my details</button>
-        </div>
-      </div>
-    </div>
-  </section>
+${contact(`<h2 id="contact-h" class="rise"><span>${CTA}</span></h2>`)}
 </main>
 `+foot("home");
 
@@ -348,7 +353,7 @@ const pri=head("Pricing | Common Grower","Start with a free visibility audit. Th
     <div class="wrap">
       <h1>Start free. <span class="line">Grow from there.</span></h1>
       <p>A free audit first, then plans from $997 a month.</p>
-      <a class="btn btn--primary btn--big" href="index.html#contact">${CTA}</a>
+      <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
     </div>
   </section>
 
@@ -362,7 +367,7 @@ const pri=head("Pricing | Common Grower","Start with a free visibility audit. Th
           <li>${I("check")}Your top 5 fixes</li>
           <li>${I("check")}A missed-call check: we call your business after hours to show how many leads you lose</li>
         </ul>
-        <a class="btn btn--primary btn--big" href="index.html?plan=audit#contact">Get the free audit</a>
+        <a class="btn btn--primary btn--big" href="book.html?plan=audit">Get the free audit</a>
       </div>
       <div class="card__shot" aria-hidden="true">${audit}</div>
     </section>
@@ -372,7 +377,7 @@ ${plans.map(p=>`      <article class="plan${p.cls}" aria-labelledby="${p.id}">
         <div class="plan__top"><h2 id="${p.id}">${p.name}</h2>${p.pop?'<span class="plan__pop">Most popular</span>':""}<p>${p.line}</p></div>
         <p class="plan__price"><b>$${p.price}</b> a month</p>
         <p class="plan__setup">${p.setup}</p>
-        <a class="btn ${p.btn} btn--big" href="index.html?plan=${p.id}#contact">Ask about ${p.name}</a>
+        <a class="btn ${p.btn} btn--big" href="book.html?plan=${p.id}">Ask about ${p.name}</a>
         <div class="plan__list">${p.all?`<p>${p.all}</p>`:"<p>What you get:</p>"}
           <ul class="ticks">
 ${p.list.map(x=>`            <li>${I("check")}${x}</li>`).join("\n")}
@@ -396,7 +401,7 @@ const ans=head("How to get found on Google and ChatGPT | Common Grower","Short, 
       <div class="duo__copy">
         <h1>Straight answers about getting found.</h1>
         <p>Google, ChatGPT and reviews, in plain words.</p>
-        <a class="btn btn--primary btn--big" href="index.html#contact">${CTA}</a>
+        <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
       </div>
       ${serp.replace(/<source[^>]*>/,"")}
     </div>
@@ -413,9 +418,16 @@ ${q.map((x,i)=>"        "+ask(x)).join("\n")}
   </section>
 `+end()+foot("answers");
 
+// ---------- booking ----------
+const book=head("Book a free consultation | Common Grower","Tell us about your business and book a free consultation with Common Grower. We will write back to set a time.","Book a free consultation | Common Grower")+nav("book")+`
+<main id="main" class="booking">
+${contact(`<h1 id="contact-h">${CTA}</h1>`)}
+</main>
+`+foot("book");
+
 const tidy=s=>s.replace(/(\d\.\d)00\b/g,"$1");
-fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);
-for(const[f,h]of[["index",""],["pricing","pricing.html"],["answers","answers.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("__HERE__",h))}
+fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);fs.writeFileSync(out+"book.html",book);
+for(const[f,h]of[["index",""],["pricing","pricing.html"],["answers","answers.html"],["book","book.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
 fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css"));

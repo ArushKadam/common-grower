@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a free consultation | Common Grower</title>
+<meta name="description" content="Tell us about your business and book a free consultation with Common Grower. We will write back to set a time.">
+<meta name="theme-color" content="#E9EBED">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book a free consultation | Common Grower">
+<meta property="og:description" content="Tell us about your business and book a free consultation with Common Grower. We will write back to set a time.">
+<meta property="og:image" content="https://arushkadam.github.io/common-grower/assets/img/og.jpg">
+<meta property="og:url" content="https://arushkadam.github.io/common-grower/book.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2066%2066%22%3E%3Crect%20width%3D%2266%22%20height%3D%2266%22%20rx%3D%2215%22%20fill%3D%22%231B1E22%22%2F%3E%3Cg%20transform%3D%22translate(9.500%209.500)%20scale(.72)%22%3E%3Cpath%20d%3D%22M40.200%2016.100A21%2021%200%201%200%2045.500%2050.800%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M36.500%2020.800C32.500%207.500%2044%20.5%2063.500%202%2065%2018%2053%2027.500%2036.500%2020.800z%22%20fill%3D%22%23FF9254%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar__in">
+    <a class="wordmark" href="index.html"><svg viewBox="0 0 66 66" aria-hidden="true"><path d="M40.200 16.100A21 21 0 1 0 45.500 50.800" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M36.500 20.800C32.500 7.500 44 .5 63.500 2 65 18 53 27.500 36.500 20.800z" fill="#E06A24"/></svg>Common Grower</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="index.html#services">Services</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="index.html#free-check">Free check</a>
+      <a href="answers.html">FAQ</a>
+      <a href="index.html#about">About</a>
+      <a class="btn btn--primary" href="#contact">Book a free consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="booking">
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact__grid">
+      <div class="contact__side">
+        <h1 id="contact-h">Book a free consultation</h1>
+        <p class="lead">Tell us about your business. We will write back to set a time.</p>
+        <!-- PLACEHOLDER details: replace every item in this list before publishing. The form address is in main.js. -->
+        <dl class="details">
+          <div><dt>Email</dt><dd><a href="mailto:hello@commongrower.example">hello@commongrower.example</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+15555550100">(555) 555-0100</a></dd></div>
+          <div><dt>Service area</dt><dd>Your service area here</dd></div>
+          <div><dt>Hours</dt><dd>Your hours here</dd></div>
+        </dl>
+      </div>
+      <div class="contact__form">
+        <form id="call-form" novalidate>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Add your name so we know who to ask for.</p></div>
+          <div class="field"><label for="f-reach">Email or phone</label><input id="f-reach" name="reach" required aria-describedby="e-reach"><p class="err" id="e-reach" hidden>Add an email address or phone number so we can reply.</p></div>
+          <div class="field"><label for="f-msg">What does your business do?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+          <button class="btn btn--primary btn--big" type="submit">Book a free consultation</button>
+          <p class="note">This opens your email app with the message filled in.</p>
+        </form>
+        <div class="done" id="call-done" tabindex="-1" hidden>
+          <h3>One last step: press send</h3>
+          <p>Your request is ready in your email app.</p>
+          <p>Nothing opened? Copy this into an email to <a href="mailto:hello@commongrower.example">hello@commongrower.example</a>:</p>
+          <pre id="call-copy"></pre>
+          <button class="btn btn--quiet" type="button" id="call-back">Edit my details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="pricing.html">Pricing</a><a href="index.html#free-check">Free check</a><a href="answers.html">Answers</a><a href="index.html#about">About</a><a href="#contact">Contact</a></nav>
+    <p class="foot__legal">&copy; <span id="year">2026</span> Common Grower. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
+  </div>
+  <p class="foot__name" aria-hidden="true">Common Grower</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

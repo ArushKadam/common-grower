@@ -60,8 +60,8 @@ picked it from 20 style tiles. Solid colors only: no gradients, no glows, no hea
 
 - **Goal:** book a free consultation (from the owner)
 - **Main button:** Book a free consultation
-- **How it works for now:** the button goes to a short form at the bottom of the
-  page that emails the request. Swap in a booking link if one is provided.
+- **How it works for now:** every button opens the booking page (book.html), a short form that
+  emails the request. A calendar can replace the form there later.
 
 ## 6. Pages and sections
 
@@ -78,6 +78,9 @@ up."), on solid tangerine. Then large cards with plain grey stages
 
 **Services:** no separate page (the owner removed it). "Services" in the menu scrolls
 to the service cards on Home (#services), also from other pages.
+
+**Booking (book.html):** the title, one short line, the contact details and the form. It opens with a
+quick fade while the menu bar stays still. No scrolling to get there (the owner's choice).
 
 **Closing section (Pricing and Answers):** "Start with a free consultation.", a second
 line, one graphite button and one small line, on solid tangerine.

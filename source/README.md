@@ -7,11 +7,12 @@ The pages in `website/` are made from the files in this folder.
 - `menu-and-forms.js`, `motion.js`: joined into `website/main.js`
 
 Edit here, not in `website/`, then run `node source/build.js` from the project folder. It
-rewrites the three pages, `style.css` and `main.js`. Pictures, `website/README.md` and
+rewrites the four pages, `style.css` and `main.js`. Pictures, `website/README.md` and
 `copy/brand-kit.md` are edited by hand.
 
 ## Saved versions
 
+- `tangerine-v1`: the Tangerine look, with booking buttons that scroll down Home
 - `dark-v2`: the dark blue site just before the Tangerine look, with its source files
 - `dark-v1`: the dark blue site, with the opening page that shrinks into the search
 - `cream-v1`: the cream and amber site that came before it

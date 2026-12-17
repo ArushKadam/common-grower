@@ -42,9 +42,9 @@ if (checkForm) {
     out.focus({ preventScroll: true });
     out.scrollIntoView({ block: "nearest" });
   });
+  // the booking page picks these words up
   document.getElementById("check-book").addEventListener("click", () => {
-    const msg = document.getElementById("f-msg");
-    if (!msg.value.trim()) msg.value = asked;
+    try { sessionStorage.setItem("asked", asked); } catch {}
   });
 }
 
@@ -327,6 +327,18 @@ if (toServices && location.hash === "#services" && !calm.matches && performance.
 // Booking form: checks the details, then opens the visitor's email app
 const form = document.getElementById("call-form");
 if (form) {
+  // words from the free check on Home. The page may be made ready before it is opened, so wait for that
+  const fill = () => {
+    try {
+      const asked = sessionStorage.getItem("asked"), msg = form.elements.message;
+      if (asked && !msg.value.trim()) msg.value = asked;
+      sessionStorage.removeItem("asked");
+    } catch {}
+  };
+  if (document.querySelector(".booking")) {
+    if (document.prerendering) document.addEventListener("prerenderingchange", fill, { once: true });
+    else fill();
+  }
   const done = document.getElementById("call-done");
   function check(input) {
     const ok = input.value.trim() !== "" && (input.name !== "reach" || /\S+@\S+\.\S+/.test(input.value) || input.value.replace(/\D/g, "").length >= 7);
@@ -356,5 +368,13 @@ if (form) {
     form.elements.name.focus();
   });
 }
+
+// The change of page fades only on the way to and from the booking page
+addEventListener("pageswap", (e) => {
+  if (!e.viewTransition) return;
+  e.viewTransition.ready.catch(() => {}); // a fade that is skipped is not an error
+  const ends = [location.pathname, new URL(e.activation?.entry?.url || location.href).pathname];
+  if (!ends.some((path) => path.endsWith("/book.html"))) e.viewTransition.skipTransition();
+});
 
 document.getElementById("year").textContent = new Date().getFullYear();

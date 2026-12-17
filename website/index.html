@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Common Grower | Get found on Google, Yelp and AI search</title>
 <meta name="description" content="Common Grower helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.">
@@ -17,6 +18,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="style.css">
+<link rel="prefetch" href="book.html">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +33,7 @@
       <a href="#free-check">Free check</a>
       <a href="answers.html">FAQ</a>
       <a href="#about">About</a>
-      <a class="btn btn--primary" href="#contact">Book a free consultation</a>
+      <a class="btn btn--primary" href="book.html">Book a free consultation</a>
     </nav>
   </div>
 </header>
@@ -42,7 +45,7 @@
         <div class="page__copy">
           <h1>Get found.<br>Get booked.</h1>
           <p>We help local service businesses show up online and turn searches into jobs.</p>
-          <a class="btn btn--primary btn--big" href="#contact">Book a free consultation</a>
+          <a class="btn btn--primary btn--big" href="book.html">Book a free consultation</a>
         </div>
         <div class="page__app" aria-hidden="true"><div class="app"><div class="app__in">
           <div class="pane rail"><div class="rail__brand"><svg viewBox="0 0 66 66"><path d="M40.2 16.100A21 21 0 1 0 45.5 50.8" fill="none" stroke="#1B1E22" stroke-width="9" stroke-linecap="round"/><path d="M36.5 20.800C32.5 7.5 44 .5 63.5 2 65 18 53 27.5 36.5 20.800z" fill="#E06A24"/></svg><b>Common Grower</b></div>
@@ -132,7 +135,7 @@
           <li><a data-go="yelp" target="_blank" rel="noopener noreferrer"><b>Yelp</b><span></span></a></li>
           <li><a data-go="chatgpt" target="_blank" rel="noopener noreferrer"><b>ChatGPT</b><span></span></a></li>
         </ul>
-        <div class="found__next"><p>Not there, or hard to find? We can tell you why.</p><a class="btn btn--primary btn--big" href="#contact" id="check-book">Book a free consultation</a></div>
+        <div class="found__next"><p>Not there, or hard to find? We can tell you why.</p><a class="btn btn--primary btn--big" href="book.html" id="check-book">Book a free consultation</a></div>
       </div>
       </div>
     </div>
@@ -150,7 +153,6 @@
       <h2 id="quick-h" class="rise"><span>Questions, answered.</span></h2>
       <div class="asks">
         <details><summary>How long does SEO take?<span aria-hidden="true"></span></summary><p>Usually months, not days. Fixes to your profile can show sooner than new pages on your website.</p></details>
-        <details><summary>Can you promise me the top spot?<span aria-hidden="true"></span></summary><p>No, and nobody honestly can. Our Dominate plan does put money behind it: top 3 on Google Maps in 90 days, or the next month is free.</p></details>
         <details><summary>What is AEO?<span aria-hidden="true"></span></summary><p>Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it.</p></details>
         <details><summary>What happens on the free consultation?<span aria-hidden="true"></span></summary><p>You tell us about your business. We talk through how people find you and suggest a first step.</p></details>
       </div>
@@ -193,7 +195,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="#top">Home</a><a href="#services">Services</a><a href="pricing.html">Pricing</a><a href="#free-check">Free check</a><a href="answers.html">Answers</a><a href="#about">About</a><a href="#contact">Contact</a><button class="foot__btn" id="pause-motion" type="button" hidden>Pause motion</button></nav>
+    <nav aria-label="Footer"><a href="#top">Home</a><a href="#services">Services</a><a href="pricing.html">Pricing</a><a href="#free-check">Free check</a><a href="answers.html">Answers</a><a href="#about">About</a><a href="book.html">Contact</a><button class="foot__btn" id="pause-motion" type="button" hidden>Pause motion</button></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> Common Grower. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">Common Grower</p>

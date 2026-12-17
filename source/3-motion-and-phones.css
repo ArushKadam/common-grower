@@ -116,6 +116,18 @@
 @keyframes text { from { opacity: 0; transform: translateY(8px) scale(.95); } }
 @keyframes typing { 0% { opacity: 0; transform: scale(.85); } 18%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes nod { from, to { opacity: .4; } 50% { opacity: 1; transform: translateY(-2px); } }
+/* To and from the booking page: the menu bar stays still and the page under it changes. main.js
+   keeps this to the booking page. Browsers that cannot do it simply change the page. It is switched
+   on at the top of each page (build.js), because from here it can arrive too late to play */
+@media (prefers-reduced-motion: no-preference) {
+  .bar { view-transition-name: bar; }
+  ::view-transition-group(bar) { animation-duration: .2s; }
+  ::view-transition-old(root) { animation: leave .12s ease-in both; }
+  ::view-transition-new(root) { animation: enter .3s .08s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes leave { to { opacity: 0; } }
+@keyframes enter { from { opacity: 0; transform: translateY(18px); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -123,6 +135,7 @@
 
 /* Tablet and phone */
 @media (max-width: 900px) {
+  .booking .contact { padding-top: 6.5rem; }
   .bar__in { justify-content: space-between; padding-block: 8px; }
   .js .menu-btn { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.25rem; border: 0; border-radius: 11px; background: var(--accent); color: var(--on-accent); font: 500 1rem/1 var(--font); cursor: pointer; }
   .js .menu { position: absolute; left: 0; right: 0; top: calc(100% + 1.5px); flex-direction: column; align-items: stretch; gap: 0; padding: .8rem; border: 1.5px solid var(--hair); border-top: 0; border-radius: 0 0 18px 18px; background: var(--card); }

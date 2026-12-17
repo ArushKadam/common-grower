@@ -1,17 +1,18 @@
 # Common Grower website
 
-Three pages: index.html, pricing.html and answers.html ("FAQ" in the menu). Plain HTML, CSS and JavaScript. No
+Four pages: index.html, pricing.html, answers.html ("FAQ" in the menu) and book.html (where every
+"Book a free consultation" button goes). Plain HTML, CSS and JavaScript. No
 build step.
 
 ## Replace before publishing
 
 These are placeholders, not real details:
 
-- **Email:** `hello@commongrower.example`, in `index.html` (two places) and at
+- **Email:** `hello@commongrower.example`, in `index.html` and `book.html` (two places each) and at
   the top of `main.js`. Booking requests go to the address in `main.js`.
-- **Phone:** (555) 555-0100, in `index.html`.
-- **Service area and hours:** in the contact section of `index.html`.
-- **`og:image` and `og:url`:** set to the GitHub Pages address on all three pages. Change
+- **Phone:** (555) 555-0100, in `index.html` and `book.html`.
+- **Service area and hours:** in the contact section of `index.html` and in `book.html`.
+- **`og:image` and `og:url`:** set to the GitHub Pages address on all four pages. Change
   them if the site moves to its own domain.
 
 ## Where it is published
@@ -25,7 +26,8 @@ The form does not send anything by itself and nothing is stored. It opens the
 visitor's own email app with the request filled in, and they press send. Until
 the placeholder email is replaced, requests will not reach anyone.
 
-If you get a booking link, point the "Book a free consultation" buttons at it instead.
+Every booking button opens `book.html`. A calendar can take the place of the form there later
+without changing any button. The same form also stays at the bottom of the home page.
 
 ## The free check
 
@@ -56,13 +58,15 @@ website (`assets/img/oakridge.jpg`, `oakridge-tall.jpg` for phones, and the crop
   they come into view, the same way.
 - The workspace at the top tells one short story as the page opens (about 2.5 seconds): the
   chart draws, Nathan replies, and the job is booked. Then it stays still.
+- Booking buttons open `book.html` with a quick fade while the menu bar stays still. Browsers that
+  cannot do the fade simply change the page.
 - "Pause motion" at the bottom of the page shows the Google search finished and still.
 - People who ask their device for less motion get a still version.
 
 ## Pricing page
 
 `pricing.html` holds the free audit, the three plans and the guarantee. Prices are
-plain text in that file. Each plan's button opens the contact form with the plan's
+plain text in that file. Each plan's button opens the booking page with the plan's
 name already typed in.
 
 ## Good to know
