@@ -166,10 +166,13 @@
 .au__me span { font-weight: 600; }
 .au__me > b, .au__me > b:last-child:not(.yes) { font-weight: 600; color: #B3341B; }
 .au__dash { flex: none; display: inline-block; width: 9px; height: 1.5px; background: currentColor; vertical-align: .3em; }
-.au__call { display: flex; align-items: center; gap: 11px; margin: 18px 20px 0; padding: 11px 14px; border: 1px solid var(--hair); border-radius: 11px; background: #F0F2F3; font-size: 14px; line-height: 1.4; color: var(--soft-ink); }
-.shot .au__call svg { width: 18px; height: 18px; color: #B3341B; }
-.au__call b, .au__call span { display: block; }
-.au__call b { color: var(--deep); }
+/* the missed call, as an iPhone notification */
+.au__call { display: flex; align-items: center; gap: 14px; margin: 18px 20px 0; padding: 16px 20px; border: 1px solid rgba(0,0,0,.06); border-radius: 18px; background: #FFFFFF; box-shadow: 0 4px 20px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif; }
+.au__badge { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border: 1px solid rgba(0,0,0,.05); border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.shot .au__badge svg { width: 22px; height: 22px; color: #EF4444; }
+.au__call b, .au__call p span { display: block; }
+.au__call b { font-size: 15px; font-weight: 600; line-height: 1.375; letter-spacing: -.01em; color: #111827; }
+.au__call p span { margin-top: 1px; font-size: 14px; line-height: 1.4; color: #6B7280; }
 .shot .au__fix { margin: 14px 20px 0; font-size: 14px; line-height: 1.5; color: var(--soft-ink); text-wrap: pretty; }
 .au__fix b { color: var(--deep); }
 @container (max-width: 400px) {
@@ -177,7 +180,8 @@
   .au__row { grid-template-columns: minmax(0, 1fr) 44px 34px 86px; padding-inline: 14px; font-size: 13px; }
   .au__row > b { gap: 4px; }
   .au__head { font-size: 11.5px; }
-  .au__call { margin-inline: 14px; }
+  .au__call { gap: 11px; margin-inline: 12px; padding: 14px 12px; }
+  .au__call p span { letter-spacing: -.015em; }
   .shot .au__fix { margin-inline: 14px; }
 }
 @container (max-width: 290px) { .au__row { grid-template-columns: minmax(0, 1fr) 36px 27px 74px; padding-inline: 10px; font-size: 12px; } .au__head { font-size: 10.5px; } .au__dash { width: 7px; } }

@@ -91,7 +91,6 @@
   .js:not(.paused) .shot--night.live.run .booked { animation: pop .4s 1.95s cubic-bezier(.3, 1.4, .5, 1) both; }
 
   .caret { animation: caret 1.1s steps(1) infinite; }
-  .paused .caret { animation: none; }
 
   /* buttons and cards lift 2px */
   .btn { transition: background-color .25s, transform .25s var(--soft), box-shadow .3s; }

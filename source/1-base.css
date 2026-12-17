@@ -571,8 +571,8 @@ input:focus, textarea:focus { outline: 3px solid var(--next); outline-offset: 0;
 /* Footer */
 .foot { position: relative; overflow: hidden; padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--hair); }
 .foot nav { display: flex; flex-wrap: wrap; gap: .25rem 1.9rem; }
-.foot nav a, .foot__btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #33383F; font: inherit; text-decoration: none; cursor: pointer; }
-.foot nav a:hover, .foot__btn:hover { color: var(--text); text-decoration: underline; }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #33383F; font: inherit; text-decoration: none; cursor: pointer; }
+.foot nav a:hover { color: var(--text); text-decoration: underline; }
 .foot__legal { margin-top: 1.2rem; color: #51575E; font-size: 1rem; }
 .foot__name { margin: clamp(2rem, 6vw, 5rem) 0 -.17em; text-align: center; white-space: nowrap; font: 600 12.4vw/1 var(--font); letter-spacing: -.055em; color: #D3D8DC; user-select: none; }
 

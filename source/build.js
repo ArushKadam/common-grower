@@ -139,7 +139,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
 const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="pricing.html">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a>${home?'<button class="foot__btn" id="pause-motion" type="button" hidden>Pause motion</button>':""}</nav>
+    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="pricing.html">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> Common Grower. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">Common Grower</p>
@@ -360,7 +360,7 @@ const missed=ln('<path d="M17 3l5 5M22 3l-5 5"/><path d="M20.500 15.800v2.600a1.
 // the drawn line stands in for a long dash
 const dash='<i class="au__dash"></i>';
 const cited=y=>y?`<b class="yes">${I("check")}Cited</b>`:`<b>${dash}Not cited</b>`;
-const audit=`<div class="shot shot--audit"><div class="au__top r"><p><b>Visibility report</b><span>Query: "roofer near me" &middot; Local &amp; AI Check</span></p><em>oakridgeroofing.com</em></div><div class="au__row au__head r"><span>Business</span><b>Google</b><b>Yelp</b><b>ChatGPT</b></div>${[["You (Oakridge)",9,6,0,1],["Summit Ridge Roofing",1,2,1],["Apex Roof &amp; Gutter",2,4,1],["Valley Home Exteriors",4,1,0]].map(([n,g,y,c,me])=>`<div class="au__row r${me?" au__me":""}"><span>${n}</span><b>#${g}</b><b>#${y}</b>${cited(c)}</div>`).join("")}<div class="au__call r">${missed}<p><b>Missed call test &middot; 7:42 PM</b><span>Went to voicemail, no SMS reply</span></p></div><p class="au__fix r"><b>Priority #1</b> &middot; Fix first: add your hours, services, and instant SMS text-back.</p></div>`;
+const audit=`<div class="shot shot--audit"><div class="au__top r"><p><b>Visibility report</b><span>Query: "roofer near me" &middot; Local &amp; AI Check</span></p><em>oakridgeroofing.com</em></div><div class="au__row au__head r"><span>Business</span><b>Google</b><b>Yelp</b><b>ChatGPT</b></div>${[["You (Oakridge)",9,6,0,1],["Summit Ridge Roofing",1,2,1],["Apex Roof &amp; Gutter",2,4,1],["Valley Home Exteriors",4,1,0]].map(([n,g,y,c,me])=>`<div class="au__row r${me?" au__me":""}"><span>${n}</span><b>#${g}</b><b>#${y}</b>${cited(c)}</div>`).join("")}<div class="au__call r"><i class="au__badge">${missed}</i><p><b>Missed call test &middot; 7:42 PM</b><span>Went to voicemail, no SMS reply</span></p></div><p class="au__fix r"><b>Priority #1</b> &middot; Fix first: add your hours, services, and instant SMS text-back.</p></div>`;
 const pri=head("Pricing | Common Grower","Start with a free visibility audit. Then plans from $997 a month for local service businesses that want to get found and booked.","Plans and pricing | Common Grower",END_FONTS)+nav("pricing")+`
 <main id="main">
   <section class="top">

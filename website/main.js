@@ -158,7 +158,7 @@ if (stage) {
   };
   // Plays each time the section comes into view. Goes back to empty only once it is fully
   // out of sight, and never in the middle of a search
-  const still = () => calm.matches || document.documentElement.classList.contains("paused");
+  const still = () => calm.matches;
   const watch = () => {
     if (state === "running") return;
     if (still()) { if (state !== "done") finish(); return; }
@@ -230,7 +230,6 @@ if (stage) {
   addEventListener("scroll", draw, { passive: true });
   addEventListener("resize", measure);
   calm.addEventListener("change", measure);
-  addEventListener("stillness", watch);
   if (document.fonts) document.fonts.ready.then(measure);
   // Someone using the keyboard should see what they are on
   page.addEventListener("focusin", () => { if (shrink > 0.05) scrollTo({ top: stage.offsetTop }); });
@@ -399,7 +398,7 @@ if (find) {
   };
   const begin = () => {
     clearTimeout(again);
-    const still = calm.matches || document.documentElement.classList.contains("paused");
+    const still = calm.matches;
     if (inView && !showing && !touched && !still && boxes.every((box) => !box.value)) show();
   };
   form.addEventListener("focusin", () => { touched = true; rested = false; fold(); showing ? stop() : guide(); });
@@ -411,7 +410,6 @@ if (find) {
     rest = setTimeout(() => { rested = true; guide(); }, 900);
   });
   form.addEventListener("submit", () => { sent = boxes.every((box) => box.value.trim()); fold(); showing ? stop() : guide(); });
-  addEventListener("stillness", () => { if (showing) stop(); begin(); });
   // the browser may put earlier words back
   addEventListener("pageshow", () => { showing && boxes.some((box) => box.value) ? stop() : guide(); });
   sample.addEventListener("click", () => boxes[0].focus());
@@ -428,18 +426,6 @@ if (find) {
   }).observe(card);
   guide();
 }
-
-// "Pause motion" at the bottom of Home shows everything finished and still
-const pauseBtn = document.getElementById("pause-motion");
-if (pauseBtn && !calm.matches) {
-  pauseBtn.hidden = false;
-  pauseBtn.addEventListener("click", () => {
-    const paused = document.documentElement.classList.toggle("paused");
-    pauseBtn.textContent = paused ? "Play motion" : "Pause motion";
-    dispatchEvent(new Event("stillness"));
-  });
-}
-
 
 // "Ask about Growth" on the Pricing page opens the form with the plan filled in
 const PLAN = { audit: "I would like the free Visibility Audit.", starter: "I am interested in the Starter plan.", growth: "I am interested in the Growth plan.", dominate: "I am interested in the Dominate plan." }[new URLSearchParams(location.search).get("plan")];

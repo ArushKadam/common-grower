@@ -60,7 +60,6 @@ website (`assets/img/oakridge.jpg`, `oakridge-tall.jpg` for phones, and the crop
   chart draws, Nathan replies, and the job is booked. Then it stays still.
 - Booking buttons open `book.html` with a quick fade while the menu bar stays still. Browsers that
   cannot do the fade simply change the page.
-- "Pause motion" at the bottom of the page shows the Google search finished and still.
 - People who ask their device for less motion get a still version.
 
 ## Pricing page
