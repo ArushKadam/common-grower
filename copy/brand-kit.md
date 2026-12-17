@@ -5,8 +5,8 @@ are real. Anything marked PLACEHOLDER must be replaced before publishing.
 
 ## 1. Name, description, slogan
 
-- **Name:** StrideUp (from the owner, 2026-12-17). It was Common Grower before; the web address and the
-  placeholder email still use that name.
+- **Name:** StrideUp (from the owner, 2026-12-17). It was Common Grower before; the web address
+  still uses that name.
 - **File-name form:** `strideup`
 - **One line:** A digital marketing agency that helps local service businesses
   get found on Google, Yelp and AI search, then turns that into booked jobs.
@@ -111,8 +111,8 @@ there are real client reviews. Never invent reviews.
 
 ## 7. Contact details and hours
 
-- **Email:** hello@commongrower.example (PLACEHOLDER)
-- **Phone:** (555) 555-0100 (PLACEHOLDER)
+- **Email:** team.strideup@gmail.com (from the owner, 2026-12-17)
+- **Phone:** 925-413-1735 (from the owner, 2026-12-17)
 - **Booking link:** none yet, the form is used instead (PLACEHOLDER)
 - **Service area:** not shown on the site (owner's choice)
 - **Hours:** not shown on the site (owner's choice)

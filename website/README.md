@@ -4,13 +4,13 @@ Four pages: index.html, pricing.html, answers.html ("FAQ" in the menu) and book.
 "Book a free consultation" button goes). Plain HTML, CSS and JavaScript. No
 build step.
 
-## Replace before publishing
+## Contact details
 
-These are placeholders, not real details:
+These are the owner's real details. To change one, change it everywhere listed:
 
-- **Email:** `hello@commongrower.example`, in `index.html` and `book.html` (two places each) and at
+- **Email:** `team.strideup@gmail.com`, in `index.html` and `book.html` (two places each) and at
   the top of `main.js`. Booking requests go to the address in `main.js`.
-- **Phone:** (555) 555-0100, in `index.html` and `book.html`.
+- **Phone:** 925-413-1735, in `index.html` and `book.html`.
 - **`og:image` and `og:url`:** set to the GitHub Pages address on all four pages. Change
   them if the site moves to its own domain.
 
@@ -22,8 +22,8 @@ changes this folder publishes it again (`.github/workflows/pages.yml`).
 ## Where a booking request goes
 
 The form does not send anything by itself and nothing is stored. It opens the
-visitor's own email app with the request filled in, and they press send. Until
-the placeholder email is replaced, requests will not reach anyone.
+visitor's own email app with the request filled in, and they press send. The
+request arrives at team.strideup@gmail.com. If they never press send, nothing arrives.
 
 Every booking button opens `book.html`. A calendar can take the place of the form there later
 without changing any button. The same form also stays at the bottom of the home page.

@@ -1,5 +1,5 @@
-// PLACEHOLDER: where booking requests are sent. Replace before publishing.
-const CONTACT_EMAIL = "hello@commongrower.example";
+// Where booking requests are sent
+const CONTACT_EMAIL = "team.strideup@gmail.com";
 
 // Phone menu
 const menuBtn = document.querySelector(".menu-btn");
