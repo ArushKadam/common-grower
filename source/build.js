@@ -296,7 +296,7 @@ const index=head("Common Grower | Get found on Google, Yelp and AI search","Comm
   <section class="check" id="free-check" aria-labelledby="check-h">
     <div class="wrap">
       <h2 id="check-h" class="rise"><span>Can customers find you?</span></h2>
-      <p class="lead">Search the way they do. It is free and takes a minute—click the orange box to search.</p>
+      <p class="lead">Search the way they do. It is free and takes a minute, click the orange box to search.</p>
       <div class="check__card">
       <div class="find__win" aria-hidden="true"><i></i><i></i><i></i></div>
       <form id="check-form" novalidate>
