@@ -10,6 +10,9 @@ Edit here, not in `website/`, then run `node source/build.js` from the project f
 rewrites the four pages, `style.css` and `main.js`. Pictures, `website/README.md` and
 `copy/brand-kit.md` are edited by hand.
 
+The pages ask for `style.css?v=...` and `main.js?v=...`. The build changes those letters whenever the
+file changes, so visitors get the new file right after an update.
+
 ## Saved versions
 
 - `cursor-v1`: the free check as a search window, with a pointer that clicks through the example
