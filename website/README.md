@@ -11,7 +11,13 @@ These are placeholders, not real details:
   the top of `main.js`. Booking requests go to the address in `main.js`.
 - **Phone:** (555) 555-0100, in `index.html`.
 - **Service area and hours:** in the contact section of `index.html`.
-- **`og:image` and `og:url`:** need the full live address, on all three pages.
+- **`og:image` and `og:url`:** set to the GitHub Pages address on all three pages. Change
+  them if the site moves to its own domain.
+
+## Where it is published
+
+https://arushkadam.github.io/common-grower/ on GitHub Pages. Every push to `main` that
+changes this folder publishes it again (`.github/workflows/pages.yml`).
 
 ## Where a booking request goes
 
@@ -31,35 +37,25 @@ free consultation", the message box is filled in for them.
 ## The moving parts
 
 Everything that moves is made in `main.js` and `style.css`. There are no videos
-and no outside libraries. The site uses San Francisco on Apple
-devices and Inter everywhere else. The closing section on Pricing and Answers uses
-Playfair Display and Karla. The Google screens use Arial and Roboto so they look real. The only picture is the house on the example roofer's
-website (`assets/img/oakridge.jpg`, `oakridge-tall.jpg` for phones, and the
-cropped `roof-banner.jpg` in the content card). It is a
+and no outside libraries. Everything uses Geist, which
+is free under the SIL Open Font License. It loads from Google Fonts, so it needs an internet
+connection. The Google screens use
+Arial and Roboto so they look real. The only picture is the house on the example roofer's
+website (`assets/img/oakridge.jpg`, and the cropped `roof-banner.jpg` in the content card). It is a
 3D model rendered for this site, not a photo of a real home.
 
-- On the home page the opening screen shrinks as you scroll and lands inside a
-  search result.
 - Headings, lines, chat bubbles and cards arrive with short, small movements as you reach
   them. The timings are in the "Motion" block of `style.css`.
 - "Services" in the menu scrolls to the services section on the home page, from any page.
 - The Google search on the home page types itself each time it comes into view. It goes back to
-  empty only once it is fully out of sight. The business card
-  on the right stays in place the whole time. The words and timings are in `main.js` (search for
+  empty only once it is fully out of sight. The words and timings are in `main.js` (search for
   `WORDS`).
 - The ChatGPT answer, the Google and Yelp map card and the 24/7 text messages play each time
   they come into view, the same way.
 - The workspace at the top tells one short story as the page opens (about 2.5 seconds): the
   chart draws, Nathan replies, and the job is booked. Then it stays still.
 - "Pause motion" at the bottom of the page shows the Google search finished and still.
-- People who ask their device for less motion get a still version. So do very
-  short screens.
-
-## Client reviews
-
-The reviews section has empty spots and shows only in the preview on your own
-computer. To show it on the live site, replace the text in each spot with a real
-review, then delete `hidden data-preview-only` from that section.
+- People who ask their device for less motion get a still version.
 
 ## Pricing page
 

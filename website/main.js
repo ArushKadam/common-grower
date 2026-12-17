@@ -48,11 +48,6 @@ if (checkForm) {
   });
 }
 
-// Waiting-for-content sections show only in the preview on your own computer
-if (["localhost", "127.0.0.1"].includes(location.hostname)) {
-  document.querySelectorAll("[data-preview-only]").forEach((el) => { el.hidden = false; });
-}
-
 // Headings and example screens arrive as you reach them
 const arrive = new IntersectionObserver((list) => {
   for (const s of list) if (s.isIntersecting) { s.target.classList.add("in"); arrive.unobserve(s.target); }
@@ -77,39 +72,30 @@ document.querySelectorAll(".ruled, .asks details").forEach((el) => drawLine.obse
 const serp = document.querySelector(".serp");
 if (serp) {
   const parts = [...serp.querySelectorAll(".hit:not(.hit--two), .paa > *"), serp.querySelector(".side"), serp.querySelector(".hit--two")];
-  const home = serp.closest(".stage"); // on Home the business card never moves: the opening page lands in it
+  const home = serp.closest(".seen"); // on Home the business card is there from the start
   parts.filter((el) => !home || !el.matches(".side")).forEach((el) => el.classList.add("st"));
   parts.filter((el) => el.offsetParent).forEach((el, i) => el.style.setProperty("--n", i));
   // Home: the first result, then the rest 50ms later
-  if (home) parts.forEach((el) => el.style.setProperty("--d", el.matches(".hit--two") || el.closest(".paa") ? 50 : 0));
+  if (home) parts.forEach((el) => el.style.setProperty("--d", el.matches(".hit:not(.hit--two)") ? 0 : 50));
   else requestAnimationFrame(() => requestAnimationFrame(() => serp.classList.add("play")));
 }
 
-// Floating menu: clear at the top, a dark glass pill after 60px
+// Floating menu: tightens a little after 60px
 const bar = document.querySelector(".bar");
 const paintBar = () => bar.classList.toggle("stuck", scrollY > 60);
+addEventListener("scroll", paintBar, { passive: true });
+paintBar();
 
-// Home page: the opening page shrinks and lands inside a search result
-const stage = document.querySelector(".stage");
+// The search on Home: types the words, presses the magnifying glass, loads, shows the results.
+// Plays each time it comes into view. Goes back to empty only once it is fully out of sight,
+// and never in the middle of a search
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-let shrink = 0;
-if (stage) {
-  const page = stage.querySelector(".page"), slot = stage.querySelector(".slot"), seen = stage.querySelector(".seen");
-  const pin = stage.querySelector(".stage__pin"), mock = stage.querySelector(".page__yours");
-  const clamp = (v) => Math.min(1, Math.max(0, v));
-  const ease = (v) => v * v * (3 - 2 * v);
-  // cream, then sage, then the dark green of the next section
-  const SKY = [[243, 242, 236], [124, 153, 137], [10, 19, 15]];
-  const dusk = (t) => {
-    const i = t < 0.5 ? 0 : 1, f = t * 2 - i;
-    return `rgb(${SKY[i].map((c, n) => Math.round(c + (SKY[i + 1][n] - c) * f)).join()})`;
-  };
-  let W = 1, H = 1, box = { x: 0, y: 0, w: 1 }, on = false;
-
-  // The search: types the words, presses the magnifying glass, loads, then shows the results
+const searchPart = document.querySelector(".seen");
+if (searchPart) {
   const WORDS = "roofer near me", TYPE_FROM = -20, PER_LETTER = 30, PRESS = 400, RESULTS = 550, END = 850; // in milliseconds; END leaves time for the results to settle
   const query = serp.querySelector(".goog__q span"), address = serp.querySelector(".addr__url span"), title = serp.querySelector(".tab span");
-  let state = "empty", frame = 0, inView = 0; // state: empty, running or done. inView: how much of the section is on screen
+  let state = "empty", frame = 0, inView = 0; // state: empty, running or done. inView: how much of the search page is on screen
+  const still = () => calm.matches || document.documentElement.classList.contains("paused");
   const say = (text) => {
     query.textContent = text;
     address.textContent = text ? "google.com/search?q=" + text.replaceAll(" ", "+") : "google.com";
@@ -121,6 +107,7 @@ if (stage) {
     state = "empty";
     serp.classList.remove("play", "press", "load", "warm");
     serp.classList.add("typing");
+    searchPart.classList.add("waiting"); // "You show up." lights up with the results
     say("");
   };
   const finish = () => {
@@ -129,6 +116,7 @@ if (stage) {
     say(WORDS);
     serp.classList.remove("typing", "press", "load", "warm");
     serp.classList.add("play");
+    searchPart.classList.remove("waiting");
     watch();
   };
   const search = () => {
@@ -147,85 +135,32 @@ if (stage) {
       }
       if (t >= RESULTS && !serp.classList.contains("play")) {
         serp.classList.add("play", "warm");
-        draw();
+        searchPart.classList.remove("waiting");
       }
       if (t < END) frame = requestAnimationFrame(step);
       else finish();
     };
     frame = requestAnimationFrame(step);
   };
-  // Plays each time the section comes into view. Goes back to empty only once it is fully
-  // out of sight, and never in the middle of a search
-  const still = () => calm.matches || document.documentElement.classList.contains("paused");
   const watch = () => {
-    if (state === "running" || still()) return;
-    const faded = on ? Number(seen.style.opacity) : 1;
-    if (state === "empty" && inView >= 0.35 && faded >= 0.35) search();
-    else if (state === "done" && (!inView || !faded)) reset();
+    if (state === "running") return;
+    if (still()) { if (state !== "done") finish(); return; }
+    if (state === "empty" && inView >= 0.35) search();
+    else if (state === "done" && !inView) reset();
   };
-  const draw = () => {
-    if (on) {
-      const p = clamp((scrollY - stage.offsetTop) / (stage.offsetHeight - H));
-      const k = ease(clamp(p / 0.62)), scale = 1 + (box.w / W - 1) * k;
-      shrink = k;
-      page.style.transform = k ? `translate3d(${box.x * k}px,${box.y * k}px,0) scale(${scale})` : "none";
-      page.style.borderRadius = k ? `${((14 + 20 * (1 - k)) * Math.min(1, k * 8)) / scale}px` : "0";
-      page.style.pointerEvents = k > 0.4 ? "none" : "";
-      mock.style.clipPath = `inset(${100 * (1 - ease(clamp((k - 0.45) / 0.45)))}% 0 0)`;
-      page.classList.toggle("landed", k > 0.92);
-      seen.style.opacity = clamp((k - 0.42) / 0.4);
-      // light behind the page fades to dark before the search page shows
-      const night = ease(clamp(k / 0.42));
-      pin.style.setProperty("--dawn", 1 - night);
-      pin.style.backgroundColor = dusk(night);
-      watch();
-      stage.classList.toggle("found-you", p > 0.5 && serp.classList.contains("play"));
-    } else {
-      shrink = 0;
-      pin.style.backgroundColor = "";
-    }
-    paintBar();
-  };
-  const measure = () => {
-    // Short or zoomed-in screens, and people who ask for less motion, get the simple version
-    on = !calm.matches && innerHeight >= 600;
-    if (calm.matches && state !== "done") finish();
-    document.documentElement.classList.toggle("js-stage", on);
-    stage.classList.add("measuring");
-    W = pin.clientWidth;
-    H = on ? pin.clientHeight : innerHeight;
-    slot.style.setProperty("--screen", W / H);
-    for (const el of [page, mock, seen]) el.removeAttribute("style");
-    slot.style.width = "";
-    // keep the landing spot inside the browser window on short screens
-    const r = slot.getBoundingClientRect(), room = slot.closest(".serp").getBoundingClientRect().bottom - 14 - r.top;
-    if (on && r.height > room) slot.style.width = `${(r.width * room) / r.height}px`;
-    const p = pin.getBoundingClientRect(), s = slot.getBoundingClientRect();
-    box = { x: s.left - p.left, y: s.top - p.top, w: s.width };
-    stage.classList.remove("measuring");
-    draw();
-  };
-  if (calm.matches) finish();
+  if (still()) finish();
   else reset();
   new IntersectionObserver((list) => {
     const s = list[list.length - 1], part = s.intersectionRect.height / innerHeight;
-    // a section taller than the screen counts once it fills half of the screen
+    // a search page taller than the screen counts once it fills half of the screen
     inView = s.isIntersecting ? Math.max(s.intersectionRatio, part >= 0.5 ? 0.35 : 0.01) : 0;
     watch();
-  }, { threshold: [0, 0.1, 0.2, 0.35, 0.5] }).observe(seen);
+  }, { threshold: [0, 0.1, 0.2, 0.35, 0.5] }).observe(serp);
+  calm.addEventListener("change", watch);
+  addEventListener("stillness", watch);
   // Leaving for another page and coming back with the Back button starts clean
   addEventListener("pagehide", () => { if (!still()) reset(); });
-  addEventListener("pageshow", (e) => { if (e.persisted) { measure(); watch(); } });
-  addEventListener("scroll", draw, { passive: true });
-  addEventListener("resize", measure);
-  calm.addEventListener("change", measure);
-  if (document.fonts) document.fonts.ready.then(measure);
-  // Someone using the keyboard should see what they are on
-  page.addEventListener("focusin", () => { if (shrink > 0.05) scrollTo({ top: stage.offsetTop }); });
-  measure();
-} else {
-  addEventListener("scroll", paintBar, { passive: true });
-  paintBar();
+  addEventListener("pageshow", (e) => { if (e.persisted) watch(); });
 }
 
 // Screens that play each time they come into view. They go back to the start only once they
@@ -290,6 +225,7 @@ if (pauseBtn && !calm.matches) {
   pauseBtn.addEventListener("click", () => {
     const paused = document.documentElement.classList.toggle("paused");
     pauseBtn.textContent = paused ? "Play motion" : "Pause motion";
+    dispatchEvent(new Event("stillness"));
   });
 }
 
