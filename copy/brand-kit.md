@@ -83,9 +83,9 @@ to the service cards on Home (#services), also from other pages.
 quick fade while the menu bar stays still. No scrolling to get there (the owner's choice).
 
 **Free check (Home):** a browser window with one long search bar. The first empty box is tangerine with a
-blinking cursor. While it is in view, the sample words type themselves, again and again until a box is clicked (the
-owner missed it when it played once). Tangerine moves to the
-town, then to the button, which is graphite until both boxes are filled. The owner picked this from 15 styles.
+blinking cursor. While it is in view, an example plays: a pointer clicks each box, the sample words type themselves,
+then it presses the button. It repeats until a visitor clicks (the owner missed it when it played once). For the
+visitor, tangerine moves to the town, then to the button, which is graphite until both boxes are filled. The owner picked this from 15 styles.
 
 **Closing section (Pricing and Answers):** "Start with a free consultation.", a second
 line, one graphite button and one small line, on solid tangerine.

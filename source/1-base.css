@@ -413,7 +413,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .find__win { display: flex; gap: 9px; padding: 17px 20px; border-bottom: 1.5px solid var(--hair); background: var(--stage); }
 .find__win i { width: 13px; height: 13px; border-radius: 50%; background: #A3ABB2; }
 .check form { padding: clamp(2.6rem, 6vw, 5.2rem) clamp(1rem, 4vw, 3.5rem); }
-.find { display: flex; align-items: center; gap: .9rem; max-width: 1120px; margin-inline: auto; padding: 9px 9px 9px 26px; border: 2px solid #767E86; border-radius: 99px; text-align: left; }
+.find { position: relative; display: flex; align-items: center; gap: .9rem; max-width: 1120px; margin-inline: auto; padding: 9px 9px 9px 26px; border: 2px solid #767E86; border-radius: 99px; text-align: left; }
 .find:focus-within { border-color: var(--text); }
 .find__glass { flex: none; width: 30px; height: 30px; }
 .find__f { display: flex; flex: 1; align-items: center; gap: .7rem; min-width: 0; font: 400 1.5rem/1.2 var(--font); letter-spacing: -.03em; }
@@ -439,6 +439,16 @@ a { color: inherit; text-underline-offset: .2em; }
 .find__ink span:empty + .caret { margin-left: -5px; }
 .find.showing input::placeholder { color: transparent; }
 .find.showing .shown input::placeholder { color: #5F666E; }
+/* the pointer in the example: it glides to a box, presses, and a ring shows the click */
+.find__hand { position: absolute; z-index: 1; left: 0; top: 0; width: 42px; opacity: 0; pointer-events: none; transition: transform .6s cubic-bezier(.45, .05, .25, 1), opacity .25s; }
+.find__hand.on { opacity: 1; }
+.find__hand svg { width: 42px; height: 55px; transform-origin: 10% 6%; transition: transform .12s; }
+.find__hand::before { content: ""; position: absolute; left: -20px; top: -20px; width: 48px; height: 48px; border: 3px solid var(--text); border-radius: 50%; opacity: 0; }
+.find__hand.press svg { transform: scale(.78); }
+.find__hand.press::before { animation: click .4s ease-out; }
+@keyframes click { from { opacity: .9; transform: scale(.2); } to { opacity: 0; transform: scale(1.15); } }
+.find.showing .btn { transition: background-color .2s, color .2s, transform .12s; }
+.find.showing .btn.next-up { transform: scale(.96); }
 .check .err { margin: 1rem 0 0; font-weight: 500; }
 .check__card:has(.found:not([hidden])) form { padding-block: 2.2rem; }
 .found { max-width: calc(1120px + 2 * clamp(1rem, 4vw, 3.5rem)); margin-inline: auto; padding: 0 clamp(1rem, 4vw, 3.5rem) clamp(1.6rem, 4vw, 3rem); text-align: left; }

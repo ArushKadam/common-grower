@@ -247,10 +247,11 @@ document.querySelectorAll(".shot--chat").forEach((chat) => {
 });
 
 // Free check: tangerine marks what to do next, the first empty box and then the button. While it is
-// in view, the cursor types the sample words, waits in the first box, and types them again until a box is clicked
+// in view, a pointer clicks each box, the sample words type themselves, and it presses the button. The example then
+// rests with a cursor in the first box, and plays again until the visitor clicks
 const find = document.querySelector(".find");
 if (find) {
-  const form = find.closest("form"), button = find.querySelector(".btn");
+  const form = find.closest("form"), button = find.querySelector(".btn"), hand = find.querySelector(".find__hand");
   const boxes = [form.elements.trade, form.elements.town];
   const around = (box) => box.closest(".find__box");
   const typed = (box) => around(box).querySelector(".find__ink span");
@@ -268,27 +269,53 @@ if (find) {
     showing = false;
     run++; // ends a round that is still typing
     find.classList.remove("showing");
+    hand.classList.remove("on", "press");
     boxes.forEach((box) => { typed(box).textContent = ""; around(box).classList.remove("shown"); });
     guide();
   };
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const reach = (el) => {
+    const to = el.getBoundingClientRect(), from = find.getBoundingClientRect(), last = el === button;
+    hand.style.transform = `translate(${to.right - from.left - (last ? 34 : 62)}px, ${to.top - from.top + to.height * (last ? 0.62 : 0.45)}px)`;
+  };
   const show = async () => {
-    const mine = ++run;
+    const mine = ++run, over = () => mine !== run;
     showing = true;
     find.classList.add("showing");
-    for (const box of boxes) {
-      mark(around(box));
-      await wait(600);
-      for (const letter of box.placeholder) {
-        if (mine !== run) return;
-        typed(box).textContent += letter;
-        await wait(120);
-      }
-      await wait(700);
-      if (mine !== run) return;
-      typed(box).textContent = "";
-      around(box).classList.add("shown");
+    if (!hand.style.transform) {
+      // the first time, it starts at the button instead of flying in from the corner
+      hand.style.transition = "none";
+      reach(button);
+      hand.getBoundingClientRect();
+      hand.style.transition = "";
     }
+    for (const el of [...boxes, button]) {
+      // glide there, then click. Only the click moves the tangerine on
+      hand.classList.add("on");
+      reach(el === button ? button : around(el));
+      await Promise.allSettled(hand.getAnimations().map((glide) => glide.finished));
+      await wait(120);
+      if (over()) return;
+      hand.classList.add("press");
+      mark(el === button ? button : around(el));
+      const before = boxes[[...boxes, button].indexOf(el) - 1];
+      if (before) { typed(before).textContent = ""; around(before).classList.add("shown"); }
+      await wait(160);
+      if (over()) return;
+      if (el === button) break;
+      await wait(260);
+      if (over()) return;
+      hand.classList.remove("press");
+      for (const letter of el.placeholder) {
+        typed(el).textContent += letter;
+        await wait(110);
+        if (over()) return;
+      }
+      await wait(350);
+      if (over()) return;
+    }
+    await wait(700);
+    if (over()) return;
     stop();
     again = setTimeout(begin, 2500);
   };

@@ -305,6 +305,7 @@ const index=head("Common Grower | Get found on Google, Yelp and AI search","Comm
           <div class="find__f"><label for="c-trade">We do</label><span class="find__box"><input id="c-trade" name="trade" placeholder="roofing" autocomplete="off" aria-describedby="e-check"><span class="find__ink" aria-hidden="true"><span></span><i class="caret"></i></span></span></div>
           <div class="find__f"><label for="c-town">in</label><span class="find__box"><input id="c-town" name="town" placeholder="your town" autocomplete="off" aria-describedby="e-check"><span class="find__ink" aria-hidden="true"><span></span><i class="caret"></i></span></span></div>
           <button class="btn btn--primary btn--big" type="submit">Show me the searches</button>
+          <span class="find__hand" aria-hidden="true"><svg viewBox="0 0 40 52"><path d="M4 3v38l9.500-8.500L19.500 47l7.500-3.200L21 29.500h13z" fill="#1B1E22" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg></span>
         </div>
         <p class="err" id="e-check" hidden>Add your service and your town to see the searches.</p>
       </form>
