@@ -15,6 +15,7 @@ file changes, so visitors get the new file right after an update.
 
 ## Saved versions
 
+- `booking-form-v1`: the booking form without a calendar, just before the two-step calendar was added
 - `strideup-v1`: the first StrideUp site, with the orange scroll pill under the workspace
 - `common-grower-v1`: the last version named Common Grower, with the C and leaf logo
 - `cursor-v1`: the free check as a search window, with a pointer that clicks through the example
