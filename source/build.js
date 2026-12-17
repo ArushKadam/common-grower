@@ -14,7 +14,7 @@ const mark=(c="#1B1E22",leaf="#E06A24")=>`<path d="M40.200 16.100A21 21 0 1 0 45
 const ic=(d)=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
 const services=[
  {id:"seo",name:"SEO",line:"Show up when people nearby search on Google.",long:"We tune your website so locals can find you on Google.",g:"seo",icon:ic(`<circle cx="22" cy="22" r="8"/><path d="M28 28l7 7"/>`)},
- {id:"aeo",name:"AEO",line:"Get noticed when people ask ChatGPT who to call. We help AI tools understand and suggest you.",long:"We help AI tools like ChatGPT understand and suggest you.",g:"aeo",icon:ic(`<path d="M13 14h22v16H23l-6 6v-6h-4z"/><path d="M19 22h10"/>`)},
+ {id:"aeo",name:"AEO",line:"Get noticed when people ask AI assistants who to call. We help AI tools understand and suggest you.",long:"We help AI tools like ChatGPT understand and suggest you.",g:"aeo",icon:ic(`<path d="M13 14h22v16H23l-6 6v-6h-4z"/><path d="M19 22h10"/>`)},
  {id:"profiles",name:"Google and Yelp profiles",line:"Look sharp and stay up to date on the map. We keep your hours, photos and details current.",long:"Your hours, photos and details, always up to date.",g:"profiles",icon:ic(`<path d="M24 36c-7-8-10-12-10-16a10 10 0 0 1 20 0c0 4-3 8-10 16z"/><circle cx="24" cy="20" r="3"/>`)},
  {id:"content",name:"AI-powered content",line:"Fresh pages and posts that sound like you.",long:"Pages and posts drafted with AI that still sound like you.",g:"content",icon:ic(`<path d="M15 12h18v24H15z"/><path d="M20 19h8M20 25h8M20 31h4"/>`)},
  {id:"reviews",name:"Review systems",line:"Ask every customer, without the awkward part.",long:"We ask for a review after each job and help you reply.",g:"reviews",icon:ic(`<path d="M24 12l3.700 7.600 8.300 1.200-6 5.900 1.400 8.300-7.400-3.900-7.400 3.900 1.400-8.300-6-5.900 8.300-1.200z"/>`)},
@@ -309,6 +309,14 @@ const index=head("Common Grower | Get found on Google, Yelp and AI search","Comm
         </div>
         <p class="err" id="e-check" hidden>Add your service and your town to see the searches.</p>
       </form>
+      <div class="sample" aria-hidden="true"><div><div class="found">
+        <p class="found__h">Open each one and look for your name</p>
+        <ul>
+          <li><p><b>Google</b><span>roofing in your town</span></p></li>
+          <li><p><b>Yelp</b><span>roofing near your town</span></p></li>
+          <li><p><b>ChatGPT</b><span>Who should I call for roofing in your town?</span></p></li>
+        </ul>
+      </div></div></div>
       <div class="found" id="check-out" tabindex="-1" hidden>
         <h3>Open each one and look for your name</h3>
         <ul>

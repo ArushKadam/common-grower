@@ -247,11 +247,12 @@ document.querySelectorAll(".shot--chat").forEach((chat) => {
 });
 
 // Free check: tangerine marks what to do next, the first empty box and then the button. While it is
-// in view, a pointer clicks each box, the sample words type themselves, and it presses the button. The example then
-// rests with a cursor in the first box, and plays again until the visitor clicks
+// in view, a pointer clicks each box, the sample words type themselves, it presses the button, the searches open
+// underneath and it passes over each one without clicking. The example then rests and plays again until the visitor clicks
 const find = document.querySelector(".find");
 if (find) {
   const form = find.closest("form"), button = find.querySelector(".btn"), hand = find.querySelector(".find__hand");
+  const card = find.closest(".check__card"), sample = card.querySelector(".sample"), rows = [...sample.querySelectorAll("li p")];
   const boxes = [form.elements.trade, form.elements.town];
   const around = (box) => box.closest(".find__box");
   const typed = (box) => around(box).querySelector(".find__ink span");
@@ -270,31 +271,37 @@ if (find) {
     run++; // ends a round that is still typing
     find.classList.remove("showing");
     hand.classList.remove("on", "press");
+    rows.forEach((row) => row.classList.remove("over"));
     boxes.forEach((box) => { typed(box).textContent = ""; around(box).classList.remove("shown"); });
     guide();
   };
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const reach = (el) => {
-    const to = el.getBoundingClientRect(), from = find.getBoundingClientRect(), last = el === button;
-    hand.style.transform = `translate(${to.right - from.left - (last ? 34 : 62)}px, ${to.top - from.top + to.height * (last ? 0.62 : 0.45)}px)`;
+  const reach = (el, inset = 62, down = 0.45) => {
+    const to = el.getClientRects()[0], from = find.getBoundingClientRect();
+    hand.style.transform = `translate(${to.right - from.left - inset}px, ${to.top - from.top + to.height * down}px)`;
   };
+  const landed = async () => {
+    await Promise.allSettled(hand.getAnimations().map((glide) => glide.finished));
+    await wait(120);
+  };
+  const fold = () => sample.classList.remove("open", "lit");
   const show = async () => {
     const mine = ++run, over = () => mine !== run;
     showing = true;
     find.classList.add("showing");
+    sample.classList.remove("lit");
     if (!hand.style.transform) {
       // the first time, it starts at the button instead of flying in from the corner
       hand.style.transition = "none";
-      reach(button);
+      reach(button, 34, 0.62);
       hand.getBoundingClientRect();
       hand.style.transition = "";
     }
     for (const el of [...boxes, button]) {
       // glide there, then click. Only the click moves the tangerine on
       hand.classList.add("on");
-      reach(el === button ? button : around(el));
-      await Promise.allSettled(hand.getAnimations().map((glide) => glide.finished));
-      await wait(120);
+      el === button ? reach(button, 34, 0.62) : reach(around(el));
+      await landed();
       if (over()) return;
       hand.classList.add("press");
       mark(el === button ? button : around(el));
@@ -308,23 +315,39 @@ if (find) {
       hand.classList.remove("press");
       for (const letter of el.placeholder) {
         typed(el).textContent += letter;
-        await wait(110);
+        await wait(90);
         if (over()) return;
       }
       await wait(350);
       if (over()) return;
     }
-    await wait(700);
+    sample.classList.add("open", "lit");
+    await wait(500);
     if (over()) return;
+    hand.classList.remove("press");
+    mark(null);
+    await wait(400);
+    if (over()) return;
+    for (const row of rows) {
+      const words = document.createRange(); // the first line of it, when it wraps on phones
+      words.selectNodeContents(row.lastElementChild);
+      reach(words, 26, 0.6);
+      await landed();
+      if (over()) return;
+      row.classList.add("over");
+      await wait(900);
+      row.classList.remove("over");
+      if (over()) return;
+    }
     stop();
-    again = setTimeout(begin, 2500);
+    again = setTimeout(begin, 3500);
   };
   const begin = () => {
     clearTimeout(again);
     const still = calm.matches || document.documentElement.classList.contains("paused");
     if (inView && !showing && !touched && !still && boxes.every((box) => !box.value)) show();
   };
-  form.addEventListener("focusin", () => { touched = true; rested = false; showing ? stop() : guide(); });
+  form.addEventListener("focusin", () => { touched = true; rested = false; fold(); showing ? stop() : guide(); });
   form.addEventListener("focusout", () => setTimeout(guide));
   form.addEventListener("input", () => {
     sent = rested = false;
@@ -332,15 +355,22 @@ if (find) {
     clearTimeout(rest);
     rest = setTimeout(() => { rested = true; guide(); }, 900);
   });
-  form.addEventListener("submit", () => { sent = boxes.every((box) => box.value.trim()); showing ? stop() : guide(); });
+  form.addEventListener("submit", () => { sent = boxes.every((box) => box.value.trim()); fold(); showing ? stop() : guide(); });
   addEventListener("stillness", () => { if (showing) stop(); begin(); });
   // the browser may put earlier words back
   addEventListener("pageshow", () => { showing && boxes.some((box) => box.value) ? stop() : guide(); });
+  sample.addEventListener("click", () => boxes[0].focus());
+  // it starts once the search bar is in view, and stops when the whole window is out of sight
   new IntersectionObserver((list) => {
-    inView = list[list.length - 1].isIntersecting;
-    if (inView) begin();
-    else if (showing) stop();
+    if (!list[list.length - 1].isIntersecting) return;
+    inView = true;
+    begin();
   }, { threshold: 0.6 }).observe(find);
+  new IntersectionObserver((list) => {
+    if (list[list.length - 1].isIntersecting) return;
+    inView = false;
+    if (showing) stop();
+  }).observe(card);
   guide();
 }
 

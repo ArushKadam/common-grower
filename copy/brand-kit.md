@@ -84,7 +84,7 @@ quick fade while the menu bar stays still. No scrolling to get there (the owner'
 
 **Free check (Home):** a browser window with one long search bar. The first empty box is tangerine with a
 blinking cursor. While it is in view, an example plays: a pointer clicks each box, the sample words type themselves,
-then it presses the button. It repeats until a visitor clicks (the owner missed it when it played once). For the
+then it presses the button, the three sample searches open underneath, and it passes over each one without clicking. It repeats until a visitor clicks (the owner missed it when it played once). For the
 visitor, tangerine moves to the town, then to the button, which is graphite until both boxes are filled. The owner picked this from 15 styles.
 
 **Closing section (Pricing and Answers):** "Start with a free consultation.", a second
