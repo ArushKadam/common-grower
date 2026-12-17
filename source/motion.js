@@ -1,0 +1,270 @@
+// Headings and example screens arrive as you reach them
+const arrive = new IntersectionObserver((list) => {
+  for (const s of list) if (s.isIntersecting) { s.target.classList.add("in"); arrive.unobserve(s.target); }
+}, { threshold: 0.2 });
+document.querySelectorAll(".rise, .shot").forEach((el) => {
+  // a phone's top and bottom bars are there from the start; only the messages take turns
+  [...el.querySelectorAll(".r")].filter((line) => !line.closest(".i-top, .i-bar")).forEach((line, i) => line.style.setProperty("--n", i));
+  arrive.observe(el);
+});
+
+// Thin lines draw across as you reach them
+const drawLine = new IntersectionObserver((list) => {
+  list.filter((s) => s.isIntersecting).forEach((s, i) => {
+    s.target.style.setProperty("--n", i);
+    s.target.classList.add("drawn");
+    drawLine.unobserve(s.target);
+  });
+}, { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".ruled, .asks details").forEach((el) => drawLine.observe(el));
+
+// The Google page fills in piece by piece: first result, questions, business card, second result
+const serp = document.querySelector(".serp");
+if (serp) {
+  const parts = [...serp.querySelectorAll(".hit:not(.hit--two), .paa > *"), serp.querySelector(".side"), serp.querySelector(".hit--two")];
+  const home = serp.closest(".stage"); // on Home the business card never moves: the opening page lands in it
+  parts.filter((el) => !home || !el.matches(".side")).forEach((el) => el.classList.add("st"));
+  parts.filter((el) => el.offsetParent).forEach((el, i) => el.style.setProperty("--n", i));
+  // Home: the first result, then the rest 50ms later
+  if (home) parts.forEach((el) => el.style.setProperty("--d", el.matches(".hit:not(.hit--two)") ? 0 : 50));
+  else requestAnimationFrame(() => requestAnimationFrame(() => serp.classList.add("play")));
+}
+
+// Floating menu: a dark glass pill that tightens after 60px
+const bar = document.querySelector(".bar");
+const paintBar = () => bar.classList.toggle("stuck", scrollY > 60);
+
+// Home page: the opening page shrinks and lands inside a search result
+const stage = document.querySelector(".stage");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let shrink = 0;
+if (stage) {
+  const page = stage.querySelector(".page"), slot = stage.querySelector(".slot"), seen = stage.querySelector(".seen");
+  const pin = stage.querySelector(".stage__pin"), mock = stage.querySelector(".page__yours");
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const ease = (v) => v * v * (3 - 2 * v);
+  // near-black, a deep blue behind the shrinking page, then near-black again
+  const SKY = [[6, 8, 12], [20, 42, 86], [6, 8, 12]];
+  const dusk = (t) => {
+    const i = t < 0.5 ? 0 : 1, f = t * 2 - i;
+    return `rgb(${SKY[i].map((c, n) => Math.round(c + (SKY[i + 1][n] - c) * f)).join()})`;
+  };
+  let W = 1, H = 1, box = { x: 0, y: 0, scale: 1, side: 0, below: 0 }, on = false;
+
+  // The search: types the words, presses the magnifying glass, loads, then shows the results
+  const WORDS = "roofer near me", TYPE_FROM = -20, PER_LETTER = 30, PRESS = 400, RESULTS = 550, END = 850; // in milliseconds; END leaves time for the results to settle
+  const query = serp.querySelector(".goog__q span"), address = serp.querySelector(".addr__url span"), title = serp.querySelector(".tab span");
+  let state = "empty", frame = 0, inView = 0; // state: empty, running or done. inView: how much of the section is on screen
+  const say = (text) => {
+    query.textContent = text;
+    address.textContent = text ? "google.com/search?q=" + text.replaceAll(" ", "+") : "google.com";
+    title.textContent = text === WORDS ? WORDS + " - Google Search" : "Google";
+    serp.classList.toggle("empty", !text);
+  };
+  const reset = () => {
+    cancelAnimationFrame(frame);
+    state = "empty";
+    serp.classList.remove("play", "press", "load", "warm");
+    serp.classList.add("typing");
+    seen.classList.add("waiting"); // "You show up." lights up with the results
+    say("");
+  };
+  const finish = () => {
+    cancelAnimationFrame(frame);
+    state = "done";
+    say(WORDS);
+    serp.classList.remove("typing", "press", "load", "warm");
+    serp.classList.add("play");
+    seen.classList.remove("waiting");
+    watch();
+  };
+  const search = () => {
+    if (still()) return finish();
+    reset();
+    state = "running";
+    const from = performance.now();
+    let typed = 0;
+    const step = (now) => {
+      const t = now - from;
+      const letters = Math.min(WORDS.length, Math.max(0, Math.floor((t - TYPE_FROM) / PER_LETTER)));
+      if (letters !== typed) say(WORDS.slice(0, (typed = letters)));
+      if (t >= PRESS && !serp.classList.contains("press")) {
+        serp.classList.remove("typing");
+        serp.classList.add("press", "load");
+      }
+      if (t >= RESULTS && !serp.classList.contains("play")) {
+        serp.classList.add("play", "warm");
+        seen.classList.remove("waiting");
+      }
+      if (t < END) frame = requestAnimationFrame(step);
+      else finish();
+    };
+    frame = requestAnimationFrame(step);
+  };
+  // Plays each time the section comes into view. Goes back to empty only once it is fully
+  // out of sight, and never in the middle of a search
+  const still = () => calm.matches || document.documentElement.classList.contains("paused");
+  const watch = () => {
+    if (state === "running") return;
+    if (still()) { if (state !== "done") finish(); return; }
+    const faded = on ? Number(seen.style.opacity) : 1;
+    if (state === "empty" && inView >= 0.35 && faded >= 0.35) search();
+    else if (state === "done" && (!inView || !faded)) reset();
+  };
+  const draw = () => {
+    if (on) {
+      const p = clamp((scrollY - stage.offsetTop) / (stage.offsetHeight - H));
+      const k = ease(clamp(p / 0.62)), scale = 1 + (box.scale - 1) * k;
+      shrink = k;
+      page.style.transform = k ? `translate3d(${box.x * k}px,${box.y * k}px,0) scale(${scale})` : "none";
+      // the page trims itself to the shape of the picture it lands in, before the picture slides over it
+      const trim = ease(clamp(k / 0.45));
+      const turn = ((12 + 20 * (1 - k)) * Math.min(1, k * 8)) / scale;
+      page.style.clipPath = k ? `inset(0 ${box.side * trim}px ${box.below * trim}px round ${turn}px)` : "none";
+      page.style.setProperty("--trim-x", `${box.side * trim}px`);
+      page.style.setProperty("--trim-y", `${box.below * trim}px`);
+      page.style.setProperty("--turn", `${turn}px`);
+      page.style.setProperty("--edge", k ? `${1 / scale}px` : "0px");
+      page.style.pointerEvents = k > 0.4 ? "none" : "";
+      mock.style.clipPath = `inset(${100 * (1 - ease(clamp((k - 0.45) / 0.45)))}% 0 0)`;
+      page.classList.toggle("landed", k > 0.92);
+      seen.style.opacity = clamp((k - 0.42) / 0.4);
+      // a blue glow fills the space behind the page, then fades before the search page shows
+      const night = clamp(k / 0.5);
+      pin.style.backgroundColor = dusk(night);
+      watch();
+    } else {
+      shrink = 0;
+      pin.style.backgroundColor = "";
+    }
+    paintBar();
+  };
+  const measure = () => {
+    // Short or zoomed-in screens, and people who ask for less motion, get the simple version
+    on = !calm.matches && innerHeight >= 600;
+    if (calm.matches && state !== "done") finish();
+    document.documentElement.classList.toggle("js-stage", on);
+    stage.classList.add("measuring");
+    W = pin.clientWidth;
+    H = on ? pin.clientHeight : innerHeight;
+    slot.style.setProperty("--screen", W / H);
+    for (const el of [page, mock, seen]) el.removeAttribute("style");
+    slot.style.width = slot.style.marginInline = "";
+    // keep the landing spot inside the browser window on short screens
+    const r = slot.getBoundingClientRect(), room = slot.closest(".serp").getBoundingClientRect().bottom - 14 - r.top;
+    if (on && r.height > room) slot.style.width = `${(r.width * room) / r.height}px`;
+    const p = pin.getBoundingClientRect(), s = slot.getBoundingClientRect();
+    // the smallest size at which the page still covers the picture, and what is left over
+    const size = Math.max(s.width / W, s.height / H), side = (W - s.width / size) / 2, below = H - s.height / size;
+    box = { x: s.left - p.left - side * size, y: s.top - p.top, scale: size, side, below };
+    if (on) Object.assign(mock.style, { inset: `0 auto auto ${side}px`, width: `${W - 2 * side}px`, height: `${H - below}px` });
+    stage.classList.remove("measuring");
+    draw();
+  };
+  if (calm.matches) finish();
+  else reset();
+  new IntersectionObserver((list) => {
+    const s = list[list.length - 1], part = s.intersectionRect.height / innerHeight;
+    // a section taller than the screen counts once it fills half of the screen
+    inView = s.isIntersecting ? Math.max(s.intersectionRatio, part >= 0.5 ? 0.35 : 0.01) : 0;
+    watch();
+  }, { threshold: [0, 0.1, 0.2, 0.35, 0.5] }).observe(seen);
+  // Leaving for another page and coming back with the Back button starts clean
+  addEventListener("pagehide", () => { if (!still()) reset(); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { measure(); watch(); } });
+  addEventListener("scroll", draw, { passive: true });
+  addEventListener("resize", measure);
+  calm.addEventListener("change", measure);
+  addEventListener("stillness", watch);
+  if (document.fonts) document.fonts.ready.then(measure);
+  // Someone using the keyboard should see what they are on
+  page.addEventListener("focusin", () => { if (shrink > 0.05) scrollTo({ top: stage.offsetTop }); });
+  measure();
+} else {
+  addEventListener("scroll", paintBar, { passive: true });
+  paintBar();
+}
+
+// Screens that play each time they come into view. They go back to the start only once they
+// are fully out of sight, never in the middle and never on a loop. The steps are in the CSS
+const replays = (el, length) => {
+  let seen = 0, busy = 0;
+  const reset = () => {
+    clearTimeout(busy);
+    busy = 0;
+    el.classList.remove("run");
+  };
+  const check = () => {
+    if (busy) return;
+    if (!seen) reset();
+    else if (seen >= 0.35 && !el.classList.contains("run")) {
+      el.classList.add("run");
+      busy = setTimeout(() => { busy = 0; check(); }, length);
+    }
+  };
+  el.classList.add("live");
+  new IntersectionObserver((list) => {
+    const s = list[list.length - 1];
+    seen = s.isIntersecting ? Math.max(s.intersectionRatio, 0.01) : 0;
+    check();
+  }, { threshold: [0, 0.35] }).observe(el);
+  // Coming back with the Back button starts it again
+  addEventListener("pagehide", reset);
+  addEventListener("pageshow", (e) => e.persisted && check());
+};
+// The map: pin, verified badge, stars, then the two profiles check off
+document.querySelectorAll(".shot--map").forEach((map) => replays(map, 1350));
+// The late-night texts: question, typing dots, reply, yes, booked
+document.querySelectorAll(".shot--night").forEach((phone) => replays(phone, 2450));
+// The ChatGPT answer streams in word by word, so each word gets a number
+document.querySelectorAll(".shot--chat").forEach((chat) => {
+  let n = 0;
+  const split = (node) => {
+    for (const kid of [...node.childNodes]) {
+      if (kid.nodeType === 1) {
+        if (kid.matches("li")) kid.style.setProperty("--w", n);
+        split(kid);
+      } else if (kid.nodeType === 3) {
+        kid.replaceWith(...kid.data.split(/(\s+)/).filter(Boolean).map((part) => {
+          if (!part.trim()) return part;
+          const word = document.createElement("span");
+          word.className = "w";
+          word.textContent = part;
+          word.style.setProperty("--w", n++);
+          return word;
+        }));
+      }
+    }
+  };
+  chat.querySelectorAll(".ai p, .ai ul").forEach(split);
+  replays(chat, 1900);
+});
+
+// "Pause motion" at the bottom of Home shows everything finished and still
+const pauseBtn = document.getElementById("pause-motion");
+if (pauseBtn && !calm.matches) {
+  pauseBtn.hidden = false;
+  pauseBtn.addEventListener("click", () => {
+    const paused = document.documentElement.classList.toggle("paused");
+    pauseBtn.textContent = paused ? "Play motion" : "Pause motion";
+    dispatchEvent(new Event("stillness"));
+  });
+}
+
+
+// "Ask about Growth" on the Pricing page opens the form with the plan filled in
+const PLAN = { audit: "I would like the free Visibility Audit.", starter: "I am interested in the Starter plan.", growth: "I am interested in the Growth plan.", dominate: "I am interested in the Dominate plan." }[new URLSearchParams(location.search).get("plan")];
+const planBox = document.getElementById("f-msg");
+if (PLAN && planBox && !planBox.value) planBox.value = PLAN + " ";
+
+
+// "Services" clicked on another page: open Home at the top, then glide down to the section
+const toServices = document.getElementById("services");
+if (toServices && location.hash === "#services" && !calm.matches && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  history.replaceState(null, "", location.pathname + location.search);
+  scrollTo({ top: 0, behavior: "instant" });
+  addEventListener("load", () => setTimeout(() => {
+    history.replaceState(null, "", "#services");
+    if (scrollY < 60) toServices.scrollIntoView({ behavior: "smooth" });
+  }, 250));
+}

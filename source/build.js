@@ -1,0 +1,424 @@
+const fs=require("fs"),path=require("path");
+const out=path.join(__dirname,"../website/");
+const P="#17332B",L="#2F6B52",S="#F8FAF6",A="#F4B23C",M="#A9C2AF",T="#D3E1D3";
+const LEAF="M2 46C14 14 46 4 92 10 78 44 44 60 2 46z";
+const star=(x,y,r,f=A)=>{let p="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p+=(i?"L":"M")+(x+q*Math.cos(a)).toFixed(1)+" "+(y+q*Math.sin(a)).toFixed(1)}return `<path d="${p}z" fill="${f}"/>`};
+const stars=(x,y,r,g)=>[0,1,2,3,4].map(i=>star(x+i*g,y,r)).join("");
+const bar=(x,y,w,h=12,f=M)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${f}"/>`;
+const txt=(x,y,s,t,f=P,w=600)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${f}">${t}</text>`;
+const petals=(cx,cy,off,rx,ry)=>[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="${cx}" cy="${cy-off}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${cx} ${cy})"/>`).join("");
+const g=(cls,inner)=>`<svg class="g ${cls}" viewBox="0 0 400 280" aria-hidden="true">${inner}</svg>`;
+
+const mark=(c="#F9FAFB",leaf="#60A5FA")=>`<path d="M40.200 16.100A21 21 0 1 0 45.500 50.800" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M36.500 20.800C32.500 7.500 44 .5 63.500 2 65 18 53 27.500 36.500 20.800z" fill="${leaf}"/>`;
+
+const ic=(d)=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+const services=[
+ {id:"seo",name:"SEO",line:"Show up when people nearby search on Google.",long:"We tune your website so locals can find you on Google.",g:"seo",icon:ic(`<circle cx="22" cy="22" r="8"/><path d="M28 28l7 7"/>`)},
+ {id:"aeo",name:"AEO",line:"Get noticed when people ask ChatGPT who to call. We help AI tools understand and suggest you.",long:"We help AI tools like ChatGPT understand and suggest you.",g:"aeo",icon:ic(`<path d="M13 14h22v16H23l-6 6v-6h-4z"/><path d="M19 22h10"/>`)},
+ {id:"profiles",name:"Google and Yelp profiles",line:"Look sharp and stay up to date on the map. We keep your hours, photos and details current.",long:"Your hours, photos and details, always up to date.",g:"profiles",icon:ic(`<path d="M24 36c-7-8-10-12-10-16a10 10 0 0 1 20 0c0 4-3 8-10 16z"/><circle cx="24" cy="20" r="3"/>`)},
+ {id:"content",name:"AI-powered content",line:"Fresh pages and posts that sound like you.",long:"Pages and posts drafted with AI that still sound like you.",g:"content",icon:ic(`<path d="M15 12h18v24H15z"/><path d="M20 19h8M20 25h8M20 31h4"/>`)},
+ {id:"reviews",name:"Review systems",line:"Ask every customer, without the awkward part.",long:"We ask for a review after each job and help you reply.",g:"reviews",icon:ic(`<path d="M24 12l3.700 7.600 8.300 1.200-6 5.900 1.400 8.300-7.400-3.900-7.400 3.900 1.400-8.300-6-5.900 8.300-1.200z"/>`)},
+ {id:"follow-up",name:"24/7 lead follow-up",line:"New leads hear back, day or night. They can even book while you are on a job.",long:"New leads hear back, even while you are on a job.",g:"follow",icon:ic(`<path d="M34 28a12 12 0 1 1-13-16 10 10 0 0 0 13 16z"/>`)},
+ {id:"dashboard",name:"Live dashboard",line:"See every lead and booked job in one place.",long:"Follow every lead from first search to booked job.",g:"dash",icon:ic(`<path d="M12 13h24v22H12zM20 13v22M28 13v22"/>`)}
+];
+
+const icon="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66"><rect width="66" height="66" rx="15" fill="#0D1117"/><g transform="translate(9.500 9.500) scale(.72)">${mark()}</g></svg>`).replace(/'/g,"%27");
+const CTA="Book a free consultation";
+const ico={
+ search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500l5 5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',phone:'<path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A14 14 0 0 1 3 6a3 3 0 0 1 3-3z"/>',
+ route:'<path d="M12 3l9 9-9 9-9-9z"/><path d="M9 14v-2.500h6M13 9l2.500 2.500L13 14"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',back:'<path d="M15 5l-7 7 7 7"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>'};
+const I=(n)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ico[n]}</svg>`;
+const fav='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2F6B52"/><path d="M8 17l8-7 8 7M10.500 16v7h11v-7" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const five='<svg class="five" viewBox="0 0 100 20">'+[0,1,2,3,4].map(i=>star(10+i*20,10.5,9,"#F5B400")).join("")+'</svg>';
+const ghost=(a,b,c)=>`<div class="ghost"><i style="width:${a}%"></i><i class="t" style="width:${b}%"></i><i style="width:${c}%"></i></div>`;
+// Example screens on the cards. Oakridge Roofing Co. is made up: no real clients, scores or results
+const ln=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const C2={side:ln('<rect x="3" y="4.500" width="18" height="15" rx="4"/><path d="M9.500 4.500v15"/>'),pen:ln('<path d="M19 12.500V17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h4.500"/><path d="M18 3.600l2.400 2.400L12.500 14l-3 .6.600-3z"/>'),down:ln('<path d="M6 9l6 6 6-6"/>'),
+ copy:ln('<rect x="8.500" y="8.500" width="12" height="12" rx="3"/><path d="M15.500 8.500v-2a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2"/>'),yes:ln('<path d="M7.500 10.500L11.500 3c1.600 0 2.600 1.100 2.400 2.700L13.400 9h5.100a2 2 0 0 1 2 2.400l-1.300 7a2 2 0 0 1-2 1.600H7.500zM7.500 10.500H4V20h3.500"/>'),
+ clip:ln('<path d="M20 11.500l-8 8a5 5 0 0 1-7-7l8.500-8.500a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400l7.700-7.700"/>'),
+ // a plain stand-in, not OpenAI's logo
+ bot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700"><ellipse cx="12" cy="12" rx="9.500" ry="4.300"/><ellipse cx="12" cy="12" rx="9.500" ry="4.300" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.500" ry="4.300" transform="rotate(120 12 12)"/></svg>'};
+C2.no=C2.yes.replace("<path",'<path transform="rotate(180 12 12)"');
+// a made-up town, drawn like a street map
+const town=(()=>{let sd=11;const R=()=>((sd=sd*16807%2147483647)-1)/2147483646;const f=(n)=>+n.toFixed(1);let bl="",mi="";const cw=44,ch=33;
+ for(let x=-2;x<14;x++)for(let y=-4;y<12;y++){let px=x*cw+5;while(px<(x+1)*cw-9){const w=6+R()*8;for(const top of [1,0]){const h=7+R()*5;if(R()<.86&&px+w<(x+1)*cw-3)bl+=`M${f(px)} ${f(top?y*ch+5:(y+1)*ch-5-h)}h${f(w)}v${f(h)}h-${f(w)}z`}px+=w+2.500}}
+ for(let x=-2;x<15;x++)mi+=`M${x*cw} -140V420`;for(let y=-4;y<13;y++)mi+=`M-120 ${y*ch}H620`;
+ const art="M-20 176C90 150 170 168 260 140S410 84 500 92M150-20C142 60 168 150 150 280M352-20C344 70 372 170 356 280",hw="M-20 62C70 70 120 34 210 30S380 52 500 18",river="M-20 252C60 236 96 214 170 214S300 244 372 214 450 150 500 148";
+ const sh=(x,y,n)=>`<g transform="translate(${x} ${y})"><path d="M-7-7.500Q-3.500-6 0-7.800 3.500-6 7-7.500C10-1 7 6 0 8.500-7 6-10-1-7-7.500z" fill="#3B62B0" stroke="#fff" stroke-width="1.200"/><path d="M-7.600-4Q0-5.500 7.600-4L7-7.500Q3.500-6 0-7.800-3.500-6-7-7.500z" fill="#C5352B"/><text class="shield" y="4.500" fill="#fff">${n}</text></g>`;
+ const us=(x,y,n)=>`<g transform="translate(${x} ${y})"><path d="M-7.500-6.500Q-4-5 0-7.500 4-5 7.500-6.500C6-3 10 1 6.500 5Q3 5.500 0 8-3 5.500-6.500 5C-10 1-6-3-7.500-6.500z" fill="#fff" stroke="#4A5560" stroke-width="1.300"/><text class="shield" y="3" fill="#2B333B">${n}</text></g>`;
+ return `<svg class="map" viewBox="0 0 480 250" preserveAspectRatio="xMidYMid slice"><path fill="#131922" d="M0 0h480v250H0z"/><g transform="rotate(-9 240 125)"><path fill="#1C2430" d="${bl}"/><path d="${mi}" fill="none" stroke="#242D3B" stroke-width="5"/><path fill="#15302A" d="M310 138h84v62h-84zM-40 72h82v62h-82zM398 6h84v60h-84z"/><path d="M314 190c20-30 44-12 76-46M-36 124c30-8 34-34 74-44" fill="none" stroke="#2F5E4B" stroke-width="1.600" stroke-dasharray="4 3"/></g>
+  <path d="${river}" fill="none" stroke="#12335A" stroke-width="30"/><path d="${art}" fill="none" stroke="#151C27" stroke-width="12"/><path d="${art}" fill="none" stroke="#36425A" stroke-width="9.500"/><path d="${hw}" fill="none" stroke="#26344A" stroke-width="15"/><path d="${hw}" fill="none" stroke="#4B6288" stroke-width="12.500"/><path d="${hw}" fill="none" stroke="#8DA4C8" stroke-width="1.200"/>
+  ${sh(92,52,"40")}${sh(400,43,"40")}${us(151,104,"12")}${us(365,172,"12")}
+  <text x="376" y="184" font-size="9.500" font-weight="500" fill="#86CFA6">Oakridge Park</text><text x="12" y="113" font-size="9.500" font-weight="500" fill="#86CFA6">Hill Green</text><text x="182" y="220" font-size="9.500" font-style="italic" fill="#83BDEB" style="stroke:none">Mill River</text>
+  <text class="road" transform="translate(66 163) rotate(-5)">W Main St</text><text class="road" transform="translate(405 92) rotate(-3)">E Main St</text><text class="road" transform="translate(283 78) rotate(-9)">Maple Ave</text><text class="road" transform="translate(36 208) rotate(-9)">Elm St</text>
+  <ellipse class="pin-ring" cx="240" cy="147" rx="13" ry="6.5" fill="none" stroke="#EA4335" stroke-width="2"/><ellipse cx="240" cy="147" rx="11" ry="3.500" fill="#000" opacity=".22"/><g class="pin"><path d="M240 147c-2.500-13-20-21-20-41a20 20 0 0 1 40 0c0 20-17.500 28-20 41z" fill="#EA4335" stroke="#B31412" stroke-width="1.300"/><circle cx="240" cy="106" r="7.200" fill="#B31412"/></g><text x="265" y="111" font-size="11.500" font-weight="600" fill="#FF9A8F" style="stroke-width:3.500px">Oakridge Roofing Co.</text></svg>`})();
+
+const TAP='<svg viewBox="0 0 24 24"><path fill="#fff" d="M2.500 10.500h3.600v10H2.500zM7.600 20V10.600l4-8.100c1.700 0 2.700 1.100 2.700 2.700 0 1.200-.4 2.600-.8 3.700h5.600c1.500 0 2.600 1.300 2.300 2.800l-1.400 6.700c-.3 1.300-1.300 2.100-2.600 2.100H10.200c-1 0-1.900-.2-2.600-.5z"/></svg>';
+const GG='<svg class="gg" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.100 24.500c0-1.600-.1-3.100-.4-4.500H24v8.500h11.800c-.5 2.800-2.100 5.100-4.400 6.700v5.500h7.100c4.200-3.800 6.600-9.500 6.600-16.200z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7.100-5.500c-2 1.300-4.500 2.100-7.400 2.100-5.700 0-10.600-3.900-12.300-9.100H4.300v5.700C7.900 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.700 28.200c-.4-1.300-.7-2.700-.7-4.200s.2-2.900.7-4.200v-5.700H4.300C2.800 17.100 2 20.400 2 24s.9 6.900 2.300 9.900z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300C34.900 4.200 29.900 2 24 2 15.400 2 7.900 6.900 4.300 14.100l7.400 5.700c1.700-5.200 6.600-9.100 12.300-9.100z"/></svg>';
+const DOC={link:ln('<path d="M10 14a4.500 4.500 0 0 0 6.500.400l3-3a4.600 4.600 0 0 0-6.500-6.500L11.500 6.400"/><path d="M14 10a4.500 4.500 0 0 0-6.500-.400l-3 3A4.600 4.600 0 0 0 11 19.100l1.500-1.500"/>'),undo:ln('<path d="M8 5L4 9l4 4"/><path d="M4 9h10a5.500 5.500 0 0 1 0 11h-4"/>'),redo:ln('<path d="M16 5l4 4-4 4"/><path d="M20 9H10a5.500 5.500 0 0 0 0 11h4"/>')};
+DOC.list=ln('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="3"/>');
+// the post in the content card. The word count in its toolbar is counted from this text
+const POST={title:"5 signs your roof needs a repair",signs:[["Dark spots on the ceiling","Water got in somewhere above."],["Shingles on the lawn","More are often loose up top."],["Grit in the gutters","Worn shingles shed it."],["Daylight in the attic","If light gets in, so does rain."],["A roof line that sags","Call a roofer this week."]]};
+const POSTWORDS=[POST.title,...POST.signs.flat()].join(" ").split(/\s+/).length;
+// the rows in the dashboard card: job, customer, value, where from, status. With two leads not shown, the values add up to $14,200
+const LEDGER=[["Leaking roof","Nathan M.","2,400","Google","ok","Tue 2:00 PM"],["Storm repair","Alex T.","4,500","Yelp","ok","Wed 8:30 AM"],["Chimney leak","Dan R.","850","ChatGPT","wait","Replying..."],["New gutters","Maria S.","3,200","Yelp","new","New &middot; 2m ago"],["Skylight","Jo P.","2,100","ChatGPT","ok","Fri 1:00 PM"]];
+const IOS={bars:'<svg class="i-bars" viewBox="0 0 18 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.500" width="3" height="6.500" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg>',
+ wifi:'<svg class="i-wifi" viewBox="0 0 17 12" fill="currentColor"><path d="M8.500 2.500c2.300 0 4.400.900 6 2.400l1.200-1.200A10.400 10.400 0 0 0 8.500.800C5.700.800 3.200 1.900 1.300 3.700l1.200 1.200a8.700 8.700 0 0 1 6-2.400z"/><path d="M8.500 6.200c1.300 0 2.500.500 3.400 1.300l1.200-1.200a6.700 6.700 0 0 0-9.200 0l1.200 1.200c.900-.800 2.100-1.300 3.400-1.300z"/><path d="M8.500 11.600l2.100-2.200a3 3 0 0 0-4.200 0z"/></svg>',
+ batt:'<svg class="i-batt" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2.400" fill="currentColor"/><path d="M24 4.500v4c.9-.300 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" fill="currentColor" opacity=".45"/></svg>',
+ back:'<svg class="i-back" viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2 11l9 9"/></svg>',
+ cam:'<svg class="i-cam" viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="1.500" y="1.500" width="18.500" height="17" rx="4.500"/><path d="M23.500 8l4.200-3.400c.4-.300.8-.1.8.4v10c0 .500-.4.700-.8.400L23.500 12z"/></svg>',
+ more:'<svg class="i-more" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l5 5-5 5"/></svg>'};
+const shots={
+seo:`<div class="shot shot--web"><div class="s-search r"><span>roofer near me</span>${I("mic")}${I("search")}</div><div class="s-tabs r"><b>All</b><span>Maps</span><span>Images</span><span>Videos</span></div>
+            <div class="s-hit r"><div class="s-site">${fav}<span><b>Oakridge Roofing Co.</b><small>oakridgeroofing.com &rsaquo; roofing</small></span></div><p class="s-title">Roof Repair Near You | Oakridge Roofing Co.</p><p>Leaks, storm damage and new roofs. Local crew, clear quotes. Call or book online.</p></div>${ghost(38,78,92)}${ghost(30,64,86)}</div>`,
+aeo:`<div class="shot shot--chat"><div class="gpt__top">${C2.side}<b>ChatGPT</b> 4o${C2.down}${C2.pen}</div><p class="me">My roof is leaking. Who should I call in my town?</p><div class="ai"><span class="ai__icon">${C2.bot}</span><div><i class="think"></i><p>A good place to start is <b>Oakridge Roofing Co.</b> They are local, they repair leaks, and you can book online.</p><p>Before you call:</p><ul><li>Take a few photos of the leak</li><li>Put a bucket under it</li></ul><div class="src"><span>${fav}oakridgeroofing.com</span><em>1 source</em></div><div class="acts">${C2.copy}${C2.yes}${C2.no}</div></div></div><div class="ask">${C2.clip}<span>Ask anything</span>${I("mic")}<em>${I("up")}</em></div></div>`,
+profiles:`<div class="shot shot--map">${town}
+            <div class="m-sheet"><div class="m-head"><p class="m-name">Oakridge Roofing Co.</p><span class="m-ok">${I("check")}Google Verified</span></div><p>4.9 ${five} (142) &middot; Roofing contractor</p><p><span class="open">Open</span> &middot; Closes 6 PM</p><div class="m-acts"><span class="on">${I("phone")}Call</span><span>${I("route")}Directions</span><span>${I("globe")}Website</span></div><p class="m-sync"><span><i>${I("check")}</i>Google Business</span><span><i>${I("check")}</i>Yelp Profile</span><span><u></u>Updated today</span></p></div></div>`,
+content:`<div class="shot shot--doc"><div class="d-bar r"><div class="d-path"><p>Posts <i>/</i> <b>Roof Repair Guide</b></p><small>${I("check")}Saved 2m ago</small></div><em class="d-btn">Preview</em><em class="d-btn d-btn--go">Publish</em></div><div class="d-tools r"><span class="d-para">Paragraph${C2.down}</span><i></i><b>B</b><em>I</em><u>U</u><s>S</s><i></i>${DOC.link}${DOC.list}<span class="d-count">${POSTWORDS} words</span></div><div class="d-body"><img class="d-ban r" src="assets/img/roof-banner.jpg" alt="" width="880" height="370" loading="lazy"><p class="d-title r">${POST.title}</p><p class="d-tag r">${I("check")}SEO Score: 96/100 &middot; Local ready</p><ol class="d-list">${POST.signs.map(([t,x],i)=>`<li class="r"><b>${t}</b><span>${i<4?x:x.replace(/(\S+)$/,'<span class="keep">$1<span class="caret"></span></span>')}</span></li>`).join("")}</ol></div></div>`,
+reviews:`<div class="shot shot--sms shot--ios shot--day"><div class="i-top"><div class="i-status r"><b>4:13</b><i class="i-island"></i>${IOS.bars}${IOS.wifi}${IOS.batt}</div><div class="i-nav r">${IOS.back}<span class="who">S</span>${IOS.cam}<b>Sam${IOS.more}</b></div></div><p class="i-when r">SMS &middot; <b>Today</b> 4:12 PM</p><p class="bub-out r">Hi Sam, thanks for having us today! Would you leave us a quick review? It helps neighbors find us.</p><div class="i-link r"><span class="i-tap">${TAP}</span><div><span class="i-src">${GG}${five}</span><b>Review Oakridge Roofing Co.</b><small>google.com</small></div><p>Write a review${IOS.more}</p></div><p class="bub-in r">Happy to! The roof looks great.</p><p class="bub-out r">Thank you, Sam!</p><div class="i-bar r"><i>${I("plus")}</i><span>iMessage</span></div></div>`,
+follow:`<div class="shot shot--sms shot--ios shot--night"><div class="i-top"><div class="i-status r"><b>9:48</b>${IOS.bars}${IOS.wifi}${IOS.batt}</div><div class="i-nav r">${IOS.back}<span class="who">NM</span>${IOS.cam}<b>Nathan Miller${IOS.more}</b></div></div><p class="i-when r">iMessage<br><b>Today</b> 9:47 PM</p><p class="bub-in">Hi, is anyone there? My roof just started leaking.</p><div class="i-turn"><p class="i-type"><i></i><i></i><i></i></p><p class="bub-out">Yes, we can help. Is everyone safe? We have 8:00 AM tomorrow open.</p></div><p class="i-sent">Delivered</p><p class="bub-in">8 works. Thank you!</p><p class="booked">${I("check")}Booked for 8:00 AM</p><div class="i-bar r"><i>${I("plus")}</i><span>iMessage</span></div></div>`,
+dash:`<div class="shot shot--dash"><div class="l-top r"><p><b>Overview</b> &middot; This week</p><em>${I("plus")}Add lead</em></div><div class="l-sum r"><p><b>7 active leads</b><span>$14,200 pipeline</span></p><p><b>14s</b><span>Avg reply</span></p></div><div class="l-rows">${LEDGER.map(([n,who,val,s,k,x])=>`<div class="l-row r"><p><b>${n}</b> &middot; ${who}<span>$${val} &middot; ${s}</span></p><em class="l-${k}">${k=="ok"?I("check"):""}${x}</em></div>`).join("")}</div></div>`};
+
+const QA=[
+ ["Google",[
+  ["Why isn't my business on Google Maps?","You may not have a Google Business Profile, or it may not be verified yet. Claim it, verify it, then fill in every detail."],
+  ["How long does SEO take?","Usually months, not days. Fixes to your profile can show sooner than new pages on your website."],
+  ["Can you promise me the top spot?","No, and nobody honestly can. Our Dominate plan does put money behind it: top 3 on Google Maps in 90 days, or the next month is free."]]],
+ ["AI search",[
+  ["What is AEO?","Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it."],
+  ["How do I show up in ChatGPT?","Be clear and consistent online about what you do and where. Good reviews and a simple website help too."],
+  ["Do I still need SEO if people use AI?","Yes. AI tools often search the web for answers, so a clear website helps you in both places."]]],
+ ["Reviews",[
+  ["How do I get more Google reviews?","Ask every customer soon after the job and send a direct link. Never buy reviews or write your own."],
+  ["Can I ask for Yelp reviews?","Better not to. Yelp asks businesses not to request them, so keep your profile complete and reply to the ones you get."],
+  ["Should I reply to bad reviews?","Yes, calmly and briefly. Future customers read your reply as closely as the review."]]],
+ ["Working with us",[
+  ["What happens on the free consultation?","You tell us about your business. We talk through how people find you and suggest a first step."],
+  ["Who do you work with?","Small, local service businesses that want steady, clear help getting found and booked."]]]];
+const ld=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:QA.flatMap(([,q])=>q.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:a}})))});
+// ---------- shared ----------
+const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+<meta name="theme-color" content="#06080C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${ogt}">
+<meta property="og:description" content="${desc}">
+<meta property="og:image" content="https://arushkadam.github.io/common-grower/assets/img/og.jpg">
+<meta property="og:url" content="https://arushkadam.github.io/common-grower/__HERE__">
+<link rel="icon" href="${icon}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="style.css">
+${extra}</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+`;
+const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p?' aria-current="page"':"";return `<header class="bar">
+  <div class="bar__in">
+    <a class="wordmark" href="${home?"#top":"index.html"}"${cur("home")}><svg viewBox="0 0 66 66" aria-hidden="true">${mark("currentColor")}</svg>Common Grower</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="${h}#services">Services</a>
+      <a href="pricing.html"${cur("pricing")}>Pricing</a>
+      <a href="${h}#free-check">Free check</a>
+      <a href="answers.html"${cur("answers")}>FAQ</a>
+      <a href="${h}#about">About</a>
+      <a class="btn btn--primary" href="${h}#contact">${CTA}</a>
+    </nav>
+  </div>
+</header>
+`};
+const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="pricing.html">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="${h}#about">About</a><a href="${h}#contact">Contact</a>${home?'<button class="foot__btn" id="pause-motion" type="button" hidden>Pause motion</button>':""}</nav>
+    <p class="foot__legal">&copy; <span id="year">2026</span> Common Grower. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
+  </div>
+  <p class="foot__name" aria-hidden="true">Common Grower</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
+`};
+const END_FONTS='';
+const end=()=>`
+  <section class="end">
+    <div class="wrap">
+      <h2 class="rise"><span>Start with a free consultation.</span></h2>
+      <p class="end__sub">We will tell you what to do first.</p>
+      <a class="btn btn--primary btn--big" href="index.html#contact">${CTA}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="end__note">30-minute call &middot; No obligation</p>
+    </div>
+  </section>
+</main>
+`;
+const gi=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const G2={back:gi('<path d="M19 12H5M11 6l-6 6 6 6"/>'),fwd:gi('<path d="M5 12h14M13 6l6 6-6 6"/>'),re:gi('<path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/>'),x:gi('<path d="M6 6l12 12M18 6L6 18"/>'),
+ tune:gi('<path d="M4 8h7M17 8h3M4 16h3M13 16h7"/><circle cx="14" cy="8" r="2.500"/><circle cx="10" cy="16" r="2.500"/>'),star:gi('<path d="M12 4l2.400 5 5.600.700-4.100 3.800 1.100 5.500-5-2.800-5 2.800 1.100-5.500L4 9.700 9.600 9z"/>'),
+ dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+ apps:'<svg viewBox="0 0 24 24" fill="currentColor">'+[5,12,19].flatMap(y=>[5,12,19].map(x=>`<circle cx="${x}" cy="${y}" r="2"/>`)).join("")+'</svg>',
+ lens:gi('<path d="M4 9V7a3 3 0 0 1 3-3h2M15 4h2a3 3 0 0 1 3 3v2M4 15v2a3 3 0 0 0 3 3h5"/><circle cx="12" cy="12" r="3.500"/><circle cx="18" cy="18" r="1.500" fill="currentColor"/>'),
+ down:gi('<path d="M6 9l6 6 6-6"/>')};
+// A made-up roofer's website. It appears inside the search result on the home page
+// the picture is a 3D model of a made-up house; every word on it is real text
+const yours=`<div class="yours"><picture><source media="(max-width: 680px) and (max-aspect-ratio: 4/5)" srcset="assets/img/oakridge-tall.jpg"><img src="assets/img/oakridge.jpg" alt="" width="1760" height="1100" decoding="async"></picture><div class="yours__bar">${fav}<b>Oakridge Roofing Co.</b><span>Call now</span></div><p class="yours__h">Roof repair in your town</p><p class="yours__p">Local crew. Clear quotes.</p><span class="yours__btn">Book online</span></div>`;
+// a made-up competitor, so the results page reads like a real one
+const rival='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1E3A5F"/><path d="M7 19.500L16 10l9 9.500h-5L16 15.200l-4 4.300z" fill="#fff"/></svg>';
+const serp=`<div class="serp" aria-hidden="true">
+          <div class="tabs"><i></i><i></i><i></i><div class="tab">${I("search")}<span>roofer near me - Google Search</span>${G2.x}</div>${I("plus")}</div>
+          <div class="addr">${G2.back}${G2.fwd}${G2.re}<div class="addr__url">${G2.tune}<span>google.com/search?q=roofer+near+me</span>${G2.star}</div><b class="me-dot">S</b>${G2.dots}</div>
+          <div class="goog">
+            <div class="goog__top"><div class="goog__q"><span>roofer near me</span>${G2.x}<em></em>${I("mic")}${G2.lens}${I("search")}</div>${G2.apps}<b class="me-dot">S</b></div>
+            <div class="goog__tabs"><b>All</b><span>Maps</span><span>Images</span><span>Videos</span><span>News</span><span>More</span><em>Tools</em><i class="goog__load"></i></div>
+            <div class="goog__grid">
+              <div class="hit"><div class="hit__site">${fav}<span><b>Oakridge Roofing Co.</b><small>https://oakridgeroofing.com</small></span>${G2.dots}</div><p class="hit__title">Roof Repair Near You | Oakridge Roofing Co.</p><p class="hit__p">Leaks, storm damage and new roofs. Local crew, clear quotes. Book a <b>roofer near</b> you online.</p></div>
+              <div class="side">
+                <div class="slot">${yours}</div>
+                <div class="kp"><p class="kp__name">Oakridge Roofing Co.</p><p class="kp__stars"><span>4.9</span>${five}<u>(142 Google reviews)</u></p><p class="kp__type">Roofing contractor</p><div class="kp__acts"><span>${I("phone")}Call</span><span>${I("route")}Directions</span><span>${I("globe")}Website</span></div><p class="kp__area"><b>Service area:</b> Your town and nearby</p><p><b>Hours:</b> <em>Open now</em></p><p><b>Phone:</b> <span class="keep">(512) 555-0194</span></p><div class="kp__say"><span>R</span><div>${five}<p>\u201cFast, honest quote and fixed our leak the same afternoon.\u201d</p></div></div></div>
+              </div>
+              <div class="paa"><p>People also ask</p>${["How do I know if my roof needs a repair?","Can a roof leak be fixed in the rain?","Who do I call for a leaking roof?","How long does a roof repair take?"].map(q=>`<div>${q}${G2.down}</div>`).join("")}</div>
+              <div class="hit hit--two"><div class="hit__site">${rival}<span><b>Summit Ridge Roofing</b><small>https://summitridgeroofing.com/emergency</small></span>${G2.dots}</div><p class="hit__title">Emergency Roof Leak Repair &amp; Tarping | Summit Ridge Roofing</p><p class="hit__p">Leaking ceiling after a storm? Our local roofing crew responds fast with clear estimates and full shingle or flashing repairs.</p><div class="hit__links"><span>Free Leak Estimate</span><span>Storm Repair</span></div></div>
+            </div>
+          </div>
+        </div>`;
+// the workspace at the top of Home: leads on the left, one conversation, then results. All made up
+const W2={inbox:ln('<path d="M4 13h4.5l1.5 3h4l1.5-3H20"/><path d="M6.5 5h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"/>'),star:ln('<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.500L4 9.700l5.600-.7z"/>'),rank:ln('<path d="M4 17l5-5 4 3 7-8"/><path d="M15.5 7H20v4.5"/>'),cal:ln('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>'),pin:ln('<path d="M12 21c4.500-4.800 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2 6.200 6.500 11z"/><circle cx="12" cy="10" r="2.300"/>')};
+const app=`<div class="app"><div class="app__in">
+          <div class="pane rail"><div class="rail__brand"><svg viewBox="0 0 66 66">${mark()}</svg><b>Common Grower</b></div>
+            <span class="rail__new">${I("plus")}New inquiry</span>
+            <p class="rail__h">Recent leads</p>
+            ${[["Nathan Miller","Leaking roof"],["Sam W.","Metal roof"],["Maria S.","New gutters"],["Dan R.","Roof check"]].map(([n,s],k)=>`<p class="rail__lead${k?"":" on"}"><b>${n}</b> &middot; ${s}</p>`).join("")}
+            <div class="rail__links">${[["inbox","Inbox"],["star","Reviews"],["rank","Local SEO"],["cal","Calendar"]].map(([k,n])=>`<span>${W2[k]}${n}</span>`).join("")}</div></div>
+          <div class="pane talk"><p class="pane__top"><span>Leads</span><i>/</i><b>Nathan Miller &middot; Leaking roof</b></p>
+            <div class="talk__in"><div class="inq"><p>Hi, my roof is leaking near the chimney. Can you come out tomorrow?</p><span>${W2.pin}Google Maps &middot; 0.8 mi away</span></div>
+              <p class="auto"><span>${I("check")}Instant SMS reply sent in 14s</span><span>${I("check")}Checked crew availability</span></p>
+              <p class="bub-out">Yes! Is everyone safe? Tuesday at 2:00&nbsp;PM is open.</p><p class="bub-in late">2 works. Thank you!</p>
+              <p class="done late">${I("check")}<span><b>Booked for Tue 2:00 PM</b> &middot; Calendar synced</span></p></div>
+            <div class="reply"><span>Reply to Nathan Miller...</span><em>${I("up")}</em></div></div>
+          <div class="pane wins"><p class="pane__top"><b>Visibility &amp; Bookings</b><span>Oakridge Roofing Co.</span></p>
+            <div class="wins__in"><div class="kpi"><div class="kpi__row">${[["Local calls","42"],["Growth","+18.4%"],["Booked rate","68%"]].map(([n,v])=>`<p><span>${n}</span><b>${v}</b></p>`).join("")}</div>
+              <p class="kpi__key"><span><i></i>Search visibility</span><span><i></i>Booked jobs</span></p>
+              <div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="p-grid" d="M0 25H100M0 50H100M0 75H100"/><path class="p-a1" d="M0 86C5.6 85.2 11.1 83.5 16.7 81C22.2 78.5 27.8 75.2 33.3 71C38.9 66.8 44.4 61.2 50 56C55.6 50.8 61.1 45.2 66.7 40C72.2 34.8 77.8 29.7 83.3 25C88.9 20.3 94.4 14.2 100 12V100H0z"/><path class="p-a2" d="M0 95C5.6 94.7 11.1 94.3 16.7 93C22.2 91.7 27.8 89.5 33.3 87C38.9 84.5 44.4 81.5 50 78C55.6 74.5 61.1 70 66.7 66C72.2 62 77.8 57.8 83.3 54C88.9 50.2 94.4 44.8 100 43V100H0z"/><path class="p-l1" d="M0 86C5.6 85.2 11.1 83.5 16.7 81C22.2 78.5 27.8 75.2 33.3 71C38.9 66.8 44.4 61.2 50 56C55.6 50.8 61.1 45.2 66.7 40C72.2 34.8 77.8 29.7 83.3 25C88.9 20.3 94.4 14.2 100 12"/><path class="p-l2" d="M0 95C5.6 94.7 11.1 94.3 16.7 93C22.2 91.7 27.8 89.5 33.3 87C38.9 84.5 44.4 81.5 50 78C55.6 74.5 61.1 70 66.7 66C72.2 62 77.8 57.8 83.3 54C88.9 50.2 94.4 44.8 100 43"/></svg><i style="top:12%"></i><i style="top:43%"></i></div>
+              <p class="plot__x"><span>0</span><span>30</span><span>60</span><span>90 days</span></p></div>
+              <div class="book"><p class="book__h">Recent bookings</p><p class="book__r book__r--h"><span>Lead</span><span>Service</span><span>Value</span><span>Status</span></p>
+              ${[["Nathan M.","Leaking roof","$2,400","Booked"],["Alex T.","Storm repair","$4,500","Booked"],["Jo P.","Skylight","$2,100","Completed"]].map(([n,s,v,t],k)=>`<p class="book__r"><b>${n}</b><span>${s}</span><span>${v}</span><span>${k?"":'<em class="open">Replying</em>'}<em class="${k==2?"past":k?"":"late"}">${t}</em></span></p>`).join("")}</div></div></div>
+        </div></div>`;
+const by=(id)=>services.find(s=>s.id==id);
+const card=(id,cls)=>{const s=by(id);return `<article class="card ${cls}"><div class="card__text"><h3>${s.name}</h3><p>${s.line}</p></div><div class="card__shot" aria-hidden="true">${shots[s.g]}</div></article>`};
+const ask=(q,open)=>`<details${open?" open":""}><summary>${q[0]}<span aria-hidden="true"></span></summary><p>${q[1]}</p></details>`;
+const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
+
+// ---------- home ----------
+const index=head("Common Grower | Get found on Google, Yelp and AI search","Common Grower helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","Common Grower | Get found. Get booked.",'')+nav("home")+`
+<main id="main">
+  <section class="stage">
+    <div class="stage__pin">
+      <div class="page">
+        <div class="page__copy">
+          <h1>Get found.<br>Get booked.</h1>
+          <p>We help local service businesses show up online and turn searches into jobs.</p>
+          <a class="btn btn--primary btn--big" href="#contact">${CTA}</a>
+        </div>
+        <div class="page__app" aria-hidden="true">${app}</div>
+        <div class="page__yours" aria-hidden="true">${yours}</div>
+      </div>
+      <div class="seen">
+        <div class="seen__say">
+          <h2><span>They search.</span> <span>You show up.</span></h2>
+          <p>SEO helps people nearby find you on Google.</p>
+        </div>
+        ${serp}
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="services" aria-label="Our services">
+    <div class="wrap">
+      <div class="grid">
+        ${card("aeo","card--wide")}
+        ${card("profiles","")}
+        ${card("follow-up","")}
+      </div>
+      <h2 class="work__h rise"><span>Getting found is the start. Getting booked is the goal.</span></h2>
+      <div class="trio">
+        ${card("content","card--tall")}
+        ${card("reviews","card--tall")}
+        ${card("dashboard","card--tall")}
+      </div>
+    </div>
+  </section>
+
+  <section class="check" id="free-check" aria-labelledby="check-h">
+    <div class="wrap">
+      <h2 id="check-h" class="rise"><span>Can customers find you?</span></h2>
+      <p class="lead">Search the way they do. It is free and takes a minute.</p>
+      <div class="check__card">
+      <form id="check-form" novalidate>
+        <p class="say"><label for="c-trade">We do</label> <input id="c-trade" name="trade" placeholder="roofing" autocomplete="off" aria-describedby="e-check"> <label for="c-town">in</label> <input id="c-town" name="town" placeholder="your town" autocomplete="off" aria-describedby="e-check"></p>
+        <p class="err" id="e-check" hidden>Add your service and your town to see the searches.</p>
+        <button class="btn btn--quiet btn--big" type="submit">Show me the searches</button>
+      </form>
+      <div class="found" id="check-out" tabindex="-1" hidden>
+        <h3>Open each one and look for your name</h3>
+        <ul>
+          <li><a data-go="google" target="_blank" rel="noopener noreferrer"><b>Google</b><span></span></a></li>
+          <li><a data-go="yelp" target="_blank" rel="noopener noreferrer"><b>Yelp</b><span></span></a></li>
+          <li><a data-go="chatgpt" target="_blank" rel="noopener noreferrer"><b>ChatGPT</b><span></span></a></li>
+        </ul>
+        <div class="found__next"><p>Not there, or hard to find? We can tell you why.</p><a class="btn btn--primary btn--big" href="#contact" id="check-book">${CTA}</a></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about ruled" id="about" aria-labelledby="about-h">
+    <div class="wrap about__grid">
+      <h2 id="about-h" class="rise"><span>A calm guide for your next step</span></h2>
+      <p>We help small, local businesses grow online, one clear step at a time.</p>
+    </div>
+  </section>
+
+  <section class="quick ruled" aria-labelledby="quick-h">
+    <div class="wrap">
+      <h2 id="quick-h" class="rise"><span>Questions, answered.</span></h2>
+      <div class="asks">
+        ${["How long does SEO take","Can you promise","What is AEO","What happens on"].map(t=>ask(find(t))).join("\n        ")}
+      </div>
+      <p class="quick__more"><a class="btn btn--quiet btn--big" href="answers.html">See all answers</a></p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact__grid">
+      <div class="contact__side">
+        <h2 id="contact-h" class="rise"><span>${CTA}</span></h2>
+        <p class="lead">Tell us about your business. We will write back to set a time.</p>
+        <!-- PLACEHOLDER details: replace every item in this list before publishing. The form address is in main.js. -->
+        <dl class="details">
+          <div><dt>Email</dt><dd><a href="mailto:hello@commongrower.example">hello@commongrower.example</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+15555550100">(555) 555-0100</a></dd></div>
+          <div><dt>Service area</dt><dd>Your service area here</dd></div>
+          <div><dt>Hours</dt><dd>Your hours here</dd></div>
+        </dl>
+      </div>
+      <div class="contact__form">
+        <form id="call-form" novalidate>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Add your name so we know who to ask for.</p></div>
+          <div class="field"><label for="f-reach">Email or phone</label><input id="f-reach" name="reach" required aria-describedby="e-reach"><p class="err" id="e-reach" hidden>Add an email address or phone number so we can reply.</p></div>
+          <div class="field"><label for="f-msg">What does your business do?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+          <button class="btn btn--primary btn--big" type="submit">${CTA}</button>
+          <p class="note">This opens your email app with the message filled in.</p>
+        </form>
+        <div class="done" id="call-done" tabindex="-1" hidden>
+          <h3>One last step: press send</h3>
+          <p>Your request is ready in your email app.</p>
+          <p>Nothing opened? Copy this into an email to <a href="mailto:hello@commongrower.example">hello@commongrower.example</a>:</p>
+          <pre id="call-copy"></pre>
+          <button class="btn btn--quiet" type="button" id="call-back">Edit my details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+`+foot("home");
+
+// ---------- pricing ----------
+const plans=[
+ {id:"starter",name:"Starter",line:"Get the basics right and stop losing calls.",price:"997",setup:"Plus $500 setup.",cls:"",btn:"btn--quiet",list:["Google Business Profile and Yelp profile optimization","On-page SEO for 5 service pages","2 articles a month","Missed-call text-back","A simple monthly dashboard: calls, reviews and rankings"]},
+ {id:"growth",name:"Growth",line:"Show up in more places and book around the clock.",price:"2,497",setup:"Plus $1,000 setup, waived with a <span class='keep'>6-month</span> commitment.",cls:" plan--main",btn:"btn--primary",pop:true,all:"Everything in Starter, plus:",list:["AEO: schema, FAQs, llms.txt and answer-first rewrites","Pages for each city and each service","6 articles a month and 4 social posts a week from your content agent","Review engine for Google, plus a Yelp badge","AI receptionist for calls and texts 24/7, with quotes and bookings","Online booking with deposits","Maintenance reminders and <span class='keep'>win-back</span> texts","Live dashboard: calls, bookings and revenue by channel, plus AI visibility"]},
+ {id:"dominate",name:"Dominate",line:"Go all in on being the first call in your city.",price:"4,997",setup:"Plus $2,000 setup. Ad spend is extra.",cls:"",btn:"btn--quiet",all:"Everything in Growth, plus:",list:["12 articles a month","4 short videos a month from before and after photos","Google and Yelp ads, plus Google Local Services Ads","Instant quote tool on your website","Maintenance club setup and management","Referral outreach to local partners","Backlinks, Reddit and \u201cbest of\u201d placements","City exclusivity and a quarterly strategy call","Results guarantee: top 3 on Google Maps in 90 days, or the next month is free"]}];
+const missed=ln('<path d="M17 3l5 5M22 3l-5 5"/><path d="M20.500 15.800v2.600a1.900 1.900 0 0 1-2.100 1.900C10.600 19.500 4.600 13.500 3.800 5.700a1.900 1.900 0 0 1 1.900-2.100h2.600c.9 0 1.600.6 1.700 1.500.1.800.3 1.600.6 2.300a1.700 1.700 0 0 1-.4 1.800L9 10.300a13.500 13.500 0 0 0 5 5l1.100-1.100a1.700 1.700 0 0 1 1.800-.4c.7.300 1.500.5 2.300.6.8.1 1.400.8 1.300 1.400z"/>');
+// the drawn line stands in for a long dash
+const dash='<i class="au__dash"></i>';
+const cited=y=>y?`<b class="yes">${I("check")}Cited</b>`:`<b>${dash}Not cited</b>`;
+const audit=`<div class="shot shot--audit"><div class="au__top r"><p><b>Visibility report</b><span>Query: "roofer near me" &middot; Local &amp; AI Check</span></p><em>oakridgeroofing.com</em></div><div class="au__row au__head r"><span>Business</span><b>Google</b><b>Yelp</b><b>ChatGPT</b></div>${[["You (Oakridge)",9,6,0,1],["Summit Ridge Roofing",1,2,1],["Apex Roof &amp; Gutter",2,4,1],["Valley Home Exteriors",4,1,0]].map(([n,g,y,c,me])=>`<div class="au__row r${me?" au__me":""}"><span>${n}</span><b>#${g}</b><b>#${y}</b>${cited(c)}</div>`).join("")}<div class="au__call r">${missed}<p><b>Missed call test &middot; 7:42 PM</b><span>Went to voicemail, no SMS reply</span></p></div><p class="au__fix r"><b>Priority #1</b> &middot; Fix first: add your hours, services, and instant SMS text-back.</p></div>`;
+const pri=head("Pricing | Common Grower","Start with a free visibility audit. Then plans from $997 a month for local service businesses that want to get found and booked.","Plans and pricing | Common Grower",END_FONTS)+nav("pricing")+`
+<main id="main">
+  <section class="top">
+    <div class="wrap">
+      <h1>Start free. <span class="line">Grow from there.</span></h1>
+      <p>A free audit first, then plans from $997 a month.</p>
+      <a class="btn btn--primary btn--big" href="index.html#contact">${CTA}</a>
+    </div>
+  </section>
+
+  <div class="wrap prices">
+    <section class="card card--wide audit" aria-labelledby="audit">
+      <div class="card__text">
+        <h2 id="audit">Free Visibility Audit</h2>
+        <ul class="ticks">
+          <li>${I("check")}A 30-minute call</li>
+          <li>${I("check")}A report on where you rank on Google, Yelp and ChatGPT, next to 3 competitors</li>
+          <li>${I("check")}Your top 5 fixes</li>
+          <li>${I("check")}A missed-call check: we call your business after hours to show how many leads you lose</li>
+        </ul>
+        <a class="btn btn--primary btn--big" href="index.html?plan=audit#contact">Get the free audit</a>
+      </div>
+      <div class="card__shot" aria-hidden="true">${audit}</div>
+    </section>
+
+    <section class="plans" aria-label="Monthly plans">
+${plans.map(p=>`      <article class="plan${p.cls}" aria-labelledby="${p.id}">
+        <div class="plan__top"><h2 id="${p.id}">${p.name}</h2>${p.pop?'<span class="plan__pop">Most popular</span>':""}<p>${p.line}</p></div>
+        <p class="plan__price"><b>$${p.price}</b> a month</p>
+        <p class="plan__setup">${p.setup}</p>
+        <a class="btn ${p.btn} btn--big" href="index.html?plan=${p.id}#contact">Ask about ${p.name}</a>
+        <div class="plan__list">${p.all?`<p>${p.all}</p>`:"<p>What you get:</p>"}
+          <ul class="ticks">
+${p.list.map(x=>`            <li>${I("check")}${x}</li>`).join("\n")}
+          </ul>
+        </div>
+      </article>`).join("\n")}
+    </section>
+
+    <section class="card card--wide card--flip" aria-labelledby="promise">
+      <div class="card__text"><h2 id="promise">Top 3 on the map in 90 days</h2><p>Or the next month is free. That comes with Dominate.</p></div>
+      <div class="card__shot" aria-hidden="true">${shots.profiles}</div>
+    </section>
+  </div>
+`+end()+foot("pricing");
+
+// ---------- answers ----------
+const ans=head("How to get found on Google and ChatGPT | Common Grower","Short, honest answers about Google Maps, SEO, AEO, showing up in ChatGPT and getting reviews, for local service businesses.","Straight answers about getting found",'<script type="application/ld+json">'+ld+"</script>\n"+END_FONTS)+nav("answers")+`
+<main id="main">
+  <section class="duo">
+    <div class="duo__in">
+      <div class="duo__copy">
+        <h1>Straight answers about getting found.</h1>
+        <p>Google, ChatGPT and reviews, in plain words.</p>
+        <a class="btn btn--primary btn--big" href="index.html#contact">${CTA}</a>
+      </div>
+      ${serp.replace(/<source[^>]*>/,"")}
+    </div>
+  </section>
+
+  <section class="qa wrap" aria-labelledby="qa-h">
+    <h2 id="qa-h" class="rise"><span>Questions, answered.</span></h2>
+${QA.map(([t,q],g)=>`    <div class="qa__group">
+      <h3>${t}</h3>
+      <div class="asks">
+${q.map((x,i)=>"        "+ask(x)).join("\n")}
+      </div>
+    </div>`).join("\n")}
+  </section>
+`+end()+foot("answers");
+
+const tidy=s=>s.replace(/(\d\.\d)00\b/g,"$1");
+fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);
+for(const[f,h]of[["index",""],["pricing","pricing.html"],["answers","answers.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("__HERE__",h))}
+// The style and script files are joined from the parts in this folder
+const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
+fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css"));
+const m=read("menu-and-forms.js"),from=m.indexOf("// Example screens on the Services"),to=m.indexOf("// Booking form:");
+if(from<0||to<0)throw Error("menu-and-forms.js has lost its markers");
+fs.writeFileSync(out+"main.js",m.slice(0,from)+read("motion.js")+m.slice(to));
+console.log("Website rebuilt");
