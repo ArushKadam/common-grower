@@ -91,7 +91,6 @@ const QA=[
   ["Do I still need SEO if people use AI?","Yes. AI tools often search the web for answers, so a clear website helps you in both places."]]],
  ["Reviews",[
   ["How do I get more Google reviews?","Ask every customer soon after the job and send a direct link. Never buy reviews or write your own."],
-  ["Can I ask for Yelp reviews?","Better not to. Yelp asks businesses not to request them, so keep your profile complete and reply to the ones you get."],
   ["Should I reply to bad reviews?","Yes, calmly and briefly. Future customers read your reply as closely as the review."]]],
  ["Working with us",[
   ["What happens on the free consultation?","You tell us about your business. We talk through how people find you and suggest a first step."],

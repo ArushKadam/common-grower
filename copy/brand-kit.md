@@ -101,7 +101,7 @@ owner's old prices and "new" marks are left off the page. The car-only items wer
 made general at the owner's request, so the plans fit any local service business.
 
 **Answers (answers.html, "FAQ" in the top menu):** the top has the words on the left (45%)
-and a Google-style browser window on the right (55%). Then "Questions, answered.": eleven short questions in one column, all closed until clicked, on
+and a Google-style browser window on the right (55%). Then "Questions, answered.": ten short questions in one column, all closed until clicked, on
 Google, AI search, reviews and working with us. Honest, no promises of
 rankings. Ends with the closing section.
 
