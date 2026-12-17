@@ -43,7 +43,7 @@ picked it from 20 style tiles. Solid colors only: no gradients, no glows, no hea
 | Line | `#CDD2D6` | borders and dividers |
 | Text and buttons | `#1B1E22`, hover `#3A4047` | headlines, main buttons with white text, our chat bubbles |
 | Muted | `#51575E` | body copy |
-| Tangerine | `#FF9254` | means "this comes next": the scroll block, the search section it leads to, the closing section. Also the Most popular plan and the Booked pill. Always with graphite text on top |
+| Tangerine | `#FF9254` | means "this comes next": the scroll block, the search section it leads to, the next box or button in the Free check, the closing section. Also the Most popular plan and the Booked pill. Always with graphite text on top |
 | Leaf | `#E06A24` | the logo's leaf and the second chart line. Never for small text |
 | Warning | `#B3341B` | form errors and the low scores in the Visibility report only |
 
@@ -81,6 +81,10 @@ to the service cards on Home (#services), also from other pages.
 
 **Booking (book.html):** the title, one short line, the contact details and the form. It opens with a
 quick fade while the menu bar stays still. No scrolling to get there (the owner's choice).
+
+**Free check (Home):** a browser window with one long search bar. The first empty box is tangerine with a
+blinking cursor. The first time it comes into view, the sample words type themselves once. Tangerine moves to the
+town, then to the button, which is graphite until both boxes are filled. The owner picked this from 15 styles.
 
 **Closing section (Pricing and Answers):** "Start with a free consultation.", a second
 line, one graphite button and one small line, on solid tangerine.

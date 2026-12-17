@@ -26,6 +26,7 @@ if (checkForm) {
     const town = checkForm.elements.town.value.trim();
     const ok = Boolean(trade && town);
     document.getElementById("e-check").hidden = ok;
+    for (const box of [checkForm.elements.trade, checkForm.elements.town]) box.setAttribute("aria-invalid", String(!box.value.trim()));
     out.hidden = !ok;
     if (!ok) { (trade ? checkForm.elements.town : checkForm.elements.trade).focus(); return; }
     const searches = {
@@ -41,6 +42,10 @@ if (checkForm) {
     asked = `We do ${trade} in ${town}. Can you look at how we show up online?`;
     out.focus({ preventScroll: true });
     out.scrollIntoView({ block: "nearest" });
+  });
+  checkForm.addEventListener("input", (e) => {
+    if (e.target.value.trim()) e.target.removeAttribute("aria-invalid");
+    if (!checkForm.querySelector('[aria-invalid="true"]')) document.getElementById("e-check").hidden = true;
   });
   // the booking page picks these words up
   document.getElementById("check-book").addEventListener("click", () => {

@@ -162,7 +162,20 @@
   .card--tall .card__shot { margin: 12px 12px 12px 0; }
 }
 
+/* small laptops: the search bar gives its room to the two boxes */
+@media (max-width: 1200px) {
+  .find { padding-left: 22px; gap: .7rem; }
+  .find__glass { display: none; }
+  .find__f { gap: .5rem; font-size: 1.3rem; }
+  .find input { padding-inline: .8rem; }
+  .find__ink { padding-left: .8rem; }
+  .find .btn { padding-inline: 1.2rem; }
+}
+
 @media (max-width: 1000px) {
+  .find { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; padding: 1.1rem; border-radius: 20px; }
+  .find__f { display: grid; gap: .35rem; font-size: 1.5rem; }
+  .find .btn { margin-top: .3rem; border-radius: 12px; }
   .menu a:not(.btn) { padding-inline: .5rem; }
   .bar__in { gap: .8rem; }
   .plans { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 20px; }
@@ -207,10 +220,6 @@
   .btn--big, .plan .btn { width: 100%; padding-inline: 1rem; }
   .plan .ticks { grid-template-columns: minmax(0, 1fr); }
   .line { display: inline; }
-  .found li a { grid-template-columns: 1fr; }
-  .say { flex-direction: column; align-items: stretch; text-align: left; }
-  .say input { width: 100%; }
-  .say label { margin-bottom: -.2rem; }
   .details { grid-template-columns: 1fr; gap: 1rem; }
   .asks details p { padding-right: 1rem; }
   .m-sync span:last-child { margin-left: 0; }

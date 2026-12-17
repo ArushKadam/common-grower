@@ -246,6 +246,71 @@ document.querySelectorAll(".shot--chat").forEach((chat) => {
   replays(chat, 1900);
 });
 
+// Free check: tangerine marks what to do next, the first empty box and then the button. The first
+// time it comes into view, the cursor types the sample words once, then waits in the first box
+const find = document.querySelector(".find");
+if (find) {
+  const form = find.closest("form"), button = find.querySelector(".btn");
+  const boxes = [form.elements.trade, form.elements.town];
+  const around = (box) => box.closest(".find__box");
+  const typed = (box) => around(box).querySelector(".find__ink span");
+  let showing = false, sent = false, rested = false, rest = 0;
+  const mark = (next) => [...boxes.map(around), button].forEach((el) => el.classList.toggle("next-up", el === next));
+  const guide = () => {
+    if (showing) return;
+    const empty = boxes.find((box) => !box.value.trim());
+    const here = boxes.find((box) => box === document.activeElement);
+    // stay with the box being typed in until there is a short rest
+    if (empty) mark(around(here && !rested ? here : empty));
+    else mark(sent ? null : button);
+  };
+  const stop = () => {
+    showing = false;
+    find.classList.remove("showing");
+    boxes.forEach((box) => { typed(box).textContent = ""; around(box).classList.remove("shown"); });
+    guide();
+  };
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const show = async () => {
+    showing = true;
+    find.classList.add("showing");
+    for (const box of boxes) {
+      mark(around(box));
+      await wait(450);
+      for (const letter of box.placeholder) {
+        if (!showing) return;
+        typed(box).textContent += letter;
+        await wait(95);
+      }
+      await wait(500);
+      if (!showing) return;
+      typed(box).textContent = "";
+      around(box).classList.add("shown");
+    }
+    stop();
+  };
+  form.addEventListener("focusin", () => { rested = false; showing ? stop() : guide(); });
+  form.addEventListener("focusout", () => setTimeout(guide));
+  form.addEventListener("input", () => {
+    sent = rested = false;
+    showing ? stop() : guide();
+    clearTimeout(rest);
+    rest = setTimeout(() => { rested = true; guide(); }, 900);
+  });
+  form.addEventListener("submit", () => { sent = boxes.every((box) => box.value.trim()); showing ? stop() : guide(); });
+  addEventListener("stillness", () => { if (showing) stop(); });
+  // the browser may put earlier words back
+  addEventListener("pageshow", () => { showing && boxes.some((box) => box.value) ? stop() : guide(); });
+  const seen = new IntersectionObserver((list) => {
+    if (!list.some((s) => s.isIntersecting)) return;
+    seen.disconnect();
+    const still = calm.matches || document.documentElement.classList.contains("paused");
+    if (!still && !form.contains(document.activeElement) && boxes.every((box) => !box.value)) show();
+  }, { threshold: 0.9 });
+  seen.observe(find);
+  guide();
+}
+
 // "Pause motion" at the bottom of Home shows everything finished and still
 const pauseBtn = document.getElementById("pause-motion");
 if (pauseBtn && !calm.matches) {

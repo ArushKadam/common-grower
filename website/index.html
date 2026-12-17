@@ -123,10 +123,15 @@
       <h2 id="check-h" class="rise"><span>Can customers find you?</span></h2>
       <p class="lead">Search the way they do. It is free and takes a minute.</p>
       <div class="check__card">
+      <div class="find__win" aria-hidden="true"><i></i><i></i><i></i></div>
       <form id="check-form" novalidate>
-        <p class="say"><label for="c-trade">We do</label> <input id="c-trade" name="trade" placeholder="roofing" autocomplete="off" aria-describedby="e-check"> <label for="c-town">in</label> <input id="c-town" name="town" placeholder="your town" autocomplete="off" aria-describedby="e-check"></p>
+        <div class="find">
+          <svg class="find__glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500L21 21"/></svg>
+          <div class="find__f"><label for="c-trade">We do</label><span class="find__box"><input id="c-trade" name="trade" placeholder="roofing" autocomplete="off" aria-describedby="e-check"><span class="find__ink" aria-hidden="true"><span></span><i class="caret"></i></span></span></div>
+          <div class="find__f"><label for="c-town">in</label><span class="find__box"><input id="c-town" name="town" placeholder="your town" autocomplete="off" aria-describedby="e-check"><span class="find__ink" aria-hidden="true"><span></span><i class="caret"></i></span></span></div>
+          <button class="btn btn--primary btn--big" type="submit">Show me the searches</button>
+        </div>
         <p class="err" id="e-check" hidden>Add your service and your town to see the searches.</p>
-        <button class="btn btn--quiet btn--big" type="submit">Show me the searches</button>
       </form>
       <div class="found" id="check-out" tabindex="-1" hidden>
         <h3>Open each one and look for your name</h3>
