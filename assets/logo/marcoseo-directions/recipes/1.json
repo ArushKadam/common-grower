@@ -1,0 +1,4 @@
+{"name": "MarcoSEO", "title": "Rising M", "idea": "An M whose right peak climbs well above the left: a business moving up the results.", "grid": 48,
+ "mark": [{"shape": "polygon", "points": [[4,44],[4,18],[14,18],[24,30],[34,4],[44,4],[44,44],[34,44],[34,24],[26,40],[22,40],[14,30],[14,44]]}],
+ "wordmark": {"text": "MarcoSEO", "font": "Space Grotesk", "weight": 600, "tracking": -10},
+ "lockup": {"mark_scale": 1.5, "gap": 0.6}, "palette": {"ink": "#1B1E22", "paper": "#E9EBED", "accent": "#FF6829", "neutral": "#8A9099", "tint": "#F4F5F6"}}

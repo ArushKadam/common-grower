@@ -1,0 +1,4 @@
+{"name": "MarcoSEO", "title": "Arrow M", "idea": "An M whose right leg keeps going up into an arrowhead: found, then climbing.", "grid": 48,
+ "mark": [{"shape": "polygon", "points": [[4,44],[4,14],[12,14],[22,30],[32,16],[32,14],[27,14],[38,2],[48,14],[43,14],[43,44],[35,44],[35,28],[25,42],[19,42],[12,30],[12,44]]}],
+ "wordmark": {"text": "MarcoSEO", "font": "Outfit", "weight": 600, "tracking": -10},
+ "lockup": {"mark_scale": 1.5, "gap": 0.6}, "palette": {"ink": "#1B1E22", "paper": "#E9EBED", "accent": "#FF6829", "neutral": "#8A9099", "tint": "#F4F5F6"}}

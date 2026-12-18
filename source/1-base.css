@@ -57,7 +57,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .bar.stuck .bar__in { padding-block: 6px; }
 .wordmark { display: inline-flex; align-items: center; gap: .266em; min-height: 44px; font: 600 1.35rem/1 "Inter", var(--font); letter-spacing: -.0456em; text-decoration: none; white-space: nowrap; }
 /* sizes measured from the owner's logo, so the mark and the name keep its proportions */
-.wordmark svg { width: 1.185em; height: 1.148em; }
+.wordmark svg { width: 1.2em; height: 1.146em; }
 .menu { display: flex; align-items: center; gap: .4rem; margin-left: auto; }
 .menu a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem; border-radius: 10px; font-size: 1.0625rem; font-weight: 500; color: var(--text); text-decoration: none; transition: background-color .2s, color .2s; }
 .menu a:not(.btn):hover { background: #DADEE2; }
@@ -107,7 +107,7 @@ a { color: inherit; text-underline-offset: .2em; }
 
 .rail { padding: 0 12px 12px; background: #FAFBFB; white-space: nowrap; }
 .rail__brand { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 6px; }
-.rail__brand svg { width: 19px; height: 18.4px; }
+.rail__brand svg { width: 19.2px; height: 18.3px; }
 .rail__brand b { font: 600 16px/1 "Inter", var(--font); letter-spacing: -.0456em; }
 .rail__new { display: flex; align-items: center; gap: 7px; margin-top: 2px; padding: 6px 10px; border: 1px solid var(--hair); border-radius: 8px; background: #F0F2F3; font-weight: 500; }
 .app .rail__new svg { width: 14px; height: 14px; }

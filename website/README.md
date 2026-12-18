@@ -84,4 +84,6 @@ name already typed in.
   card shows Google's G icon; it is the one real company logo on the site. The footer tells visitors these are examples.
 - The chat and map cards are drawn to look like ChatGPT and Google Maps. They do
   not use either company's logo, and the map shows a made-up town.
-- The MarcoSEO logo files are in `assets/img/` and, at full size, in the project's `assets/logo/`.
+- The MarcoSEO logo (Arrow M) is drawn by `mark` in `source/build.js`; `assets/img/` has `logo-mark.svg`,
+  `logo-mark-light.svg`, `apple-touch-icon.png` and `og.jpg`. Full-size files are in the project's
+  `assets/logo/marcoseo/`.

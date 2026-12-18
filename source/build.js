@@ -9,8 +9,9 @@ const txt=(x,y,s,t,f=P,w=600)=>`<text x="${x}" y="${y}" font-size="${s}" font-we
 const petals=(cx,cy,off,rx,ry)=>[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="${cx}" cy="${cy-off}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${cx} ${cy})"/>`).join("");
 const g=(cls,inner)=>`<svg class="g ${cls}" viewBox="0 0 400 280" aria-hidden="true">${inner}</svg>`;
 
-// the logo: a dark step, and an orange arrow going up from it
-const mark=(step="#1B1E22",arrow="#FF6829")=>`<path d="M39.500 44H84V72H56V114L45 125H0V97H28V55.500z" fill="${step}"/><path d="M84 0H129V44L101 72V28H56z" fill="${arrow}"/>`;
+// the logo (Arrow M): an M whose right leg rises into a tangerine arrowhead. Drawn on a 48 grid; use viewBox MARK_VB.
+const MARK_VB="4 2 44 42";
+const mark=(body="#1B1E22",arrow="#FF6829")=>`<path d="M4 44V14H12L22 30L32 16V14H43V44H35V28L25 42H19L12 30V44z" fill="${body}"/><path d="M27 14L38 2L48 14z" fill="${arrow}"/>`;
 
 const ic=(d)=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
 const services=[
@@ -23,7 +24,7 @@ const services=[
  {id:"dashboard",name:"Live dashboard",line:"See every lead and booked job in one place.",long:"Follow every lead from first search to booked job.",g:"dash",icon:ic(`<path d="M12 13h24v22H12zM20 13v22M28 13v22"/>`)}
 ];
 
-const icon="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66"><rect width="66" height="66" rx="15" fill="#1B1E22"/><g transform="translate(11.700 12.400) scale(.33)">${mark("#FFFFFF")}</g></svg>`).replace(/'/g,"%27");
+const icon="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66"><rect width="66" height="66" rx="15" fill="#1B1E22"/><g transform="translate(8.300 11.150) scale(.95)">${mark("#FFFFFF")}</g></svg>`).replace(/'/g,"%27");
 const CTA="Book a free consultation";
 const ico={
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500l5 5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
@@ -113,6 +114,7 @@ const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <meta property="og:image" content="https://marcoseo.com/assets/img/og.jpg">
 <meta property="og:url" content="https://marcoseo.com/__HERE__">
 <link rel="icon" href="${icon}">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -124,7 +126,7 @@ ${extra}</head>
 `;
 const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p?' aria-current="page"':"";return `<header class="bar">
   <div class="bar__in">
-    <a class="wordmark" href="${home?"#top":"index.html"}"${cur("home")}><svg viewBox="0 0 129 125" aria-hidden="true">${mark("currentColor")}</svg>MarcoSEO</a>
+    <a class="wordmark" href="${home?"#top":"index.html"}"${cur("home")}><svg viewBox="${MARK_VB}" aria-hidden="true">${mark("currentColor")}</svg>MarcoSEO</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="${h}#services">Services</a>
@@ -190,7 +192,7 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
       </div>
       <div class="bk" id="call-card">
         <aside class="bk__side" aria-label="Your call">
-          <p class="bk__host"><span class="bk__mark"><svg viewBox="0 0 129 125" aria-hidden="true"><path d="M39.500 44H84V72H56V114L45 125H0V97H28V55.500z" fill="#FFFFFF"/><path d="M84 0H129V44L101 72V28H56z" fill="#FF6829"/></svg></span>MarcoSEO</p>
+          <p class="bk__host"><span class="bk__mark"><svg viewBox="${MARK_VB}" aria-hidden="true">${mark("#FFFFFF")}</svg></span>MarcoSEO</p>
           <h3>Free consultation</h3>
           <p class="bk__about">A 30-minute call about how your business shows up on Google, Yelp and AI search, and what to fix first.</p>
           <div class="bk__date" id="call-date" aria-live="polite" hidden>
@@ -278,7 +280,7 @@ const serp=`<div class="serp" aria-hidden="true">
 // the workspace at the top of Home: leads on the left, one conversation, then results. All made up
 const W2={inbox:ln('<path d="M4 13h4.5l1.5 3h4l1.5-3H20"/><path d="M6.5 5h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"/>'),star:ln('<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.500L4 9.700l5.600-.7z"/>'),rank:ln('<path d="M4 17l5-5 4 3 7-8"/><path d="M15.5 7H20v4.5"/>'),cal:ln('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>'),pin:ln('<path d="M12 21c4.500-4.800 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2 6.200 6.500 11z"/><circle cx="12" cy="10" r="2.300"/>')};
 const app=`<div class="app"><div class="app__in">
-          <div class="pane rail"><div class="rail__brand"><svg viewBox="0 0 129 125">${mark()}</svg><b>MarcoSEO</b></div>
+          <div class="pane rail"><div class="rail__brand"><svg viewBox="${MARK_VB}">${mark()}</svg><b>MarcoSEO</b></div>
             <span class="rail__new">${I("plus")}New inquiry</span>
             <p class="rail__h">Recent leads</p>
             ${[["Nathan Miller","Leaking roof"],["Sam W.","Metal roof"],["Maria S.","New gutters"],["Dan R.","Roof check"]].map(([n,s],k)=>`<p class="rail__lead${k?"":" on"}"><b>${n}</b> &middot; ${s}</p>`).join("")}

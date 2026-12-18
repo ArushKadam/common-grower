@@ -1,0 +1,14 @@
+{
+ "name": "MarcoSEO",
+ "direction": "Arrow M",
+ "palette": {
+  "ink": "#1B1E22",
+  "paper": "#E9EBED",
+  "accent": "#FF6829",
+  "neutral": "#8A9099",
+  "tint": "#F4F5F6"
+ },
+ "fonts": [
+  "Outfit"
+ ]
+}

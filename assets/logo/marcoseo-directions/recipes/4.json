@@ -1,0 +1,5 @@
+{"name": "MarcoSEO", "title": "Step-split M", "idea": "An M split down the middle, its right half one step higher: the jump from page two to the top.", "grid": 48,
+ "mark": [{"shape": "polygon", "points": [[4,44],[4,10],[13,10],[22,27],[22,42],[14,27],[14,44]]},
+  {"shape": "polygon", "points": [[26,21],[35,4],[44,4],[44,38],[34,38],[34,21],[26,36]]}],
+ "wordmark": {"text": "MarcoSEO", "font": "Archivo", "weight": 700, "tracking": -10},
+ "lockup": {"mark_scale": 1.5, "gap": 0.6}, "palette": {"ink": "#1B1E22", "paper": "#E9EBED", "accent": "#FF6829", "neutral": "#8A9099", "tint": "#F4F5F6"}}

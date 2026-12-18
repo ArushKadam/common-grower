@@ -158,8 +158,11 @@ there are real client reviews. Never invent reviews.
   assets/images/.
 - **Not in use:** the marigold video, kept in assets/videos/. The owner did not
   like it.
-- **Logo:** a dark step with an orange arrow (`#FF6829`) going up from it, then "StrideUp" in Inter Semibold. Redrawn
-  from the owner's picture, which is kept as assets/logo/strideup-original.png. The C with a leaf is the old logo.
+- **Logo:** Arrow M (picked by the owner, 2026-12-18): a near-black M (`#1B1E22`) whose right leg rises into a
+  tangerine arrowhead (`#FF6829`), then "MarcoSEO" in Inter Semibold. Drawn from grid shapes, not traced; files,
+  app icons and the trademark search sheet are in assets/logo/marcoseo/, the six directions in
+  assets/logo/marcoseo-directions/. The StrideUp step-and-arrow logo is kept in assets/logo/legacy-strideup/;
+  the C with a leaf before it is in assets/logo/.
 - **Not in use:** an all-dark green version of the site, kept in assets/dark-version/.
   The owner tried it and went back to light.
 - **Later:** the owner will add their own photos to media/.

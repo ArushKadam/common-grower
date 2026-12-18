@@ -1,0 +1,9 @@
+{"name": "MarcoSEO", "title": "Map-dot M", "idea": "An M drawn as a grid of map dots, like businesses plotted on a local map.", "grid": 48,
+ "mark": [
+  {"shape": "circle", "cx": 6, "cy": 6, "r": 4.5, "repeat": {"step": [0, 9], "count": 5}},
+  {"shape": "circle", "cx": 42, "cy": 6, "r": 4.5, "repeat": {"step": [0, 9], "count": 5}},
+  {"shape": "circle", "cx": 15, "cy": 15, "r": 4.5},
+  {"shape": "circle", "cx": 33, "cy": 15, "r": 4.5},
+  {"shape": "circle", "cx": 24, "cy": 24, "r": 4.5}],
+ "wordmark": {"text": "MarcoSEO", "font": "Sora", "weight": 600, "tracking": -10},
+ "lockup": {"mark_scale": 1.5, "gap": 0.6}, "palette": {"ink": "#1B1E22", "paper": "#E9EBED", "accent": "#FF6829", "neutral": "#8A9099", "tint": "#F4F5F6"}}

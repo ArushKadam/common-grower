@@ -1,0 +1,6 @@
+{"name": "MarcoSEO", "title": "Pin M", "idea": "A map pin with an M carved out of it: the business you find nearby.", "grid": 48,
+ "mark": [{"shape": "circle", "cx": 24, "cy": 19, "r": 17},
+  {"shape": "polygon", "points": [[9.5,27],[24,46],[38.5,27]]},
+  {"op": "cut", "shape": "polygon", "points": [[14,28],[14,11],[19.5,11],[24,18],[28.5,11],[34,11],[34,28],[29,28],[29,19.5],[24,26],[19,19.5],[19,28]]}],
+ "wordmark": {"text": "MarcoSEO", "font": "Manrope", "weight": 700, "tracking": -20},
+ "lockup": {"mark_scale": 1.6, "gap": 0.6}, "palette": {"ink": "#1B1E22", "paper": "#E9EBED", "accent": "#FF6829", "neutral": "#8A9099", "tint": "#F4F5F6"}}

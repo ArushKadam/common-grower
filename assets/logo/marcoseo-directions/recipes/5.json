@@ -1,0 +1,5 @@
+{"name": "MarcoSEO", "title": "Rounded M", "idea": "A wide, soft-cornered display M that feels friendly and local, set with the name in the same face.", "grid": 48,
+ "mark": [{"shape": "glyph", "text": "M", "font": "Unbounded", "weight": 800, "x": 3, "y": 40, "cap": 32}],
+ "wordmark": {"text": "MarcoSEO", "font": "Unbounded", "weight": 600, "tracking": -20},
+ "lockup": {"mark_scale": 1.4, "gap": 0.6},
+ "palette": {"ink": "#1B1E22", "paper": "#E9EBED", "accent": "#FF6829", "neutral": "#8A9099", "tint": "#F4F5F6"}}
