@@ -161,7 +161,7 @@ const END_FONTS=`<link rel="prefetch" href="book.html">
 // FORM_KEY: the access key Web3Forms gives for team.strideup@gmail.com. Until it is filled in, Confirm opens the visitor's email app instead, so no booking is lost.
 // MEET_LINK: the Google Meet link for these calls, shown on "You're booked". Empty: the confirmation says the link will come by email.
 // The days and times visitors can pick are at the top of menu-and-forms.js
-const FORM_KEY="", MEET_LINK="";
+const FORM_KEY="28d92adf-9a5a-4b65-a4b4-00bbc0c6e49d", MEET_LINK="https://meet.google.com/atu-adjq-zvm";
 const SERVICE_CHOICES=["SEO","AEO","Google and Yelp profiles","AI-powered content","Review systems","24/7 lead follow-up","Live dashboard","Not sure yet"];
 const bkIco={
   clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
