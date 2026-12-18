@@ -93,11 +93,6 @@ a { color: inherit; text-underline-offset: .2em; }
 .page h1 em { font-style: normal; color: #FF6829; }
 .page__kicker { margin: 0 0 1rem; font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--leaf); }
 /* under the search: the way to book, for people who would rather talk first */
-.page__talk { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .4rem .9rem; margin: 1.1rem 0 0; font-size: 1rem; font-weight: 500; color: var(--text); }
-.page__talk .btn { gap: .5rem; }
-.page__talk .btn svg { width: 18px; height: 18px; transition: translate .2s; }
-.page__talk .btn:hover svg { translate: 3px 0; }
-.page__talk .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .page__sub { max-width: 33em; margin: .8rem auto 0; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.5; color: var(--muted); text-wrap: balance; }
 
 /* the free search on the first screen: one pill that reads "We do [service] in [town] [Show me the searches]".
