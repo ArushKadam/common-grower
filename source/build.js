@@ -124,7 +124,7 @@ ${extra}</head>
 `;
 const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p?' aria-current="page"':"";return `<header class="bar">
   <div class="bar__in">
-    <a class="wordmark" href="${home?"#top":"index.html"}"${cur("home")}><svg viewBox="0 0 129 125" aria-hidden="true">${mark("currentColor")}</svg>StrideUp</a>
+    <a class="wordmark" href="${home?"#top":"index.html"}"${cur("home")}><svg viewBox="0 0 129 125" aria-hidden="true">${mark("currentColor")}</svg>MarcoSEO</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="${h}#services">Services</a>
@@ -141,9 +141,9 @@ const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 <footer class="foot">
   <div class="wrap">
     <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="pricing.html">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a></nav>
-    <p class="foot__legal">&copy; <span id="year">2026</span> StrideUp. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
+    <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
-  <p class="foot__name" aria-hidden="true">StrideUp</p>
+  <p class="foot__name" aria-hidden="true">MarcoSEO</p>
 </footer>
 
 <script src="main.js"></script>
@@ -157,11 +157,11 @@ const ARRIVE=`<script>if(/^#(services|free-check|about)$/.test(location.hash))do
 const END_FONTS=`<link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
 `;
-// Bookings. Confirm sends them to the StrideUp inbox from the page, through Web3Forms (free).
+// Bookings. Confirm sends them to the MarcoSEO inbox from the page, through Web3Forms (free).
 // FORM_KEY: the access key Web3Forms gives for team.strideup@gmail.com. If it is ever emptied, Confirm opens Gmail in a new tab with the email written instead, so no booking is lost.
 // MEET_LINK: the Google Meet link for these calls, shown on "You're booked". Empty: the confirmation says the link will come by email.
 // BOOK_URL: the web app address of source/google-calendar-booking.gs (steps in source/README.md). When set, Confirm books the
-// call into the StrideUp Google Calendar with its own Meet link, the visitor gets a "You're booked" email and a calendar invite,
+// call into the MarcoSEO Google Calendar with its own Meet link, the visitor gets a "You're booked" email and a calendar invite,
 // and busy times are hidden. If it cannot be reached, the booking still goes through Web3Forms.
 // The days and times visitors can pick are at the top of menu-and-forms.js (and in the .gs file)
 const BOOK_URL="https://script.google.com/macros/s/AKfycbwsmU2WYVU_1QU33DJ0xWdZDdLL5GztT7v8WY9YFGLcyXDIHq_4HZrh6L3jPJ8E4NGh6w/exec";
@@ -190,7 +190,7 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
       </div>
       <div class="bk" id="call-card">
         <aside class="bk__side" aria-label="Your call">
-          <p class="bk__host"><span class="bk__mark"><svg viewBox="0 0 129 125" aria-hidden="true"><path d="M39.500 44H84V72H56V114L45 125H0V97H28V55.500z" fill="#FFFFFF"/><path d="M84 0H129V44L101 72V28H56z" fill="#FF6829"/></svg></span>StrideUp</p>
+          <p class="bk__host"><span class="bk__mark"><svg viewBox="0 0 129 125" aria-hidden="true"><path d="M39.500 44H84V72H56V114L45 125H0V97H28V55.500z" fill="#FFFFFF"/><path d="M84 0H129V44L101 72V28H56z" fill="#FF6829"/></svg></span>MarcoSEO</p>
           <h3>Free consultation</h3>
           <p class="bk__about">A 30-minute call about how your business shows up on Google, Yelp and AI search, and what to fix first.</p>
           <div class="bk__date" id="call-date" aria-live="polite" hidden>
@@ -224,7 +224,7 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
             <button class="bk__guests" type="button" id="call-add-guests">${bkIco.guest}Add guests</button>
             <div class="field" id="call-guests" hidden><label for="f-guests">Guest emails</label><input id="f-guests" name="guests" autocomplete="off" placeholder="name@example.com, another@example.com"></div>
             <div class="bk__foot">
-              <p>Your details go only to StrideUp.</p>
+              <p>Your details go only to MarcoSEO.</p>
               <div class="bk__acts"><button class="btn btn--plain" type="button" id="call-back">Back</button><button class="btn btn--primary" type="submit">Confirm</button></div>
             </div>
             <p class="err bk__fail" id="call-fail" role="alert" hidden></p>
@@ -278,7 +278,7 @@ const serp=`<div class="serp" aria-hidden="true">
 // the workspace at the top of Home: leads on the left, one conversation, then results. All made up
 const W2={inbox:ln('<path d="M4 13h4.5l1.5 3h4l1.5-3H20"/><path d="M6.5 5h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"/>'),star:ln('<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.500L4 9.700l5.600-.7z"/>'),rank:ln('<path d="M4 17l5-5 4 3 7-8"/><path d="M15.5 7H20v4.5"/>'),cal:ln('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>'),pin:ln('<path d="M12 21c4.500-4.800 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2 6.200 6.500 11z"/><circle cx="12" cy="10" r="2.300"/>')};
 const app=`<div class="app"><div class="app__in">
-          <div class="pane rail"><div class="rail__brand"><svg viewBox="0 0 129 125">${mark()}</svg><b>StrideUp</b></div>
+          <div class="pane rail"><div class="rail__brand"><svg viewBox="0 0 129 125">${mark()}</svg><b>MarcoSEO</b></div>
             <span class="rail__new">${I("plus")}New inquiry</span>
             <p class="rail__h">Recent leads</p>
             ${[["Nathan Miller","Leaking roof"],["Sam W.","Metal roof"],["Maria S.","New gutters"],["Dan R.","Roof check"]].map(([n,s],k)=>`<p class="rail__lead${k?"":" on"}"><b>${n}</b> &middot; ${s}</p>`).join("")}
@@ -303,7 +303,7 @@ const ask=(q,open)=>`<details${open?" open":""}><summary>${q[0]}<span aria-hidde
 const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
 
 // ---------- home ----------
-const index=head("StrideUp | Get found on Google, Yelp and AI search","StrideUp helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","StrideUp | Get found. Get booked.",ARRIVE+END_FONTS)+nav("home")+`
+const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","MarcoSEO | Get found. Get booked.",ARRIVE+END_FONTS)+nav("home")+`
 <main id="main">
   <section class="stage">
     <div class="stage__pin">
@@ -415,7 +415,7 @@ const missed=ln('<path d="M17 3l5 5M22 3l-5 5"/><path d="M20.500 15.800v2.600a1.
 const dash='<i class="au__dash"></i>';
 const cited=y=>y?`<b class="yes">${I("check")}Cited</b>`:`<b>${dash}Not cited</b>`;
 const audit=`<div class="shot shot--audit"><div class="au__top r"><p><b>Visibility report</b><span>Query: "roofer near me" &middot; Local &amp; AI Check</span></p><em>oakridgeroofing.com</em></div><div class="au__row au__head r"><span>Business</span><b>Google</b><b>Yelp</b><b>ChatGPT</b></div>${[["You (Oakridge)",9,6,0,1],["Summit Ridge Roofing",1,2,1],["Apex Roof &amp; Gutter",2,4,1],["Valley Home Exteriors",4,1,0]].map(([n,g,y,c,me])=>`<div class="au__row r${me?" au__me":""}"><span>${n}</span><b>#${g}</b><b>#${y}</b>${cited(c)}</div>`).join("")}<div class="au__call r"><i class="au__badge">${missed}</i><p><b>Missed call test &middot; 7:42 PM</b><span>Went to voicemail, no SMS reply</span></p></div><p class="au__fix r"><b>Priority #1</b> &middot; Fix first: add your hours, services, and instant SMS text-back.</p></div>`;
-const pri=head("Pricing | StrideUp","Start with a free visibility audit. Then plans from $997 a month for local service businesses that want to get found and booked.","Plans and pricing | StrideUp",END_FONTS)+nav("pricing")+`
+const pri=head("Pricing | MarcoSEO","Start with a free visibility audit. Then plans from $997 a month for local service businesses that want to get found and booked.","Plans and pricing | MarcoSEO",END_FONTS)+nav("pricing")+`
 <main id="main">
   <section class="top">
     <div class="wrap">
@@ -462,7 +462,7 @@ ${p.list.map(x=>`            <li>${I("check")}${x}</li>`).join("\n")}
 `+end()+foot("pricing");
 
 // ---------- answers ----------
-const ans=head("How to get found on Google and ChatGPT | StrideUp","Short, honest answers about Google Maps, SEO, AEO, showing up in ChatGPT and getting reviews, for local service businesses.","Straight answers about getting found",'<script type="application/ld+json">'+ld+"</script>\n"+END_FONTS)+nav("answers")+`
+const ans=head("How to get found on Google and ChatGPT | MarcoSEO","Short, honest answers about Google Maps, SEO, AEO, showing up in ChatGPT and getting reviews, for local service businesses.","Straight answers about getting found",'<script type="application/ld+json">'+ld+"</script>\n"+END_FONTS)+nav("answers")+`
 <main id="main">
   <section class="duo">
     <div class="duo__in">
@@ -487,7 +487,7 @@ ${q.map((x,i)=>"        "+ask(x)).join("\n")}
 `+end()+foot("answers");
 
 // ---------- booking ----------
-const book=head("Book a free consultation | StrideUp","Tell us about your business and book a free consultation with StrideUp. We will write back to set a time.","Book a free consultation | StrideUp")+nav("book")+`
+const book=head("Book a free consultation | MarcoSEO","Tell us about your business and book a free consultation with MarcoSEO. We will write back to set a time.","Book a free consultation | MarcoSEO")+nav("book")+`
 <main id="main" class="booking">
 ${contact(`<h1 id="contact-h">${CTA}</h1>`)}
 </main>

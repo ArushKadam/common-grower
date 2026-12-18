@@ -1,13 +1,14 @@
-# StrideUp: brand kit
+# MarcoSEO: brand kit
 
 Everything on the site derives from this file. Facts marked "from the owner"
 are real. Anything marked PLACEHOLDER must be replaced before publishing.
 
 ## 1. Name, description, slogan
 
-- **Name:** StrideUp (from the owner, 2026-12-17). It was Common Grower before; the web address
-  still uses that name.
-- **File-name form:** `strideup`
+- **Name:** MarcoSEO (from the owner, 2026-12-18), matching the domain marcoseo.com. It was
+  StrideUp before (2026-12-17) and Common Grower before that; the GitHub repository
+  still uses the Common Grower name.
+- **File-name form:** `marcoseo`
 - **One line:** A digital marketing agency that helps local service businesses
   get found on Google, Yelp and AI search, then turns that into booked jobs.
 - **Slogan (proposed):** From found to booked.

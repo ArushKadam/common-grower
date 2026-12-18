@@ -1,5 +1,5 @@
 /**
- * StrideUp bookings: a small web app that runs in the team.strideup@gmail.com Google account.
+ * MarcoSEO bookings: a small web app that runs in the team.strideup@gmail.com Google account.
  * It is not part of the website files. It is pasted into script.google.com (steps in source/README.md).
  *
  * What it does
@@ -8,7 +8,7 @@
  *  - GET  ?booking=CODE   the booking behind a Reschedule or Cancel link, for the change page on the site.
  *  - POST (a booking)     checks the time is still free, puts the call in the Google Calendar with its own
  *                         Google Meet link, sends the visitor a calendar invite and a "You're booked" email
- *                         with Reschedule and Cancel links, and emails StrideUp the booking.
+ *                         with Reschedule and Cancel links, and emails MarcoSEO the booking.
  *  - POST action "move"   moves a booked call to a new free time.
  *  - POST action "cancel" cancels a booked call.
  *
@@ -16,7 +16,7 @@
  * Needs the Google Calendar API service (it is listed in appsscript.json).
  */
 const OWNER = "team.strideup@gmail.com";
-const SITE = "https://arushkadam.github.io/common-grower/book.html";   // where the Reschedule and Cancel links go
+const SITE = "https://marcoseo.com/book.html";                        // where the Reschedule and Cancel links go
 const TZ = "America/Los_Angeles";
 const DAYS = [1, 2, 3, 4, 5];                                            // 0 Sunday ... 6 Saturday
 const TIMES = ["9:00am", "10:00am", "11:30am", "1:00pm", "2:30pm", "4:00pm"];
@@ -73,15 +73,15 @@ const changeLink = (code) => SITE + "?booking=" + code;
 function mailVisitor(to, subject, first, lines, meet, code) {
   const link = code ? changeLink(code) : "";
   const text = "Hi " + first + ",\n\n" + lines.join("\n\n") + "\n" + (meet ? "\nGoogle Meet: " + meet + "\n" : "") +
-    (code ? "\nNeed a different time? Reschedule or cancel here: " + link + "\nOr just reply to this email.\n" : "") + "\nStrideUp";
+    (code ? "\nNeed a different time? Reschedule or cancel here: " + link + "\nOr just reply to this email.\n" : "") + "\nMarcoSEO";
   const btn = (href, label, dark) => '<a href="' + esc(href) + '" style="display:inline-block;margin:0 8px 8px 0;padding:12px 20px;border-radius:10px;text-decoration:none;' +
     (dark ? "background:#1B1E22;color:#fff" : "background:#F0F2F3;color:#1B1E22") + '">' + label + "</a>";
   const html = '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#1B1E22">' +
     "<p>Hi " + esc(first) + ",</p>" + lines.map((l, i) => i === 1 ? '<p style="background:#F0F2F3;border-radius:12px;padding:14px 16px">' + esc(l).replace(/\n/g, "<br>") + "</p>" : "<p>" + esc(l) + "</p>").join("") +
     (meet ? "<p>" + btn(meet, "Join the call", true) + "</p>" : "") +
     (code ? "<p>Need a different time?</p><p>" + btn(link, "Reschedule") + btn(link + "&cancel=1", "Cancel") + "</p><p>Or just reply to this email.</p>" : "") +
-    "<p>StrideUp</p></div>";
-  MailApp.sendEmail({ to, replyTo: OWNER, name: "StrideUp", subject, body: text, htmlBody: html });
+    "<p>MarcoSEO</p></div>";
+  MailApp.sendEmail({ to, replyTo: OWNER, name: "MarcoSEO", subject, body: text, htmlBody: html });
 }
 
 function doGet(e) {
@@ -144,9 +144,9 @@ function book(d) {
   }, "primary", { conferenceDataVersion: 1, sendUpdates: "all" });
   const meet = ev.hangoutLink || "";
 
-  mailVisitor(email, "You're booked: free consultation with StrideUp, " + shortOf(slot.start), name.split(" ")[0],
-    ["You're booked for a free 30-minute consultation with StrideUp.", "When\n" + when, "We also sent you a calendar invite."], meet, code);
-  MailApp.sendEmail({ to: OWNER, replyTo: email, name: "StrideUp website",
+  mailVisitor(email, "You're booked: free consultation with MarcoSEO, " + shortOf(slot.start), name.split(" ")[0],
+    ["You're booked for a free 30-minute consultation with MarcoSEO.", "When\n" + when, "We also sent you a calendar invite."], meet, code);
+  MailApp.sendEmail({ to: OWNER, replyTo: email, name: "MarcoSEO website",
     subject: "New booking: " + name + ", " + shortOf(slot.start), body: text + (meet ? "\nGoogle Meet: " + meet : "") });
 
   cache.put(dayKey, String(+(cache.get(dayKey) || 0) + 1), 86400);
@@ -162,9 +162,9 @@ function change(d) {
 
   if (d.action === "cancel") {
     Calendar.Events.remove("primary", b.ev.id, { sendUpdates: "all" });
-    if (b.email) mailVisitor(b.email, "Cancelled: your call with StrideUp, " + old, first,
+    if (b.email) mailVisitor(b.email, "Cancelled: your call with MarcoSEO, " + old, first,
       ["Your free consultation is cancelled.", "Was\n" + whenOf(b.start, b.end), "Want to talk another time? Book a new time here: " + SITE], "", "");
-    MailApp.sendEmail({ to: OWNER, replyTo: b.email || OWNER, name: "StrideUp website",
+    MailApp.sendEmail({ to: OWNER, replyTo: b.email || OWNER, name: "MarcoSEO website",
       subject: "Cancelled: " + b.name + ", " + old, body: b.name + " (" + b.business + ") cancelled the call on " + whenOf(b.start, b.end) + "." });
     return out({ success: true });
   }
@@ -173,9 +173,9 @@ function change(d) {
   if (!slot || blocked(slot, b.ev.id)) return out({ success: false, taken: true, message: "That time was just taken." });
   Calendar.Events.patch({ start: { dateTime: slot.start.toISOString(), timeZone: TZ }, end: { dateTime: slot.end.toISOString(), timeZone: TZ } },
     "primary", b.ev.id, { sendUpdates: "all" });
-  if (b.email) mailVisitor(b.email, "Moved: your call with StrideUp is now " + shortOf(slot.start), first,
+  if (b.email) mailVisitor(b.email, "Moved: your call with MarcoSEO is now " + shortOf(slot.start), first,
     ["Your free consultation has moved.", "New time\n" + whenOf(slot.start, slot.end), "Your calendar invite has the new time too."], meet, d.code);
-  MailApp.sendEmail({ to: OWNER, replyTo: b.email || OWNER, name: "StrideUp website",
+  MailApp.sendEmail({ to: OWNER, replyTo: b.email || OWNER, name: "MarcoSEO website",
     subject: "Moved: " + b.name + ", " + old + " to " + shortOf(slot.start), body: b.name + " (" + b.business + ") moved the call to " + whenOf(slot.start, slot.end) + "." });
   return out({ success: true, meet: meet });
 }

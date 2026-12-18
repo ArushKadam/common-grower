@@ -2,7 +2,7 @@
 const CONTACT_EMAIL = "team.strideup@gmail.com";
 
 // The times visitors can pick on the booking card. These are examples until the owner gives real hours.
-// When BOOK_URL is set in build.js, times already busy in the StrideUp Google Calendar are hidden. Keep these the same as the top of google-calendar-booking.gs
+// When BOOK_URL is set in build.js, times already busy in the MarcoSEO Google Calendar are hidden. Keep these the same as the top of google-calendar-booking.gs
 const BOOKING = {
   times: ["9:00am", "10:00am", "11:30am", "1:00pm", "2:30pm", "4:00pm"],  // Pacific time, on every open day
   days: [1, 2, 3, 4, 5],                    // open days: 0 is Sunday, 1 Monday ... 6 Saturday
@@ -75,8 +75,8 @@ if (shots.length) {
   });
 }
 
-// Booking form: pick a day and time, answer the questions, then Confirm sends everything to the StrideUp inbox from the
-// page and shows "You're booked". With BOOK_URL (build.js) the call goes into the StrideUp Google Calendar and the visitor gets
+// Booking form: pick a day and time, answer the questions, then Confirm sends everything to the MarcoSEO inbox from the
+// page and shows "You're booked". With BOOK_URL (build.js) the call goes into the MarcoSEO Google Calendar and the visitor gets
 // an email and an invite; otherwise, or if that fails, it goes through Web3Forms (FORM_KEY). Without either, Gmail opens in a new tab.
 // The Reschedule and Cancel links in that email open book.html?booking=CODE, which turns the card into "change your call"
 const form = document.getElementById("call-form");
@@ -355,13 +355,13 @@ if (form) {
           return;
         }
       } catch {}
-      // the calendar could not be reached: the booking still comes to StrideUp below
+      // the calendar could not be reached: the booking still comes to MarcoSEO below
     }
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ access_key: KEY, subject: `New booking: ${answers.Name}, ${say(day, { weekday: "short", month: "short", day: "numeric" })} at ${time}`,
-          from_name: "StrideUp website", replyto: answers.Email, botcheck: form.elements.botcheck.checked ? "on" : "", ...answers }),
+          from_name: "MarcoSEO website", replyto: answers.Email, botcheck: form.elements.botcheck.checked ? "on" : "", ...answers }),
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.success) throw new Error(out.message || res.status);
@@ -380,9 +380,9 @@ if (form) {
     gone.hidden = true;
     const p = (n) => String(n).padStart(2, "0");
     const stamp = (x) => `${x.getFullYear()}${p(x.getMonth() + 1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`;
-    const title = "Free consultation with StrideUp", note = MEET_ ? "Call link: " + MEET_ : "StrideUp will email you the call link.";
+    const title = "Free consultation with MarcoSEO", note = MEET_ ? "Call link: " + MEET_ : "MarcoSEO will email you the call link.";
     const google = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${stamp(start)}/${stamp(end)}&ctz=America/Los_Angeles&details=${encodeURIComponent(note)}`;
-    const ics = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//StrideUp//Booking//EN", "BEGIN:VEVENT", `UID:${stamp(start)}-${Date.now()}@strideup`,
+    const ics = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MarcoSEO//Booking//EN", "BEGIN:VEVENT", `UID:${stamp(start)}-${Date.now()}@marcoseo`,
       `DTSTAMP:${stamp(new Date())}`, `DTSTART;TZID=America/Los_Angeles:${stamp(start)}`, `DTEND;TZID=America/Los_Angeles:${stamp(end)}`, `SUMMARY:${title}`, `DESCRIPTION:${note}`,
       MEET_ ? `LOCATION:${MEET_}` : "", "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n")], { type: "text/calendar" }));
     done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
@@ -394,7 +394,7 @@ if (form) {
         <dt>Business</dt><dd>${esc(a.Business)}</dd></dl>
       <div class="bk__links">${MEET_ ? `<a class="btn btn--primary" href="${esc(MEET_)}" target="_blank" rel="noopener">${svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', 2)}Join the call</a>` : ""}
         ${invite ? "" : `<a class="btn btn--next" href="${google}" target="_blank" rel="noopener">${ADD}Add to Google Calendar</a>
-        <a class="btn btn--quiet" href="${ics}" download="strideup-call.ics">${ADD}Apple or Outlook</a>`}</div>
+        <a class="btn btn--quiet" href="${ics}" download="marcoseo-call.ics">${ADD}Apple or Outlook</a>`}</div>
       <p class="bk__small">${invite ? "Wrong time? Use the Reschedule link in your email." : 'Wrong time? <button type="button" id="call-again">Book again</button>.'}</p>`;
     show(3);
     done.focus({ preventScroll: true });

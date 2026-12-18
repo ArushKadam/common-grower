@@ -682,5 +682,5 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #33383F; font: inherit; text-decoration: none; cursor: pointer; }
 .foot nav a:hover { color: var(--text); text-decoration: underline; }
 .foot__legal { margin-top: 1.2rem; color: #51575E; font-size: 1rem; }
-.foot__name { margin: clamp(1.5rem, 4vw, 3.5rem) 0 0; padding-bottom: .1em; text-align: center; white-space: nowrap; font: 600 22vw/1 "Inter", var(--font); letter-spacing: -.0456em; color: #D3D8DC; user-select: none; }
+.foot__name { margin: clamp(1.5rem, 4vw, 3.5rem) 0 0; padding-bottom: .1em; text-align: center; white-space: nowrap; font: 600 18vw/1 "Inter", var(--font); letter-spacing: -.0456em; color: #D3D8DC; user-select: none; }
 
