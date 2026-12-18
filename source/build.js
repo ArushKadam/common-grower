@@ -408,10 +408,13 @@ const MI={pin:ln('<path d="M12 21c-5-6-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6-7 12z"/><
  chat:ln('<path d="M4 5h16v11H10l-4 4v-4H4z"/>'),cal:ln('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),search:ln('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/>')};
 const homes=[[250,170],[330,360],[455,105],[470,400],[760,95],[820,385],[930,200],[1010,330],[160,300],[1080,140]];
 const rivals=[[380,250],[860,290],[690,410]];
-// On load (motion CSS): the pin drops in, the glow behind it pulses, the dotted lines draw out from it (a mask of the
-// same paths, drawn from the pin outward), then the homes pop in nearest first and the labels after them.
-// The lines start at the pin so they draw outward; near[i] is home i's place in line, nearest first
+// On load (motion CSS): the pin drops in, the glow behind it pulses, the dotted lines spread out from it, then the homes
+// pop in nearest first and the labels after them. Everything that moves sits on its own layer over the map (the lines in
+// their own drawing, the glow, pin and homes as small drawings of their own), so the browser can move them on the
+// graphics card without redrawing the streets. at(x,y,w) places one at map spot x,y and w map units wide.
+// near[i] is home i's place in line, nearest first
 const reachPath=(x,y)=>`M600 250Q${(x+600)/2} ${Math.min(y,250)-40} ${x} ${y}`;
+const at=(x,y,w)=>`style="--l:${x};--t:${y};--w:${w}"`;
 const near=homes.map(([x,y])=>homes.filter(([a,b])=>Math.hypot(a-600,b-250)<Math.hypot(x-600,y-250)).length);
 const mapSvg=`<svg class="map__svg" viewBox="0 50 1200 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
 <rect width="1200" height="500" fill="#F3F4F3"/>
@@ -423,12 +426,12 @@ const mapSvg=`<svg class="map__svg" viewBox="0 50 1200 400" preserveAspectRatio=
 <path d="M600 60C580 160 630 330 590 500" stroke="#D5DADD" stroke-width="14"/><path d="M600 60C580 160 630 330 590 500" stroke="#FFFFFF" stroke-width="9"/>
 <path d="M120 480C300 380 420 330 600 250S980 120 1150 70" stroke="#D5DADD" stroke-width="12"/><path d="M120 480C300 380 420 330 600 250S980 120 1150 70" stroke="#FFFFFF" stroke-width="7"/></g>
 <g font-family="Geist, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="2.2" fill="#8A9198"><text x="300" y="222">OAKRIDGE</text><text x="880" y="168">HILL GREEN</text><text x="200" y="400">MILL RIVER</text><text x="820" y="440">OAKRIDGE PARK</text></g>
-<mask id="map-reach" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="500">${homes.map(([x,y],i)=>`<path class="map__draw" style="--i:${near[i]}" d="${reachPath(x,y)}" pathLength="1" fill="none" stroke="#FFFFFF" stroke-width="10"/>`).join("")}</mask>
-<g fill="none" stroke="#FF7A30" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round" mask="url(#map-reach)">${homes.map(([x,y])=>`<path d="${reachPath(x,y)}"/>`).join("")}</g>
 <g opacity=".55">${rivals.map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0 0c-9-10-13-15-13-21a13 13 0 0 1 26 0c0 6-4 11-13 21z" fill="#B9C0C6"/><circle cy="-21" r="4.5" fill="#F3F4F3"/></g>`).join("")}</g>
-${homes.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="map__home" style="--i:${near[i]}"><circle r="15" fill="#FFFFFF" stroke="#1B1E22" stroke-width="2"/><path d="M-7 1L0-6L7 1V8H-7Z" fill="#1B1E22"/></g></g>`).join("")}
-<circle class="map__halo" cx="600" cy="250" r="62" fill="#FF9254" fill-opacity=".18"/><circle class="map__halo" cx="600" cy="250" r="40" fill="#FF9254" fill-opacity=".28"/>
-<g transform="translate(600 250)"><g class="map__pin"><path d="M0 8c-22-25-32-38-32-54a32 32 0 0 1 64 0c0 16-10 29-32 54z" fill="#1B1E22"/><g transform="translate(-19 -66) scale(.82)">${mark("#FFFFFF")}</g></g></g></svg>`;
+</svg>
+<svg class="map__lines" viewBox="0 50 1200 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="#FF7A30" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round">${homes.map(([x,y])=>`<path d="${reachPath(x,y)}"/>`).join("")}</g></svg>
+<svg class="map__at map__halo" ${at(538,188,124)} viewBox="-62 -62 124 124" aria-hidden="true"><circle r="62" fill="#FF9254" fill-opacity=".18"/><circle r="40" fill="#FF9254" fill-opacity=".28"/></svg>
+${homes.map(([x,y],i)=>`<svg class="map__at map__home" style="--l:${x-16};--t:${y-16};--w:32;--i:${near[i]}" viewBox="-16 -16 32 32" aria-hidden="true"><g><circle r="15" fill="#FFFFFF" stroke="#1B1E22" stroke-width="2"/><path d="M-7 1L0-6L7 1V8H-7Z" fill="#1B1E22"/></g></svg>`).join("")}
+<svg class="map__at map__pin" ${at(566,170,68)} viewBox="-34 -80 68 90" aria-hidden="true"><path d="M0 8c-22-25-32-38-32-54a32 32 0 0 1 64 0c0 16-10 29-32 54z" fill="#1B1E22"/><g transform="translate(-19 -66) scale(.82)">${mark("#FFFFFF")}</g></svg>`;
 // labels: x, y on laptops, then x, y on phones (no phone spot: hidden on phones)
 const mapChips=[[210,125,"chat","New lead: leaking roof",445,118],[890,115,"cal","Booked: Tue 2:00 PM",760,175],[1000,285,"star","New 5-star review"],[300,330,"pin","Call from Google Maps",440,375],[780,360,"search","ChatGPT suggested you"]];
 const map=`<figure class="map"><div class="map__plane">${mapSvg}${mapChips.map(([x,y,i,t,px,py])=>`<span class="map__chip"${px?"":' data-ph="0"'} style="--x:${x};--y:${y};--px:${px||x};--py:${py||y};--i:${["chat","cal","pin","star","search"].indexOf(i)}" aria-hidden="true">${MI[i]}${t}</span>`).join("")}<span class="map__you" style="--x:600;--y:262" aria-hidden="true">Your business</span></div>
@@ -443,7 +446,7 @@ const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO 
           <h1>From found to <em>booked.</em></h1>
           <p class="page__sub">We get service businesses found on Google, Yelp and ChatGPT, then answer every lead, day or night, so the job ends up on your calendar.</p>
           ${heroSearch}
-          <p class="page__talk"><span>Rather talk to a person?</span> <a class="btn btn--primary" href="book.html">${CTA}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          <p class="page__talk"><a class="btn btn--primary" href="book.html">${CTA}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
         <div class="page__map">${map}</div>
       </div>
