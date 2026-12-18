@@ -433,15 +433,61 @@ if (find) {
   guide();
 }
 
-// "Ask about Growth" on the Pricing page opens the form with the plan filled in
+// Pricing on Home: phones and small tablets show one plan at a time, picked with the pills on top.
+// "See full feature list" opens the long lists in all three plans at once
+const tiers = document.getElementById("tiers");
+if (tiers) {
+  const tabList = document.querySelector(".tabs-plans"), tabs = [...tabList.querySelectorAll("[role=tab]")];
+  const cards = [...tiers.querySelectorAll(".tier")], narrow = matchMedia("(max-width: 860px)");
+  const pick = (tab, focus) => {
+    tabs.forEach((t, i) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      cards[i].classList.toggle("on", on);
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t) => t.addEventListener("click", () => pick(t)));
+  tabList.addEventListener("keydown", (e) => {
+    const i = tabs.indexOf(document.activeElement), n = tabs.length;
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+    if (i < 0 || to === undefined) return;
+    e.preventDefault();
+    pick(tabs[to % n], true);
+  });
+  // the cards are tab panels only while the pills show
+  const fit = () => {
+    tabList.hidden = !narrow.matches;
+    tiers.classList.toggle("tabbed", narrow.matches);
+    cards.forEach((c, i) => {
+      if (narrow.matches) { c.setAttribute("role", "tabpanel"); c.setAttribute("aria-labelledby", tabs[i].id); }
+      else { c.removeAttribute("role"); c.setAttribute("aria-labelledby", c.querySelector("h3").id); }
+    });
+  };
+  narrow.addEventListener("change", fit);
+  fit();
+  const more = document.querySelector(".tiers__toggle");
+  more.hidden = false;
+  tiers.classList.add("short");
+  more.addEventListener("click", () => {
+    const open = more.getAttribute("aria-expanded") !== "true";
+    more.setAttribute("aria-expanded", String(open));
+    tiers.classList.toggle("short", !open);
+    more.querySelector("span").textContent = open ? "Hide full feature list" : "See full feature list";
+  });
+}
+
+// "Ask about Growth" under Pricing opens the booking form with the plan filled in
 const PLAN = { audit: "I would like the free Visibility Audit.", starter: "I am interested in the Starter plan.", growth: "I am interested in the Growth plan.", dominate: "I am interested in the Dominate plan." }[new URLSearchParams(location.search).get("plan")];
 const planBox = document.getElementById("f-msg");
 if (PLAN && planBox && !planBox.value) planBox.value = PLAN + " ";
 
 
 // "Services", "Free check" and "About" open with the same quick fade as the booking page, with no long scroll.
-// The fade itself is in the CSS, next to the booking page's
-const FADES = ["#services", "#free-check", "#about"];
+// The fade itself is in the CSS, next to the booking page's. "Pricing" glides down instead, but from another page
+// it opens like the other three, already at its place
+const FADES = ["#services", "#free-check", "#about"], ARRIVALS = [...FADES, "#pricing"];
 const openAt = (hash) => {
   const section = document.querySelector(hash), root = document.documentElement;
   root.style.scrollBehavior = "auto";
@@ -465,7 +511,7 @@ if (stage) {
   });
   // coming from another page: be at the section before the first picture of Home is shown
   const { hash } = location;
-  if (FADES.includes(hash) && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  if (ARRIVALS.includes(hash) && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
     openAt(hash);
     // the fonts can change heights above it, so line it up again unless the visitor has moved on
     const moved = new AbortController();
@@ -805,13 +851,13 @@ if (form) {
   }
 }
 
-// The change of page fades on the way to and from the booking page, and to Services, Free check and About on Home
+// The change of page fades on the way to and from the booking page, and to Services, Free check, About and Pricing on Home
 addEventListener("pageswap", (e) => {
   if (!e.viewTransition) return;
   e.viewTransition.ready.catch(() => {}); // a fade that is skipped is not an error
   const to = new URL(e.activation?.entry?.url || location.href);
   const booking = [location.pathname, to.pathname].some((path) => path.endsWith("/book.html"));
-  if (!booking && !["#services", "#free-check", "#about"].includes(to.hash)) e.viewTransition.skipTransition();
+  if (!booking && !["#services", "#free-check", "#about", "#pricing"].includes(to.hash)) e.viewTransition.skipTransition();
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();

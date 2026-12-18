@@ -93,9 +93,9 @@ visitor, tangerine moves to the town, then to the button, which is graphite unti
 **Closing section (Pricing and Answers):** "Start with a free consultation.", a second
 line, one graphite button and one small line, on solid tangerine.
 
-**Pricing (pricing.html):** "Start free. Grow from there." Then the Free
-Visibility Audit with an example report, the three plans side by side, the 90-day
-guarantee with the map, and the closing section. From the owner:
+**Pricing (on Home, above the questions; pricing.html sends visitors there):**
+"Simple plans. Start free." The three plans side by side, each with a few key points
+and "See full feature list" for the rest; one plan at a time on phones. From the owner:
 Starter $997 a month + $500 setup; Growth $2,497 a month + $1,000 setup, waived
 with a 6-month commitment (marked most popular); Dominate $4,997 a month + $2,000
 setup, ad spend extra, with the top 3 on Google Maps in 90 days guarantee. The

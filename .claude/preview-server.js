@@ -10,4 +10,4 @@ http.createServer((req, res) => {
     if (err) { res.writeHead(404).end("Not found"); return; }
     res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" }).end(data);
   });
-}).listen(4173, "127.0.0.1", () => console.log("http://localhost:4173"));
+}).listen(Number(process.env.PORT)||4173, "127.0.0.1", () => console.log("http://localhost:"+(process.env.PORT||4173)));

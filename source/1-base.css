@@ -420,7 +420,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .card--tall .shot--ios { align-self: center; max-width: 310px; padding-bottom: 18px; border-radius: 38px; }
 .card--tall .i-top { border-radius: 38px 38px 0 0; }
 @media (hover: hover) {
-  .card:hover, .plan:hover { border-color: #A3ABB2; }
+  .card:hover { border-color: #A3ABB2; }
 }
 
 /* Free check */
@@ -627,13 +627,7 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .btn--next { background: var(--next); color: var(--text); }
 .btn--next:hover { background: #FFA675; }
 
-/* Top of Pricing */
-.top { padding: clamp(8.5rem, 20vh, 12rem) 0 clamp(3.5rem, 8vh, 5.5rem); text-align: center; }
-.top h1 { max-width: 12em; margin-inline: auto; }
-.top p { max-width: 30em; margin: 1.3rem auto 1.8rem; font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.5; color: var(--muted); text-wrap: balance; }
-
-/* Pricing */
-.prices { display: grid; gap: 20px; padding-bottom: var(--gap); }
+/* Wide feature card (AEO on Home) */
 .card--wide { display: grid; grid-template-columns: 1fr 1.12fr; align-items: center; }
 .card--wide .card__text { padding: clamp(1.8rem, 3.4vw, 3.4rem); }
 .card--wide h2, .card--wide h3 { font-size: clamp(2rem, 3.4vw, 3.1rem); }
@@ -641,25 +635,56 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .card--flip { grid-template-columns: 1.12fr 1fr; }
 .card--flip .card__text { order: 2; }
 .card--flip .card__shot { margin: 12px 0 12px 12px; }
+
+/* Pricing on Home, just above the questions: about one laptop screen tall. The long lists wait behind
+   "See full feature list"; phones and small tablets show one plan at a time */
 .ticks { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; font-size: 1.0313rem; line-height: 1.45; color: #33383F; }
 .ticks li { position: relative; padding-left: 1.8rem; }
 .ticks svg { position: absolute; left: 0; top: .16em; width: 1.1rem; height: 1.1rem; color: var(--accent); stroke-width: 2.4; }
-.audit .ticks { max-width: 27em; margin-top: 1.5rem; }
-.audit .btn { margin-top: 1.8rem; }
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto) 1fr; gap: 0 20px; }
-.plan { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; padding: clamp(1.5rem, 2.4vw, 2.2rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
-.plan__top { display: grid; grid-template-columns: 1fr auto; align-items: center; align-content: start; gap: .6rem .5rem; }
-.plan h2 { font-size: clamp(1.6rem, 2.2vw, 2rem); font-weight: 600; line-height: 1.05; }
-.plan__top p { grid-column: 1 / -1; max-width: 20em; line-height: 1.45; color: var(--muted); }
-.plan__pop { padding: .4rem .7rem; border-radius: 99px; background: var(--next); color: var(--text); font: 500 .9375rem/1 var(--font); white-space: nowrap; }
-.plan__price { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--hair); color: var(--muted); }
-.plan__price b { margin-right: .06em; font: 600 clamp(2.5rem, 3.6vw, 3.25rem)/1 var(--font); font-variant-numeric: tabular-nums; letter-spacing: -.045em; color: var(--text); }
-.plan__setup { margin-top: .5rem; font-size: 1rem; line-height: 1.45; color: var(--muted); font-variant-numeric: tabular-nums; }
-.plan .btn { align-self: end; width: 100%; margin: 1.4rem 0 1.5rem; }
-.plan__list { padding-top: 1.4rem; border-top: 1px solid var(--hair); }
-.plan__list > p { margin-bottom: .9rem; font-weight: 500; }
-.plan--main { border-color: var(--next); box-shadow: 0 0 0 2px var(--next); }
-@media (hover: hover) { .plan--main:hover { border-color: var(--next); } }
+.pricing { padding-block: clamp(2.5rem, 4vw, 3rem) clamp(2.5rem, 4vw, 3.25rem); }
+.pricing__head { max-width: 46rem; margin-inline: auto; text-align: center; }
+.pricing h2 { font-size: clamp(2.2rem, 3.6vw, 3.3rem); }
+.pricing__head .lead { margin-top: .7rem; text-wrap: balance; }
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 20px; max-width: 1160px; margin: clamp(1.5rem, 2.4vw, 1.9rem) auto 0; }
+.tier { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; padding: clamp(1.25rem, 1.7vw, 1.5rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.tier__top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.tier h3 { font-size: clamp(1.4rem, 1.8vw, 1.6rem); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; }
+.tier__pop { padding: .35rem .65rem; border-radius: 99px; background: var(--next); color: var(--text); font: 500 .875rem/1 var(--font); white-space: nowrap; }
+.tier__for { margin-top: .35rem; font-size: 1rem; line-height: 1.45; color: var(--muted); }
+.tier__price { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--hair); font-size: 1rem; color: var(--muted); }
+.tier__price b { margin-right: .08em; font: 600 clamp(2rem, 2.6vw, 2.3rem)/1 var(--font); font-variant-numeric: tabular-nums; letter-spacing: -.045em; color: var(--text); }
+.tier__price small { display: block; margin-top: .3rem; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.tier__key { margin-top: .9rem; gap: .4rem; font-size: 1rem; }
+.tier .btn { align-self: end; width: 100%; margin-top: 1.1rem; }
+.tier__all { margin-top: 1.3rem; padding-top: 1.2rem; border-top: 1px solid var(--hair); }
+.tier__all > p:first-child { margin-bottom: .7rem; font-weight: 500; }
+.tier__all .ticks { gap: .55rem; font-size: .96875rem; }
+.tier__fine { margin-top: .9rem; font-size: .875rem; line-height: 1.45; color: var(--muted); }
+.tiers.short .tier__all { display: none; }
+.tier--main { border-color: var(--next); box-shadow: 0 0 0 2px var(--next); }
+@media (hover: hover) {
+  .tier:hover { border-color: #A3ABB2; }
+  .tier--main:hover { border-color: var(--next); }
+}
+.tiers__more { margin-top: .5rem; text-align: center; }
+.tiers__toggle { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 .8rem; border: 0; border-radius: 10px; background: none; color: var(--text); font: 500 1rem/1 var(--font); cursor: pointer; transition: background-color .2s; }
+.tiers__toggle span { text-decoration: underline; text-decoration-color: var(--leaf); text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
+.tiers__toggle:hover { background: var(--stage); }
+.tiers__toggle svg { width: 18px; height: 18px; transition: transform .3s var(--soft); }
+.tiers__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* the pills that pick a plan on phones and small tablets; the orange dot marks the most popular */
+.tabs-plans { display: flex; gap: 4px; width: fit-content; max-width: 100%; margin: 1.5rem auto 0; padding: 4px; border-radius: 99px; background: var(--stage); }
+.tabs-plans button { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 99px; background: none; color: var(--muted); font: 500 1rem/1 var(--font); cursor: pointer; transition: background-color .2s, color .2s; }
+.tabs-plans button:hover { color: var(--text); }
+.tabs-plans [aria-selected="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(27,30,34,.14); }
+.tabs-plans i { width: 7px; height: 7px; border-radius: 50%; background: var(--next); }
+.tabs-plans button:focus-visible { outline-offset: 1px; border-radius: 99px; }
+@media (max-width: 860px) {
+  .tiers { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 14px; max-width: 32rem; }
+  .tier { grid-row: auto; grid-template-rows: none; }
+  .tiers.tabbed { margin-top: 1rem; }
+  .tiers.tabbed .tier:not(.on) { display: none; }
+}
 
 /* Answers: words on the left, the search on the right */
 .duo { padding: clamp(8rem, 17vh, 10.5rem) 0 clamp(4rem, 9vh, 6.5rem); }
