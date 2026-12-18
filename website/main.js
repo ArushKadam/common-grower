@@ -264,7 +264,7 @@ document.querySelectorAll(".shot--chat").forEach((chat) => {
 });
 
 // The search on Home's first screen (the menu's "Free check") plays an example until someone clicks in: tangerine marks
-// what to do next, a pointer clicks each box, "roofing" and "Austin, TX" type themselves, it presses the button, the
+// what to do next, a pointer clicks each box, "roofing" and "your area" type themselves, it presses the button, the
 // example searches open under the box (on top of the map, so nothing moves) and it passes over each one without
 // clicking, then clears so the boxes are ready to type in. It plays once per visit: never again while the visitor stays
 // on the page, only on a fresh load or when they come back to Home. A click, tap or key in the box stops it at once

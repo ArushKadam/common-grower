@@ -374,7 +374,7 @@ ${plans.map((p,i)=>`        <article class="tier${p.pop?" tier--main on":""}" id
 // ---------- home ----------
 // The free search on the first screen (the menu's "Free check" opens here). It builds three real searches; nothing is sent to us.
 // Until someone clicks in, an example plays in it
-// (motion.js): a pointer clicks each box, "roofing" and "Austin, TX" type themselves, it presses the button and the
+// (motion.js): a pointer clicks each box, "roofing" and "your area" type themselves, it presses the button and the
 // example searches open underneath.
 const hsInk=`<span class="hs__ink" aria-hidden="true"><span></span><i class="caret"></i></span>`;
 const heroSearch=`<div class="hs">
@@ -382,13 +382,13 @@ const heroSearch=`<div class="hs">
               <form class="hs__form" id="hs-form" role="search" aria-label="Free search check" action="#free-check" novalidate>
                 <svg class="hs__glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
                 <div class="hs__f"><label for="hs-service">We do<span class="vh"> (your service)</span></label><span class="hs__in"><input id="hs-service" name="service" placeholder="service, e.g. roofing" data-ex="roofing" autocomplete="off" enterkeyhint="next" aria-describedby="hs-hint hs-err">${hsInk}</span></div>
-                <div class="hs__f"><label for="hs-town">in<span class="vh"> (your town or city)</span></label><span class="hs__in"><input id="hs-town" name="town" placeholder="your area" data-ex="Austin, TX" autocomplete="address-level2" enterkeyhint="search" aria-describedby="hs-hint hs-err">${hsInk}</span></div>
+                <div class="hs__f"><label for="hs-town">in<span class="vh"> (your town or city)</span></label><span class="hs__in"><input id="hs-town" name="town" placeholder="your area" data-ex="your area" autocomplete="address-level2" enterkeyhint="search" aria-describedby="hs-hint hs-err">${hsInk}</span></div>
                 <button class="hs__go" type="submit">Show me the searches</button>
                 <span class="hs__hand" aria-hidden="true"><svg viewBox="0 0 40 52"><path d="M4 3v38l9.500-8.500L19.500 47l7.500-3.200L21 29.500h13z" fill="#1B1E22" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg></span>
               </form>
               <div class="hs__pop hs__sample" aria-hidden="true" hidden>
                 <p class="hs__h">Open each one and look for your name</p>
-                <ol>${[["Google","roofing in Austin, TX"],["Yelp","roofing near Austin, TX"],["ChatGPT","Who should I call for roofing in Austin, TX?"]].map(([n,q],i)=>`<li><p><span class="hs__n">${i+1}</span><span><b>${n}:</b> <span class="hs__q">${q}</span></span></p></li>`).join("")}</ol>
+                <ol>${[["Google","roofing in your area"],["Yelp","roofing near you"],["ChatGPT","Who should I call for roofing in your area?"]].map(([n,q],i)=>`<li><p><span class="hs__n">${i+1}</span><span><b>${n}:</b> <span class="hs__q">${q}</span></span></p></li>`).join("")}</ol>
                 <p class="hs__next">Don&rsquo;t see your business? <span class="hs__book">${CTA}</span></p>
               </div>
               <div class="hs__pop" id="hs-pop" hidden>
