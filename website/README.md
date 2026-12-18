@@ -11,13 +11,14 @@ These are the owner's real details. To change one, change it everywhere listed:
 - **Email:** `team.strideup@gmail.com`, in `index.html` and `book.html` (two places each) and at
   the top of `main.js`. Booking requests go to the address in `main.js`.
 - **Phone:** 925-413-1735, in `index.html` and `book.html`.
-- **`og:image` and `og:url`:** set to the Vercel address on all four pages (in
+- **`og:image` and `og:url`:** set to https://marcoseo.com on all four pages (in
   `source/build.js`). Change them if the site moves to its own domain.
 
 ## Where it is published
 
-https://strideup-olive.vercel.app/ on Vercel (project `strideup`, root directory
-`website`). Every push to `main` publishes it again automatically.
+https://marcoseo.com/ on Vercel (project `strideup`, root directory
+`website`; `www.marcoseo.com` forwards to it, and https://strideup-olive.vercel.app/
+is the same site). Every push to `main` publishes it again automatically.
 
 The old copy at https://arushkadam.github.io/common-grower/ on GitHub Pages also
 still updates on every push (`.github/workflows/pages.yml`). The Reschedule and

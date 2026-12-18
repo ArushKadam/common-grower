@@ -110,8 +110,8 @@ const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="${ogt}">
 <meta property="og:description" content="${desc}">
-<meta property="og:image" content="https://strideup-olive.vercel.app/assets/img/og.jpg">
-<meta property="og:url" content="https://strideup-olive.vercel.app/__HERE__">
+<meta property="og:image" content="https://marcoseo.com/assets/img/og.jpg">
+<meta property="og:url" content="https://marcoseo.com/__HERE__">
 <link rel="icon" href="${icon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
