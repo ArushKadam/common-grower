@@ -453,7 +453,10 @@ a { color: inherit; text-underline-offset: .2em; }
   .card:hover { border-color: #A3ABB2; }
 }
 
-.about { padding-block: calc(var(--gap) * .75); }
+.about { scroll-margin-top: -20px; padding-block: calc(var(--gap) * .75); }
+@media (min-width: 861px) {
+  .about { display: grid; align-content: center; min-height: calc(100svh - 64px); padding-block: clamp(6rem, 9vw, 8.75rem); }
+}
 .about__grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem clamp(2rem, 7vw, 7rem); align-items: end; }
 .about h2 { font-size: clamp(2.6rem, 5.8vw, 5.2rem); line-height: 1; }
 .about p { padding-bottom: .5rem; font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--muted); }
@@ -657,12 +660,12 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 }
 /* Christmas sale (SALE in build.js): string lights along the top, snow resting on the cards,
    snow falling behind them (motion.js). None of it can be clicked or selected */
-.pricing--sale { scroll-margin-top: -20px; padding-top: clamp(3.2rem, 4.4vw, 3.4rem); overflow: clip; }
+.pricing--sale { --lift: 1.5rem; scroll-margin-top: calc(-20px - var(--lift)); padding-top: calc(clamp(3.2rem, 4.4vw, 3.4rem) + var(--lift)); overflow: clip; }
 .pricing--sale .pricing__head { max-width: 62rem; }
 .pricing--sale .tiers { margin-top: clamp(1.4rem, 2vw, 1.6rem); }
 .pricing--sale > .wrap { position: relative; z-index: 1; }
 .snowfall { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
-.lights { position: absolute; top: 0; left: 50%; z-index: 0; width: var(--wide); height: auto; overflow: visible; transform: translateX(-50%); pointer-events: none; }
+.lights { position: absolute; top: var(--lift, 0); left: 50%; z-index: 0; width: var(--wide); height: auto; overflow: visible; transform: translateX(-50%); pointer-events: none; }
 .lights--narrow { display: none; }
 .lights__glow { opacity: .3; }
 .sale-pill { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: .6rem; padding: .4rem .85rem; border-radius: 99px; background: var(--next); color: var(--text); font: 600 .875rem/1.2 var(--font); }
