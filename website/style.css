@@ -595,6 +595,18 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .bk__spin { width: 18px; height: 18px; margin-right: .5rem; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 99px; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 /* "You're booked": the whole card, centred */
+/* Changing a booked call, from the Reschedule and Cancel links in the email */
+.bk:not(.bk--change) #call-move, .bk:not([data-step="2"]) #call-move, .bk--change #call-form { display: none; }
+.bk__now { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem 1rem; margin-bottom: 1.2rem; padding: .5rem 1rem; border-radius: 12px; background: var(--raised); }
+.bk__now b { font-weight: 600; }
+.bk__now button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: 500 .95rem/1 var(--font); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.bk__move h3 { font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; }
+.bk__move > p { margin-top: .4rem; color: var(--muted); }
+.bk__move dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem 1.4rem; margin: 1.3rem 0; padding: 1.1rem 1.2rem; border-radius: 14px; background: var(--raised); }
+.bk__move dt { color: var(--muted); }
+.bk__move dd { font-weight: 500; }
+.bk__move .err { margin-bottom: 1rem; }
+.bk__move .bk__acts { justify-content: flex-end; }
 .bk__done { max-width: 600px; margin-inline: auto; text-align: center; }
 .bk__tick { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 1.1rem; border-radius: 99px; background: var(--next); }
 .bk__tick svg { width: 28px; height: 28px; }

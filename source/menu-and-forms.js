@@ -77,7 +77,8 @@ if (shots.length) {
 
 // Booking form: pick a day and time, answer the questions, then Confirm sends everything to the StrideUp inbox from the
 // page and shows "You're booked". With BOOK_URL (build.js) the call goes into the StrideUp Google Calendar and the visitor gets
-// an email and an invite; otherwise, or if that fails, it goes through Web3Forms (FORM_KEY). Without either, Gmail opens in a new tab
+// an email and an invite; otherwise, or if that fails, it goes through Web3Forms (FORM_KEY). Without either, Gmail opens in a new tab.
+// The Reschedule and Cancel links in that email open book.html?booking=CODE, which turns the card into "change your call"
 const form = document.getElementById("call-form");
 if (form) {
   // words from the free check on Home. The page may be made ready before it is opened, so wait for that
@@ -95,6 +96,8 @@ if (form) {
   const section = form.closest(".contact"), card = document.getElementById("call-card");
   const KEY = section.dataset.key, MEET = section.dataset.meet, BOOK = section.dataset.book;
   let taken = new Set();                    // "2026-12-18 10:00am" for times already busy
+  const query = new URLSearchParams(location.search), CODE = BOOK ? query.get("booking") : null;
+  let changing = null;                      // the booked call being moved or cancelled: { day, time, first, business, meet }
   const pick = document.getElementById("call-pick"), cal = pick.querySelector(".cal"), list = pick.querySelector(".pick__list");
   const dayLine = document.getElementById("call-day"), dateBox = document.getElementById("call-date");
   const done = document.getElementById("call-done"), fail = document.getElementById("call-fail"), send = form.querySelector('[type="submit"]');
@@ -171,6 +174,7 @@ if (form) {
     document.getElementById("call-when").textContent = `${time} – ${clock(at(day, time, BOOKING.length))}`;
     dateBox.hidden = false;
     gone.hidden = true;
+    if (changing) { askMove(); return; }
     show(2);
     form.elements.name.focus({ preventScroll: true });
   });
@@ -201,6 +205,93 @@ if (form) {
     firstFree(); drawMonth(); drawTimes();
   }).catch(() => {}) : Promise.resolve();
   loadTaken();
+
+  // "Change your call": opened from the Reschedule or Cancel link in the booking email
+  const move = document.getElementById("call-move"), SHORT = { weekday: "short", month: "short", day: "numeric" };
+  const callText = (d, t) => `${say(d, SHORT)} at ${t}`;
+  if (CODE) fetch(BOOK + "?booking=" + encodeURIComponent(CODE)).then((r) => r.json()).then((o) => {
+    if (!o.found) {
+      gone.textContent = "We could not find that booking. It may have been cancelled or already happened. You can book a new time below.";
+      gone.hidden = false;
+      return;
+    }
+    const [y, m, n] = o.slot.split(" ")[0].split("-").map(Number);
+    changing = { day: new Date(y, m - 1, n), time: o.slot.split(" ")[1], first: o.first, business: o.business, meet: o.meet };
+    card.classList.add("bk--change");
+    card.querySelector(".bk__side h3").textContent = "Change your call";
+    card.querySelector(".bk__about").textContent = `Hi ${o.first}. Pick a new time for your free consultation, or cancel it.`;
+    pick.querySelector(".pick__h").textContent = "Pick a new time";
+    const now = document.createElement("div");
+    now.className = "bk__now";
+    now.innerHTML = `<p>Booked now: <b>${callText(changing.day, changing.time)}</b></p><button type="button">Cancel my call</button>`;
+    now.querySelector("button").addEventListener("click", askCancel);
+    gone.after(now);
+    if (query.get("cancel")) askCancel();
+  }).catch(() => {});
+  function askMove() {
+    move.innerHTML = `<h3>Move your call?</h3><p>We will update your calendar invite and email you.</p>
+      <dl><dt>From</dt><dd>${callText(changing.day, changing.time)}</dd><dt>To</dt><dd>${callText(day, time)}, Pacific time</dd></dl>
+      <p class="err" role="alert" hidden></p>
+      <div class="bk__acts"><button class="btn btn--plain" type="button" data-act="back">Back</button><button class="btn btn--primary" type="button" data-act="move">Move my call</button></div>`;
+    show(2);
+    move.querySelector('[data-act="move"]').focus({ preventScroll: true });
+  }
+  function askCancel() {
+    dateBox.hidden = true;
+    move.innerHTML = `<h3>Cancel your call?</h3><p>We will take it off the calendar and email you.</p>
+      <dl><dt>When</dt><dd>${say(changing.day, LONG)}<br>${changing.time}, Pacific time</dd></dl>
+      <p class="err" role="alert" hidden></p>
+      <div class="bk__acts"><button class="btn btn--plain" type="button" data-act="back">Keep it</button><button class="btn btn--primary" type="button" data-act="cancel">Cancel my call</button></div>`;
+    show(2);
+    move.querySelector('[data-act="back"]').focus({ preventScroll: true });
+  }
+  move.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-act]");
+    if (!b || b.disabled) return;
+    if (b.dataset.act === "back") { back(); return; }
+    const act = b.dataset.act, err = move.querySelector(".err"), label = b.textContent;
+    err.hidden = true;
+    b.disabled = true;
+    b.innerHTML = '<span class="bk__spin" aria-hidden="true"></span>' + (act === "move" ? "Moving…" : "Cancelling…");
+    try {
+      const res = await fetch(BOOK, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: act, code: CODE, slot: act === "move" ? ymd(day) + " " + time : "" }) });
+      const out = await res.json();
+      if (out.success) { act === "move" ? moved(out.meet || changing.meet) : cancelled(); return; }
+      err.textContent = out.taken ? "Sorry, that time was just taken. Go back and pick another."
+        : out.missing ? "We could not find that booking anymore. It may have been cancelled already." : "That did not go through. Please try again, or reply to your booking email.";
+      if (out.taken) { taken.add(ymd(day) + " " + time); loadTaken(); }
+    } catch {
+      err.textContent = "That did not go through. Please try again, or reply to your booking email.";
+    }
+    err.hidden = false;
+    b.disabled = false;
+    b.textContent = label;
+  });
+  function moved(meet) {
+    const end = at(day, time, BOOKING.length);
+    changing.day = new Date(day); changing.time = time;
+    card.querySelector(".bk__now b").textContent = callText(day, time);
+    done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
+      <h3>Your call has moved, ${esc(changing.first)}</h3>
+      <p>Your calendar invite has the new time, and we sent you an email.</p>
+      <dl><dt>When</dt><dd>${say(day, LONG)}<br>${time} – ${clock(end)}, Pacific time</dd>
+        <dt>Where</dt><dd>${meet ? `Google Meet: <a href="${esc(meet)}" target="_blank" rel="noopener">${esc(meet.replace(/^https?:\/\//, ""))}</a>` : "Google Meet. The link is in your invite."}</dd></dl>
+      <div class="bk__links">${meet ? `<a class="btn btn--primary" href="${esc(meet)}" target="_blank" rel="noopener">${svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', 2)}Join the call</a>` : ""}</div>
+      <p class="bk__small">Need another change? Use the link in your email.</p>`;
+    show(3);
+    done.focus({ preventScroll: true });
+  }
+  function cancelled() {
+    card.querySelector(".bk__now")?.remove();
+    done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
+      <h3>Your call is cancelled</h3>
+      <p>We took it off the calendar and sent you an email. Thanks for letting us know, ${esc(changing.first)}.</p>
+      <div class="bk__links"><a class="btn btn--next" href="book.html">Book a new time</a></div>`;
+    changing = null;
+    show(3);
+    done.focus({ preventScroll: true });
+  }
 
   // checks one answer and shows or hides its message
   function check(input) {
@@ -304,7 +395,7 @@ if (form) {
       <div class="bk__links">${MEET_ ? `<a class="btn btn--primary" href="${esc(MEET_)}" target="_blank" rel="noopener">${svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', 2)}Join the call</a>` : ""}
         ${invite ? "" : `<a class="btn btn--next" href="${google}" target="_blank" rel="noopener">${ADD}Add to Google Calendar</a>
         <a class="btn btn--quiet" href="${ics}" download="strideup-call.ics">${ADD}Apple or Outlook</a>`}</div>
-      <p class="bk__small">${invite ? "Wrong time? Reply to the email" : 'Wrong time? <button type="button" id="call-again">Book again</button>'}, or call us at <a href="tel:+19254131735">925-413-1735</a>.</p>`;
+      <p class="bk__small">${invite ? "Wrong time? Use the Reschedule link in your email." : 'Wrong time? <button type="button" id="call-again">Book again</button>.'}</p>`;
     show(3);
     done.focus({ preventScroll: true });
     document.getElementById("call-again")?.addEventListener("click", () => {

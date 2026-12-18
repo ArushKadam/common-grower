@@ -229,6 +229,7 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
             </div>
             <p class="err bk__fail" id="call-fail" role="alert" hidden></p>
           </form>
+          <div class="bk__move" id="call-move" aria-live="polite"></div>
           <div class="bk__done" id="call-done" tabindex="-1" hidden></div>
         </div>
       </div>
