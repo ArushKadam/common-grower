@@ -1156,3 +1156,29 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
   .page h1 { font-size: 44px; }
   .page__sub { margin: .4rem auto .6rem; }
 }
+
+/* Home's map plays once on load: the pin drops in and settles (0 to .45s), the glow behind it pulses and "Your
+   business" pops in (.35 to .75s), the dotted lines draw out to the homes (.45 to .95s), then the homes pop in nearest
+   first and the five labels after them (.72 to 1.6s). The streets show from the start. Only transform, opacity and
+   stroke-dashoffset move, so nothing shifts. Without JavaScript or with reduced motion the map is simply there */
+.map__pin, .map__home, .map__halo { transform-box: fill-box; }
+.map__pin { transform-origin: 50% 100%; }
+.map__home, .map__halo { transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .map__pin { animation: pin-drop .45s cubic-bezier(.3, 0, .4, 1) both; }
+  .js .map__halo { animation: halo .45s .35s cubic-bezier(.2, .7, .3, 1) both; }
+  .js .map__you { animation: map-pop .3s .42s cubic-bezier(.3, 1.5, .5, 1) both; }
+  .js .map__draw { stroke-dasharray: 1; animation: draw .5s calc(.45s + var(--i) * 20ms) cubic-bezier(.4, 0, .2, 1) both; }
+  .js .map__home { animation: map-pop .3s calc(.72s + var(--i) * 55ms) cubic-bezier(.3, 1.6, .5, 1) both; }
+  .js .map__chip { animation: map-pop .35s calc(.95s + var(--i) * 75ms) cubic-bezier(.3, 1.5, .5, 1) both; }
+}
+@keyframes pin-drop {
+  0% { opacity: 0; transform: translateY(-70px); }
+  25% { opacity: 1; }
+  62% { transform: translateY(0) scale(1.06, .9); }
+  82% { transform: translateY(-5px) scale(.98, 1.03); }
+  100% { transform: none; }
+}
+@keyframes halo { from { opacity: 0; transform: scale(.3); } 65% { opacity: 1; transform: scale(1.22); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes map-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
