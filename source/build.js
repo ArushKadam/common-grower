@@ -130,7 +130,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="${h}#services">Services</a>
-      <a href="pricing.html"${cur("pricing")}>Pricing</a>
+      <a href="${h}#pricing">Pricing</a>
       <a href="${h}#free-check">Free check</a>
       <a href="answers.html"${cur("answers")}>FAQ</a>
       <a href="${h}#about">About</a>
@@ -142,7 +142,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
 const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="pricing.html">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a></nav>
+    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
@@ -153,8 +153,8 @@ const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 </body>
 </html>
 `};
-// Opened at Services, Free check or About from another page: Home waits to show until main.js has put it at the section
-const ARRIVE=`<script>if(/^#(services|free-check|about)$/.test(location.hash))document.head.insertAdjacentHTML("beforeend",'<link rel="expect" href="#page-ready" blocking="render">')</script>\n`;
+// Opened at Services, Free check, About or Pricing from another page: Home waits to show until main.js has put it at the section
+const ARRIVE=`<script>if(/^#(services|free-check|about|pricing)$/.test(location.hash))document.head.insertAdjacentHTML("beforeend",'<link rel="expect" href="#page-ready" blocking="render">')</script>\n`;
 // The booking page is fetched early, so it is ready when the button is pressed
 const END_FONTS=`<link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
@@ -305,6 +305,47 @@ const card=(id,cls)=>{const s=by(id);return `<article class="card ${cls}"><div c
 const ask=(q,open)=>`<details${open?" open":""}><summary>${q[0]}<span aria-hidden="true"></span></summary><p>${q[1]}</p></details>`;
 const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
 
+// ---------- pricing (on Home, above the questions) ----------
+// key: the 3 or 4 short points on the card. list: the full feature list, shown under "See full feature list"
+const plans=[
+ {id:"starter",name:"Starter",line:"Get the basics right and stop losing calls.",price:"997",fee:"Plus $500 setup",setup:"Plus $500 setup.",btn:"btn--quiet",
+  key:["Google and Yelp profiles set up right","SEO for 5 service pages","2 articles a month","Missed-call text-back"],
+  list:["Google Business Profile and Yelp profile optimization","On-page SEO for 5 service pages","2 articles a month","Missed-call text-back","A simple monthly dashboard: calls, reviews and rankings"]},
+ {id:"growth",name:"Growth",line:"Show up in more places and book around the clock.",price:"2,497",fee:"Plus $1,000 setup",setup:"Plus $1,000 setup, waived with a <span class='keep'>6-month</span> commitment.",btn:"btn--primary",pop:true,all:"Everything in Starter, plus:",
+  key:["Everything in Starter","Show up when people ask ChatGPT","AI receptionist for calls and texts, 24/7","Online booking and a live dashboard"],
+  list:["AEO: schema, FAQs, llms.txt and answer-first rewrites","Pages for each city and each service","6 articles a month and 4 social posts a week from your content agent","Review engine for Google, plus a Yelp badge","AI receptionist for calls and texts 24/7, with quotes and bookings","Online booking with deposits","Maintenance reminders and <span class='keep'>win-back</span> texts","Live dashboard: calls, bookings and revenue by channel, plus AI visibility"]},
+ {id:"dominate",name:"Dominate",line:"Go all in on being the first call in your city.",price:"4,997",fee:"Plus $2,000 setup and ad spend",setup:"Plus $2,000 setup. Ad spend is extra.",btn:"btn--quiet",all:"Everything in Growth, plus:",
+  key:["Everything in Growth","Google, Yelp and Local Services ads","12 articles and 4 short videos a month","Top 3 on Maps in 90 days, guaranteed"],
+  list:["12 articles a month","4 short videos a month from before and after photos","Google and Yelp ads, plus Google Local Services Ads","Instant quote tool on your website","Maintenance club setup and management","Referral outreach to local partners","Backlinks, Reddit and \u201cbest of\u201d placements","City exclusivity and a quarterly strategy call","Results guarantee: top 3 on Google Maps in 90 days, or the next month is free"]}];
+// Laptops: the three plans side by side. Phones and small tablets: one plan at a time, picked with the pills on top (main.js).
+// Without JavaScript every plan and every full list shows.
+const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const pricing=`  <section class="pricing ruled" id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="pricing__head">
+        <h2 id="pricing-h" class="rise"><span>Simple plans. Start free.</span></h2>
+        <p class="lead">Start with a free audit of where you rank. Plans from $997 a month.</p>
+      </div>
+      <div class="tabs-plans" role="tablist" aria-label="Plans" hidden>${plans.map(p=>`<button type="button" role="tab" id="tab-${p.id}" aria-controls="plan-${p.id}" aria-selected="${p.pop?"true":"false"}"${p.pop?"":' tabindex="-1"'}>${p.name}${p.pop?'<i aria-hidden="true"></i>':""}</button>`).join("")}</div>
+      <div class="tiers" id="tiers">
+${plans.map(p=>`        <article class="tier${p.pop?" tier--main on":""}" id="plan-${p.id}" aria-labelledby="${p.id}">
+          <div class="tier__top"><h3 id="${p.id}">${p.name}</h3>${p.pop?'<span class="tier__pop">Most popular</span>':""}</div>
+          <p class="tier__for">${p.line}</p>
+          <p class="tier__price"><b>$${p.price}</b> a month<small>${p.fee}</small></p>
+          <ul class="ticks tier__key">${p.key.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+          <a class="btn ${p.btn} btn--big" href="book.html?plan=${p.id}">Ask about ${p.name}</a>
+          <div class="tier__all" id="all-${p.id}">
+            <p>${p.all||"What you get:"}</p>
+            <ul class="ticks">${p.list.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+            <p class="tier__fine">${p.setup}</p>
+          </div>
+        </article>`).join("\n")}
+      </div>
+      <p class="tiers__more"><button class="tiers__toggle" type="button" aria-expanded="false" aria-controls="${plans.map(p=>"all-"+p.id).join(" ")}" hidden><span>See full feature list</span>${chev}</button></p>
+    </div>
+  </section>
+`;
+
 // ---------- home ----------
 // The free search on the first screen (the menu's "Free check" opens here). It builds three real searches; nothing is sent to us.
 // Until someone clicks in, an example plays in it
@@ -377,6 +418,7 @@ const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO 
           <h1>From found to <em>booked.</em></h1>
           <p class="page__sub">We get service businesses found on Google, Yelp and ChatGPT, then answer every lead, day or night, so the job ends up on your calendar.</p>
           ${heroSearch}
+          <p class="page__talk"><span>Rather talk to a person?</span> <a class="btn btn--primary" href="book.html">${CTA}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
         <div class="page__map">${map}</div>
       </div>
@@ -413,6 +455,7 @@ const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO 
     </div>
   </section>
 
+${pricing}
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
       <h2 id="quick-h" class="rise"><span>Questions, answered.</span></h2>
@@ -427,61 +470,23 @@ ${contact(`<h2 id="contact-h" class="rise"><span>${CTA}</span></h2>`)}
 </main>
 `+foot("home");
 
-// ---------- pricing ----------
-const plans=[
- {id:"starter",name:"Starter",line:"Get the basics right and stop losing calls.",price:"997",setup:"Plus $500 setup.",cls:"",btn:"btn--quiet",list:["Google Business Profile and Yelp profile optimization","On-page SEO for 5 service pages","2 articles a month","Missed-call text-back","A simple monthly dashboard: calls, reviews and rankings"]},
- {id:"growth",name:"Growth",line:"Show up in more places and book around the clock.",price:"2,497",setup:"Plus $1,000 setup, waived with a <span class='keep'>6-month</span> commitment.",cls:" plan--main",btn:"btn--primary",pop:true,all:"Everything in Starter, plus:",list:["AEO: schema, FAQs, llms.txt and answer-first rewrites","Pages for each city and each service","6 articles a month and 4 social posts a week from your content agent","Review engine for Google, plus a Yelp badge","AI receptionist for calls and texts 24/7, with quotes and bookings","Online booking with deposits","Maintenance reminders and <span class='keep'>win-back</span> texts","Live dashboard: calls, bookings and revenue by channel, plus AI visibility"]},
- {id:"dominate",name:"Dominate",line:"Go all in on being the first call in your city.",price:"4,997",setup:"Plus $2,000 setup. Ad spend is extra.",cls:"",btn:"btn--quiet",all:"Everything in Growth, plus:",list:["12 articles a month","4 short videos a month from before and after photos","Google and Yelp ads, plus Google Local Services Ads","Instant quote tool on your website","Maintenance club setup and management","Referral outreach to local partners","Backlinks, Reddit and \u201cbest of\u201d placements","City exclusivity and a quarterly strategy call","Results guarantee: top 3 on Google Maps in 90 days, or the next month is free"]}];
-const missed=ln('<path d="M17 3l5 5M22 3l-5 5"/><path d="M20.500 15.800v2.600a1.900 1.900 0 0 1-2.100 1.900C10.600 19.500 4.600 13.500 3.800 5.700a1.900 1.900 0 0 1 1.900-2.100h2.600c.9 0 1.600.6 1.700 1.500.1.800.3 1.600.6 2.300a1.700 1.700 0 0 1-.4 1.800L9 10.300a13.500 13.500 0 0 0 5 5l1.100-1.100a1.700 1.700 0 0 1 1.800-.4c.7.300 1.500.5 2.300.6.8.1 1.400.8 1.300 1.400z"/>');
-// the drawn line stands in for a long dash
-const dash='<i class="au__dash"></i>';
-const cited=y=>y?`<b class="yes">${I("check")}Cited</b>`:`<b>${dash}Not cited</b>`;
-const audit=`<div class="shot shot--audit"><div class="au__top r"><p><b>Visibility report</b><span>Query: "roofer near me" &middot; Local &amp; AI Check</span></p><em>oakridgeroofing.com</em></div><div class="au__row au__head r"><span>Business</span><b>Google</b><b>Yelp</b><b>ChatGPT</b></div>${[["You (Oakridge)",9,6,0,1],["Summit Ridge Roofing",1,2,1],["Apex Roof &amp; Gutter",2,4,1],["Valley Home Exteriors",4,1,0]].map(([n,g,y,c,me])=>`<div class="au__row r${me?" au__me":""}"><span>${n}</span><b>#${g}</b><b>#${y}</b>${cited(c)}</div>`).join("")}<div class="au__call r"><i class="au__badge">${missed}</i><p><b>Missed call test &middot; 7:42 PM</b><span>Went to voicemail, no SMS reply</span></p></div><p class="au__fix r"><b>Priority #1</b> &middot; Fix first: add your hours, services, and instant SMS text-back.</p></div>`;
-const pri=head("Pricing | MarcoSEO","Start with a free visibility audit. Then plans from $997 a month for local service businesses that want to get found and booked.","Plans and pricing | MarcoSEO",END_FONTS)+nav("pricing")+`
-<main id="main">
-  <section class="top">
-    <div class="wrap">
-      <h1>Start free. <span class="line">Grow from there.</span></h1>
-      <p>A free audit first, then plans from $997 a month.</p>
-      <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-    </div>
-  </section>
-
-  <div class="wrap prices">
-    <section class="card card--wide audit" aria-labelledby="audit">
-      <div class="card__text">
-        <h2 id="audit">Free Visibility Audit</h2>
-        <ul class="ticks">
-          <li>${I("check")}A 30-minute call</li>
-          <li>${I("check")}A report on where you rank on Google, Yelp and ChatGPT, next to 3 competitors</li>
-          <li>${I("check")}Your top 5 fixes</li>
-          <li>${I("check")}A missed-call check: we call your business after hours to show how many leads you lose</li>
-        </ul>
-        <a class="btn btn--primary btn--big" href="book.html?plan=audit">Get the free audit</a>
-      </div>
-      <div class="card__shot" aria-hidden="true">${audit}</div>
-    </section>
-
-    <section class="plans" aria-label="Monthly plans">
-${plans.map(p=>`      <article class="plan${p.cls}" aria-labelledby="${p.id}">
-        <div class="plan__top"><h2 id="${p.id}">${p.name}</h2>${p.pop?'<span class="plan__pop">Most popular</span>':""}<p>${p.line}</p></div>
-        <p class="plan__price"><b>$${p.price}</b> a month</p>
-        <p class="plan__setup">${p.setup}</p>
-        <a class="btn ${p.btn} btn--big" href="book.html?plan=${p.id}">Ask about ${p.name}</a>
-        <div class="plan__list">${p.all?`<p>${p.all}</p>`:"<p>What you get:</p>"}
-          <ul class="ticks">
-${p.list.map(x=>`            <li>${I("check")}${x}</li>`).join("\n")}
-          </ul>
-        </div>
-      </article>`).join("\n")}
-    </section>
-
-    <section class="card card--wide card--flip" aria-labelledby="promise">
-      <div class="card__text"><h2 id="promise">Top 3 on the map in 90 days</h2><p>Or the next month is free. That comes with Dominate.</p></div>
-      <div class="card__shot" aria-hidden="true">${shots.profiles}</div>
-    </section>
-  </div>
-`+end()+foot("pricing");
+// ---------- pricing.html ----------
+// Pricing moved onto Home on 2026-12-18. The old address sends visitors (and a ?plan= in it) to the plans there
+const pri=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pricing | MarcoSEO</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://marcoseo.com/#pricing">
+<meta http-equiv="refresh" content="0; url=index.html#pricing">
+<script>location.replace("index.html"+location.search+"#pricing")</script>
+</head>
+<body>
+<p><a href="index.html#pricing">Our plans are on the home page now.</a></p>
+</body>
+</html>
+`;
 
 // ---------- answers ----------
 const ans=head("How to get found on Google and ChatGPT | MarcoSEO","Short, honest answers about Google Maps, SEO, AEO, showing up in ChatGPT and getting reviews, for local service businesses.","Straight answers about getting found",'<script type="application/ld+json">'+ld+"</script>\n"+END_FONTS)+nav("answers")+`
@@ -517,7 +522,7 @@ ${contact(`<h1 id="contact-h">${CTA}</h1>`)}
 
 const tidy=s=>s.replace(/(\d\.\d)00\b/g,"$1");
 fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);fs.writeFileSync(out+"book.html",book);
-for(const[f,h]of[["index",""],["pricing","pricing.html"],["answers","answers.html"],["book","book.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("__HERE__",h))}
+for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
 fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css"));
@@ -526,5 +531,5 @@ if(from<0||to<0)throw Error("menu-and-forms.js has lost its markers");
 fs.writeFileSync(out+"main.js",m.slice(0,from)+read("motion.js")+m.slice(to));
 // Each new version of these two files gets its own address, so a browser never runs a new page with an old saved copy
 for(const f of["style.css","main.js"]){const v=require("crypto").createHash("sha256").update(fs.readFileSync(out+f)).digest("hex").slice(0,8);
-for(const p of["index","pricing","answers","book"]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
+for(const p of["index","answers","book"]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
 console.log("Website rebuilt");

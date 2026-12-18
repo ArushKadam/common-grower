@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=fc9da50e">
-<script>if(/^#(services|free-check|about)$/.test(location.hash))document.head.insertAdjacentHTML("beforeend",'<link rel="expect" href="#page-ready" blocking="render">')</script>
+<link rel="stylesheet" href="style.css?v=d7098ea2">
+<script>if(/^#(services|free-check|about|pricing)$/.test(location.hash))document.head.insertAdjacentHTML("beforeend",'<link rel="expect" href="#page-ready" blocking="render">')</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -31,7 +31,7 @@
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="#services">Services</a>
-      <a href="pricing.html">Pricing</a>
+      <a href="#pricing">Pricing</a>
       <a href="#free-check">Free check</a>
       <a href="answers.html">FAQ</a>
       <a href="#about">About</a>
@@ -72,6 +72,7 @@
             <p class="hs__err" id="hs-err" hidden>Add your service and your town to see the searches.</p>
             <p class="vh" id="hs-live" aria-live="polite"></p>
           </div>
+          <p class="page__talk"><span>Rather talk to a person?</span> <a class="btn btn--primary" href="book.html">Book a free consultation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
         <div class="page__map"><figure class="map"><div class="map__plane"><svg class="map__svg" viewBox="0 50 1200 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
 <rect width="1200" height="500" fill="#F3F4F3"/>
@@ -143,6 +144,55 @@
     <div class="wrap about__grid">
       <h2 id="about-h" class="rise"><span>A calm guide for your next step</span></h2>
       <p>We help small, local businesses grow online, one clear step at a time.</p>
+    </div>
+  </section>
+
+  <section class="pricing ruled" id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="pricing__head">
+        <h2 id="pricing-h" class="rise"><span>Simple plans. Start free.</span></h2>
+        <p class="lead">Start with a free audit of where you rank. Plans from $997 a month.</p>
+      </div>
+      <div class="tabs-plans" role="tablist" aria-label="Plans" hidden><button type="button" role="tab" id="tab-starter" aria-controls="plan-starter" aria-selected="false" tabindex="-1">Starter</button><button type="button" role="tab" id="tab-growth" aria-controls="plan-growth" aria-selected="true">Growth<i aria-hidden="true"></i></button><button type="button" role="tab" id="tab-dominate" aria-controls="plan-dominate" aria-selected="false" tabindex="-1">Dominate</button></div>
+      <div class="tiers" id="tiers">
+        <article class="tier" id="plan-starter" aria-labelledby="starter">
+          <div class="tier__top"><h3 id="starter">Starter</h3></div>
+          <p class="tier__for">Get the basics right and stop losing calls.</p>
+          <p class="tier__price"><b>$997</b> a month<small>Plus $500 setup</small></p>
+          <ul class="ticks tier__key"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Google and Yelp profiles set up right</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>SEO for 5 service pages</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>2 articles a month</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Missed-call text-back</li></ul>
+          <a class="btn btn--quiet btn--big" href="book.html?plan=starter">Ask about Starter</a>
+          <div class="tier__all" id="all-starter">
+            <p>What you get:</p>
+            <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Google Business Profile and Yelp profile optimization</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>On-page SEO for 5 service pages</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>2 articles a month</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Missed-call text-back</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>A simple monthly dashboard: calls, reviews and rankings</li></ul>
+            <p class="tier__fine">Plus $500 setup.</p>
+          </div>
+        </article>
+        <article class="tier tier--main on" id="plan-growth" aria-labelledby="growth">
+          <div class="tier__top"><h3 id="growth">Growth</h3><span class="tier__pop">Most popular</span></div>
+          <p class="tier__for">Show up in more places and book around the clock.</p>
+          <p class="tier__price"><b>$2,497</b> a month<small>Plus $1,000 setup</small></p>
+          <ul class="ticks tier__key"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Everything in Starter</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Show up when people ask ChatGPT</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>AI receptionist for calls and texts, 24/7</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Online booking and a live dashboard</li></ul>
+          <a class="btn btn--primary btn--big" href="book.html?plan=growth">Ask about Growth</a>
+          <div class="tier__all" id="all-growth">
+            <p>Everything in Starter, plus:</p>
+            <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>AEO: schema, FAQs, llms.txt and answer-first rewrites</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Pages for each city and each service</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>6 articles a month and 4 social posts a week from your content agent</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Review engine for Google, plus a Yelp badge</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>AI receptionist for calls and texts 24/7, with quotes and bookings</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Online booking with deposits</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Maintenance reminders and <span class='keep'>win-back</span> texts</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Live dashboard: calls, bookings and revenue by channel, plus AI visibility</li></ul>
+            <p class="tier__fine">Plus $1,000 setup, waived with a <span class='keep'>6-month</span> commitment.</p>
+          </div>
+        </article>
+        <article class="tier" id="plan-dominate" aria-labelledby="dominate">
+          <div class="tier__top"><h3 id="dominate">Dominate</h3></div>
+          <p class="tier__for">Go all in on being the first call in your city.</p>
+          <p class="tier__price"><b>$4,997</b> a month<small>Plus $2,000 setup and ad spend</small></p>
+          <ul class="ticks tier__key"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Everything in Growth</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Google, Yelp and Local Services ads</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>12 articles and 4 short videos a month</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Top 3 on Maps in 90 days, guaranteed</li></ul>
+          <a class="btn btn--quiet btn--big" href="book.html?plan=dominate">Ask about Dominate</a>
+          <div class="tier__all" id="all-dominate">
+            <p>Everything in Growth, plus:</p>
+            <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>12 articles a month</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>4 short videos a month from before and after photos</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Google and Yelp ads, plus Google Local Services Ads</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Instant quote tool on your website</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Maintenance club setup and management</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Referral outreach to local partners</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Backlinks, Reddit and “best of” placements</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>City exclusivity and a quarterly strategy call</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg>Results guarantee: top 3 on Google Maps in 90 days, or the next month is free</li></ul>
+            <p class="tier__fine">Plus $2,000 setup. Ad spend is extra.</p>
+          </div>
+        </article>
+      </div>
+      <p class="tiers__more"><button class="tiers__toggle" type="button" aria-expanded="false" aria-controls="all-starter all-growth all-dominate" hidden><span>See full feature list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></p>
     </div>
   </section>
 
@@ -222,13 +272,13 @@
 
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="#top">Home</a><a href="#services">Services</a><a href="pricing.html">Pricing</a><a href="#free-check">Free check</a><a href="answers.html">Answers</a><a href="#about">About</a><a href="book.html">Contact</a></nav>
+    <nav aria-label="Footer"><a href="#top">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#free-check">Free check</a><a href="answers.html">Answers</a><a href="#about">About</a><a href="book.html">Contact</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
 </footer>
 
-<script src="main.js?v=f406a33d"></script>
+<script src="main.js?v=86de1850"></script>
 <i id="page-ready" hidden></i>
 </body>
 </html>

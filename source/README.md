@@ -15,6 +15,7 @@ file changes, so visitors get the new file right after an update.
 
 ## Saved versions
 
+- `pricing-page-v1`: Pricing on its own page (pricing.html, with the free audit report and the guarantee card), before the plans moved onto Home
 - `book-button-v1`: Home with the black Book button as the main action and the "Scroll to try a free search" bar, before the free search moved to the first screen
 - `search-hero-v1`: Home with "Can customers find you online?", the free search and the workspace (dashboard) on the first screen, before the map and "From found to booked."
 - `calendar-v1`: the two-step booking calendar that sent bookings through the email app, before booking on the page

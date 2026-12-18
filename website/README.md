@@ -1,6 +1,6 @@
 # MarcoSEO website
 
-Four pages: index.html, pricing.html, answers.html ("FAQ" in the menu) and book.html (where every
+Three pages: index.html, answers.html ("FAQ" in the menu) and book.html (where every
 "Book a free consultation" button goes). Plain HTML, CSS and JavaScript. No
 build step.
 
@@ -68,11 +68,14 @@ website (`assets/img/oakridge.jpg`, `oakridge-tall.jpg` for phones, and the crop
   cannot do the fade simply change the page.
 - People who ask their device for less motion get a still version.
 
-## Pricing page
+## Pricing
 
-`pricing.html` holds the free audit, the three plans and the guarantee. Prices are
-plain text in that file. Each plan's button opens the booking page with the plan's
-name already typed in.
+The three plans are on Home, just above the questions (Pricing in the menu scrolls
+there). Each card shows a few key points; "See full feature list" opens the rest.
+On phones one plan shows at a time, picked with the pills on top. Prices and lists
+are in `plans` in `source/build.js`. Each plan's button opens the booking page with
+the plan's name already typed in. The old `pricing.html` address now sends visitors
+to the plans on Home.
 
 ## Good to know
 
