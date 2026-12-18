@@ -120,9 +120,6 @@ if (heroForm) {
     if (inside) lastBox.focus();
   });
   document.addEventListener("pointerdown", (e) => { if (!pop.hidden && !wrap.contains(e.target)) show(false); });
-  // the first screen shrinks away as you scroll on; the panel closes before it does. Not while someone is in it:
-  // moving through the searches by keyboard can scroll the page a little
-  addEventListener("scroll", () => { if (!pop.hidden && scrollY > innerHeight * 0.25 && !wrap.contains(document.activeElement)) show(false); }, { passive: true });
 }
 
 // Headings and example screens arrive as you reach them
@@ -149,7 +146,7 @@ document.querySelectorAll(".ruled, .asks details").forEach((el) => drawLine.obse
 const serp = document.querySelector(".serp");
 if (serp) {
   const parts = [...serp.querySelectorAll(".hit:not(.hit--two), .paa > *"), serp.querySelector(".side"), serp.querySelector(".hit--two")];
-  const home = serp.closest(".stage"); // on Home the business card never moves: the opening page lands in it
+  const home = serp.closest(".stage"); // on Home the business card is there from the start
   parts.filter((el) => !home || !el.matches(".side")).forEach((el) => el.classList.add("st"));
   parts.filter((el) => el.offsetParent).forEach((el, i) => el.style.setProperty("--n", i));
   // Home: the first result, then the rest 50ms later
@@ -161,19 +158,12 @@ if (serp) {
 const bar = document.querySelector(".bar");
 const paintBar = () => bar.classList.toggle("stuck", scrollY > 60);
 
-// Home page: the opening page shrinks and lands inside a search result
+// Home page: the first screen and the Google search under it are ordinary sections. The search types itself
+// each time its section comes into view
 const stage = document.querySelector(".stage");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-let shrink = 0;
 if (stage) {
-  const page = stage.querySelector(".page"), slot = stage.querySelector(".slot"), seen = stage.querySelector(".seen");
-  const pin = stage.querySelector(".stage__pin"), mock = stage.querySelector(".page__yours");
-  const clamp = (v) => Math.min(1, Math.max(0, v));
-  const ease = (v) => v * v * (3 - 2 * v);
-  // behind the shrinking page: the page grey, then the tangerine of the search section
-  const GREY = [233, 235, 237], TANGERINE = [255, 146, 84];
-  const dusk = (t) => `rgb(${GREY.map((c, n) => Math.round(c + (TANGERINE[n] - c) * t)).join()})`;
-  let W = 1, H = 1, P = 1, box = { x: 0, y: 0, scale: 1, side: 0, below: 0 }, on = false;
+  const seen = stage.querySelector(".seen"), slot = stage.querySelector(".slot");
 
   // The search: types the words, presses the magnifying glass, loads, then shows the results
   const WORDS = "roofer near me", TYPE_FROM = -20, PER_LETTER = 30, PRESS = 400, RESULTS = 550, END = 850; // in milliseconds; END leaves time for the results to settle
@@ -231,62 +221,8 @@ if (stage) {
   const watch = () => {
     if (state === "running") return;
     if (still()) { if (state !== "done") finish(); return; }
-    const faded = on ? Number(seen.style.opacity) : 1;
-    if (state === "empty" && inView >= 0.35 && faded >= 0.35) search();
-    else if (state === "done" && (!inView || !faded)) reset();
-  };
-  const draw = () => {
-    if (on) {
-      const p = clamp((scrollY - stage.offsetTop - (P - H)) / (stage.offsetHeight - P));
-      const k = ease(clamp(p / 0.62)), scale = 1 + (box.scale - 1) * k;
-      shrink = k;
-      page.style.transform = k ? `translate3d(${box.x * k}px,${box.y * k}px,0) scale(${scale})` : "none";
-      // the page trims itself to the shape of the picture it lands in, before the picture slides over it
-      const trim = ease(clamp(k / 0.45));
-      const turn = ((12 + 20 * (1 - k)) * Math.min(1, k * 8)) / scale;
-      page.style.clipPath = k ? `inset(0 ${box.side * trim}px ${box.below * trim}px round ${turn}px)` : "none";
-      page.style.setProperty("--trim-x", `${box.side * trim}px`);
-      page.style.setProperty("--trim-y", `${box.below * trim}px`);
-      page.style.setProperty("--turn", `${turn}px`);
-      page.style.setProperty("--edge", k ? `${1 / scale}px` : "0px");
-      page.style.pointerEvents = k > 0.4 ? "none" : "";
-      mock.style.clipPath = `inset(${100 * (1 - ease(clamp((k - 0.45) / 0.45)))}% 0 0)`;
-      page.classList.toggle("landed", k > 0.92);
-      seen.style.opacity = clamp((k - 0.42) / 0.4);
-      // tangerine fills the space behind the page, and stays for the search section
-      const night = ease(clamp(k / 0.45));
-      pin.style.backgroundColor = dusk(night);
-      watch();
-    } else {
-      shrink = 0;
-      pin.style.backgroundColor = "";
-    }
-    paintBar();
-  };
-  const measure = () => {
-    // Short or zoomed-in screens, and people who ask for less motion, get the simple version
-    on = !calm.matches && innerHeight >= 600;
-    if (calm.matches && state !== "done") finish();
-    document.documentElement.classList.toggle("js-stage", on);
-    stage.classList.add("measuring");
-    W = pin.clientWidth;
-    for (const el of [page, mock, seen]) el.removeAttribute("style");
-    // the screen, and the opening page, which can be taller than the screen
-    H = on ? seen.offsetHeight : innerHeight;
-    P = on ? page.offsetHeight : H;
-    stage.style.setProperty("--hero", `${P}px`);
-    slot.style.setProperty("--screen", W / H);
-    slot.style.width = slot.style.marginInline = "";
-    // keep the landing spot inside the browser window on short screens
-    const r = slot.getBoundingClientRect(), room = slot.closest(".serp").getBoundingClientRect().bottom - 14 - r.top;
-    if (on && r.height > room) slot.style.width = `${(r.width * room) / r.height}px`;
-    const p = pin.getBoundingClientRect(), s = slot.getBoundingClientRect();
-    // the smallest size at which the page still covers the picture, and what is left over
-    const size = Math.max(s.width / W, s.height / P), side = (W - s.width / size) / 2, below = P - s.height / size;
-    box = { x: s.left - p.left - side * size, y: s.top - p.top, scale: size, side, below };
-    if (on) Object.assign(mock.style, { inset: `0 auto auto ${side}px`, width: `${W - 2 * side}px`, height: `${P - below}px` });
-    stage.classList.remove("measuring");
-    draw();
+    if (state === "empty" && inView >= 0.35) search();
+    else if (state === "done" && !inView) reset();
   };
   if (calm.matches) finish();
   else reset();
@@ -298,18 +234,15 @@ if (stage) {
   }, { threshold: [0, 0.1, 0.2, 0.35, 0.5] }).observe(seen);
   // Leaving for another page and coming back with the Back button starts clean
   addEventListener("pagehide", () => { if (!still()) reset(); });
-  addEventListener("pageshow", (e) => { if (e.persisted) { measure(); watch(); } });
-  addEventListener("scroll", draw, { passive: true });
-  addEventListener("resize", measure);
-  calm.addEventListener("change", measure);
-  if (document.fonts) document.fonts.ready.then(measure);
-  // Someone using the keyboard should see what they are on
-  page.addEventListener("focusin", () => { if (shrink > 0.05) scrollTo({ top: stage.offsetTop }); });
-  measure();
-} else {
-  addEventListener("scroll", paintBar, { passive: true });
-  paintBar();
+  addEventListener("pageshow", (e) => { if (e.persisted) watch(); });
+  calm.addEventListener("change", watch);
+  // the roofer's website in the business card has the shape of the visitor's screen (on phones)
+  const shape = () => slot.style.setProperty("--screen", innerWidth / innerHeight);
+  addEventListener("resize", shape);
+  shape();
 }
+addEventListener("scroll", paintBar, { passive: true });
+paintBar();
 
 // Screens that play each time they come into view. They go back to the start only once they
 // are fully out of sight, never in the middle and never on a loop. The steps are in the CSS

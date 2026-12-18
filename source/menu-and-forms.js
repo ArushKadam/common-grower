@@ -120,9 +120,6 @@ if (heroForm) {
     if (inside) lastBox.focus();
   });
   document.addEventListener("pointerdown", (e) => { if (!pop.hidden && !wrap.contains(e.target)) show(false); });
-  // the first screen shrinks away as you scroll on; the panel closes before it does. Not while someone is in it:
-  // moving through the searches by keyboard can scroll the page a little
-  addEventListener("scroll", () => { if (!pop.hidden && scrollY > innerHeight * 0.25 && !wrap.contains(document.activeElement)) show(false); }, { passive: true });
 }
 
 // Example screens on the Services page fill in as you reach them

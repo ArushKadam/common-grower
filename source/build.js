@@ -339,7 +339,6 @@ const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO 
         </div>
         <div class="page__app" aria-hidden="true">${app}</div>
         <ul class="proof">${["Top 3 Local Pack","Google &amp; Yelp Synced","Instant 24/7 SMS"].map(t=>`<li>${I("check").replace("<svg",'<svg aria-hidden="true"')}${t}</li>`).join("")}</ul>
-        <div class="page__yours" aria-hidden="true">${yours}</div>
       </div>
       <div class="seen" id="search">
         <div class="seen__say">
