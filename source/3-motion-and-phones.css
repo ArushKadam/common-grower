@@ -1,15 +1,14 @@
 
 /* Motion: short, small and once only. People who ask for less motion get none of it */
 @media (prefers-reduced-motion: no-preference) {
-  /* opening: headline, short line, button, then the screen .15s later */
-  .js .page__copy > *, .js .page__app, .js .proof, .js .cue, .js .top .wrap > *, .js .duo__copy > *, .js .duo .serp { animation: arrive .6s var(--soft) both; }
+  /* opening: headline, short line, search, then the screen */
+  .js .page__copy > *, .js .page__app, .js .proof, .js .top .wrap > *, .js .duo__copy > *, .js .duo .serp { animation: arrive .6s var(--soft) both; }
   .js .page__copy > :nth-child(2), .js .top .wrap > :nth-child(2), .js .duo__copy > :nth-child(2) { animation-delay: .08s; }
   .js .page__copy > :nth-child(3), .js .top .wrap > :nth-child(3), .js .duo__copy > :nth-child(3) { animation-delay: .16s; }
+  .js .page__copy > :nth-child(4) { animation-delay: .2s; }
+  .js .page__copy > :nth-child(5) { animation-delay: .24s; }
   .js .page__app, .js .duo .serp { animation-delay: .23s; }
-  .js .proof, .js .cue { animation-delay: .34s; }
-  /* the arrow in the scroll button dips a little, slowly */
-  .cue__arrow svg { animation: dip 2.4s ease-in-out infinite; }
-  @keyframes dip { 0%, 100% { transform: translateY(-1.5px); } 50% { transform: translateY(2.5px); } }
+  .js .proof { animation-delay: .34s; }
   /* then one short story: the chart draws, Nathan says yes, the job is booked */
   .js .plot svg { animation: draw 1.1s .55s cubic-bezier(.4,0,.2,1) both; }
   .js .plot i { animation: gone .3s 1.5s reverse both; }
@@ -201,24 +200,45 @@
   .duo__copy { padding-right: 0; max-width: 36rem; }
 }
 
-/* the opening page on computer screens: the workspace is drawn a little smaller, so the scroll button
-   below it still shows on the first screen under a headline of two rows */
+/* the opening page on computer screens: the workspace is drawn a little smaller */
 @media (max-height: 1040px) and (min-width: 1200px) { .app { zoom: .9; } }
 @media (max-height: 990px) and (min-width: 681px) {
-  .page { padding-top: clamp(78px, 9.6vh, 96px); }
-  .page h1 { font-size: 72px; line-height: 1; }
-  .page__copy p { margin: .6rem auto .9rem; line-height: 1.4; }
-  .page__app { margin-top: 20px; }
   .proof { margin-top: 1.1rem; }
-  .cue { margin-top: .8rem; }
 }
 @media (max-height: 990px) and (min-width: 1200px) { .app { zoom: .86; } }
 @media (max-height: 860px) and (min-width: 681px) {
-  .page h1 { font-size: 68px; }
-  .page .btn--big { min-height: 50px; }
-  .page__app { margin-top: 16px; }
   .proof { margin-top: .9rem; }
-  .cue { margin-top: .7rem; }
+}
+/* laptops (1366 by 768 and the like): headline, search box and the Book link all on the first screen, and the
+   three searches open under the box without scrolling */
+@media (max-height: 800px) and (min-width: 681px) {
+  .page { padding-top: 5.4rem; }
+  .page h1 { font-size: 54px; }
+  .page .app { zoom: .82; }
+  .page__kicker { margin-bottom: .7rem; }
+  .hs { margin-top: 1.2rem; }
+}
+/* phones: the two boxes and the button stack; the three searches drop their small print so they fit */
+@media (max-width: 680px) {
+  .page { padding-top: 80px; }
+  .page h1 { font-size: clamp(2.3rem, 10.4vw, 2.8rem); }
+  .page__sub { margin-top: .55rem; font-size: 1rem; }
+  .page .app { zoom: .8; }
+  .page__kicker { margin-bottom: .6rem; font-size: .8125rem; }
+  .page__alt { margin-top: .2rem; }
+  .hs { margin-top: 1rem; }
+  .hs__form { flex-direction: column; padding: 4px; border-radius: 18px; }
+  .hs__f { padding: .45rem .85rem; }
+  .hs__f + .hs__f::before { left: 12px; right: 12px; top: 0; bottom: auto; width: auto; height: 1.5px; }
+  .hs__go { min-height: 52px; margin-top: 4px; }
+  .hs__hint { font-size: .8125rem; }
+  .hs__pop { top: calc(100% + 6px); padding: 6px; border-radius: 16px; }
+  .hs__pop li a { grid-template-columns: 4.4rem minmax(0, 1fr); column-gap: .5rem; align-items: center; padding: .5rem; }
+  .hs__pop small { display: none; }
+  .hs__h { padding: 2px 8px 4px; font-size: .8125rem; }
+  .hs__next { flex-wrap: nowrap; gap: 8px; padding: 6px 4px 0 8px; }
+  .hs__next p { flex: 1 1 0; font-size: .8125rem; line-height: 1.3; }
+  .hs__book { flex: none; padding: 0 .8rem; font-size: .875rem; }
 }
 /* where it cannot all fit on one screen, the workspace gets its full space below */
 @media (max-height: 740px), (max-width: 900px) { .proof { margin-top: 3rem; } }
@@ -303,5 +323,5 @@ html:not(.js-stage) .seen { scroll-margin-top: -32px; }
 @media (max-height: 480px) and (min-width: 560px) {
   .page { padding-top: 74px; }
   .page h1 { font-size: 44px; }
-  .page__copy p { margin: .4rem auto .6rem; }
+  .page__sub { margin: .4rem auto .6rem; }
 }

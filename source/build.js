@@ -134,7 +134,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
       <a href="${h}#free-check">Free check</a>
       <a href="answers.html"${cur("answers")}>FAQ</a>
       <a href="${h}#about">About</a>
-      <a class="btn btn--primary" href="${page=="book"?"#contact":"book.html"}">${CTA}</a>
+      <a class="btn btn--primary${home?" btn--line":""}" href="${page=="book"?"#contact":"book.html"}">${CTA}</a>
     </nav>
   </div>
 </header>
@@ -305,22 +305,40 @@ const ask=(q,open)=>`<details${open?" open":""}><summary>${q[0]}<span aria-hidde
 const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
 
 // ---------- home ----------
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+// The free search on the first screen. It builds the same three searches as the Free check further down; nothing is sent to us.
+// Without JavaScript the button goes to the Free check.
+const heroSearch=`<div class="hs">
+            <div class="hs__box">
+              <form class="hs__form" id="hs-form" role="search" aria-label="Free search check" action="#free-check" novalidate>
+                <div class="hs__f"><label for="hs-service">Your service</label><input id="hs-service" name="service" placeholder="e.g. roofing" autocomplete="off" enterkeyhint="next" aria-describedby="hs-hint hs-err"></div>
+                <div class="hs__f"><label for="hs-town">Your town or city</label><input id="hs-town" name="town" placeholder="e.g. Austin, TX" autocomplete="address-level2" enterkeyhint="search" aria-describedby="hs-hint hs-err"></div>
+                <button class="hs__go" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg><span>Show my searches</span></button>
+              </form>
+              <div class="hs__pop" id="hs-pop" hidden>
+                <p class="hs__h" id="hs-h">Your 3 searches. Open each one and look for your business.</p>
+                <ul aria-labelledby="hs-h">${[["google","Google","Are you in the map and the top results?"],["yelp","Yelp","Where do you rank, and what do reviews say?"],["chatgpt","ChatGPT","Does AI name you when someone asks?"]].map(([k,n,t])=>`<li><a data-go="${k}" target="_blank" rel="noopener noreferrer"><b>${n}</b><span class="hs__q"></span><small>${t}</small><span class="vh"> (opens in a new tab)</span></a></li>`).join("")}</ul>
+                <div class="hs__next"><p>Not there, or hard to find? We can show you why.</p><a class="hs__book" href="book.html">${CTA}</a></div>
+              </div>
+            </div>
+            <p class="hs__hint" id="hs-hint">Free. No sign-up. The results open right here.</p>
+            <p class="hs__err" id="hs-err" hidden>Add your service and your town to see the searches.</p>
+            <p class="vh" id="hs-live" aria-live="polite"></p>
+          </div>`;
 const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","MarcoSEO | Get found. Get booked.",ARRIVE+END_FONTS)+nav("home")+`
 <main id="main">
   <section class="stage">
     <div class="stage__pin">
       <div class="page">
         <div class="page__copy">
-          <h1>Get found.<br> Get booked.</h1>
-          <p>We help local service businesses show up online and turn searches into bookings.</p>
-          <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
+          <p class="page__kicker"><i aria-hidden="true"></i>Free search check</p>
+          <h1>Can customers find you online?</h1>
+          <p class="page__sub">We help local service businesses get found on Google, Yelp and ChatGPT. Type what you do and where, and see the searches your customers run.</p>
+          ${heroSearch}
+          <a class="page__alt" href="book.html">Or book a free consultation${ARROW}</a>
         </div>
         <div class="page__app" aria-hidden="true">${app}</div>
         <ul class="proof">${["Top 3 Local Pack","Google &amp; Yelp Synced","Instant 24/7 SMS"].map(t=>`<li>${I("check").replace("<svg",'<svg aria-hidden="true"')}${t}</li>`).join("")}</ul>
-        <div class="cue">
-          <a href="#free-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg><span>Scroll to try a free search</span><span class="cue__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.5 12.5L12 19l6.5-6.5"/></svg></span></a>
-          <p>Search the way they do. It is free and takes a minute.</p>
-        </div>
         <div class="page__yours" aria-hidden="true">${yours}</div>
       </div>
       <div class="seen" id="search">

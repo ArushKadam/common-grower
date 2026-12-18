@@ -63,6 +63,68 @@ if (checkForm) {
   });
 }
 
+// The free search on Home's first screen. Enter runs it and the three searches open in a panel right under the box.
+// A screen reader hears that they are ready; the down and up arrows go through them, Escape closes the panel.
+// Nothing is sent to us
+const heroForm = document.getElementById("hs-form");
+if (heroForm) {
+  const wrap = heroForm.closest(".hs"), pop = document.getElementById("hs-pop"), live = document.getElementById("hs-live"), err = document.getElementById("hs-err");
+  const service = heroForm.elements.service, town = heroForm.elements.town;
+  let lastBox = service, asked = "";
+  const links = () => [...pop.querySelectorAll("a")];
+  const show = (on) => { pop.hidden = !on; wrap.classList.toggle("is-open", on); };
+  // emptied first, so the same words are read out again on a second search
+  const say = (words) => { live.textContent = ""; setTimeout(() => { live.textContent = words; }, 80); };
+  heroForm.addEventListener("focusin", (e) => { if (e.target.tagName === "INPUT") lastBox = e.target; });
+  heroForm.addEventListener("input", (e) => {
+    if (e.target.value.trim()) e.target.removeAttribute("aria-invalid");
+    if (!heroForm.querySelector('[aria-invalid="true"]')) err.hidden = true;
+    if (!pop.hidden) show(false);                       // the open searches no longer match what is typed
+  });
+  heroForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const s = service.value.trim(), t = town.value.trim();
+    for (const [box, v] of [[service, s], [town, t]]) v ? box.removeAttribute("aria-invalid") : box.setAttribute("aria-invalid", "true");
+    if (!s || !t) { show(false); err.hidden = false; (s ? town : service).focus(); say(err.textContent); return; }
+    err.hidden = true;
+    const ask = `Who should I call for ${s} in ${t}?`;
+    const searches = {
+      google: [`${s} in ${t}`, "https://www.google.com/search?" + new URLSearchParams({ q: `${s} in ${t}` })],
+      yelp: [`${s} near ${t}`, "https://www.yelp.com/search?" + new URLSearchParams({ find_desc: s, find_loc: t })],
+      chatgpt: [ask, "https://chatgpt.com/?" + new URLSearchParams({ q: ask })],
+    };
+    for (const [name, [words, link]] of Object.entries(searches)) {
+      const a = pop.querySelector(`[data-go="${name}"]`);
+      a.href = link;
+      a.querySelector(".hs__q").textContent = `“${words}”`;
+    }
+    asked = `We do ${s} in ${t}. Can you look at how we show up online?`;
+    show(true);
+    say(`3 searches ready for ${s} in ${t}: Google, Yelp and ChatGPT. Press the down arrow to go through them, or Escape to close.`);
+  });
+  // the booking page picks these words up
+  pop.querySelector(".hs__book").addEventListener("click", () => { try { sessionStorage.setItem("asked", asked); } catch {} });
+  wrap.addEventListener("keydown", (e) => {
+    if (pop.hidden || !["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    const all = links(), i = all.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") all[i < 0 ? 0 : Math.min(i + 1, all.length - 1)].focus();
+    else if (i < 0) return;
+    else if (e.key === "ArrowUp") (i === 0 ? lastBox : all[i - 1]).focus();
+    else all[e.key === "Home" ? 0 : all.length - 1].focus();
+    e.preventDefault();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || pop.hidden) return;
+    const inside = wrap.contains(document.activeElement);
+    show(false); say("Searches closed.");
+    if (inside) lastBox.focus();
+  });
+  document.addEventListener("pointerdown", (e) => { if (!pop.hidden && !wrap.contains(e.target)) show(false); });
+  // the first screen shrinks away as you scroll on; the panel closes before it does. Not while someone is in it:
+  // moving through the searches by keyboard can scroll the page a little
+  addEventListener("scroll", () => { if (!pop.hidden && scrollY > innerHeight * 0.25 && !wrap.contains(document.activeElement)) show(false); }, { passive: true });
+}
+
 // Example screens on the Services page fill in as you reach them
 const shots = document.querySelectorAll(".shot");
 if (shots.length) {
