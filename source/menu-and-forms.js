@@ -25,44 +25,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
 });
 
-// Free visibility check: builds real searches for the visitor to open. Nothing is sent to us
-const checkForm = document.getElementById("check-form");
-if (checkForm) {
-  const out = document.getElementById("check-out");
-  let asked = "";
-  checkForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const trade = checkForm.elements.trade.value.trim();
-    const town = checkForm.elements.town.value.trim();
-    const ok = Boolean(trade && town);
-    document.getElementById("e-check").hidden = ok;
-    for (const box of [checkForm.elements.trade, checkForm.elements.town]) box.setAttribute("aria-invalid", String(!box.value.trim()));
-    out.hidden = !ok;
-    if (!ok) { (trade ? checkForm.elements.town : checkForm.elements.trade).focus(); return; }
-    const searches = {
-      google: [`${trade} in ${town}`, "https://www.google.com/search?" + new URLSearchParams({ q: `${trade} in ${town}` })],
-      yelp: [`${trade} near ${town}`, "https://www.yelp.com/search?" + new URLSearchParams({ find_desc: trade, find_loc: town })],
-      chatgpt: [`Who should I call for ${trade} in ${town}?`, "https://chatgpt.com/?" + new URLSearchParams({ q: `Who should I call for ${trade} in ${town}?` })],
-    };
-    for (const [name, [words, link]] of Object.entries(searches)) {
-      const a = out.querySelector(`[data-go="${name}"]`);
-      a.href = link;
-      a.lastElementChild.textContent = words;
-    }
-    asked = `We do ${trade} in ${town}. Can you look at how we show up online?`;
-    out.focus({ preventScroll: true });
-    out.scrollIntoView({ block: "nearest" });
-  });
-  checkForm.addEventListener("input", (e) => {
-    if (e.target.value.trim()) e.target.removeAttribute("aria-invalid");
-    if (!checkForm.querySelector('[aria-invalid="true"]')) document.getElementById("e-check").hidden = true;
-  });
-  // the booking page picks these words up
-  document.getElementById("check-book").addEventListener("click", () => {
-    try { sessionStorage.setItem("asked", asked); } catch {}
-  });
-}
-
 // The free search on Home's first screen. Enter runs it and the three searches open in a panel right under the box.
 // A screen reader hears that they are ready; the down and up arrows go through them, Escape closes the panel.
 // Nothing is sent to us
@@ -474,6 +436,11 @@ addEventListener("pageswap", (e) => {
   const to = new URL(e.activation?.entry?.url || location.href);
   const booking = [location.pathname, to.pathname].some((path) => path.endsWith("/book.html"));
   if (!booking && !["#services", "#free-check", "#about"].includes(to.hash)) e.viewTransition.skipTransition();
+});
+// on the page that opens: a fade the browser drops because the page is already showing is not an error either
+addEventListener("pagereveal", (e) => {
+  const fade = e.viewTransition;
+  if (fade) for (const step of [fade.ready, fade.finished, fade.updateCallbackDone]) step.catch(() => {});
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();

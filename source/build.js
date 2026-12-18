@@ -306,8 +306,8 @@ const ask=(q,open)=>`<details${open?" open":""}><summary>${q[0]}<span aria-hidde
 const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
 
 // ---------- home ----------
-// The free search on the first screen. It builds the same three searches as the Free check further down; nothing is sent to us.
-// Without JavaScript the button goes to the Free check. Until someone clicks in, the Free check's example plays in it
+// The free search on the first screen (the menu's "Free check" opens here). It builds three real searches; nothing is sent to us.
+// Until someone clicks in, an example plays in it
 // (motion.js): a pointer clicks each box, "roofing" and "Austin, TX" type themselves, it presses the button and the
 // example searches open underneath.
 const hsInk=`<span class="hs__ink" aria-hidden="true"><span></span><i class="caret"></i></span>`;
@@ -363,7 +363,7 @@ const map=`<figure class="map"><div class="map__plane">${mapSvg}${mapChips.map((
           <figcaption class="map__where">${MI.pin}<span class="map-town">Your area</span><span class="ex">Example</span><span class="vh">: a made-up map of new customers coming in from the homes around your business</span></figcaption></figure>`;
 const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","MarcoSEO | Get found. Get booked.",ARRIVE+END_FONTS)+nav("home")+`
 <main id="main">
-  <section class="stage">
+  <section class="stage" id="free-check">
     <div class="stage__pin">
       <div class="page">
         <div class="page__copy">
@@ -396,43 +396,6 @@ const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO 
         ${card("content","card--tall")}
         ${card("reviews","card--tall")}
         ${card("dashboard","card--tall")}
-      </div>
-    </div>
-  </section>
-
-  <section class="check" id="free-check" aria-labelledby="check-h">
-    <div class="wrap">
-      <h2 id="check-h" class="rise"><span>Can customers find you?</span></h2>
-      <p class="lead">Search the way they do. It is free and takes a minute, click the orange box to search.</p>
-      <div class="check__card">
-      <div class="find__win" aria-hidden="true"><i></i><i></i><i></i></div>
-      <form id="check-form" novalidate>
-        <div class="find">
-          <svg class="find__glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>
-          <div class="find__f"><label for="c-trade">We do</label><span class="find__box"><input id="c-trade" name="trade" placeholder="roofing" autocomplete="off" aria-describedby="e-check"><span class="find__ink" aria-hidden="true"><span></span><i class="caret"></i></span></span></div>
-          <div class="find__f"><label for="c-town">in</label><span class="find__box"><input id="c-town" name="town" placeholder="your area" autocomplete="off" aria-describedby="e-check"><span class="find__ink" aria-hidden="true"><span></span><i class="caret"></i></span></span></div>
-          <button class="btn btn--primary btn--big" type="submit">Show me the searches</button>
-          <span class="find__hand" aria-hidden="true"><svg viewBox="0 0 40 52"><path d="M4 3v38l9.500-8.500L19.500 47l7.500-3.200L21 29.500h13z" fill="#1B1E22" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg></span>
-        </div>
-        <p class="err" id="e-check" hidden>Add your service and your area to see the searches.</p>
-      </form>
-      <div class="sample" aria-hidden="true"><div><div class="found">
-        <p class="found__h">Open each one and look for your name</p>
-        <ul>
-          <li><p><b>Google</b><span>roofing in your area</span></p></li>
-          <li><p><b>Yelp</b><span>roofing near your area</span></p></li>
-          <li><p><b>ChatGPT</b><span>Who should I call for roofing in your area?</span></p></li>
-        </ul>
-      </div></div></div>
-      <div class="found" id="check-out" tabindex="-1" hidden>
-        <h3>Open each one and look for your name</h3>
-        <ul>
-          <li><a data-go="google" target="_blank" rel="noopener noreferrer"><b>Google</b><span></span></a></li>
-          <li><a data-go="yelp" target="_blank" rel="noopener noreferrer"><b>Yelp</b><span></span></a></li>
-          <li><a data-go="chatgpt" target="_blank" rel="noopener noreferrer"><b>ChatGPT</b><span></span></a></li>
-        </ul>
-        <div class="found__next"><p>Not there, or hard to find? We can tell you why.</p><a class="btn btn--primary btn--big" href="book.html" id="check-book">${CTA}</a></div>
-      </div>
       </div>
     </div>
   </section>

@@ -131,7 +131,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .hs__next { margin-top: 4px; padding: 6px 12px 0; border-top: 1px solid var(--hair); font-size: .9375rem; color: var(--muted); }
 .hs__book { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--leaf); text-underline-offset: .22em; }
 .hs__book:hover { color: var(--leaf); }
-/* the Free check's example, played in the pill until someone clicks in: tangerine sits on the one thing to do next
+/* the example, played in the pill until someone clicks in: tangerine sits on the one thing to do next
    (a box, then the button), a cursor waits in that box, and a pointer clicks each box, types, then presses the button */
 .hs .next-up input { background: var(--next); box-shadow: 0 0 0 2px var(--text); }
 .hs .next-up input::placeholder, .hs__ink { color: #54371F; }
@@ -153,6 +153,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .hs__hand::before { content: ""; position: absolute; left: -18px; top: -18px; width: 42px; height: 42px; border: 3px solid var(--text); border-radius: 50%; opacity: 0; }
 .hs__hand.press svg { transform: scale(.78); }
 .hs__hand.press::before { animation: click .4s ease-out; }
+@keyframes click { from { opacity: .9; transform: scale(.2); } to { opacity: 0; transform: scale(1.15); } }
 .hs__sample { cursor: pointer; }
 .hs__sample li p.over { background: #F0F2F3; }
 .hs__sample li p.over .hs__q { text-decoration-color: var(--leaf); }
@@ -448,66 +449,6 @@ a { color: inherit; text-underline-offset: .2em; }
 @media (hover: hover) {
   .card:hover, .plan:hover { border-color: #A3ABB2; }
 }
-
-/* Free check */
-.check { padding-block: var(--gap); text-align: center; }
-.check .lead { margin-top: 1rem; }
-/* the search looks like a browser window with one long search bar */
-.check__card { margin-top: clamp(2rem, 4vw, 3.2rem); overflow: hidden; border: 1.5px solid #A3ABB2; border-radius: var(--round); background: #FFFFFF; }
-.find__win { display: flex; gap: 9px; padding: 17px 20px; border-bottom: 1.5px solid var(--hair); background: var(--stage); }
-.find__win i { width: 13px; height: 13px; border-radius: 50%; background: #A3ABB2; }
-.check form { padding: clamp(2rem, 4.4vw, 3.8rem) clamp(1rem, 4vw, 3.5rem); }
-.find { position: relative; display: flex; align-items: center; gap: .9rem; max-width: 1120px; margin-inline: auto; padding: 9px 9px 9px 26px; border: 2px solid #767E86; border-radius: 99px; text-align: left; }
-.find:focus-within { border-color: var(--text); }
-.find__glass { flex: none; width: 30px; height: 30px; }
-.find__f { display: flex; flex: 1; align-items: center; gap: .7rem; min-width: 0; font: 400 1.5rem/1.2 var(--font); letter-spacing: -.03em; }
-.find__f:first-of-type { flex: 1.1; }
-.find label { margin: 0; font-size: inherit; font-weight: 500; white-space: nowrap; }
-.find__box { position: relative; display: block; flex: 1; min-width: 0; }
-.find input { display: block; width: 100%; min-height: 58px; padding: 0 1rem; border: 0; border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; font-weight: 600; letter-spacing: inherit; transition: background-color .2s; }
-.find input::placeholder { color: #5F666E; font-weight: 400; opacity: 1; }
-.find input:focus { outline: none; box-shadow: 0 0 0 3.5px var(--text); }
-.find .btn { flex: none; min-height: 62px; border-radius: 99px; transition: background-color .2s, color .2s, transform .12s; }
-/* tangerine sits on the one thing to do next: a box, then the button. A cursor waits in the box until it is clicked */
-.find .next-up input { background: var(--next); }
-.find .next-up input:not(:focus) { box-shadow: 0 0 0 2px var(--text); }
-.find .next-up input::placeholder, .find__ink { color: #54371F; }
-.find .btn.next-up { background: var(--next); color: var(--text); }
-.find .btn.next-up:hover { background: #FFA675; }
-.find input[aria-invalid="true"] { background: #FFFFFF; box-shadow: 0 0 0 3px #B3341B; }
-.find input[aria-invalid="true"]::placeholder { color: #5F666E; }
-.find__ink { position: absolute; inset: 0; display: none; align-items: center; padding-left: 1rem; white-space: pre; pointer-events: none; }
-.next-up .find__ink { display: flex; }
-.find input:focus + .find__ink, .find input[aria-invalid="true"] + .find__ink { display: none; }
-.find__ink .caret { width: 3px; height: 1.25em; margin-left: 1px; border-radius: 2px; }
-.find__ink span:empty + .caret { margin-left: -5px; }
-.find.showing input::placeholder { color: transparent; }
-.find.showing .shown input::placeholder { color: #5F666E; }
-/* the pointer in the example: it glides to a box, presses, and a ring shows the click */
-.find__hand { position: absolute; z-index: 1; left: 0; top: 0; width: 42px; opacity: 0; pointer-events: none; transition: transform .6s cubic-bezier(.45, .05, .25, 1), opacity .25s; }
-.find__hand.on { opacity: 1; }
-.find__hand svg { width: 42px; height: 55px; transform-origin: 10% 6%; transition: transform .12s; }
-.find__hand::before { content: ""; position: absolute; left: -20px; top: -20px; width: 48px; height: 48px; border: 3px solid var(--text); border-radius: 50%; opacity: 0; }
-.find__hand.press svg { transform: scale(.78); }
-.find__hand.press::before { animation: click .4s ease-out; }
-@keyframes click { from { opacity: .9; transform: scale(.2); } to { opacity: 0; transform: scale(1.15); } }
-.find.showing .btn.next-up { transform: scale(.96); }
-.check .err { margin: 1rem 0 0; font-weight: 500; }
-/* the example's searches open under the bar. They stay open between rounds, so the page below never jumps */
-.sample { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--soft); cursor: pointer; }
-.sample.open { grid-template-rows: 1fr; }
-.sample > div { min-height: 0; overflow: hidden; opacity: 0; transition: opacity .3s; }
-.sample.lit > div { opacity: 1; }
-.found { max-width: calc(1120px + 2 * clamp(1rem, 4vw, 3.5rem)); margin-inline: auto; padding: 0 clamp(1rem, 4vw, 3.5rem) clamp(1.6rem, 4vw, 3rem); text-align: left; }
-.found h3, .found__h { font: 500 1.5rem/1.05 var(--font); letter-spacing: -.04em; }
-.found ul { margin-top: 1.2rem; }
-.found li { border-bottom: 1px solid var(--hair); }
-.found li :is(a, p) { display: grid; gap: .15rem; padding-block: 1.15rem; text-decoration: none; transition: transform .25s var(--soft); }
-.found li :is(a:hover, .over) { transform: translateX(6px); }
-.found li :is(a:hover, .over) span { background: var(--next); box-shadow: 0 0 0 .25em var(--next); border-radius: 2px; text-decoration-color: transparent; }
-.found b { font: 600 1.0625rem/1.3 var(--font); letter-spacing: -.02em; color: var(--muted); }
-.found li span { justify-self: start; transition: background-color .2s, box-shadow .2s; font-size: 1.45rem; font-weight: 500; line-height: 1.3; letter-spacing: -.03em; text-decoration: underline; text-decoration-color: var(--leaf); text-underline-offset: .25em; overflow-wrap: anywhere; }
-.found__next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: 1.8rem; font-size: 1.15rem; }
 
 .about { padding-block: calc(var(--gap) * .75); }
 .about__grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem clamp(2rem, 7vw, 7rem); align-items: end; }
@@ -1099,20 +1040,7 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
   .card--tall .card__shot { margin: 12px 12px 12px 0; }
 }
 
-/* small laptops: the search bar gives its room to the two boxes */
-@media (max-width: 1200px) {
-  .find { padding-left: 22px; gap: .7rem; }
-  .find__glass { display: none; }
-  .find__f { gap: .5rem; font-size: 1.3rem; }
-  .find input { padding-inline: .8rem; }
-  .find__ink { padding-left: .8rem; }
-  .find .btn { padding-inline: 1.2rem; }
-}
-
 @media (max-width: 1000px) {
-  .find { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; padding: 1.1rem; border-radius: 20px; }
-  .find__f { display: grid; gap: .35rem; font-size: 1.5rem; }
-  .find .btn { margin-top: .3rem; border-radius: 12px; }
   .menu a:not(.btn) { padding-inline: .5rem; }
   .bar__in { gap: .8rem; }
   .plans { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 20px; }

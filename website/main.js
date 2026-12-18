@@ -25,44 +25,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
 });
 
-// Free visibility check: builds real searches for the visitor to open. Nothing is sent to us
-const checkForm = document.getElementById("check-form");
-if (checkForm) {
-  const out = document.getElementById("check-out");
-  let asked = "";
-  checkForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const trade = checkForm.elements.trade.value.trim();
-    const town = checkForm.elements.town.value.trim();
-    const ok = Boolean(trade && town);
-    document.getElementById("e-check").hidden = ok;
-    for (const box of [checkForm.elements.trade, checkForm.elements.town]) box.setAttribute("aria-invalid", String(!box.value.trim()));
-    out.hidden = !ok;
-    if (!ok) { (trade ? checkForm.elements.town : checkForm.elements.trade).focus(); return; }
-    const searches = {
-      google: [`${trade} in ${town}`, "https://www.google.com/search?" + new URLSearchParams({ q: `${trade} in ${town}` })],
-      yelp: [`${trade} near ${town}`, "https://www.yelp.com/search?" + new URLSearchParams({ find_desc: trade, find_loc: town })],
-      chatgpt: [`Who should I call for ${trade} in ${town}?`, "https://chatgpt.com/?" + new URLSearchParams({ q: `Who should I call for ${trade} in ${town}?` })],
-    };
-    for (const [name, [words, link]] of Object.entries(searches)) {
-      const a = out.querySelector(`[data-go="${name}"]`);
-      a.href = link;
-      a.lastElementChild.textContent = words;
-    }
-    asked = `We do ${trade} in ${town}. Can you look at how we show up online?`;
-    out.focus({ preventScroll: true });
-    out.scrollIntoView({ block: "nearest" });
-  });
-  checkForm.addEventListener("input", (e) => {
-    if (e.target.value.trim()) e.target.removeAttribute("aria-invalid");
-    if (!checkForm.querySelector('[aria-invalid="true"]')) document.getElementById("e-check").hidden = true;
-  });
-  // the booking page picks these words up
-  document.getElementById("check-book").addEventListener("click", () => {
-    try { sessionStorage.setItem("asked", asked); } catch {}
-  });
-}
-
 // The free search on Home's first screen. Enter runs it and the three searches open in a panel right under the box.
 // A screen reader hears that they are ready; the down and up arrows go through them, Escape closes the panel.
 // Nothing is sent to us
@@ -302,140 +264,7 @@ document.querySelectorAll(".shot--chat").forEach((chat) => {
   replays(chat, 1900);
 });
 
-// Free check: tangerine marks what to do next, the first empty box and then the button. While it is
-// in view, a pointer clicks each box, the sample words type themselves, it presses the button, the searches open
-// underneath and it passes over each one without clicking. The example then rests and plays again until the visitor clicks
-const find = document.querySelector(".find");
-if (find) {
-  const form = find.closest("form"), button = find.querySelector(".btn"), hand = find.querySelector(".find__hand");
-  const card = find.closest(".check__card"), sample = card.querySelector(".sample"), rows = [...sample.querySelectorAll("li p")];
-  const boxes = [form.elements.trade, form.elements.town];
-  const around = (box) => box.closest(".find__box");
-  const typed = (box) => around(box).querySelector(".find__ink span");
-  let showing = false, sent = false, rested = false, rest = 0, run = 0, again = 0, inView = false, touched = false;
-  const mark = (next) => [...boxes.map(around), button].forEach((el) => el.classList.toggle("next-up", el === next));
-  const guide = () => {
-    if (showing) return;
-    const empty = boxes.find((box) => !box.value.trim());
-    const here = boxes.find((box) => box === document.activeElement);
-    // stay with the box being typed in until there is a short rest
-    if (empty) mark(around(here && !rested ? here : empty));
-    else mark(sent ? null : button);
-  };
-  const stop = () => {
-    showing = false;
-    run++; // ends a round that is still typing
-    find.classList.remove("showing");
-    hand.classList.remove("on", "press");
-    rows.forEach((row) => row.classList.remove("over"));
-    boxes.forEach((box) => { typed(box).textContent = ""; around(box).classList.remove("shown"); });
-    guide();
-  };
-  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const reach = (el, inset = 62, down = 0.45) => {
-    const to = el.getClientRects()[0], from = find.getBoundingClientRect();
-    hand.style.transform = `translate(${to.right - from.left - inset}px, ${to.top - from.top + to.height * down}px)`;
-  };
-  const landed = async () => {
-    await Promise.allSettled(hand.getAnimations().map((glide) => glide.finished));
-    await wait(120);
-  };
-  const fold = () => sample.classList.remove("open", "lit");
-  const show = async () => {
-    const mine = ++run, over = () => mine !== run;
-    showing = true;
-    find.classList.add("showing");
-    sample.classList.remove("lit");
-    if (!hand.style.transform) {
-      // the first time, it starts at the button instead of flying in from the corner
-      hand.style.transition = "none";
-      reach(button, 34, 0.62);
-      hand.getBoundingClientRect();
-      hand.style.transition = "";
-    }
-    for (const el of [...boxes, button]) {
-      // glide there, then click. Only the click moves the tangerine on
-      hand.classList.add("on");
-      el === button ? reach(button, 34, 0.62) : reach(around(el));
-      await landed();
-      if (over()) return;
-      hand.classList.add("press");
-      mark(el === button ? button : around(el));
-      const before = boxes[[...boxes, button].indexOf(el) - 1];
-      if (before) { typed(before).textContent = ""; around(before).classList.add("shown"); }
-      await wait(160);
-      if (over()) return;
-      if (el === button) break;
-      await wait(260);
-      if (over()) return;
-      hand.classList.remove("press");
-      for (const letter of el.placeholder) {
-        typed(el).textContent += letter;
-        await wait(90);
-        if (over()) return;
-      }
-      await wait(350);
-      if (over()) return;
-    }
-    // opening moves everything below it, so not while someone has scrolled on to the services. It tries again later
-    if (!sample.classList.contains("open") && find.getBoundingClientRect().bottom < innerHeight * 0.35) {
-      stop();
-      again = setTimeout(begin, 1500);
-      return;
-    }
-    sample.classList.add("open", "lit");
-    await wait(500);
-    if (over()) return;
-    hand.classList.remove("press");
-    mark(null);
-    await wait(400);
-    if (over()) return;
-    for (const row of rows) {
-      const words = document.createRange(); // the first line of it, when it wraps on phones
-      words.selectNodeContents(row.lastElementChild);
-      reach(words, 26, 0.6);
-      await landed();
-      if (over()) return;
-      row.classList.add("over");
-      await wait(900);
-      row.classList.remove("over");
-      if (over()) return;
-    }
-    stop();
-    again = setTimeout(begin, 3500);
-  };
-  const begin = () => {
-    clearTimeout(again);
-    const still = calm.matches;
-    if (inView && !showing && !touched && !still && boxes.every((box) => !box.value)) show();
-  };
-  form.addEventListener("focusin", () => { touched = true; rested = false; fold(); showing ? stop() : guide(); });
-  form.addEventListener("focusout", () => setTimeout(guide));
-  form.addEventListener("input", () => {
-    sent = rested = false;
-    showing ? stop() : guide();
-    clearTimeout(rest);
-    rest = setTimeout(() => { rested = true; guide(); }, 900);
-  });
-  form.addEventListener("submit", () => { sent = boxes.every((box) => box.value.trim()); fold(); showing ? stop() : guide(); });
-  // the browser may put earlier words back
-  addEventListener("pageshow", () => { showing && boxes.some((box) => box.value) ? stop() : guide(); });
-  sample.addEventListener("click", () => boxes[0].focus());
-  // it starts once the search bar is in view, and stops when the whole window is out of sight
-  new IntersectionObserver((list) => {
-    if (!list[list.length - 1].isIntersecting) return;
-    inView = true;
-    begin();
-  }, { threshold: 0.6 }).observe(find);
-  new IntersectionObserver((list) => {
-    if (list[list.length - 1].isIntersecting) return;
-    inView = false;
-    if (showing) stop();
-  }).observe(card);
-  guide();
-}
-
-// The search on Home's first screen plays the same example as the Free check until someone clicks in: tangerine marks
+// The search on Home's first screen (the menu's "Free check") plays an example until someone clicks in: tangerine marks
 // what to do next, a pointer clicks each box, "roofing" and "Austin, TX" type themselves, it presses the button, the
 // example searches open under the box (on top of the map, so nothing moves) and it passes over each one without
 // clicking. It rests and plays again; a click, tap or key in the box stops it for good
@@ -941,6 +770,11 @@ addEventListener("pageswap", (e) => {
   const to = new URL(e.activation?.entry?.url || location.href);
   const booking = [location.pathname, to.pathname].some((path) => path.endsWith("/book.html"));
   if (!booking && !["#services", "#free-check", "#about"].includes(to.hash)) e.viewTransition.skipTransition();
+});
+// on the page that opens: a fade the browser drops because the page is already showing is not an error either
+addEventListener("pagereveal", (e) => {
+  const fade = e.viewTransition;
+  if (fade) for (const step of [fade.ready, fade.finished, fade.updateCallbackDone]) step.catch(() => {});
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
