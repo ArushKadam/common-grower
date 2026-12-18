@@ -95,11 +95,18 @@ line, one graphite button and one small line, on solid tangerine.
 
 **Pricing (on Home, above the questions; pricing.html sends visitors there):**
 "Simple plans. Start free." The three plans side by side, each with a few key points
-and "See full feature list" for the rest; one plan at a time on phones. From the owner:
-Starter $997 a month + $500 setup; Growth $2,497 a month + $1,000 setup, waived
-with a 6-month commitment (marked most popular); Dominate $4,997 a month + $2,000
-setup, ad spend extra, with the top 3 on Google Maps in 90 days guarantee. The
-owner's old prices and "new" marks are left off the page. The car-only items were
+and "See full feature list" for the rest; one plan at a time on phones. From the owner
+(changed 2026-12-18): Starter $2,000 a month + $500 setup; Growth $3,000 a month +
+$1,000 setup, waived with a 6-month commitment (marked most popular); Dominate $5,000
+a month + $2,000 setup, ad spend extra, with the top 3 on Google Maps in 90 days
+guarantee. Earlier prices were $997, $2,497 and $4,997.
+
+**Christmas Sale (from the owner, 2026-12-18):** $500 off every plan, so $1,500,
+$2,500 and $4,500 a month, with the regular price struck through and a "-$500 off"
+tag. Heading "Christmas Pricing — $500 Off Every Plan", an orange "🎄 Christmas Sale —
+$500 Off" badge (the owner's exact words, dashes kept), string lights, snow on the
+cards and snowfall behind them. No end date given. `SALE` in `source/build.js` set to
+0 turns all of it off. The car-only items were
 made general at the owner's request, so the plans fit any local service business.
 
 **Answers (answers.html, "FAQ" in the top menu):** the top has the words on the left (45%)

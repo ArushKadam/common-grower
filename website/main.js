@@ -447,6 +447,98 @@ if (tiers) {
   });
 }
 
+// Christmas sale: snow falling behind the plans (SALE in build.js). Small crisp flakes, a few six-armed
+// ones and soft bokeh dots. It runs only while Pricing is on screen; less motion gets one still frame
+const snowCanvas = document.querySelector(".snowfall");
+const snowCtx = snowCanvas && snowCanvas.getContext("2d");
+if (snowCtx) {
+  const box = snowCanvas.parentElement, TAU = Math.PI * 2;
+  // each kind is drawn once on a little canvas, then stamped. A faint grey rim keeps white readable on grey
+  const sprite = (size, draw) => {
+    const c = document.createElement("canvas"), s = Math.ceil(size * 2 + 4);
+    c.width = c.height = s * 2;
+    const g = c.getContext("2d");
+    g.scale(2, 2); g.translate(s / 2, s / 2); draw(g);
+    return { c, s };
+  };
+  const dot = (r) => sprite(r, (g) => {
+    g.fillStyle = "rgba(81,87,94,.3)"; g.beginPath(); g.arc(0, .4, r + .8, 0, TAU); g.fill();
+    g.fillStyle = "#FFFFFF"; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
+  });
+  const star = (r) => sprite(r, (g) => {
+    const arms = (w, col) => {
+      g.strokeStyle = col; g.lineWidth = w; g.lineCap = "round"; g.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = i * TAU / 6, x = Math.cos(a), y = Math.sin(a);
+        g.moveTo(0, 0); g.lineTo(x * r, y * r);
+        const bx = x * r * .55, by = y * r * .55, s = r * .3;
+        g.moveTo(bx, by); g.lineTo(bx + Math.cos(a + .7) * s, by + Math.sin(a + .7) * s);
+        g.moveTo(bx, by); g.lineTo(bx + Math.cos(a - .7) * s, by + Math.sin(a - .7) * s);
+      }
+      g.stroke();
+    };
+    arms(2.6, "rgba(81,87,94,.28)"); arms(1.3, "#FFFFFF");
+  });
+  const bokeh = (r) => sprite(r, (g) => {
+    g.fillStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
+    g.strokeStyle = "rgba(130,139,147,.22)"; g.lineWidth = 1; g.stroke();
+  });
+  const KINDS = {
+    dot: [1.2, 1.7, 2.2, 2.8].map(dot),
+    star: [4.5, 6].map(star),
+    bokeh: [9, 14, 20].map(bokeh),
+  };
+  let w = 0, h = 0, flakes = [], seen = false, raf = 0, last = 0;
+  const make = (top) => {
+    const roll = Math.random(), kind = roll < .08 ? "bokeh" : roll < .22 ? "star" : "dot";
+    const list = KINDS[kind], sp = list[Math.floor(Math.random() * list.length)];
+    const fall = kind == "bokeh" ? 8 + Math.random() * 10 : 18 + sp.s * 2.2 + Math.random() * 14;
+    return { sp, kind, x: Math.random() * w, y: top ? -sp.s : Math.random() * h, vy: fall,
+      sway: 6 + Math.random() * 14, f: .4 + Math.random() * .7, ph: Math.random() * TAU,
+      rot: Math.random() * TAU, vr: (Math.random() - .5) * .6, a: kind == "bokeh" ? .55 + Math.random() * .3 : 1 };
+  };
+  const fit = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = box.clientWidth; h = box.clientHeight;
+    snowCanvas.width = Math.round(w * dpr); snowCanvas.height = Math.round(h * dpr);
+    snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(150, Math.round(w * h / 8500));
+    flakes = Array.from({ length: n }, () => make(false));
+    paint(0);
+  };
+  const paint = (t) => {
+    snowCtx.clearRect(0, 0, w, h);
+    for (const p of flakes) {
+      const x = p.x + Math.sin(t * p.f + p.ph) * p.sway, half = p.sp.s / 2;
+      snowCtx.globalAlpha = p.a;
+      if (p.kind == "star") {
+        snowCtx.save(); snowCtx.translate(x, p.y); snowCtx.rotate(p.rot + t * p.vr);
+        snowCtx.drawImage(p.sp.c, -half, -half, p.sp.s, p.sp.s); snowCtx.restore();
+      } else snowCtx.drawImage(p.sp.c, x - half, p.y - half, p.sp.s, p.sp.s);
+    }
+    snowCtx.globalAlpha = 1;
+  };
+  const tick = (now) => {
+    const dt = Math.min((now - (last || now)) / 1000, .05);
+    last = now;
+    for (const p of flakes) {
+      p.y += p.vy * dt;
+      if (p.y - p.sp.s > h) Object.assign(p, make(true));
+    }
+    paint(now / 1000);
+    raf = requestAnimationFrame(tick);
+  };
+  const run = () => {
+    const go = seen && !document.hidden && !calm.matches;
+    if (go && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+    if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+  };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(box);
+  new ResizeObserver(fit).observe(box);
+  document.addEventListener("visibilitychange", run);
+  calm.addEventListener("change", run);
+}
+
 // "Ask about Growth" under Pricing opens the booking form with the plan filled in
 const PLAN = { audit: "I would like the free Visibility Audit.", starter: "I am interested in the Starter plan.", growth: "I am interested in the Growth plan.", dominate: "I am interested in the Dominate plan." }[new URLSearchParams(location.search).get("plan")];
 const planBox = document.getElementById("f-msg");

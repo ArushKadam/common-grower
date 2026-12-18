@@ -131,6 +131,10 @@
 @media (prefers-reduced-motion: no-preference) { .bk .slide { animation: stepin .35s var(--soft) both; } }
 @keyframes stepin { from { opacity: 0; transform: translateX(20px); } }
 
+/* Christmas sale: the string lights twinkle slowly, each bulb on its own beat */
+@media (prefers-reduced-motion: no-preference) { .lights__glow { animation: twinkle 3.6s var(--d, 0s) ease-in-out infinite; } }
+@keyframes twinkle { 0%, 100% { opacity: .16; } 50% { opacity: .5; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
