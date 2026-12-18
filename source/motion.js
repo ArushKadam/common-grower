@@ -178,7 +178,8 @@ document.querySelectorAll(".shot--chat").forEach((chat) => {
 // The search on Home's first screen (the menu's "Free check") plays an example until someone clicks in: tangerine marks
 // what to do next, a pointer clicks each box, "roofing" and "Austin, TX" type themselves, it presses the button, the
 // example searches open under the box (on top of the map, so nothing moves) and it passes over each one without
-// clicking. It rests and plays again; a click, tap or key in the box stops it for good
+// clicking, then clears so the boxes are ready to type in. It plays once per visit: never again while the visitor stays
+// on the page, only on a fresh load or when they come back to Home. A click, tap or key in the box stops it at once
 const pill = document.getElementById("hs-form");
 if (pill) {
   const hs = pill.closest(".hs"), go = pill.querySelector(".hs__go"), hand = pill.querySelector(".hs__hand");
@@ -186,7 +187,7 @@ if (pill) {
   const boxes = [pill.elements.service, pill.elements.town];
   const around = (box) => box.closest(".hs__in");
   const typed = (box) => around(box).querySelector(".hs__ink span");
-  let showing = false, sent = false, rested = false, rest = 0, run = 0, again = 0, inView = false, touched = false;
+  let showing = false, sent = false, rested = false, rest = 0, run = 0, again = 0, inView = false, touched = false, played = false;
   const mark = (next) => [...boxes.map(around), go].forEach((el) => el.classList.toggle("next-up", el === next));
   const guide = () => {
     if (showing) return;
@@ -217,7 +218,7 @@ if (pill) {
   };
   const show = async () => {
     const mine = ++run, over = () => mine !== run;
-    showing = true;
+    showing = played = true;
     hs.classList.add("showing");
     if (!hand.style.transform) {
       // the first time, it starts at the button instead of flying in from the corner
@@ -269,13 +270,15 @@ if (pill) {
     await wait(500);
     if (over()) return;
     stop();
-    again = setTimeout(begin, 3500);
   };
   const begin = () => {
     clearTimeout(again);
-    if (inView && !showing && !touched && !calm.matches && real.hidden && boxes.every((box) => !box.value)) show();
+    if (inView && !played && !showing && !touched && !calm.matches && real.hidden && boxes.every((box) => !box.value)) show();
   };
-  pill.addEventListener("focusin", () => { touched = true; rested = false; showing ? stop() : guide(); });
+  const hands = () => { touched = true; clearTimeout(again); };
+  pill.addEventListener("focusin", () => { hands(); rested = false; showing ? stop() : guide(); });
+  // a press anywhere in the box, the button included, ends it before focus moves
+  pill.addEventListener("pointerdown", () => { hands(); if (showing) stop(); });
   pill.addEventListener("focusout", () => setTimeout(guide));
   pill.addEventListener("input", () => {
     sent = rested = false;
@@ -284,10 +287,19 @@ if (pill) {
     rest = setTimeout(() => { rested = true; guide(); }, 900);
   });
   pill.addEventListener("submit", () => { sent = boxes.every((box) => box.value.trim()); showing ? stop() : guide(); });
-  // the browser may put earlier words back
-  addEventListener("pageshow", () => { showing && boxes.some((box) => box.value) ? stop() : guide(); });
+  // the browser may put earlier words back. Coming back to Home with Back or Forward is a new visit, so it plays again
+  addEventListener("pageshow", (e) => {
+    if (e.persisted) {
+      if (showing) stop();
+      played = touched = sent = false;
+      clearTimeout(again);
+      if (inView) again = setTimeout(begin, 900);
+      return;
+    }
+    showing && boxes.some((box) => box.value) ? stop() : guide();
+  });
   sample.addEventListener("click", () => boxes[0].focus());
-  // it starts once the box is in view (after a short beat on the first screen), and stops when it is out of sight
+  // it starts once the box is in view (after a short beat on the first screen), and stops for good if it goes out of sight
   new IntersectionObserver((list) => {
     if (!list[list.length - 1].isIntersecting) return;
     inView = true;
