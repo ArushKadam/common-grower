@@ -277,7 +277,8 @@ const serp=`<div class="serp" aria-hidden="true">
             </div>
           </div>
         </div>`;
-// the workspace at the top of Home: leads on the left, one conversation, then results. All made up
+// the workspace that used to sit at the top of Home (leads, one conversation, results; all made up). Not shown at the
+// moment: the map took its place on 2026-12-18. Kept, with its styles, until we decide whether it comes back somewhere else
 const W2={inbox:ln('<path d="M4 13h4.5l1.5 3h4l1.5-3H20"/><path d="M6.5 5h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"/>'),star:ln('<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.500L4 9.700l5.600-.7z"/>'),rank:ln('<path d="M4 17l5-5 4 3 7-8"/><path d="M15.5 7H20v4.5"/>'),cal:ln('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>'),pin:ln('<path d="M12 21c4.500-4.800 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2 6.200 6.500 11z"/><circle cx="12" cy="10" r="2.300"/>')};
 const app=`<div class="app"><div class="app__in">
           <div class="pane rail"><div class="rail__brand"><svg viewBox="${MARK_VB}">${mark()}</svg><b>MarcoSEO</b></div>
@@ -313,7 +314,7 @@ const heroSearch=`<div class="hs">
               <form class="hs__form" id="hs-form" role="search" aria-label="Free search check" action="#free-check" novalidate>
                 <div class="hs__f"><label for="hs-service">Your service</label><input id="hs-service" name="service" placeholder="e.g. roofing" autocomplete="off" enterkeyhint="next" aria-describedby="hs-hint hs-err"></div>
                 <div class="hs__f"><label for="hs-town">Your town or city</label><input id="hs-town" name="town" placeholder="e.g. Austin, TX" autocomplete="address-level2" enterkeyhint="search" aria-describedby="hs-hint hs-err"></div>
-                <button class="hs__go" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg><span>Show my searches</span></button>
+                <button class="hs__go" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg><span>Check my business</span></button>
               </form>
               <div class="hs__pop" id="hs-pop" hidden>
                 <p class="hs__h" id="hs-h">Your 3 searches. Open each one and look for your business.</p>
@@ -325,20 +326,46 @@ const heroSearch=`<div class="hs">
             <p class="hs__err" id="hs-err" hidden>Add your service and your town to see the searches.</p>
             <p class="vh" id="hs-live" aria-live="polite"></p>
           </div>`;
+// Home's first screen: a made-up local area with your business in the middle and new customers coming in from the
+// homes around it. Drawn on a 1200 by 500 grid; laptops show the band y 50 to 450, phones the middle x 300 to 900.
+// The towns are the made-up ones on the example map further down. The labels sit on top in HTML so they stay sharp.
+const MI={pin:ln('<path d="M12 21c-5-6-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6-7 12z"/><circle cx="12" cy="9" r="2.4"/>'),star:ln('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>'),
+ chat:ln('<path d="M4 5h16v11H10l-4 4v-4H4z"/>'),cal:ln('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),search:ln('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/>')};
+const homes=[[250,170],[330,360],[455,105],[470,400],[760,95],[820,385],[930,200],[1010,330],[160,300],[1080,140]];
+const rivals=[[380,250],[860,290],[690,410]];
+const mapSvg=`<svg class="map__svg" viewBox="0 50 1200 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<rect width="1200" height="500" fill="#F3F4F3"/>
+<path d="M0 0H1200V60C1080 95 990 40 880 62C760 86 700 30 590 48C470 68 400 20 300 44C190 70 90 30 0 52Z" fill="#D9E2E7"/>
+<path d="M0 470C110 440 170 455 250 430C330 405 360 440 430 470C470 485 520 500 540 500H0Z" fill="#D9E2E7"/>
+<path d="M640 210c40-30 110-25 140 5s10 80-40 85-130-50-100-90z" fill="#E1E8E0"/><path d="M90 140c30-20 80-10 90 20s-30 50-60 45-55-45-30-65z" fill="#E1E8E0"/><path d="M960 420c30-25 95-20 110 10s-40 45-80 40-55-30-30-50z" fill="#E1E8E0"/>
+<g fill="none" stroke="#E2E5E8" stroke-width="5" stroke-linecap="round">${Array.from({length:13},(_,i)=>`<path d="M${60+i*90} 70V500"/>`).join("")}${Array.from({length:5},(_,i)=>`<path d="M0 ${130+i*85}H1200"/>`).join("")}</g>
+<g fill="none" stroke-linecap="round"><path d="M0 250C200 230 400 280 600 250S1000 220 1200 245" stroke="#D5DADD" stroke-width="16"/><path d="M0 250C200 230 400 280 600 250S1000 220 1200 245" stroke="#FFFFFF" stroke-width="11"/>
+<path d="M600 60C580 160 630 330 590 500" stroke="#D5DADD" stroke-width="14"/><path d="M600 60C580 160 630 330 590 500" stroke="#FFFFFF" stroke-width="9"/>
+<path d="M120 480C300 380 420 330 600 250S980 120 1150 70" stroke="#D5DADD" stroke-width="12"/><path d="M120 480C300 380 420 330 600 250S980 120 1150 70" stroke="#FFFFFF" stroke-width="7"/></g>
+<g font-family="Geist, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="2.2" fill="#8A9198"><text x="300" y="222">OAKRIDGE</text><text x="880" y="168">HILL GREEN</text><text x="200" y="400">MILL RIVER</text><text x="820" y="440">OAKRIDGE PARK</text></g>
+<g fill="none" stroke="#FF7A30" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round">${homes.map(([x,y])=>`<path d="M${x} ${y}Q${(x+600)/2} ${Math.min(y,250)-40} 600 250"/>`).join("")}</g>
+<g opacity=".55">${rivals.map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0 0c-9-10-13-15-13-21a13 13 0 0 1 26 0c0 6-4 11-13 21z" fill="#B9C0C6"/><circle cy="-21" r="4.5" fill="#F3F4F3"/></g>`).join("")}</g>
+${homes.map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="15" fill="#FFFFFF" stroke="#1B1E22" stroke-width="2"/><path d="M-7 1L0-6L7 1V8H-7Z" fill="#1B1E22"/></g>`).join("")}
+<circle cx="600" cy="250" r="62" fill="#FF9254" opacity=".18"/><circle cx="600" cy="250" r="40" fill="#FF9254" opacity=".28"/>
+<g transform="translate(600 250)"><path d="M0 8c-22-25-32-38-32-54a32 32 0 0 1 64 0c0 16-10 29-32 54z" fill="#1B1E22"/><g transform="translate(-19 -66) scale(.82)">${mark("#FFFFFF")}</g></g></svg>`;
+// labels: x, y on laptops, then x, y on phones (no phone spot: hidden on phones)
+const mapChips=[[210,125,"chat","New lead: leaking roof",445,118],[890,115,"cal","Booked: Tue 2:00 PM",760,175],[1000,285,"star","New 5-star review"],[300,330,"pin","Call from Google Maps",440,375],[780,360,"search","ChatGPT suggested you"]];
+const map=`<figure class="map"><div class="map__plane">${mapSvg}${mapChips.map(([x,y,i,t,px,py])=>`<span class="map__chip"${px?"":' data-ph="0"'} style="--x:${x};--y:${y};--px:${px||x};--py:${py||y}" aria-hidden="true">${MI[i]}${t}</span>`).join("")}<span class="map__you" style="--x:600;--y:262" aria-hidden="true">Your business</span></div>
+          <figcaption class="map__where">${MI.pin}<span class="map-town">Your area</span><span class="ex">Example</span><span class="vh">: a made-up map of new customers coming in from the homes around your business</span></figcaption></figure>`;
 const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","MarcoSEO | Get found. Get booked.",ARRIVE+END_FONTS)+nav("home")+`
 <main id="main">
   <section class="stage">
     <div class="stage__pin">
       <div class="page">
         <div class="page__copy">
-          <p class="page__kicker"><i aria-hidden="true"></i>Free search check</p>
-          <h1>Can customers find you online?</h1>
-          <p class="page__sub">We help local service businesses get found on Google, Yelp and ChatGPT. Type what you do and where, and see the searches your customers run.</p>
+          <p class="page__kicker">Local SEO, AI search and lead follow-up</p>
+          <h1>From found to <em>booked.</em></h1>
+          <p class="page__sub">We get service businesses found on Google, Yelp and ChatGPT, then answer every lead, day or night, so the job ends up on your calendar.</p>
           ${heroSearch}
           <a class="page__alt" href="book.html">Or book a free consultation${ARROW}</a>
         </div>
-        <div class="page__app" aria-hidden="true">${app}</div>
-        <ul class="proof">${["Top 3 Local Pack","Google &amp; Yelp Synced","Instant 24/7 SMS"].map(t=>`<li>${I("check").replace("<svg",'<svg aria-hidden="true"')}${t}</li>`).join("")}</ul>
+        <div class="page__map">${map}</div>
+        <p class="trades"><span>Made for</span>Roofers<i aria-hidden="true"></i>Plumbers<i aria-hidden="true"></i>HVAC<i aria-hidden="true"></i>Electricians<i aria-hidden="true"></i>Landscapers<i aria-hidden="true"></i>Cleaners</p>
       </div>
       <div class="seen" id="search">
         <div class="seen__say">

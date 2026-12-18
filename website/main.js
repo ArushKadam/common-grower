@@ -100,6 +100,7 @@ if (heroForm) {
     }
     asked = `We do ${s} in ${t}. Can you look at how we show up online?`;
     show(true);
+    document.querySelectorAll(".map-town").forEach((e) => { e.textContent = t; });
     say(`3 searches ready for ${s} in ${t}: Google, Yelp and ChatGPT. Press the down arrow to go through them, or Escape to close.`);
   });
   // the booking page picks these words up

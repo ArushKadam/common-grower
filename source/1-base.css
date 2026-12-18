@@ -72,16 +72,30 @@ a { color: inherit; text-underline-offset: .2em; }
 .stage { position: relative; background: var(--bg); }
 .page { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: max(100vh, 640px); min-height: max(100svh, 640px); padding-top: clamp(5.6rem, 11vh, 7.6rem);
   background: var(--bg); }
-/* under the workspace: three short points */
-.proof { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1rem; width: min(94%, 1040px); margin: clamp(1.4rem, calc(12vh - 5.1rem), 3rem) auto 0; padding-bottom: clamp(1rem, 2.6vh, 2.2rem); font-size: .75rem; line-height: 1.45; font-weight: 500; color: var(--muted); }
-.proof li { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
-.proof svg { width: 13px; height: 13px; stroke-width: 2.6; }
-@media (min-width: 681px) { .proof li + li::before { content: "\00B7"; margin-right: .6rem; } }
-@media (min-width: 1024px) { .proof { font-size: .875rem; } .proof svg { width: 15px; height: 15px; } }
+/* under the headline and search: a made-up local area with your business in the middle (see build.js). Positions are on
+   the drawing's 1200 by 500 grid; --vx/--vy/--vw/--vh is the part of it that shows */
+.page__map { width: min(94%, 1100px); margin: -2.6rem auto 0; }   /* the tilt leaves empty space at the top of the map; this takes it back */
+.map { --vx: 0; --vy: 50; --vw: 1200; --vh: 400; position: relative; margin: 0; }
+.map__plane { position: relative; overflow: hidden; border-radius: var(--round); background: #F3F4F3; box-shadow: inset 0 0 0 1.5px var(--hair), 0 30px 50px -30px rgba(27,30,34,.35);
+  transform: perspective(1300px) rotateX(26deg); transform-origin: 50% 100%; }
+.map__svg { display: block; width: 100%; max-width: none; height: auto; }
+.map__chip, .map__you { position: absolute; left: calc((var(--x) - var(--vx)) / var(--vw) * 100%); top: calc((var(--y) - var(--vy)) / var(--vh) * 100%); translate: -50% -50%; white-space: nowrap; }
+.map__chip { display: inline-flex; align-items: center; gap: .4rem; width: max-content; padding: .35rem .75rem .35rem .4rem; border-radius: 99px; background: #FFFFFF;
+  box-shadow: 0 0 0 1.5px var(--hair), 0 6px 16px rgba(27,30,34,.08); font-size: .875rem; font-weight: 500; color: var(--text); }
+.map__chip svg { flex: none; width: 16px; height: 16px; padding: 4px; border-radius: 50%; background: var(--next); box-sizing: content-box; stroke-width: 2; }
+.map__you { translate: -50% 0; padding: .25rem .65rem; border-radius: 8px; background: var(--text); color: #FFFFFF; font-size: .8125rem; font-weight: 600; }
+.map__where { display: flex; align-items: center; justify-content: center; gap: .45rem; margin-top: .7rem; font-size: .9375rem; font-weight: 500; color: var(--text); }
+.map__where svg { width: 18px; height: 18px; color: var(--leaf); }
+.ex { display: inline-flex; align-items: center; padding: .1rem .5rem; border-radius: 99px; background: #DADEE2; color: var(--muted); font-size: .6875rem; font-weight: 500; line-height: 1.5; }
+/* under the map: who it is for */
+.trades { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .4rem .9rem; width: var(--wide); margin: 1rem auto 0; padding: 1rem 0 1.4rem;
+  border-top: 1.5px solid var(--hair); font-size: 1rem; font-weight: 600; letter-spacing: -.01em; color: var(--text); }
+.trades span { margin-right: .4rem; font-weight: 500; color: var(--muted); }
+.trades i { width: 5px; height: 5px; border-radius: 50%; background: var(--next); }
 .page__copy { width: min(94%, 1040px); margin-inline: auto; text-align: center; }
-.page h1 { font-size: clamp(2.8rem, 4.8vw, 4.6rem); line-height: 1.02; letter-spacing: -.045em; }
-.page__kicker { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1rem; padding: .3rem .8rem; border-radius: 99px; background: #DADEE2; font-size: .875rem; font-weight: 500; color: var(--text); }
-.page__kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--next); }
+.page h1 { font-size: clamp(3rem, 6.2vw, 6rem); font-weight: 700; line-height: .95; letter-spacing: -.035em; text-transform: uppercase; }
+.page h1 em { font-style: normal; color: #FF6829; }
+.page__kicker { margin: 0 0 1rem; font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--leaf); }
 .page__sub { max-width: 33em; margin: .8rem auto 0; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.5; color: var(--muted); text-wrap: balance; }
 .page__alt { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; margin-top: .5rem; padding: 0 .4rem; color: var(--text); font-size: 1rem; font-weight: 500; text-decoration: underline; text-decoration-color: var(--leaf); text-decoration-thickness: 1.5px; text-underline-offset: .28em; }
 .page__alt svg { width: 16px; height: 16px; transition: translate .2s; }
@@ -127,7 +141,6 @@ a { color: inherit; text-underline-offset: .2em; }
 .hs__book:hover { background: var(--accent-hover); }
 /* words only a screen reader hears */
 .vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-.page__app { flex: 1 0 auto; display: flex; width: var(--wide); max-height: 600px; margin: clamp(1.6rem, 4vh, 3.2rem) auto 0; padding-top: 1px; }
 
 /* the workspace: charcoal panels, 1px hairlines, graphite and tangerine for what matters */
 .app { --line: #CDD2D6; --hair: rgba(27,30,34,.13); --panel: #FAFBFB; --deep: #1B1E22; --soft-ink: #51575E; container: app / inline-size; display: flex; width: 100%; min-height: 420px; border-radius: var(--round); overflow: hidden; background: #FAFBFB; color: var(--deep); text-align: left; font: 400 13.5px/1.45 var(--font); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 1.5px var(--line); }

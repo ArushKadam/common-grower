@@ -196,30 +196,29 @@
   .duo__copy { padding-right: 0; max-width: 36rem; }
 }
 
-/* the opening page on computer screens: the workspace is drawn a little smaller */
-@media (max-height: 1040px) and (min-width: 1200px) { .app { zoom: .9; } }
-@media (max-height: 990px) and (min-width: 681px) {
-  .proof { margin-top: 1.1rem; }
-}
-@media (max-height: 990px) and (min-width: 1200px) { .app { zoom: .86; } }
-@media (max-height: 860px) and (min-width: 681px) {
-  .proof { margin-top: .9rem; }
-}
-/* laptops (1366 by 768 and the like): headline, search box and the Book link all on the first screen, and the
-   three searches open under the box without scrolling */
+/* laptops (1366 by 768 and the like): headline, search box and the Book link all on the first screen, the three
+   searches open under the box without scrolling, and the top of the map shows */
 @media (max-height: 800px) and (min-width: 681px) {
   .page { padding-top: 5.4rem; }
-  .page h1 { font-size: 54px; }
-  .page .app { zoom: .82; }
+  .page h1 { font-size: 62px; }
   .page__kicker { margin-bottom: .7rem; }
   .hs { margin-top: 1.2rem; }
 }
 /* phones: the two boxes and the button stack; the three searches drop their small print so they fit */
 @media (max-width: 680px) {
   .page { padding-top: 80px; }
-  .page h1 { font-size: clamp(2.3rem, 10.4vw, 2.8rem); }
+  .page h1 { font-size: clamp(2.4rem, 11vw, 2.9rem); }
   .page__sub { margin-top: .55rem; font-size: 1rem; }
-  .page .app { zoom: .8; }
+  .page__map { width: calc(100% - 28px); margin-top: -.6rem; }
+  .map { --vx: 300; --vw: 600; }
+  .map__svg { width: 200%; margin-left: -50%; }
+  .map__plane { transform: perspective(700px) rotateX(18deg); }
+  .map__chip { left: calc((var(--px) - var(--vx)) / var(--vw) * 100%); top: calc((var(--py) - var(--vy)) / var(--vh) * 100%); padding: .25rem .6rem .25rem .3rem; font-size: .75rem; }
+  .map__chip[data-ph="0"] { display: none; }
+  .map__chip svg { width: 12px; height: 12px; padding: 3px; }
+  .map__you { font-size: .6875rem; }
+  .map__where { margin-top: .4rem; font-size: .8125rem; }
+  .trades { gap: .2rem .5rem; padding-bottom: 1rem; font-size: .8125rem; }
   .page__kicker { margin-bottom: .6rem; font-size: .8125rem; }
   .page__alt { margin-top: .2rem; }
   .hs { margin-top: 1rem; }
@@ -236,8 +235,6 @@
   .hs__next p { flex: 1 1 0; font-size: .8125rem; line-height: 1.3; }
   .hs__book { flex: none; padding: 0 .8rem; font-size: .875rem; }
 }
-/* where it cannot all fit on one screen, the workspace gets its full space below */
-@media (max-height: 740px), (max-width: 900px) { .proof { margin-top: 3rem; } }
 
 @media (max-width: 680px) {
   .grid, .trio, .prices, .plans { gap: 14px; }

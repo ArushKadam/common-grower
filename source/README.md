@@ -16,6 +16,7 @@ file changes, so visitors get the new file right after an update.
 ## Saved versions
 
 - `book-button-v1`: Home with the black Book button as the main action and the "Scroll to try a free search" bar, before the free search moved to the first screen
+- `search-hero-v1`: Home with "Can customers find you online?", the free search and the workspace (dashboard) on the first screen, before the map and "From found to booked."
 - `calendar-v1`: the two-step booking calendar that sent bookings through the email app, before booking on the page
 - `booking-form-v1`: the booking form without a calendar, just before the two-step calendar was added
 - `strideup-v1`: the first StrideUp site (the name before MarcoSEO), with the orange scroll pill under the workspace
