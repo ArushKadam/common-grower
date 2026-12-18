@@ -72,7 +72,9 @@ if (heroForm) {
   const service = heroForm.elements.service, town = heroForm.elements.town;
   let lastBox = service, asked = "";
   const links = () => [...pop.querySelectorAll("a")];
-  const show = (on) => { pop.hidden = !on; wrap.classList.toggle("is-open", on); };
+  const go = heroForm.querySelector(".hs__go");
+  go.setAttribute("aria-controls", "hs-pop"); go.setAttribute("aria-expanded", "false");
+  const show = (on) => { pop.hidden = !on; wrap.classList.toggle("is-open", on); go.setAttribute("aria-expanded", String(on)); };
   // emptied first, so the same words are read out again on a second search
   const say = (words) => { live.textContent = ""; setTimeout(() => { live.textContent = words; }, 80); };
   heroForm.addEventListener("focusin", (e) => { if (e.target.tagName === "INPUT") lastBox = e.target; });
@@ -96,12 +98,12 @@ if (heroForm) {
     for (const [name, [words, link]] of Object.entries(searches)) {
       const a = pop.querySelector(`[data-go="${name}"]`);
       a.href = link;
-      a.querySelector(".hs__q").textContent = `“${words}”`;
+      a.querySelector(".hs__q").textContent = words;
     }
     asked = `We do ${s} in ${t}. Can you look at how we show up online?`;
     show(true);
     document.querySelectorAll(".map-town").forEach((e) => { e.textContent = t; });
-    say(`3 searches ready for ${s} in ${t}: Google, Yelp and ChatGPT. Press the down arrow to go through them, or Escape to close.`);
+    say(`3 searches ready for ${s} in ${t}: Google, Yelp and ChatGPT. Open each one and look for your name. Press Tab or the down arrow to reach them, or Escape to close.`);
   });
   // the booking page picks these words up
   pop.querySelector(".hs__book").addEventListener("click", () => { try { sessionStorage.setItem("asked", asked); } catch {} });

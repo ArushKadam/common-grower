@@ -311,14 +311,15 @@ const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
 const heroSearch=`<div class="hs">
             <div class="hs__box">
               <form class="hs__form" id="hs-form" role="search" aria-label="Free search check" action="#free-check" novalidate>
-                <div class="hs__f"><label for="hs-service">Your service</label><input id="hs-service" name="service" placeholder="e.g. roofing" autocomplete="off" enterkeyhint="next" aria-describedby="hs-hint hs-err"></div>
-                <div class="hs__f"><label for="hs-town">Your town or city</label><input id="hs-town" name="town" placeholder="e.g. Austin, TX" autocomplete="address-level2" enterkeyhint="search" aria-describedby="hs-hint hs-err"></div>
-                <button class="hs__go" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg><span>Check my business</span></button>
+                <svg class="hs__glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+                <div class="hs__f"><label for="hs-service">We do<span class="vh"> (your service)</span></label><input id="hs-service" name="service" placeholder="service, e.g. roofing" autocomplete="off" enterkeyhint="next" aria-describedby="hs-hint hs-err"></div>
+                <div class="hs__f"><label for="hs-town">in<span class="vh"> (your town or city)</span></label><input id="hs-town" name="town" placeholder="town or city, e.g. Austin, TX" autocomplete="address-level2" enterkeyhint="search" aria-describedby="hs-hint hs-err"></div>
+                <button class="hs__go" type="submit">Show me the searches</button>
               </form>
               <div class="hs__pop" id="hs-pop" hidden>
-                <p class="hs__h" id="hs-h">Your 3 searches. Open each one and look for your business.</p>
-                <ul aria-labelledby="hs-h">${[["google","Google","Are you in the map and the top results?"],["yelp","Yelp","Where do you rank, and what do reviews say?"],["chatgpt","ChatGPT","Does AI name you when someone asks?"]].map(([k,n,t])=>`<li><a data-go="${k}" target="_blank" rel="noopener noreferrer"><b>${n}</b><span class="hs__q"></span><small>${t}</small><span class="vh"> (opens in a new tab)</span></a></li>`).join("")}</ul>
-                <div class="hs__next"><p>Not there, or hard to find? We can show you why.</p><a class="hs__book" href="book.html">${CTA}</a></div>
+                <p class="hs__h" id="hs-h">Open each one and look for your name</p>
+                <ol aria-labelledby="hs-h">${[["google","Google"],["yelp","Yelp"],["chatgpt","ChatGPT"]].map(([k,n],i)=>`<li><a data-go="${k}" target="_blank" rel="noopener noreferrer"><span class="hs__n" aria-hidden="true">${i+1}</span><span><b>${n}:</b> <span class="hs__q"></span></span><span class="vh"> (opens in a new tab)</span></a></li>`).join("")}</ol>
+                <p class="hs__next">Don&rsquo;t see your business? <a class="hs__book" href="book.html">${CTA}</a></p>
               </div>
             </div>
             <p class="hs__hint" id="hs-hint">Free. No sign-up. The results open right here.</p>

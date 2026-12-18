@@ -204,6 +204,15 @@
   .page__kicker { margin-bottom: .7rem; }
   .hs { margin-top: 1.2rem; }
 }
+/* narrower screens: the pill opens into a rounded card with the two boxes and the button stacked */
+@media (max-width: 900px) {
+  .hs { width: min(100%, 560px); }
+  .hs__form { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px; border-radius: 30px; }
+  .hs__glass { display: none; }
+  .hs__f { padding-left: .7rem; }
+  .hs__f label { min-width: 3.3rem; }
+  .hs__go { width: 100%; }
+}
 /* phones: the two boxes and the button stack; the three searches drop their small print so they fit */
 @media (max-width: 680px) {
   .page { padding-top: 80px; }
@@ -220,18 +229,17 @@
   .map__where { margin-top: .4rem; font-size: .8125rem; }
   .page__kicker { margin-bottom: .6rem; font-size: .8125rem; }
   .hs { margin-top: 1rem; }
-  .hs__form { flex-direction: column; padding: 4px; border-radius: 18px; }
-  .hs__f { padding: .45rem .85rem; }
-  .hs__f + .hs__f::before { left: 12px; right: 12px; top: 0; bottom: auto; width: auto; height: 1.5px; }
-  .hs__go { min-height: 52px; margin-top: 4px; }
+  .hs__form { gap: 5px; padding: 6px; border-radius: 28px; }
+  .hs__f { padding-left: .5rem; }
+  .hs__f label { font-size: 1.0625rem; }
+  .hs input { min-height: 46px; padding: 0 .85rem; }
+  .hs__go { min-height: 50px; }
   .hs__hint { font-size: .8125rem; }
-  .hs__pop { top: calc(100% + 6px); padding: 6px; border-radius: 16px; }
-  .hs__pop li a { grid-template-columns: 4.4rem minmax(0, 1fr); column-gap: .5rem; align-items: center; padding: .5rem; }
-  .hs__pop small { display: none; }
-  .hs__h { padding: 2px 8px 4px; font-size: .8125rem; }
-  .hs__next { flex-wrap: nowrap; gap: 8px; padding: 6px 4px 0 8px; }
-  .hs__next p { flex: 1 1 0; font-size: .8125rem; line-height: 1.3; }
-  .hs__book { flex: none; padding: 0 .8rem; font-size: .875rem; }
+  .hs__pop { top: calc(100% + 6px); padding: 6px; border-radius: 18px; font-size: 1rem; }
+  .hs__h { padding: 4px 8px; font-size: 1.0625rem; }
+  .hs__pop li a { gap: .6rem; padding: .45rem .5rem; line-height: 1.3; }
+  .hs__n { width: 22px; height: 22px; font-size: .75rem; }
+  .hs__next { padding: 2px 8px 0; font-size: .875rem; }
 }
 
 @media (max-width: 680px) {
