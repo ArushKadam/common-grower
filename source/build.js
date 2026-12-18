@@ -160,7 +160,11 @@ const END_FONTS=`<link rel="prefetch" href="book.html">
 // Bookings. Confirm sends them to the StrideUp inbox from the page, through Web3Forms (free).
 // FORM_KEY: the access key Web3Forms gives for team.strideup@gmail.com. If it is ever emptied, Confirm opens Gmail in a new tab with the email written instead, so no booking is lost.
 // MEET_LINK: the Google Meet link for these calls, shown on "You're booked". Empty: the confirmation says the link will come by email.
-// The days and times visitors can pick are at the top of menu-and-forms.js
+// BOOK_URL: the web app address of source/google-calendar-booking.gs (steps in source/README.md). When set, Confirm books the
+// call into the StrideUp Google Calendar with its own Meet link, the visitor gets a "You're booked" email and a calendar invite,
+// and busy times are hidden. If it cannot be reached, the booking still goes through Web3Forms.
+// The days and times visitors can pick are at the top of menu-and-forms.js (and in the .gs file)
+const BOOK_URL="";
 const FORM_KEY="28d92adf-9a5a-4b65-a4b4-00bbc0c6e49d", MEET_LINK="https://meet.google.com/atu-adjq-zvm";
 const SERVICE_CHOICES=["SEO","AEO","Google and Yelp profiles","AI-powered content","Review systems","24/7 lead follow-up","Live dashboard","Not sure yet"];
 const bkIco={
@@ -172,7 +176,7 @@ const reqStar=`<span class="req" aria-hidden="true">*</span>`;
 const fld=(id,label,input,err,req=true)=>`<div class="field"><label for="f-${id}">${label}${req?reqStar:""}</label>${input}${err?`<p class="err" id="e-${id}" hidden>${err}</p>`:""}</div>`;
 // The booking card: at the bottom of Home, and on its own page (book.html).
 // Left: the call, and the day and time once picked. Right: pick a time, then the questions, then "You're booked"
-const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby="contact-h" data-key="${FORM_KEY}" data-meet="${MEET_LINK}">
+const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby="contact-h" data-key="${FORM_KEY}" data-meet="${MEET_LINK}" data-book="${BOOK_URL}">
     <div class="wrap">
       <div class="contact__top">
         <div class="contact__side">

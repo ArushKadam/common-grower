@@ -29,3 +29,21 @@ file changes, so visitors get the new file right after an update.
 ## Trying something new
 
 Work on a branch. Site changes pushed to `main` go live on their own.
+
+## Booking emails and the Google Calendar
+
+`google-calendar-booking.gs` is a small script that runs in the team.strideup@gmail.com Google account. With it,
+every booking goes into the Google Calendar with its own Google Meet link, the visitor gets a "You're booked" email
+and a calendar invite, StrideUp gets an email, and times already busy in the calendar are hidden on the site.
+
+Setting it up, once (signed in to Google as team.strideup@gmail.com):
+
+1. Open script.google.com and click New project. Name it "StrideUp bookings".
+2. Delete what is in the editor, paste all of `google-calendar-booking.gs`, and save.
+3. On the left, next to Services, click +, pick Google Calendar API, and click Add.
+4. Click Deploy, New deployment, the gear, Web app. Set "Execute as" to Me and "Who has access" to Anyone. Click Deploy.
+5. Click Authorize access and Allow. Google may say the app is not verified: click Advanced, then Go to StrideUp bookings.
+6. Copy the Web app URL (it ends in `/exec`) and put it in `BOOK_URL` in `build.js`, then rebuild.
+
+After changing the script later: Deploy, Manage deployments, the pencil, Version: New version, Deploy. The URL stays the same.
+The days and times at the top of the script must match `BOOKING` at the top of `menu-and-forms.js`.
