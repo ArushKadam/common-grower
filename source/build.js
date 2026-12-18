@@ -157,42 +157,75 @@ const ARRIVE=`<script>if(/^#(services|free-check|about)$/.test(location.hash))do
 const END_FONTS=`<link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
 `;
-// The booking form: at the bottom of Home, and on its own page (book.html)
-const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <div class="wrap contact__grid">
-      <div class="contact__side">
-        ${title}
-        <p class="lead">Tell us about your business. We will write back to set a time.</p>
-        <!-- The address booking requests go to is in main.js. Change it in both places. -->
+// Bookings. Confirm sends them to the StrideUp inbox from the page, through Web3Forms (free).
+// FORM_KEY: the access key Web3Forms gives for team.strideup@gmail.com. Until it is filled in, Confirm opens the visitor's email app instead, so no booking is lost.
+// MEET_LINK: the Google Meet link for these calls, shown on "You're booked". Empty: the confirmation says the link will come by email.
+// The days and times visitors can pick are at the top of menu-and-forms.js
+const FORM_KEY="", MEET_LINK="";
+const SERVICE_CHOICES=["SEO","AEO","Google and Yelp profiles","AI-powered content","Review systems","24/7 lead follow-up","Live dashboard","Not sure yet"];
+const bkIco={
+  clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  video:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>`,
+  globe:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>`,
+  guest:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>`};
+const reqStar=`<span class="req" aria-hidden="true">*</span>`;
+const fld=(id,label,input,err,req=true)=>`<div class="field"><label for="f-${id}">${label}${req?reqStar:""}</label>${input}${err?`<p class="err" id="e-${id}" hidden>${err}</p>`:""}</div>`;
+// The booking card: at the bottom of Home, and on its own page (book.html).
+// Left: the call, and the day and time once picked. Right: pick a time, then the questions, then "You're booked"
+const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby="contact-h" data-key="${FORM_KEY}" data-meet="${MEET_LINK}">
+    <div class="wrap">
+      <div class="contact__top">
+        <div class="contact__side">
+          ${title}
+          <p class="lead">Tell us about your business. We will write back to set a time.</p>
+        </div>
         <dl class="details">
           <div><dt>Email</dt><dd><a href="mailto:team.strideup@gmail.com">team.strideup@gmail.com</a></dd></div>
           <div><dt>Phone</dt><dd><a href="tel:+19254131735">925-413-1735</a></dd></div>
         </dl>
       </div>
-      <div class="contact__form">
-        <!-- Step 1 picks a day and time (drawn by main.js, where the times are set). Without JavaScript only the form shows -->
-        <div class="steps" aria-hidden="true"><span class="on"><i>1</i>Pick a time</span><span><i>2</i>Your details</span></div>
-        <div class="pick" id="call-pick" role="group" aria-label="Pick a time">
-          <div class="pick__grid">
-            <div class="cal"></div>
-            <div class="pick__times"><p class="pick__day" id="call-day" aria-live="polite"></p><div class="pick__list" role="group" aria-labelledby="call-day"></div><p class="pick__tz">Pacific time</p></div>
+      <div class="bk" id="call-card">
+        <aside class="bk__side" aria-label="Your call">
+          <p class="bk__host"><span class="bk__mark"><svg viewBox="0 0 129 125" aria-hidden="true"><path d="M39.500 44H84V72H56V114L45 125H0V97H28V55.500z" fill="#FFFFFF"/><path d="M84 0H129V44L101 72V28H56z" fill="#FF6829"/></svg></span>StrideUp</p>
+          <h3>Free consultation</h3>
+          <p class="bk__about">A 30-minute call about how your business shows up on Google, Yelp and AI search, and what to fix first.</p>
+          <div class="bk__date" id="call-date" aria-live="polite" hidden>
+            <p class="bk__page"><small id="call-mon"></small><b id="call-num"></b></p>
+            <p><b id="call-wday"></b><span class="bk__time" id="call-when"></span></p>
+            <button class="bk__change" type="button" id="call-change">Change</button>
           </div>
-          <button class="btn btn--next btn--big pick__next" type="button" id="call-next" disabled>Next</button>
-        </div>
-        <form id="call-form" novalidate>
-          <div class="chosen" id="call-chosen" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="call-when"></span></span><button class="chosen__change" type="button" id="call-change">Change</button></div>
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Add your name so we know who to ask for.</p></div>
-          <div class="field"><label for="f-reach">Email or phone</label><input id="f-reach" name="reach" required aria-describedby="e-reach"><p class="err" id="e-reach" hidden>Add an email address or phone number so we can reply.</p></div>
-          <div class="field"><label for="f-msg">What does your business do?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
-          <button class="btn btn--primary btn--big" type="submit">${CTA}</button>
-          <p class="note">This opens your email app with the message filled in.</p>
-        </form>
-        <div class="done" id="call-done" tabindex="-1" hidden>
-          <h3>One last step: press send</h3>
-          <p>Your request is ready in your email app.</p>
-          <p>Nothing opened? Copy this into an email to <a href="mailto:team.strideup@gmail.com">team.strideup@gmail.com</a>:</p>
-          <pre id="call-copy"></pre>
-          <button class="btn btn--quiet" type="button" id="call-back">Edit my details</button>
+          <ul class="bk__facts"><li>${bkIco.clock}30 min</li><li>${bkIco.video}Google Meet</li><li>${bkIco.globe}Pacific time</li></ul>
+        </aside>
+        <div class="bk__main">
+          <!-- drawn by main.js. Without JavaScript only the form shows -->
+          <div class="pick" id="call-pick" role="group" aria-labelledby="call-pick-h">
+            <p class="pick__h" id="call-pick-h">Pick a day and time</p>
+            <div class="pick__grid">
+              <div class="cal"></div>
+              <div class="pick__times"><p class="pick__day" id="call-day" aria-live="polite"></p><div class="pick__list" role="group" aria-labelledby="call-day"></div></div>
+            </div>
+          </div>
+          <form id="call-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="${FORM_KEY}">
+            <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="pair">
+              ${fld("name","Your name",`<input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">`,"Add your name so we know who to ask for.")}
+              ${fld("email","Email address",`<input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">`,"Add your email so we can send the call details.")}
+              ${fld("biz","Business name",`<input id="f-biz" name="business" autocomplete="organization" required aria-describedby="e-biz">`,"Add your business name.")}
+              ${fld("where","Where are you based?",`<input id="f-where" name="where" autocomplete="address-level2" placeholder="Your city" required aria-describedby="e-where">`,"Add your city or area.")}
+            </div>
+            ${fld("site","Company website",`<input id="f-site" name="website" inputmode="url" autocomplete="url" placeholder="yourdomain.com">`,"",false)}
+            <div class="field"><fieldset aria-describedby="e-services"><legend>Which services interest you? Pick any${reqStar}</legend><div class="chips" id="f-services">${SERVICE_CHOICES.map(s=>`<label class="chip"><input type="checkbox" name="services" value="${s}"><span>${s}</span></label>`).join("")}</div></fieldset><p class="err" id="e-services" hidden>Pick at least one, or Not sure yet.</p></div>
+            ${fld("msg","What would you like help with?",`<textarea id="f-msg" name="message" rows="3" placeholder="Share anything that will help us prepare." required aria-describedby="e-msg"></textarea>`,"Tell us a little, even one line.")}
+            <button class="bk__guests" type="button" id="call-add-guests">${bkIco.guest}Add guests</button>
+            <div class="field" id="call-guests" hidden><label for="f-guests">Guest emails</label><input id="f-guests" name="guests" autocomplete="off" placeholder="name@example.com, another@example.com"></div>
+            <div class="bk__foot">
+              <p>Your details go only to StrideUp.</p>
+              <div class="bk__acts"><button class="btn btn--plain" type="button" id="call-back">Back</button><button class="btn btn--primary" type="submit">Confirm</button></div>
+            </div>
+            <p class="err bk__fail" id="call-fail" role="alert" hidden></p>
+          </form>
+          <div class="bk__done" id="call-done" tabindex="-1" hidden></div>
         </div>
       </div>
     </div>

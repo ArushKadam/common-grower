@@ -1,13 +1,14 @@
 // Where booking requests are sent
 const CONTACT_EMAIL = "team.strideup@gmail.com";
 
-// The times visitors can pick on the booking card. The pick goes into their email; nothing is reserved.
+// The times visitors can pick on the booking card. The pick is sent with the booking; nothing checks a calendar, so two people could pick the same time.
 // These are examples until the owner gives real hours
 const BOOKING = {
   times: ["9:00am", "10:00am", "11:30am", "1:00pm", "2:30pm", "4:00pm"],  // Pacific time, on every open day
   days: [1, 2, 3, 4, 5],                    // open days: 0 is Sunday, 1 Monday ... 6 Saturday
   closed: ["2026-12-25", "2027-01-01"],     // days off, as year-month-day
   weeksAhead: 8,                            // how far ahead visitors can book
+  length: 30,                               // minutes per call
 };
 
 // Phone menu
@@ -74,7 +75,9 @@ if (shots.length) {
   });
 }
 
-// Booking form: checks the details, then opens the visitor's email app
+// Booking form: pick a day and time, answer the questions, then Confirm sends everything to the StrideUp inbox from the
+// page (Web3Forms) and shows "You're booked". The Web3Forms key and the call link are set in build.js (FORM_KEY, MEET_LINK).
+// Until the key is there, Confirm opens the visitor's email app instead, so no booking is lost
 const form = document.getElementById("call-form");
 if (form) {
   // words from the free check on Home. The page may be made ready before it is opened, so wait for that
@@ -89,34 +92,39 @@ if (form) {
     if (document.prerendering) document.addEventListener("prerenderingchange", fill, { once: true });
     else fill();
   }
-  const done = document.getElementById("call-done");
-
-  // Step 1: a month of open days and the times for the chosen day
-  const card = form.closest(".contact__form"), pick = document.getElementById("call-pick");
-  const cal = pick.querySelector(".cal"), list = pick.querySelector(".pick__list"), dayLine = document.getElementById("call-day");
-  const next = document.getElementById("call-next"), chosen = document.getElementById("call-chosen"), steps = card.querySelectorAll(".steps span");
+  const section = form.closest(".contact"), card = document.getElementById("call-card");
+  const KEY = section.dataset.key, MEET = section.dataset.meet;
+  const pick = document.getElementById("call-pick"), cal = pick.querySelector(".cal"), list = pick.querySelector(".pick__list");
+  const dayLine = document.getElementById("call-day"), dateBox = document.getElementById("call-date");
+  const done = document.getElementById("call-done"), fail = document.getElementById("call-fail"), send = form.querySelector('[type="submit"]');
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const last = new Date(today); last.setDate(last.getDate() + BOOKING.weeksAhead * 7);
   const ymd = (d) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
   const isOpen = (d) => d > today && d <= last && BOOKING.days.includes(d.getDay()) && !BOOKING.closed.includes(ymd(d));
   const say = (d, how) => d.toLocaleDateString("en-US", how);
-  const LONG = { weekday: "long", month: "long", day: "numeric" };
-  const arrow = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const LONG = { weekday: "long", month: "long", day: "numeric", year: "numeric" };
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const svg = (d, w = 2.2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ADD = svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>', 2);
+  // "9:00am" on a day: its start as a Date, and the end time in words
+  const at = (d, t, extra = 0) => { let [, h, m, ap] = t.match(/(\d+):(\d+)(am|pm)/); h = (+h % 12) + (ap === "pm" ? 12 : 0); const x = new Date(d); x.setHours(h, +m + extra, 0, 0); return x; };
+  const clock = (x) => x.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(" ", "").toLowerCase();
   let day = new Date(today), time = null;
   do day.setDate(day.getDate() + 1); while (!isOpen(day) && day <= last);
   let view = new Date(day.getFullYear(), day.getMonth(), 1);
 
+  // the month of open days
   function drawMonth(focus) {
     const y = view.getFullYear(), m = view.getMonth();
     const lead = (new Date(y, m, 1).getDay() + 6) % 7, count = new Date(y, m + 1, 0).getDate();
     let h = `<div class="cal__head"><p>${say(view, { month: "long" })} <span>${y}</span></p><div>
-      <button class="cal__go" type="button" data-go="-1" aria-label="Previous month"${y === today.getFullYear() && m === today.getMonth() ? " disabled" : ""}>${arrow("M15 6l-6 6 6 6")}</button>
-      <button class="cal__go" type="button" data-go="1" aria-label="Next month"${new Date(y, m + 1, 1) > last ? " disabled" : ""}>${arrow("M9 6l6 6-6 6")}</button></div></div>
+      <button class="cal__go" type="button" data-go="-1" aria-label="Previous month"${y === today.getFullYear() && m === today.getMonth() ? " disabled" : ""}>${svg('<path d="M15 6l-6 6 6 6"/>')}</button>
+      <button class="cal__go" type="button" data-go="1" aria-label="Next month"${new Date(y, m + 1, 1) > last ? " disabled" : ""}>${svg('<path d="M9 6l6 6-6 6"/>')}</button></div></div>
       <div class="cal__grid">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((w) => `<span class="cal__wd" aria-hidden="true">${w}</span>`).join("")}${"<span></span>".repeat(lead)}`;
     for (let n = 1; n <= count; n++) {
       const d = new Date(y, m, n), on = +d === +day;
       h += isOpen(d)
-        ? `<button class="cal__day${on ? " on" : ""}" type="button" data-n="${n}" aria-pressed="${on}" aria-label="${say(d, LONG)}" tabindex="-1">${n}</button>`
+        ? `<button class="cal__day${on ? " on" : ""}" type="button" data-n="${n}" aria-pressed="${on}" aria-label="${say(d, { weekday: "long", month: "long", day: "numeric" })}" tabindex="-1">${n}</button>`
         : `<span class="cal__day${+d === +today ? " today" : ""}" aria-hidden="true">${n}</span>`;
     }
     cal.innerHTML = h + "</div>";
@@ -128,7 +136,6 @@ if (form) {
   function drawTimes() {
     dayLine.textContent = say(day, { weekday: "long", month: "short", day: "numeric" });
     list.innerHTML = BOOKING.times.map((t) => `<button class="pick__time${t === time ? " on" : ""}" type="button" aria-pressed="${t === time}">${t}</button>`).join("");
-    next.disabled = !time;
   }
   cal.addEventListener("click", (e) => {
     const go = e.target.closest(".cal__go");
@@ -150,65 +157,121 @@ if (form) {
     e.preventDefault();
     if (to[e.key]) { b.tabIndex = -1; to[e.key].tabIndex = 0; to[e.key].focus(); }
   });
+  // picking a time fills in the left side and moves on to the questions
   list.addEventListener("click", (e) => {
     const b = e.target.closest(".pick__time");
     if (!b) return;
     time = b.textContent;
     list.querySelectorAll(".pick__time").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
-    next.disabled = false;
-  });
-  // which step shows: 1 the calendar, 2 the form, 3 "press send"
-  function show(n) {
-    if (n === 1) card.removeAttribute("data-step"); else card.dataset.step = n;
-    steps.forEach((s, i) => s.classList.toggle("on", i === Math.min(n, 2) - 1));
-    const pane = n === 1 ? pick : n === 2 ? form : null;
-    if (pane) { pane.classList.remove("slide"); void pane.offsetWidth; pane.classList.add("slide"); }
-    if (card.getBoundingClientRect().top < 70) card.scrollIntoView({ block: "start" });
-  }
-  next.addEventListener("click", () => {
-    document.getElementById("call-when").textContent = `${say(day, { weekday: "short", month: "short", day: "numeric" })} at ${time}`;
-    chosen.hidden = false;
+    document.getElementById("call-mon").textContent = say(day, { month: "short" });
+    document.getElementById("call-num").textContent = day.getDate();
+    document.getElementById("call-wday").textContent = say(day, { weekday: "long" });
+    document.getElementById("call-when").textContent = `${time} – ${clock(at(day, time, BOOKING.length))}`;
+    dateBox.hidden = false;
     show(2);
     form.elements.name.focus({ preventScroll: true });
   });
-  document.getElementById("call-change").addEventListener("click", () => {
-    show(1);
-    (list.querySelector(".pick__time.on") || list.querySelector(".pick__time")).focus({ preventScroll: true });
-  });
+  // which part shows: 1 the calendar, 2 the questions, 3 "You're booked"
+  function show(n) {
+    if (n === 1) card.removeAttribute("data-step"); else card.dataset.step = n;
+    done.hidden = n !== 3;
+    const pane = [pick, form, done][n - 1];
+    pane.classList.remove("slide"); void pane.offsetWidth; pane.classList.add("slide");
+    if (card.getBoundingClientRect().top < 70) card.scrollIntoView({ block: "start" });
+  }
+  const back = () => { show(1); (list.querySelector(".pick__time.on") || cal.querySelector("button.cal__day.on"))?.focus({ preventScroll: true }); };
+  document.getElementById("call-change").addEventListener("click", back);
+  document.getElementById("call-back").addEventListener("click", back);
+  const guestBtn = document.getElementById("call-add-guests"), guests = document.getElementById("call-guests");
+  guestBtn.addEventListener("click", () => { guestBtn.hidden = true; guests.hidden = false; guests.querySelector("input").focus(); });
   drawMonth();
   drawTimes();
 
+  // checks one answer and shows or hides its message
   function check(input) {
-    const ok = input.value.trim() !== "" && (input.name !== "reach" || /\S+@\S+\.\S+/.test(input.value) || input.value.replace(/\D/g, "").length >= 7);
+    const ok = input.value.trim() !== "" && (input.type !== "email" || /\S+@\S+\.\S+/.test(input.value));
     input.setAttribute("aria-invalid", String(!ok));
     document.getElementById(input.getAttribute("aria-describedby")).hidden = ok;
     return ok;
   }
-  form.addEventListener("input", (e) => { if (e.target.getAttribute("aria-invalid") === "true") check(e.target); });
-  form.addEventListener("submit", (e) => {
+  const chips = document.getElementById("f-services");
+  const checkChips = () => {
+    const ok = !!chips.querySelector("input:checked");
+    chips.setAttribute("aria-invalid", String(!ok));
+    document.getElementById("e-services").hidden = ok;
+    return ok;
+  };
+  form.addEventListener("input", (e) => {
+    if (e.target.getAttribute("aria-invalid") === "true") check(e.target);
+    if (chips.contains(e.target) && chips.getAttribute("aria-invalid") === "true") checkChips();
+  });
+  const busy = (on) => {
+    form.classList.toggle("bk__busy", on);
+    send.innerHTML = on ? '<span class="bk__spin" aria-hidden="true"></span>Confirming…' : "Confirm";
+  };
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const bad = [...form.querySelectorAll("[required]")].filter((i) => !check(i));
+    fail.hidden = true;
+    if (!time) { back(); return; }
+    const bad = [...form.querySelectorAll("input[required], textarea[required]")].filter((i) => !check(i));
+    if (!checkChips() && !bad.length) { chips.querySelector("input").focus(); return; }
     if (bad.length) { bad[0].focus(); return; }
-    const v = Object.fromEntries(new FormData(form));
-    const lines = ["Hello, I would like to book a free consultation.", ""];
-    if (time) lines.push("Time I picked: " + say(day, LONG) + " at " + time + ", Pacific time", "");
-    lines.push("Name: " + v.name.trim());
-    lines.push("Reach me at: " + v.reach.trim());
-    if (v.message.trim()) lines.push("", "What my business does:", v.message.trim());
-    const body = lines.join("\n");
-    document.getElementById("call-copy").textContent = body;
-    form.hidden = true;
-    done.hidden = false;
+    const v = new FormData(form), start = at(day, time), end = at(day, time, BOOKING.length);
+    const when = `${say(day, LONG)}, ${time} – ${clock(end)} Pacific time`;
+    const answers = { "Time": when, "Name": v.get("name").trim(), "Email": v.get("email").trim(), "Business": v.get("business").trim(),
+      "Where": v.get("where").trim(), "Website": v.get("website").trim(), "Services": v.getAll("services").join(", "),
+      "Help with": v.get("message").trim(), "Guests": (v.get("guests") || "").trim() };
+    if (!KEY) {
+      // no Web3Forms key yet: the visitor's email app sends it
+      const body = ["Hello, I would like to book a free consultation.", ""].concat(Object.entries(answers).filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`)).join("\n");
+      location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Free consultation request")}&body=${encodeURIComponent(body)}`;
+      booked(answers, start, end, false);
+      return;
+    }
+    busy(true);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: KEY, subject: `New booking: ${answers.Name}, ${say(day, { weekday: "short", month: "short", day: "numeric" })} at ${time}`,
+          from_name: "StrideUp website", replyto: answers.Email, botcheck: form.elements.botcheck.checked ? "on" : "", ...answers }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.success) throw new Error(out.message || res.status);
+      booked(answers, start, end, true);
+    } catch {
+      fail.textContent = "That did not go through. Please try again, or call us at 925-413-1735.";
+      fail.hidden = false;
+    } finally {
+      busy(false);
+    }
+  });
+
+  // "You're booked": the time, the call link and buttons to save it
+  function booked(a, start, end, sent) {
+    const p = (n) => String(n).padStart(2, "0");
+    const stamp = (x) => `${x.getFullYear()}${p(x.getMonth() + 1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`;
+    const title = "Free consultation with StrideUp", note = MEET ? "Call link: " + MEET : "StrideUp will email you the call link.";
+    const google = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${stamp(start)}/${stamp(end)}&ctz=America/Los_Angeles&details=${encodeURIComponent(note)}`;
+    const ics = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//StrideUp//Booking//EN", "BEGIN:VEVENT", `UID:${stamp(start)}-${Date.now()}@strideup`,
+      `DTSTAMP:${stamp(new Date())}`, `DTSTART;TZID=America/Los_Angeles:${stamp(start)}`, `DTEND;TZID=America/Los_Angeles:${stamp(end)}`, `SUMMARY:${title}`, `DESCRIPTION:${note}`,
+      MEET ? `LOCATION:${MEET}` : "", "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n")], { type: "text/calendar" }));
+    done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
+      <h3>You're booked, ${esc(a.Name.split(" ")[0])}</h3>
+      <p>${sent ? "We have your details. Here is your call." : "One last step: press send in your email app so we get your details."}</p>
+      <dl><dt>When</dt><dd>${say(start, LONG)}<br>${time} – ${clock(end)}, Pacific time</dd>
+        <dt>Where</dt><dd>${MEET ? `Google Meet: <a href="${esc(MEET)}" target="_blank" rel="noopener">${esc(MEET.replace(/^https?:\/\//, ""))}</a>` : "Google Meet. We will email you the link."}</dd>
+        <dt>Business</dt><dd>${esc(a.Business)}</dd></dl>
+      <div class="bk__links">${MEET ? `<a class="btn btn--primary" href="${esc(MEET)}" target="_blank" rel="noopener">${svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', 2)}Join the call</a>` : ""}
+        <a class="btn btn--next" href="${google}" target="_blank" rel="noopener">${ADD}Add to Google Calendar</a>
+        <a class="btn btn--quiet" href="${ics}" download="strideup-call.ics">${ADD}Apple or Outlook</a></div>
+      <p class="bk__small">Wrong time? <button type="button" id="call-again">Book again</button>, or call us at <a href="tel:+19254131735">925-413-1735</a>.</p>`;
     show(3);
-    done.focus();
-    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Free consultation request")}&body=${encodeURIComponent(body)}`;
-  });
-  document.getElementById("call-back").addEventListener("click", () => {
-    done.hidden = true;
-    form.hidden = false;
-    show(2);
-    form.elements.name.focus();
-  });
+    done.focus({ preventScroll: true });
+    document.getElementById("call-again").addEventListener("click", () => {
+      form.reset(); time = null; dateBox.hidden = true; guestBtn.hidden = false; guests.hidden = true;
+      drawTimes(); back();
+    });
+  }
 }
 
 // The change of page fades on the way to and from the booking page, and to Services, Free check and About on Home
