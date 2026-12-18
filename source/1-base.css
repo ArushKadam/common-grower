@@ -79,6 +79,10 @@ a { color: inherit; text-underline-offset: .2em; }
 .map__plane { position: relative; overflow: hidden; border-radius: var(--round); background: #F3F4F3; box-shadow: inset 0 0 0 1.5px var(--hair), 0 30px 50px -30px rgba(27,30,34,.35);
   transform: perspective(1300px) rotateX(26deg); transform-origin: 50% 100%; }
 .map__svg { display: block; width: 100%; max-width: none; height: auto; }
+/* the parts that move on load, each on its own layer over the streets: the lines cover the map exactly; the glow, homes
+   and pin sit at their map spot (--l, --t) and width (--w), in map units */
+.map__lines { position: absolute; left: 0; top: 0; width: 100%; max-width: none; height: 100%; pointer-events: none; }
+.map__at { position: absolute; left: calc((var(--l) - var(--vx)) / var(--vw) * 100%); top: calc((var(--t) - var(--vy)) / var(--vh) * 100%); width: calc(var(--w) / var(--vw) * 100%); max-width: none; height: auto; overflow: visible; pointer-events: none; }
 .map__chip, .map__you { position: absolute; left: calc((var(--x) - var(--vx)) / var(--vw) * 100%); top: calc((var(--y) - var(--vy)) / var(--vh) * 100%); translate: -50% -50%; white-space: nowrap; }
 .map__chip { display: inline-flex; align-items: center; gap: .4rem; width: max-content; padding: .35rem .75rem .35rem .4rem; border-radius: 99px; background: #FFFFFF;
   box-shadow: 0 0 0 1.5px var(--hair), 0 6px 16px rgba(27,30,34,.08); font-size: .875rem; font-weight: 500; color: var(--text); }

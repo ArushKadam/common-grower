@@ -79,6 +79,10 @@ a { color: inherit; text-underline-offset: .2em; }
 .map__plane { position: relative; overflow: hidden; border-radius: var(--round); background: #F3F4F3; box-shadow: inset 0 0 0 1.5px var(--hair), 0 30px 50px -30px rgba(27,30,34,.35);
   transform: perspective(1300px) rotateX(26deg); transform-origin: 50% 100%; }
 .map__svg { display: block; width: 100%; max-width: none; height: auto; }
+/* the parts that move on load, each on its own layer over the streets: the lines cover the map exactly; the glow, homes
+   and pin sit at their map spot (--l, --t) and width (--w), in map units */
+.map__lines { position: absolute; left: 0; top: 0; width: 100%; max-width: none; height: 100%; pointer-events: none; }
+.map__at { position: absolute; left: calc((var(--l) - var(--vx)) / var(--vw) * 100%); top: calc((var(--t) - var(--vy)) / var(--vh) * 100%); width: calc(var(--w) / var(--vw) * 100%); max-width: none; height: auto; overflow: visible; pointer-events: none; }
 .map__chip, .map__you { position: absolute; left: calc((var(--x) - var(--vx)) / var(--vw) * 100%); top: calc((var(--y) - var(--vy)) / var(--vh) * 100%); translate: -50% -50%; white-space: nowrap; }
 .map__chip { display: inline-flex; align-items: center; gap: .4rem; width: max-content; padding: .35rem .75rem .35rem .4rem; border-radius: 99px; background: #FFFFFF;
   box-shadow: 0 0 0 1.5px var(--hair), 0 6px 16px rgba(27,30,34,.08); font-size: .875rem; font-weight: 500; color: var(--text); }
@@ -1101,6 +1105,7 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
   .page__map { width: calc(100% - 28px); margin-top: -.6rem; }
   .map { --vx: 300; --vw: 600; }
   .map__svg { width: 200%; margin-left: -50%; }
+  .map__lines { width: 200%; left: -50%; }
   .map__plane { transform: perspective(700px) rotateX(18deg); }
   .map__chip { left: calc((var(--px) - var(--vx)) / var(--vw) * 100%); top: calc((var(--py) - var(--vy)) / var(--vh) * 100%); padding: .25rem .6rem .25rem .3rem; font-size: .75rem; }
   .map__chip[data-ph="0"] { display: none; }
@@ -1178,27 +1183,27 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 }
 
 /* Home's map plays once on load: the pin drops in and settles (0 to .45s), the glow behind it pulses and "Your
-   business" pops in (.35 to .75s), the dotted lines draw out to the homes (.45 to .95s), then the homes pop in nearest
-   first and the five labels after them (.72 to 1.6s). The streets show from the start. Only transform, opacity and
-   stroke-dashoffset move, so nothing shifts. Without JavaScript or with reduced motion the map is simply there */
-.map__pin, .map__home, .map__halo { transform-box: fill-box; }
-.map__pin { transform-origin: 50% 100%; }
-.map__home, .map__halo { transform-origin: 50% 50%; }
+   business" pops in (.35 to .75s), the dotted lines spread out from the pin (.45 to 1s), then the homes pop in nearest
+   first and the five labels after them (.72 to 1.6s). The streets show from the start. Each moving part is its own
+   layer and only its transform and opacity change, so the browser runs it on the graphics card and it stays smooth
+   while the page is still loading. Without JavaScript or with reduced motion the map is simply there */
+.map__pin { transform-origin: 50% 97%; }
+.map__home, .map__halo, .map__lines { transform-origin: 50% 50%; }
 @media (prefers-reduced-motion: no-preference) {
   .js .map__pin { animation: pin-drop .45s cubic-bezier(.3, 0, .4, 1) both; }
   .js .map__halo { animation: halo .45s .35s cubic-bezier(.2, .7, .3, 1) both; }
   .js .map__you { animation: map-pop .3s .42s cubic-bezier(.3, 1.5, .5, 1) both; }
-  .js .map__draw { stroke-dasharray: 1; animation: draw .5s calc(.45s + var(--i) * 20ms) cubic-bezier(.4, 0, .2, 1) both; }
+  .js .map__lines { animation: lines-out .55s .45s cubic-bezier(.2, .7, .3, 1) both; }
   .js .map__home { animation: map-pop .3s calc(.72s + var(--i) * 55ms) cubic-bezier(.3, 1.6, .5, 1) both; }
   .js .map__chip { animation: map-pop .35s calc(.95s + var(--i) * 75ms) cubic-bezier(.3, 1.5, .5, 1) both; }
 }
 @keyframes pin-drop {
-  0% { opacity: 0; transform: translateY(-70px); }
+  0% { opacity: 0; transform: translateY(-90%); }
   25% { opacity: 1; }
   62% { transform: translateY(0) scale(1.06, .9); }
-  82% { transform: translateY(-5px) scale(.98, 1.03); }
+  82% { transform: translateY(-6%) scale(.98, 1.03); }
   100% { transform: none; }
 }
 @keyframes halo { from { opacity: 0; transform: scale(.3); } 65% { opacity: 1; transform: scale(1.22); } to { opacity: 1; transform: none; } }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes lines-out { from { opacity: 0; transform: scale(.15); } to { opacity: 1; transform: none; } }
 @keyframes map-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
