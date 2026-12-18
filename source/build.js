@@ -402,6 +402,7 @@ const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO 
           <h1>From found to <em>booked.</em></h1>
           <p class="page__sub">We get service businesses found on Google, Yelp and ChatGPT, then answer every lead, day or night, so the job ends up on your calendar.</p>
           ${heroSearch}
+          <p class="page__talk"><span>Rather talk to a person?</span> <a class="btn btn--primary" href="book.html">${CTA}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
         <div class="page__map">${map}</div>
       </div>
