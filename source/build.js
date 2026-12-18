@@ -158,7 +158,7 @@ const END_FONTS=`<link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
 `;
 // Bookings. Confirm sends them to the StrideUp inbox from the page, through Web3Forms (free).
-// FORM_KEY: the access key Web3Forms gives for team.strideup@gmail.com. Until it is filled in, Confirm opens the visitor's email app instead, so no booking is lost.
+// FORM_KEY: the access key Web3Forms gives for team.strideup@gmail.com. If it is ever emptied, Confirm opens Gmail in a new tab with the email written instead, so no booking is lost.
 // MEET_LINK: the Google Meet link for these calls, shown on "You're booked". Empty: the confirmation says the link will come by email.
 // The days and times visitors can pick are at the top of menu-and-forms.js
 const FORM_KEY="28d92adf-9a5a-4b65-a4b4-00bbc0c6e49d", MEET_LINK="https://meet.google.com/atu-adjq-zvm";

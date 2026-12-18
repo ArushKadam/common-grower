@@ -481,7 +481,7 @@ if (stage) {
 }
 // Booking form: pick a day and time, answer the questions, then Confirm sends everything to the StrideUp inbox from the
 // page (Web3Forms) and shows "You're booked". The Web3Forms key and the call link are set in build.js (FORM_KEY, MEET_LINK).
-// Until the key is there, Confirm opens the visitor's email app instead, so no booking is lost
+// Without a key, Confirm opens Gmail in a new tab with the email written, so no booking is lost
 const form = document.getElementById("call-form");
 if (form) {
   // words from the free check on Home. The page may be made ready before it is opened, so wait for that
@@ -626,10 +626,12 @@ if (form) {
       "Where": v.get("where").trim(), "Website": v.get("website").trim(), "Services": v.getAll("services").join(", "),
       "Help with": v.get("message").trim(), "Guests": (v.get("guests") || "").trim() };
     if (!KEY) {
-      // no Web3Forms key yet: the visitor's email app sends it
+      // no Web3Forms key: Gmail opens in a new tab with the email written, for the visitor to send
+      const subject = `Free consultation request: ${answers.Name}, ${say(day, { weekday: "short", month: "short", day: "numeric" })} at ${time}`;
       const body = ["Hello, I would like to book a free consultation.", ""].concat(Object.entries(answers).filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`)).join("\n");
-      location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Free consultation request")}&body=${encodeURIComponent(body)}`;
-      booked(answers, start, end, false);
+      const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(gmail, "_blank", "noopener,noreferrer");
+      booked(answers, start, end, false, gmail);
       return;
     }
     busy(true);
@@ -651,7 +653,7 @@ if (form) {
   });
 
   // "You're booked": the time, the call link and buttons to save it
-  function booked(a, start, end, sent) {
+  function booked(a, start, end, sent, gmail) {
     const p = (n) => String(n).padStart(2, "0");
     const stamp = (x) => `${x.getFullYear()}${p(x.getMonth() + 1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`;
     const title = "Free consultation with StrideUp", note = MEET ? "Call link: " + MEET : "StrideUp will email you the call link.";
@@ -661,7 +663,8 @@ if (form) {
       MEET ? `LOCATION:${MEET}` : "", "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n")], { type: "text/calendar" }));
     done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
       <h3>You're booked, ${esc(a.Name.split(" ")[0])}</h3>
-      <p>${sent ? "We have your details. Here is your call." : "One last step: press send in your email app so we get your details."}</p>
+      <p>${sent ? "We have your details. Here is your call."
+        : `One last step: send the pre-filled email in the Gmail tab that opened so we get your details.</p><p class="bk__small">No Gmail tab? <a href="${esc(gmail)}" target="_blank" rel="noopener noreferrer">Open Gmail</a>`}</p>
       <dl><dt>When</dt><dd>${say(start, LONG)}<br>${time} – ${clock(end)}, Pacific time</dd>
         <dt>Where</dt><dd>${MEET ? `Google Meet: <a href="${esc(MEET)}" target="_blank" rel="noopener">${esc(MEET.replace(/^https?:\/\//, ""))}</a>` : "Google Meet. We will email you the link."}</dd>
         <dt>Business</dt><dd>${esc(a.Business)}</dd></dl>
