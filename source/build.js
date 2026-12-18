@@ -363,7 +363,6 @@ const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO 
           ${heroSearch}
         </div>
         <div class="page__map">${map}</div>
-        <p class="trades"><span>Made for</span>Roofers<i aria-hidden="true"></i>Plumbers<i aria-hidden="true"></i>HVAC<i aria-hidden="true"></i>Electricians<i aria-hidden="true"></i>Landscapers<i aria-hidden="true"></i>Cleaners</p>
       </div>
       <div class="seen" id="search">
         <div class="seen__say">

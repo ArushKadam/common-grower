@@ -70,7 +70,7 @@ a { color: inherit; text-underline-offset: .2em; }
 
 /* Home: the opening page. It is as tall as it needs to be, so the workspace is never cut off */
 .stage { position: relative; background: var(--bg); }
-.page { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: max(100vh, 640px); min-height: max(100svh, 640px); padding-top: clamp(5.6rem, 11vh, 7.6rem);
+.page { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: max(100vh, 640px); min-height: max(100svh, 640px); padding-top: clamp(5.6rem, 11vh, 7.6rem); padding-bottom: 2rem;
   background: var(--bg); }
 /* under the headline and search: a made-up local area with your business in the middle (see build.js). Positions are on
    the drawing's 1200 by 500 grid; --vx/--vy/--vw/--vh is the part of it that shows */
@@ -87,11 +87,6 @@ a { color: inherit; text-underline-offset: .2em; }
 .map__where { display: flex; align-items: center; justify-content: center; gap: .45rem; margin-top: .7rem; font-size: .9375rem; font-weight: 500; color: var(--text); }
 .map__where svg { width: 18px; height: 18px; color: var(--leaf); }
 .ex { display: inline-flex; align-items: center; padding: .1rem .5rem; border-radius: 99px; background: #DADEE2; color: var(--muted); font-size: .6875rem; font-weight: 500; line-height: 1.5; }
-/* under the map: who it is for */
-.trades { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .4rem .9rem; width: var(--wide); margin: 1rem auto 0; padding: 1rem 0 1.4rem;
-  border-top: 1.5px solid var(--hair); font-size: 1rem; font-weight: 600; letter-spacing: -.01em; color: var(--text); }
-.trades span { margin-right: .4rem; font-weight: 500; color: var(--muted); }
-.trades i { width: 5px; height: 5px; border-radius: 50%; background: var(--next); }
 .page__copy { width: min(94%, 1040px); margin-inline: auto; text-align: center; }
 .page h1 { font-size: clamp(3rem, 6.2vw, 6rem); font-weight: 700; line-height: .95; letter-spacing: -.035em; text-transform: uppercase; }
 .page h1 em { font-style: normal; color: #FF6829; }
@@ -1124,7 +1119,6 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
   .map__chip svg { width: 12px; height: 12px; padding: 3px; }
   .map__you { font-size: .6875rem; }
   .map__where { margin-top: .4rem; font-size: .8125rem; }
-  .trades { gap: .2rem .5rem; padding-bottom: 1rem; font-size: .8125rem; }
   .page__kicker { margin-bottom: .6rem; font-size: .8125rem; }
   .hs { margin-top: 1rem; }
   .hs__form { flex-direction: column; padding: 4px; border-radius: 18px; }
