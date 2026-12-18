@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=3f65c5dc">
+<link rel="stylesheet" href="style.css?v=e6b06830">
 <script>if(/^#(services|free-check|about)$/.test(location.hash))document.head.insertAdjacentHTML("beforeend",'<link rel="expect" href="#page-ready" blocking="render">')</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
@@ -52,10 +52,16 @@
             <div class="hs__box">
               <form class="hs__form" id="hs-form" role="search" aria-label="Free search check" action="#free-check" novalidate>
                 <svg class="hs__glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-                <div class="hs__f"><label for="hs-service">We do<span class="vh"> (your service)</span></label><input id="hs-service" name="service" placeholder="service, e.g. roofing" autocomplete="off" enterkeyhint="next" aria-describedby="hs-hint hs-err"></div>
-                <div class="hs__f"><label for="hs-town">in<span class="vh"> (your town or city)</span></label><input id="hs-town" name="town" placeholder="town or city, e.g. Austin, TX" autocomplete="address-level2" enterkeyhint="search" aria-describedby="hs-hint hs-err"></div>
+                <div class="hs__f"><label for="hs-service">We do<span class="vh"> (your service)</span></label><span class="hs__in"><input id="hs-service" name="service" placeholder="service, e.g. roofing" data-ex="roofing" autocomplete="off" enterkeyhint="next" aria-describedby="hs-hint hs-err"><span class="hs__ink" aria-hidden="true"><span></span><i class="caret"></i></span></span></div>
+                <div class="hs__f"><label for="hs-town">in<span class="vh"> (your town or city)</span></label><span class="hs__in"><input id="hs-town" name="town" placeholder="town or city, e.g. Austin, TX" data-ex="Austin, TX" autocomplete="address-level2" enterkeyhint="search" aria-describedby="hs-hint hs-err"><span class="hs__ink" aria-hidden="true"><span></span><i class="caret"></i></span></span></div>
                 <button class="hs__go" type="submit">Show me the searches</button>
+                <span class="hs__hand" aria-hidden="true"><svg viewBox="0 0 40 52"><path d="M4 3v38l9.5-8.500L19.5 47l7.5-3.200L21 29.500h13z" fill="#1B1E22" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg></span>
               </form>
+              <div class="hs__pop hs__sample" aria-hidden="true" hidden>
+                <p class="hs__h">Open each one and look for your name</p>
+                <ol><li><p><span class="hs__n">1</span><span><b>Google:</b> <span class="hs__q">roofing in Austin, TX</span></span></p></li><li><p><span class="hs__n">2</span><span><b>Yelp:</b> <span class="hs__q">roofing near Austin, TX</span></span></p></li><li><p><span class="hs__n">3</span><span><b>ChatGPT:</b> <span class="hs__q">Who should I call for roofing in Austin, TX?</span></span></p></li></ol>
+                <p class="hs__next">Don&rsquo;t see your business? <span class="hs__book">Book a free consultation</span></p>
+              </div>
               <div class="hs__pop" id="hs-pop" hidden>
                 <p class="hs__h" id="hs-h">Open each one and look for your name</p>
                 <ol aria-labelledby="hs-h"><li><a data-go="google" target="_blank" rel="noopener noreferrer"><span class="hs__n" aria-hidden="true">1</span><span><b>Google:</b> <span class="hs__q"></span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a data-go="yelp" target="_blank" rel="noopener noreferrer"><span class="hs__n" aria-hidden="true">2</span><span><b>Yelp:</b> <span class="hs__q"></span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a data-go="chatgpt" target="_blank" rel="noopener noreferrer"><span class="hs__n" aria-hidden="true">3</span><span><b>ChatGPT:</b> <span class="hs__q"></span></span><span class="vh"> (opens in a new tab)</span></a></li></ol>
@@ -258,7 +264,7 @@
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
 </footer>
 
-<script src="main.js?v=067cf36c"></script>
+<script src="main.js?v=fffedf82"></script>
 <i id="page-ready" hidden></i>
 </body>
 </html>

@@ -308,6 +308,133 @@ if (find) {
   guide();
 }
 
+// The search on Home's first screen plays the same example as the Free check until someone clicks in: tangerine marks
+// what to do next, a pointer clicks each box, "roofing" and "Austin, TX" type themselves, it presses the button, the
+// example searches open under the box (on top of the map, so nothing moves) and it passes over each one without
+// clicking. It rests and plays again; a click, tap or key in the box stops it for good
+const pill = document.getElementById("hs-form");
+if (pill) {
+  const hs = pill.closest(".hs"), go = pill.querySelector(".hs__go"), hand = pill.querySelector(".hs__hand");
+  const sample = hs.querySelector(".hs__sample"), rows = [...sample.querySelectorAll("li p")], real = document.getElementById("hs-pop");
+  const boxes = [pill.elements.service, pill.elements.town];
+  const around = (box) => box.closest(".hs__in");
+  const typed = (box) => around(box).querySelector(".hs__ink span");
+  let showing = false, sent = false, rested = false, rest = 0, run = 0, again = 0, inView = false, touched = false;
+  const mark = (next) => [...boxes.map(around), go].forEach((el) => el.classList.toggle("next-up", el === next));
+  const guide = () => {
+    if (showing) return;
+    const empty = boxes.find((box) => !box.value.trim());
+    const here = boxes.find((box) => box === document.activeElement);
+    // stay with the box being typed in until there is a short rest
+    if (empty) mark(around(here && !rested ? here : empty));
+    else mark(sent ? null : go);
+  };
+  const stop = () => {
+    showing = false;
+    run++; // ends a round that is still typing
+    hs.classList.remove("showing");
+    hand.classList.remove("on", "press");
+    rows.forEach((row) => row.classList.remove("over"));
+    sample.hidden = true;
+    boxes.forEach((box) => { typed(box).textContent = ""; });
+    guide();
+  };
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const reach = (el, inset = 48, down = 0.45) => {
+    const to = el.getClientRects()[0], from = pill.getBoundingClientRect();
+    hand.style.transform = `translate(${to.right - from.left - inset}px, ${to.top - from.top + to.height * down}px)`;
+  };
+  const landed = async () => {
+    await Promise.allSettled(hand.getAnimations().map((glide) => glide.finished));
+    await wait(120);
+  };
+  const show = async () => {
+    const mine = ++run, over = () => mine !== run;
+    showing = true;
+    hs.classList.add("showing");
+    if (!hand.style.transform) {
+      // the first time, it starts at the button instead of flying in from the corner
+      hand.style.transition = "none";
+      reach(go, 30, 0.62);
+      hand.getBoundingClientRect();
+      hand.style.transition = "";
+    }
+    for (const el of [...boxes, go]) {
+      // glide there, then click. Only the click moves the tangerine on
+      hand.classList.add("on");
+      el === go ? reach(go, 30, 0.62) : reach(around(el));
+      await landed();
+      if (over()) return;
+      hand.classList.add("press");
+      mark(el === go ? go : around(el));
+      await wait(160);
+      if (over()) return;
+      if (el === go) break;
+      await wait(260);
+      if (over()) return;
+      hand.classList.remove("press");
+      for (const letter of el.dataset.ex) {
+        typed(el).textContent += letter;
+        await wait(90);
+        if (over()) return;
+      }
+      await wait(350);
+      if (over()) return;
+    }
+    sample.hidden = false;
+    await wait(500);
+    if (over()) return;
+    hand.classList.remove("press");
+    mark(null);
+    await wait(400);
+    if (over()) return;
+    for (const row of rows) {
+      const words = document.createRange(); // the first line of it, when it wraps on phones
+      words.selectNodeContents(row.querySelector(".hs__q"));
+      reach(words, 22, 0.6);
+      await landed();
+      if (over()) return;
+      row.classList.add("over");
+      await wait(900);
+      row.classList.remove("over");
+      if (over()) return;
+    }
+    await wait(500);
+    if (over()) return;
+    stop();
+    again = setTimeout(begin, 3500);
+  };
+  const begin = () => {
+    clearTimeout(again);
+    if (inView && !showing && !touched && !calm.matches && real.hidden && boxes.every((box) => !box.value)) show();
+  };
+  pill.addEventListener("focusin", () => { touched = true; rested = false; showing ? stop() : guide(); });
+  pill.addEventListener("focusout", () => setTimeout(guide));
+  pill.addEventListener("input", () => {
+    sent = rested = false;
+    showing ? stop() : guide();
+    clearTimeout(rest);
+    rest = setTimeout(() => { rested = true; guide(); }, 900);
+  });
+  pill.addEventListener("submit", () => { sent = boxes.every((box) => box.value.trim()); showing ? stop() : guide(); });
+  // the browser may put earlier words back
+  addEventListener("pageshow", () => { showing && boxes.some((box) => box.value) ? stop() : guide(); });
+  sample.addEventListener("click", () => boxes[0].focus());
+  // it starts once the box is in view (after a short beat on the first screen), and stops when it is out of sight
+  new IntersectionObserver((list) => {
+    if (!list[list.length - 1].isIntersecting) return;
+    inView = true;
+    clearTimeout(again);
+    again = setTimeout(begin, 900);
+  }, { threshold: 0.6 }).observe(pill);
+  new IntersectionObserver((list) => {
+    if (list[list.length - 1].isIntersecting) return;
+    inView = false;
+    if (showing) stop();
+  }).observe(hs);
+  guide();
+}
+
 // "Ask about Growth" on the Pricing page opens the form with the plan filled in
 const PLAN = { audit: "I would like the free Visibility Audit.", starter: "I am interested in the Starter plan.", growth: "I am interested in the Growth plan.", dominate: "I am interested in the Dominate plan." }[new URLSearchParams(location.search).get("plan")];
 const planBox = document.getElementById("f-msg");
