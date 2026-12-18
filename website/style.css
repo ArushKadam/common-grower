@@ -925,14 +925,14 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
   .js .serp.play .st { transition-delay: calc(var(--n, 0) * 80ms); }
   .js .serp:not(.play) .st { opacity: 0; transform: translateY(12px); }
   /* Home: typed search (motion.js), then the first result at once and the rest 50ms later */
-  .js .stage .serp.play .st { transition: opacity .25s ease-out, transform .25s ease-out; transition-delay: calc(var(--d, 0) * 1ms); }
+  .js .stage .serp.play .st { transition: opacity .38s ease-out, transform .38s ease-out; transition-delay: calc(var(--d, 0) * 1ms); }
   .js .stage .serp:not(.play) .st { transition-duration: .15s; }
-  .serp.press .goog__q > svg:last-child { animation: press .15s ease-out; }
-  .serp.load .goog__load { animation: load .15s ease-in-out, gone .15s .15s both; }
+  .serp.press .goog__q > svg:last-child { animation: press .22s ease-out; }
+  .serp.load .goog__load { animation: load .22s ease-in-out, gone .2s .22s both; }
   .serp.warm .hit:not(.hit--two) { position: relative; }
-  .serp.warm .hit:not(.hit--two)::before { content: ""; position: absolute; inset: -8px -12px; z-index: -1; border-radius: 14px; background: rgba(255,146,84,.18); animation: gone .2s .1s both; }
+  .serp.warm .hit:not(.hit--two)::before { content: ""; position: absolute; inset: -8px -12px; z-index: -1; border-radius: 14px; background: rgba(255,146,84,.18); animation: gone .3s .15s both; }
   .serp.warm .goog__grid { position: relative; z-index: 0; }
-  @container serp (max-width: 480px) { .serp.warm .side { animation: warm .2s .1s both; } }
+  @container serp (max-width: 480px) { .serp.warm .side { animation: warm .3s .15s both; } }
   .js .duo .serp.play .st { transition-delay: calc(.4s + var(--n, 0) * 80ms); }
 
   /* headings slide up from behind a mask */

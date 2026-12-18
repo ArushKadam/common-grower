@@ -25,8 +25,8 @@ if (serp) {
   const home = serp.closest(".stage"); // on Home the business card is there from the start
   parts.filter((el) => !home || !el.matches(".side")).forEach((el) => el.classList.add("st"));
   parts.filter((el) => el.offsetParent).forEach((el, i) => el.style.setProperty("--n", i));
-  // Home: the first result, then the rest 50ms later
-  if (home) parts.forEach((el) => el.style.setProperty("--d", el.matches(".hit:not(.hit--two)") ? 0 : 50));
+  // Home: the first result, then the rest 80ms later
+  if (home) parts.forEach((el) => el.style.setProperty("--d", el.matches(".hit:not(.hit--two)") ? 0 : 80));
   else requestAnimationFrame(() => requestAnimationFrame(() => serp.classList.add("play")));
 }
 
@@ -42,7 +42,7 @@ if (stage) {
   const seen = stage.querySelector(".seen"), slot = stage.querySelector(".slot");
 
   // The search: types the words, presses the magnifying glass, loads, then shows the results
-  const WORDS = "roofer near me", TYPE_FROM = -20, PER_LETTER = 30, PRESS = 400, RESULTS = 550, END = 850; // in milliseconds; END leaves time for the results to settle
+  const WORDS = "roofer near me", TYPE_FROM = -20, PER_LETTER = 50, PRESS = 800, RESULTS = 1000, END = 1450; // in milliseconds; END leaves time for the results to settle
   const query = serp.querySelector(".goog__q span"), address = serp.querySelector(".addr__url span"), title = serp.querySelector(".tab span");
   let state = "empty", frame = 0, inView = 0; // state: empty, running or done. inView: how much of the section is on screen
   const say = (text) => {
