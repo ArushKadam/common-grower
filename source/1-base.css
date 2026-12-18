@@ -97,9 +97,6 @@ a { color: inherit; text-underline-offset: .2em; }
 .page h1 em { font-style: normal; color: #FF6829; }
 .page__kicker { margin: 0 0 1rem; font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--leaf); }
 .page__sub { max-width: 33em; margin: .8rem auto 0; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.5; color: var(--muted); text-wrap: balance; }
-.page__alt { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; margin-top: .5rem; padding: 0 .4rem; color: var(--text); font-size: 1rem; font-weight: 500; text-decoration: underline; text-decoration-color: var(--leaf); text-decoration-thickness: 1.5px; text-underline-offset: .28em; }
-.page__alt svg { width: 16px; height: 16px; transition: translate .2s; }
-.page__alt:hover svg { translate: 3px 0; }
 
 /* the free search on the first screen: two labeled boxes and one orange button. The three searches open in a panel right under it */
 .hs { position: relative; z-index: 6; width: min(100%, 720px); margin: 1.5rem auto 0; text-align: left; }
@@ -119,7 +116,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .hs__go { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 58px; padding: 0 1.4rem; border: 0; border-radius: 14px; background: var(--next); color: var(--text); font: 600 1.0625rem/1 var(--font); letter-spacing: -.01em; cursor: pointer; transition: background-color .2s; }
 .hs__go:hover { background: #FF7A30; }
 .hs__go svg { width: 20px; height: 20px; }
-.hs__go:focus-visible, .hs a:focus-visible, .page__alt:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.hs__go:focus-visible, .hs a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .hs__hint, .hs__err { margin: .6rem 0 0; font-size: .875rem; line-height: 1.45; color: var(--muted); text-align: center; }
 .hs__err { font-weight: 500; color: #B23A00; }
 .hs:has(.hs__err:not([hidden])) .hs__hint { display: none; }

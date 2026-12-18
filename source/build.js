@@ -306,7 +306,6 @@ const ask=(q,open)=>`<details${open?" open":""}><summary>${q[0]}<span aria-hidde
 const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
 
 // ---------- home ----------
-const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 // The free search on the first screen. It builds the same three searches as the Free check further down; nothing is sent to us.
 // Without JavaScript the button goes to the Free check.
 const heroSearch=`<div class="hs">
@@ -362,7 +361,6 @@ const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO 
           <h1>From found to <em>booked.</em></h1>
           <p class="page__sub">We get service businesses found on Google, Yelp and ChatGPT, then answer every lead, day or night, so the job ends up on your calendar.</p>
           ${heroSearch}
-          <a class="page__alt" href="book.html">Or book a free consultation${ARROW}</a>
         </div>
         <div class="page__map">${map}</div>
         <p class="trades"><span>Made for</span>Roofers<i aria-hidden="true"></i>Plumbers<i aria-hidden="true"></i>HVAC<i aria-hidden="true"></i>Electricians<i aria-hidden="true"></i>Landscapers<i aria-hidden="true"></i>Cleaners</p>
