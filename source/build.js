@@ -308,30 +308,55 @@ const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
 // ---------- pricing (on Home, above the questions) ----------
 // key: the 3 or 4 short points on the card. list: the full feature list, shown under "See full feature list"
 const plans=[
- {id:"starter",name:"Starter",line:"Get the basics right and stop losing calls.",price:"997",fee:"Plus $500 setup",setup:"Plus $500 setup.",btn:"btn--quiet",
+ {id:"starter",name:"Starter",line:"Get the basics right and stop losing calls.",price:2000,fee:"Plus $500 setup",setup:"Plus $500 setup.",btn:"btn--quiet",
   key:["Google and Yelp profiles set up right","SEO for 5 service pages","2 articles a month","Missed-call text-back"],
   list:["Google Business Profile and Yelp profile optimization","On-page SEO for 5 service pages","2 articles a month","Missed-call text-back","A simple monthly dashboard: calls, reviews and rankings"]},
- {id:"growth",name:"Growth",line:"Show up in more places and book around the clock.",price:"2,497",fee:"Plus $1,000 setup",setup:"Plus $1,000 setup, waived with a <span class='keep'>6-month</span> commitment.",btn:"btn--primary",pop:true,all:"Everything in Starter, plus:",
+ {id:"growth",name:"Growth",line:"Show up in more places and book around the clock.",price:3000,fee:"Plus $1,000 setup",setup:"Plus $1,000 setup, waived with a <span class='keep'>6-month</span> commitment.",btn:"btn--primary",pop:true,all:"Everything in Starter, plus:",
   key:["Everything in Starter","Show up when people ask ChatGPT","AI receptionist for calls and texts, 24/7","Online booking and a live dashboard"],
   list:["AEO: schema, FAQs, llms.txt and answer-first rewrites","Pages for each city and each service","6 articles a month and 4 social posts a week from your content agent","Review engine for Google, plus a Yelp badge","AI receptionist for calls and texts 24/7, with quotes and bookings","Online booking with deposits","Maintenance reminders and <span class='keep'>win-back</span> texts","Live dashboard: calls, bookings and revenue by channel, plus AI visibility"]},
- {id:"dominate",name:"Dominate",line:"Go all in on being the first call in your city.",price:"4,997",fee:"Plus $2,000 setup and ad spend",setup:"Plus $2,000 setup. Ad spend is extra.",btn:"btn--quiet",all:"Everything in Growth, plus:",
+ {id:"dominate",name:"Dominate",line:"Go all in on being the first call in your city.",price:5000,fee:"Plus $2,000 setup and ad spend",setup:"Plus $2,000 setup. Ad spend is extra.",btn:"btn--quiet",all:"Everything in Growth, plus:",
   key:["Everything in Growth","Google, Yelp and Local Services ads","12 articles and 4 short videos a month","Top 3 on Maps in 90 days, guaranteed"],
   list:["12 articles a month","4 short videos a month from before and after photos","Google and Yelp ads, plus Google Local Services Ads","Instant quote tool on your website","Maintenance club setup and management","Referral outreach to local partners","Backlinks, Reddit and \u201cbest of\u201d placements","City exclusivity and a quarterly strategy call","Results guarantee: top 3 on Google Maps in 90 days, or the next month is free"]}];
 // Laptops: the three plans side by side. Phones and small tablets: one plan at a time, picked with the pills on top (main.js).
 // Without JavaScript every plan and every full list shows.
 const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-const pricing=`  <section class="pricing ruled" id="pricing" aria-labelledby="pricing-h">
-    <div class="wrap">
+// Christmas sale: dollars off every plan. Set SALE to 0 when the sale ends: the old heading,
+// plain prices, and no lights, snow caps or snowfall come back on their own.
+const SALE=500;
+const usd=n=>n.toLocaleString("en-US");
+const r1=n=>Math.round(n*10)/10;
+// string lights hanging along the top of Pricing: a wire in n swags, k bulbs on each
+const lights=(cls,w,h,n,k)=>{const c=["#FF9254","#FFC15E","#E06A24"];let wire="",bulbs="",b=0;
+  for(let i=0;i<n;i++){const x0=w*i/n,x1=w*(i+1)/n,cx=(x0+x1)/2,cy=h,y0=2;
+    wire+=(i?"":`M${x0} ${y0}`)+`Q${cx} ${cy} ${x1} ${y0}`;
+    for(let j=1;j<=k;j++){const t=j/(k+1),x=r1((1-t)**2*x0+2*(1-t)*t*cx+t*t*x1),y=r1((1-t)**2*y0+2*(1-t)*t*cy+t*t*y0)-.5*(1-Math.abs(2*t-1));
+      bulbs+=`<g style="--d:${r1(-(b*1.3)%3.6)}s"><circle class="lights__glow" cx="${x}" cy="${r1(y+6.5)}" r="9" fill="${c[b%3]}"/><rect x="${r1(x-1.7)}" y="${r1(y-.5)}" width="3.4" height="3.6" rx="1" fill="#51575E"/><ellipse cx="${x}" cy="${r1(y+6.5)}" rx="3.4" ry="4.4" fill="${c[b%3]}"/></g>`;b++}}
+  return `<svg class="lights ${cls}" viewBox="0 0 ${w} ${h+16}" aria-hidden="true" focusable="false"><path d="${wire}" fill="none" stroke="#51575E" stroke-width="1.3" stroke-opacity=".75"/>${bulbs}</svg>`};
+// a fluffy line of snow resting on the top edge of a card (the card's edge is y=10)
+const cap=seed=>{let s=seed;const rnd=()=>(s=s*16807%2147483647)/2147483647,W=300,top=[],bot=[];
+  for(let x=10;x<W-14;x+=20+rnd()*16)top.push([r1(x),r1(3+rnd()*4)]);top.push([W-10,r1(4+rnd()*3)]);
+  for(let x=W-14;x>14;x-=16+rnd()*18)bot.push([r1(x),r1(rnd()<.25?17+rnd()*4:12.5+rnd()*2.5)]);
+  let d=`M0 13C0 8 4 ${top[0][1]} ${top[0][0]} ${top[0][1]}`;
+  top.slice(1).forEach(([x,y],i)=>{const[px,py]=top[i];d+=`Q${r1((px+x)/2)} ${r1(Math.min(py,y)-3)} ${x} ${y}`});
+  d+=`C${W-4} ${top.at(-1)[1]} ${W} 8 ${W} 13`;let[px,py]=[W,13];
+  for(const[x,y]of bot){d+=`Q${r1((px+x)/2)} ${r1(Math.max(py,y)+2.5)} ${x} ${y}`;[px,py]=[x,y]}
+  return `<svg class="tier__snow" viewBox="0 0 ${W} 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${d}Q${r1(px/2)} ${r1(py+2)} 0 13Z" fill="#FFFFFF"/></svg>`};
+const pricing=`  <section class="pricing ruled${SALE?" pricing--sale":""}" id="pricing" aria-labelledby="pricing-h">
+${SALE?`    <canvas class="snowfall" aria-hidden="true"></canvas>
+    ${lights("lights--wide",1360,30,6,5)}${lights("lights--narrow",400,26,2,5)}
+`:""}    <div class="wrap">
       <div class="pricing__head">
-        <h2 id="pricing-h" class="rise"><span>Simple plans. Start free.</span></h2>
-        <p class="lead">Start with a free audit of where you rank. Plans from $997 a month.</p>
+${SALE?`        <p class="sale-pill"><span aria-hidden="true">🎄</span> Christmas Sale — $${SALE} Off</p>
+        <h2 id="pricing-h" class="rise"><span>Christmas Pricing — $${SALE} Off Every Plan</span></h2>
+        <p class="lead">Start with a free audit of where you rank. Limited-time holiday pricing applied.</p>`:`        <h2 id="pricing-h" class="rise"><span>Simple plans. Start free.</span></h2>
+        <p class="lead">Start with a free audit of where you rank. Plans from $${usd(Math.min(...plans.map(p=>p.price)))} a month.</p>`}
       </div>
       <div class="tabs-plans" role="tablist" aria-label="Plans" hidden>${plans.map(p=>`<button type="button" role="tab" id="tab-${p.id}" aria-controls="plan-${p.id}" aria-selected="${p.pop?"true":"false"}"${p.pop?"":' tabindex="-1"'}>${p.name}${p.pop?'<i aria-hidden="true"></i>':""}</button>`).join("")}</div>
       <div class="tiers" id="tiers">
-${plans.map(p=>`        <article class="tier${p.pop?" tier--main on":""}" id="plan-${p.id}" aria-labelledby="${p.id}">
-          <div class="tier__top"><h3 id="${p.id}">${p.name}</h3>${p.pop?'<span class="tier__pop">Most popular</span>':""}</div>
+${plans.map((p,i)=>`        <article class="tier${p.pop?" tier--main on":""}" id="plan-${p.id}" aria-labelledby="${p.id}">
+          ${SALE?cap(7919*(i+3)):""}<div class="tier__top"><h3 id="${p.id}">${p.name}</h3>${p.pop?'<span class="tier__pop">Most popular</span>':""}</div>
           <p class="tier__for">${p.line}</p>
-          <p class="tier__price"><b>$${p.price}</b> a month<small>${p.fee}</small></p>
+          <p class="tier__price">${SALE?`<span class="tier__deal"><s><span class="vh">Regular price </span>$${usd(p.price)}</s><em class="tier__off">-$${SALE} off</em></span><span class="vh">Christmas price </span>`:""}<b>$${usd(p.price-SALE)}</b> a month<small>${p.fee}</small></p>
           <ul class="ticks tier__key">${p.key.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
           <a class="btn ${p.btn} btn--big" href="book.html?plan=${p.id}">Ask about ${p.name}</a>
           <div class="tier__all" id="all-${p.id}">
