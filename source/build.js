@@ -382,7 +382,7 @@ const heroSearch=`<div class="hs">
               <form class="hs__form" id="hs-form" role="search" aria-label="Free search check" action="#free-check" novalidate>
                 <svg class="hs__glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
                 <div class="hs__f"><label for="hs-service">We do<span class="vh"> (your service)</span></label><span class="hs__in"><input id="hs-service" name="service" placeholder="service, e.g. roofing" data-ex="roofing" autocomplete="off" enterkeyhint="next" aria-describedby="hs-hint hs-err">${hsInk}</span></div>
-                <div class="hs__f"><label for="hs-town">in<span class="vh"> (your town or city)</span></label><span class="hs__in"><input id="hs-town" name="town" placeholder="town or city, e.g. Austin, TX" data-ex="Austin, TX" autocomplete="address-level2" enterkeyhint="search" aria-describedby="hs-hint hs-err">${hsInk}</span></div>
+                <div class="hs__f"><label for="hs-town">in<span class="vh"> (your town or city)</span></label><span class="hs__in"><input id="hs-town" name="town" placeholder="your area" data-ex="Austin, TX" autocomplete="address-level2" enterkeyhint="search" aria-describedby="hs-hint hs-err">${hsInk}</span></div>
                 <button class="hs__go" type="submit">Show me the searches</button>
                 <span class="hs__hand" aria-hidden="true"><svg viewBox="0 0 40 52"><path d="M4 3v38l9.500-8.500L19.500 47l7.500-3.200L21 29.500h13z" fill="#1B1E22" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg></span>
               </form>
