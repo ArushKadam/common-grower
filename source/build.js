@@ -366,7 +366,7 @@ ${homes.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="map__home"
 // labels: x, y on laptops, then x, y on phones (no phone spot: hidden on phones)
 const mapChips=[[210,125,"chat","New lead: leaking roof",445,118],[890,115,"cal","Booked: Tue 2:00 PM",760,175],[1000,285,"star","New 5-star review"],[300,330,"pin","Call from Google Maps",440,375],[780,360,"search","ChatGPT suggested you"]];
 const map=`<figure class="map"><div class="map__plane">${mapSvg}${mapChips.map(([x,y,i,t,px,py])=>`<span class="map__chip"${px?"":' data-ph="0"'} style="--x:${x};--y:${y};--px:${px||x};--py:${py||y};--i:${["chat","cal","pin","star","search"].indexOf(i)}" aria-hidden="true">${MI[i]}${t}</span>`).join("")}<span class="map__you" style="--x:600;--y:262" aria-hidden="true">Your business</span></div>
-          <figcaption class="map__where">${MI.pin}<span class="map-town">Your area</span><span class="ex">Example</span><span class="vh">: a made-up map of new customers coming in from the homes around your business</span></figcaption></figure>`;
+          <figcaption class="vh">A made-up map of new customers coming in from the homes around your business</figcaption></figure>`;
 const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","MarcoSEO | Get found. Get booked.",ARRIVE+END_FONTS)+nav("home")+`
 <main id="main">
   <section class="stage" id="free-check">

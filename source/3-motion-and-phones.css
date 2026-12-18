@@ -213,7 +213,6 @@
   .map__chip[data-ph="0"] { display: none; }
   .map__chip svg { width: 12px; height: 12px; padding: 3px; }
   .map__you { font-size: .6875rem; }
-  .map__where { margin-top: .4rem; font-size: .8125rem; }
   .page__kicker { margin-bottom: .6rem; font-size: .8125rem; }
   .hs { margin-top: 1rem; }
   .hs__form { gap: 5px; padding: 6px; border-radius: 28px; }

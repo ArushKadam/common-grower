@@ -84,9 +84,6 @@ a { color: inherit; text-underline-offset: .2em; }
   box-shadow: 0 0 0 1.5px var(--hair), 0 6px 16px rgba(27,30,34,.08); font-size: .875rem; font-weight: 500; color: var(--text); }
 .map__chip svg { flex: none; width: 16px; height: 16px; padding: 4px; border-radius: 50%; background: var(--next); box-sizing: content-box; stroke-width: 2; }
 .map__you { translate: -50% 0; padding: .25rem .65rem; border-radius: 8px; background: var(--text); color: #FFFFFF; font-size: .8125rem; font-weight: 600; }
-.map__where { display: flex; align-items: center; justify-content: center; gap: .45rem; margin-top: .7rem; font-size: .9375rem; font-weight: 500; color: var(--text); }
-.map__where svg { width: 18px; height: 18px; color: var(--leaf); }
-.ex { display: inline-flex; align-items: center; padding: .1rem .5rem; border-radius: 99px; background: #DADEE2; color: var(--muted); font-size: .6875rem; font-weight: 500; line-height: 1.5; }
 .page__copy { width: min(94%, 1040px); margin-inline: auto; text-align: center; }
 .page h1 { font-size: clamp(3rem, 6.2vw, 6rem); font-weight: 700; line-height: .95; letter-spacing: -.035em; text-transform: uppercase; }
 .page h1 em { font-style: normal; color: #FF6829; }
@@ -1081,7 +1078,6 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
   .map__chip[data-ph="0"] { display: none; }
   .map__chip svg { width: 12px; height: 12px; padding: 3px; }
   .map__you { font-size: .6875rem; }
-  .map__where { margin-top: .4rem; font-size: .8125rem; }
   .page__kicker { margin-bottom: .6rem; font-size: .8125rem; }
   .hs { margin-top: 1rem; }
   .hs__form { gap: 5px; padding: 6px; border-radius: 28px; }
