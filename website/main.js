@@ -484,10 +484,9 @@ const planBox = document.getElementById("f-msg");
 if (PLAN && planBox && !planBox.value) planBox.value = PLAN + " ";
 
 
-// "Services", "Free check" and "About" open with the same quick fade as the booking page, with no long scroll.
-// The fade itself is in the CSS, next to the booking page's. "Pricing" glides down instead, but from another page
-// it opens like the other three, already at its place
-const FADES = ["#services", "#free-check", "#about"], ARRIVALS = [...FADES, "#pricing"];
+// "Services", "Pricing", "Free check" and "About" open with the same quick fade as the booking page, with no long scroll.
+// The fade itself is in the CSS, next to the booking page's
+const FADES = ["#services", "#pricing", "#free-check", "#about"];
 const openAt = (hash) => {
   const section = document.querySelector(hash), root = document.documentElement;
   root.style.scrollBehavior = "auto";
@@ -511,7 +510,7 @@ if (stage) {
   });
   // coming from another page: be at the section before the first picture of Home is shown
   const { hash } = location;
-  if (ARRIVALS.includes(hash) && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  if (FADES.includes(hash) && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
     openAt(hash);
     // the fonts can change heights above it, so line it up again unless the visitor has moved on
     const moved = new AbortController();
