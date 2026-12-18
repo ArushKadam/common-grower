@@ -11,13 +11,18 @@ These are the owner's real details. To change one, change it everywhere listed:
 - **Email:** `team.strideup@gmail.com`, in `index.html` and `book.html` (two places each) and at
   the top of `main.js`. Booking requests go to the address in `main.js`.
 - **Phone:** 925-413-1735, in `index.html` and `book.html`.
-- **`og:image` and `og:url`:** set to the GitHub Pages address on all four pages. Change
-  them if the site moves to its own domain.
+- **`og:image` and `og:url`:** set to the Vercel address on all four pages (in
+  `source/build.js`). Change them if the site moves to its own domain.
 
 ## Where it is published
 
-https://arushkadam.github.io/common-grower/ on GitHub Pages. Every push to `main` that
-changes this folder publishes it again (`.github/workflows/pages.yml`).
+https://strideup-olive.vercel.app/ on Vercel (project `strideup`, root directory
+`website`). Every push to `main` publishes it again automatically.
+
+The old copy at https://arushkadam.github.io/common-grower/ on GitHub Pages also
+still updates on every push (`.github/workflows/pages.yml`). The Reschedule and
+Cancel links in booking emails still point there, set by `SITE` in
+`source/google-calendar-booking.gs`.
 
 ## Where a booking request goes
 
