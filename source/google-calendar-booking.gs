@@ -14,7 +14,8 @@
  *                         Emails go out through Resend from FROM_EMAIL (bookings@marcoseo.com), with Gmail as the backup.
  *                         Needs the script property RESEND_API_KEY (Project Settings > Script properties).
  *  - POST action "move"   moves a booked call to a new free time.
- *  - POST action "cancel" cancels a booked call.
+ *  - POST action "cancel" cancels a booked call in three steps, each on its own: takes it off the calendar (the time opens up
+ *                         again), sends the visitor a "We're sad to see you go" email, and sends BRAND_EMAIL every detail.
  *
  * After pasting a change: Deploy > Manage deployments > pencil > Version: New version > Deploy.
  * Saving alone does nothing: the live web app address keeps running the last deployed version.
@@ -329,14 +330,7 @@ function change(d) {
   const first = b.name.split(" ")[0], meet = b.ev.hangoutLink || "", old = shortOf(b.start), who = b.name + (b.business ? " (" + b.business + ")" : "");
 
   if (d.action === "cancel") {
-    Calendar.Events.remove("primary", b.ev.id, { sendUpdates: "all" });
-    if (b.email) mailVisitor(b.email, "Cancelled: your call with MarcoSEO, " + old, {
-      title: "Your call is cancelled", sub: "Hi " + first + ", your free consultation with MarcoSEO has been cancelled.",
-      rows: [["Was", whenOf(b.start, b.end)]], note: "Want to talk another time? You can book a new time any day.",
-      cta: { href: SITE, label: "Book a new time" } });
-    mailBrand("Cancelled: " + b.name + " — " + old + " PT", b.email, {
-      title: "Booking cancelled", sub: who + " cancelled their free consultation.",
-      rows: [["Was", whenOf(b.start, b.end)], ["Email", b.email]], footer: "Reply to this email to write to " + first + " directly." });
+    cancelBooking(b);
     return out({ success: true });
   }
 
@@ -356,6 +350,74 @@ function change(d) {
   return out({ success: true, meet: meet });
 }
 
+// ---- cancel a booked call ----
+// Three steps, each in its own try/catch, so one failing never stops the others:
+//  1. take the call off the Google Calendar, so the time opens up again on the site
+//  2. the "We're sad to see you go" email to the visitor
+//  3. a cancellation notice to BRAND_EMAIL with every detail of the booking and how steps 1 and 2 went
+// There is no booking sheet: the calendar event is the booking, so taking it off the calendar is what marks it cancelled.
+function cancelBooking(b) {
+  const first = b.name.split(" ")[0], was = whenOf(b.start, b.end), old = shortOf(b.start);
+
+  let removed = false, calendarNote = "";
+  try {
+    // sendUpdates "all": calls booked before invites stopped have the visitor as a guest, and Google tells them it's cancelled
+    Calendar.Events.remove("primary", b.ev.id, { sendUpdates: "all" });
+    removed = true;
+    calendarNote = "Removed. The time is open again on the site.";
+  } catch (err) {
+    const said = String(err && err.message || err);
+    removed = /not found|has been deleted|404|410/i.test(said);           // someone deleted it already: nothing left to do
+    calendarNote = removed ? "Already gone from the calendar." : "NOT removed. Please delete it in Google Calendar. Google said: " + said;
+    console.error("Cancel: calendar event " + b.ev.id + ": " + said);
+  }
+
+  let client = false, clientNote = "No email address on the booking, so nothing was sent.";
+  if (b.email) {
+    try {
+      client = mailVisitor(b.email, "Cancelled: your call with MarcoSEO, " + old, {
+        title: "We're sad to see you go" + (first ? ", " + first : ""),
+        sub: "Your free consultation with MarcoSEO is cancelled. If you change your mind, you can book a new time any day.",
+        rows: [["Status", "Cancelled"], ["Was", was]],
+        cta: { href: SITE, label: "Book a new time" }, preview: "Your call on " + old + " Pacific time is cancelled.",
+      });
+      clientNote = send.note;
+    } catch (err) {
+      clientNote = "NOT sent. " + (err && err.message || err);
+      console.error("Cancel: client email: " + (err && err.stack || err));
+    }
+  }
+
+  let brand = false;
+  try {
+    brand = mailBrand("Booking Cancelled: " + (b.name || b.email) + " — " + old + " PT", b.email, {
+      title: "Booking cancelled", sub: (b.name || "A visitor") + (b.business ? " from " + b.business : "") + " cancelled their free consultation.",
+      rows: [["Was scheduled for", was], ["Calendar event", calendarNote], ["Cancellation email to the client", clientNote]].concat(bookingDetails(b)),
+      footer: b.email ? "Reply to this email to write to " + (first || "them") + " directly." : "", preview: old + " PT, " + b.email,
+    });
+  } catch (err) {
+    console.error("Cancel: brand email: " + (err && err.stack || err));
+  }
+  console.log("Cancelled " + b.ev.id + ". Calendar: " + calendarNote + " Client email: " + client + ". Brand email: " + brand + ".");
+  return { removed, client, brand };
+}
+
+// Every answer from the booking, read back from the calendar event, where the booking wrote them as "Label: value" lines
+// (Name, Email, Phone, Business, Website, Where, Services, Plan, Notes, Guests and anything else the form sent).
+function bookingDetails(b) {
+  const rows = [], skip = ["When", "Duration", "Reschedule or cancel"];
+  String(b.ev.description || "").split("\n").forEach((l) => {
+    const m = l.match(/^([A-Z][A-Za-z ]{0,30}): (.*)$/);
+    if (m) rows.push([m[1], m[2]]);
+    else if (rows.length && l.trim()) rows[rows.length - 1][1] += "\n" + l;    // the rest of a long note
+  });
+  const kept = rows.filter(([k]) => !skip.includes(k));
+  [["Business", b.business], ["Email", b.email], ["Name", b.name]].forEach(([k, v]) => {
+    if (v && !kept.some(([key]) => key === k)) kept.unshift([k, v]);
+  });
+  return kept;
+}
+
 // ---- check the emails without booking anything ----
 // In the editor pick testEmails in the function menu and click Run. It sends both booking emails to BRAND_EMAIL with
 // sample details (the buttons lead to "booking not found"), and the log shows how many emails are left today.
@@ -366,5 +428,15 @@ function testEmails() {
     services: "Google Maps, Website", message: "Test booking, please ignore." };
   const sent = sendBookingEmails({ name: d.name, email: d.email, business: d.business, start: s.start, end: s.end,
     meet: "https://meet.google.com/", code, ev: { iCalUID: "test-" + code + "@marcoseo.com", sequence: 0 }, rows: answerRows(d, whenOf(s.start, s.end)) });
+  console.log("Client email sent: " + sent.client + ". Brand email sent: " + sent.brand + ".");
+}
+// Same for a cancellation: pick testCancelEmails and Run. Both emails go to BRAND_EMAIL. The sample call isn't on the
+// calendar, so the brand email's "Calendar event" line says "Already gone from the calendar".
+function testCancelEmails() {
+  const s = slots()[0];
+  const rows = answerRows({ name: "Sam Rivera", email: BRAND_EMAIL, phone: "(555) 010-0199", business: "Rivera Plumbing", website: "riveraplumbing.com",
+    message: "Test cancellation, please ignore." }, whenOf(s.start, s.end));
+  const sent = cancelBooking({ ev: { id: "testcancel" + Date.now(), description: rows.map(([k, v]) => k + ": " + v).join("\n") },
+    start: s.start, end: s.end, name: "Sam Rivera", email: BRAND_EMAIL, business: "Rivera Plumbing" });
   console.log("Client email sent: " + sent.client + ". Brand email sent: " + sent.brand + ".");
 }
