@@ -590,6 +590,8 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .bk__move dd { font-weight: 500; }
 .bk__move .err { margin-bottom: 1rem; }
 .bk__move .bk__acts { justify-content: flex-end; }
+/* while the booking behind a Cancel link is looked up */
+.bk__wait { display: flex; align-items: center; justify-content: center; min-height: 14rem; color: var(--muted); font-weight: 500; }
 /* "You're booked": a white card on light grey, an orange tick, Join the call, then Open in Calendar, Reschedule and Cancel */
 .bk[data-step="3"] { border-color: #E5E7EB; background: #ECEEF0; }
 .bk[data-step="3"] .bk__main { padding: clamp(1rem, 3vw, 2.5rem); }
