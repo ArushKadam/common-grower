@@ -248,7 +248,9 @@ function book(d) {
 
   // limits against spam
   const cache = CacheService.getScriptCache(), dayKey = "day-" + fmt(new Date(), "yyyy-MM-dd"), mailKey = "mail-" + email.toLowerCase();
-  if (+(cache.get(dayKey) || 0) >= MAX_PER_DAY || +(cache.get(mailKey) || 0) >= MAX_PER_EMAIL) return out({ success: false, message: "Too many bookings" });
+  // "limited" tells the site to show a message rather than send the booking through its backup form
+  if (+(cache.get(dayKey) || 0) >= MAX_PER_DAY) return out({ success: false, limited: "day", message: "Too many bookings" });
+  if (+(cache.get(mailKey) || 0) >= MAX_PER_EMAIL) return out({ success: false, limited: "email", message: "Too many bookings" });
   if (clash(slot, busy(slot.start, slot.end))) return out({ success: false, taken: true, message: "That time was just taken." });
 
   const when = whenOf(slot.start, slot.end), code = Utilities.getUuid().replace(/-/g, "");
