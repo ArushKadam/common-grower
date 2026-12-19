@@ -440,3 +440,31 @@ function testCancelEmails() {
     start: s.start, end: s.end, name: "Sam Rivera", email: BRAND_EMAIL, business: "Rivera Plumbing" });
   console.log("Client email sent: " + sent.client + ". Brand email sent: " + sent.brand + ".");
 }
+
+// ---- clear the calendar of website bookings ----
+// In the editor pick cancelAllBookings in the function menu and click Run (no deploy needed for this).
+// It takes every upcoming call that was booked through the website off the Google Calendar, so all those times open up
+// again. Only website bookings (events that carry a booking code); your own events are never touched. No emails go out.
+// The log (Execution log, under the code) lists each call it removed.
+function cancelAllBookings() {
+  const from = new Date(), to = new Date(Date.now() + (WEEKS_AHEAD + 1) * 7 * 864e5);
+  let token, removed = 0, failed = 0;
+  do {
+    const r = Calendar.Events.list("primary", { timeMin: from.toISOString(), timeMax: to.toISOString(), singleEvents: true, maxResults: 250, pageToken: token });
+    (r.items || []).forEach((ev) => {
+      const p = ev.extendedProperties && ev.extendedProperties.private;
+      if (!p || !p.booking || ev.status === "cancelled") return;
+      const what = shortOf(new Date(ev.start.dateTime || ev.start.date)) + ", " + (p.name || "?") + " (" + (p.email || "no email") + ")";
+      try {
+        Calendar.Events.remove("primary", ev.id, { sendUpdates: "none" });
+        removed++;
+        console.log("Removed: " + what);
+      } catch (err) {
+        failed++;
+        console.error("Could not remove " + what + ": " + (err && err.message || err));
+      }
+    });
+    token = r.nextPageToken;
+  } while (token);
+  console.log("Done. Removed " + removed + " website booking" + (removed === 1 ? "" : "s") + (failed ? ", " + failed + " could not be removed" : "") + ". No emails were sent.");
+}
