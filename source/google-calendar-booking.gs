@@ -74,10 +74,12 @@ function findBooking(code) {
   const p = ev.extendedProperties.private;
   return { ev, start: new Date(ev.start.dateTime), end: new Date(ev.end.dateTime), name: p.name || "", email: p.email || "", business: p.business || "" };
 }
+// Reschedule and Cancel: the same two marcoseo.com links in the emails and on the site's "You're booked" screen
 const changeLink = (code) => SITE + "?booking=" + code;
+const cancelLink = (code) => changeLink(code) + "&cancel=1";
 // the outlined buttons under "Join the call" in the visitor's email
 const visitorLinks = (code) => [{ href: APP + "?ics=" + code, label: "Add to Calendar" },
-  { href: changeLink(code), label: "Reschedule" }, { href: changeLink(code) + "&cancel=1", label: "Cancel" }];
+  { href: changeLink(code), label: "Reschedule" }, { href: cancelLink(code), label: "Cancel" }];
 
 // ---- the calendar file (.ics) ----
 // Its UID is the calendar event's, so a file from a "moved" email updates the same entry instead of adding a second one.
@@ -184,7 +186,7 @@ function sendBookingEmails(b) {
     title: "New booking", sub: b.name + (b.business ? " from " + b.business : "") + " booked a free consultation.",
     rows: b.rows, cta: b.meet ? { href: b.meet, label: "Join the call" } : null,
     links: [b.ev.htmlLink ? { href: b.ev.htmlLink, label: "Open in Calendar" } : null,
-      { href: changeLink(b.code), label: "Reschedule" }, { href: changeLink(b.code) + "&cancel=1", label: "Cancel" }].filter(Boolean),
+      { href: changeLink(b.code), label: "Reschedule" }, { href: cancelLink(b.code), label: "Cancel" }].filter(Boolean),
     footer: "Reply to this email to write to " + first + " directly.", preview: short + " PT, " + b.email,
   });
   return { client, brand };
@@ -274,8 +276,8 @@ function book(d) {
 
   // the call is booked; the emails can't undo that, whatever happens to them
   const sent = sendBookingEmails({ name, email, business, guests, start: slot.start, end: slot.end, meet, code, ev, rows });
-  // the code lets the "You're booked" screen on the site link straight to Reschedule and Cancel
-  return out({ success: true, meet: meet, emailed: sent.client, code: code });
+  // the "You're booked" screen on the site uses these for its Reschedule and Cancel buttons
+  return out({ success: true, meet: meet, emailed: sent.client, code: code, rescheduleUrl: changeLink(code), cancelUrl: cancelLink(code) });
 }
 
 // ---- move or cancel a booked call, from the link in the email ----

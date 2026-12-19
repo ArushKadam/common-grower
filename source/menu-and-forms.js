@@ -369,7 +369,7 @@ if (form) {
           body: JSON.stringify({ slot, name: answers.Name, email: answers.Email, business: answers.Business, where: answers.Where, website: answers.Website,
             services: answers.Services, message: answers["Help with"], guests: answers.Guests, botcheck: form.elements.botcheck.checked ? "on" : "" }) });
         const out = await res.json();
-        if (out.success) { busy(false); booked(answers, start, end, "invite", null, out.meet, out.code); return; }
+        if (out.success) { busy(false); booked(answers, start, end, "invite", null, out.meet, out); return; }
         if (out.taken) {
           busy(false);
           taken.add(slot); time = null; dateBox.hidden = true;
@@ -412,8 +412,9 @@ if (form) {
   });
 
   // "You're booked": the time, Join the call, then Open in Calendar, Reschedule and Cancel.
-  // With the booking code from the Google script, Reschedule and Cancel open book.html?booking=CODE; without it they email MarcoSEO
-  function booked(a, start, end, sent, gmail, link, code) {
+  // Reschedule and Cancel open the change page on marcoseo.com (book.html?booking=CODE, and &cancel=1): the rescheduleUrl and
+  // cancelUrl the Google script sends back, or links made from its booking code. With neither (the backup form) they email MarcoSEO
+  function booked(a, start, end, sent, gmail, link, ids = {}) {
     const MEET_ = link || MEET, invite = sent === "invite";
     gone.hidden = true;
     const p = (n) => String(n).padStart(2, "0");
@@ -427,8 +428,11 @@ if (form) {
     const apple = /Mac|iPhone|iPad/.test(navigator.userAgent);
     const when = `${say(start, { weekday: "short", month: "short", day: "numeric" })} at ${time}`;
     const ask = (what) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${what} my call: ${when}`)}&body=${encodeURIComponent(`Hi MarcoSEO,\n\nPlease ${what === "Cancel" ? "cancel" : "move"} my free consultation on ${when}, Pacific time.\n\n${a.Name}, ${a.Business}`)}`;
-    const change = code ? `book.html?booking=${encodeURIComponent(code)}` : ask("Reschedule");
-    const stop = code ? `book.html?booking=${encodeURIComponent(code)}&cancel=1` : ask("Cancel");
+    const ours = (u) => typeof u === "string" && /^https:\/\/marcoseo\.com\/book\.html\?booking=[a-f0-9]{32}(&cancel=1)?$/.test(u);
+    const code = /^[a-f0-9]{32}$/.test(ids.code || "") ? ids.code : "";
+    const page = code ? `https://marcoseo.com/book.html?booking=${code}` : "";
+    const change = ours(ids.rescheduleUrl) ? ids.rescheduleUrl : page || ask("Reschedule");
+    const stop = ours(ids.cancelUrl) ? ids.cancelUrl : page ? page + "&cancel=1" : ask("Cancel");
     done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
       <h3>You're booked, ${esc(a.Name.split(" ")[0])}</h3>
       <p>${invite ? `A confirmation email is on its way to ${esc(a.Email)}.` : sent ? "We have your details. Here is your call."
