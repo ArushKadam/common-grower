@@ -437,13 +437,15 @@ if (form) {
   }
 }
 
-// The change of page fades on the way to and from the booking page, and to Services, Free check, About and Pricing on Home
+// The change of page fades on the way to and from the booking page, back to Home (the logo), and to Services,
+// Free check, About and Pricing on Home
 addEventListener("pageswap", (e) => {
   if (!e.viewTransition) return;
   e.viewTransition.ready.catch(() => {}); // a fade that is skipped is not an error
   const to = new URL(e.activation?.entry?.url || location.href);
   const booking = [location.pathname, to.pathname].some((path) => path.endsWith("/book.html"));
-  if (!booking && !["#services", "#free-check", "#about", "#pricing"].includes(to.hash)) e.viewTransition.skipTransition();
+  const home = /\/(index(\.html)?)?$/.test(to.pathname) && !to.hash;
+  if (!booking && !home && !["#services", "#free-check", "#about", "#pricing"].includes(to.hash)) e.viewTransition.skipTransition();
 });
 // on the page that opens: a fade the browser drops because the page is already showing is not an error either
 addEventListener("pagereveal", (e) => {

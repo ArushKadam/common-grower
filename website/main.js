@@ -547,12 +547,18 @@ if (PLAN && planBox && !planBox.value) planBox.value = PLAN + " ";
 
 // "Services", "Pricing", "Free check" and "About" open with the same quick fade as the booking page, with no long scroll.
 // The fade itself is in the CSS, next to the booking page's
+// The logo and the footer's "Home" (#top) fade back to the top the same way, and leave a clean address
 const FADES = ["#services", "#pricing", "#free-check", "#about"];
 const openAt = (hash) => {
-  const section = document.querySelector(hash), root = document.documentElement;
+  const root = document.documentElement;
   root.style.scrollBehavior = "auto";
-  if (location.hash !== hash) location.hash = hash;
-  section.scrollIntoView();
+  if (hash === "#top") {
+    if (location.hash) history.pushState(null, "", location.pathname + location.search);
+    scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    if (location.hash !== hash) location.hash = hash;
+    document.querySelector(hash).scrollIntoView();
+  }
   root.style.scrollBehavior = "";
   // the headings and line on screen are already in place, so nothing arrives a second time after the fade
   for (const el of document.querySelectorAll(".rise, .ruled")) {
@@ -564,8 +570,9 @@ const openAt = (hash) => {
 if (stage) {
   document.addEventListener("click", (e) => {
     const link = e.target.closest("a"), hash = link && link.getAttribute("href");
-    if (!FADES.includes(hash) || calm.matches || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!(FADES.includes(hash) || hash === "#top") || calm.matches || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    if (hash === "#top" && !scrollY && !location.hash) return; // already there
     if (document.startViewTransition) document.startViewTransition(() => openAt(hash)).ready.catch(() => {});
     else openAt(hash);
   });
@@ -920,13 +927,15 @@ if (form) {
   }
 }
 
-// The change of page fades on the way to and from the booking page, and to Services, Free check, About and Pricing on Home
+// The change of page fades on the way to and from the booking page, back to Home (the logo), and to Services,
+// Free check, About and Pricing on Home
 addEventListener("pageswap", (e) => {
   if (!e.viewTransition) return;
   e.viewTransition.ready.catch(() => {}); // a fade that is skipped is not an error
   const to = new URL(e.activation?.entry?.url || location.href);
   const booking = [location.pathname, to.pathname].some((path) => path.endsWith("/book.html"));
-  if (!booking && !["#services", "#free-check", "#about", "#pricing"].includes(to.hash)) e.viewTransition.skipTransition();
+  const home = /\/(index(\.html)?)?$/.test(to.pathname) && !to.hash;
+  if (!booking && !home && !["#services", "#free-check", "#about", "#pricing"].includes(to.hash)) e.viewTransition.skipTransition();
 });
 // on the page that opens: a fade the browser drops because the page is already showing is not an error either
 addEventListener("pagereveal", (e) => {
