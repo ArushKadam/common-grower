@@ -868,6 +868,16 @@ if (form) {
           await loadTaken(); firstFree(); drawMonth(); drawTimes(); back();
           return;
         }
+        // the booking limit (against spam) said no: say so, instead of quietly sending it to the backup form,
+        // where it would land without a calendar entry or an email to the visitor
+        if (out.limited || out.message === "Too many bookings") {
+          busy(false);
+          fail.textContent = out.limited === "day"
+            ? `We can't take more bookings online today. Email us at ${CONTACT_EMAIL} and we'll find you a time.`
+            : `You've already booked a few calls today, so we couldn't add another. Email us at ${CONTACT_EMAIL} and we'll find you a time.`;
+          fail.hidden = false;
+          return;
+        }
       } catch {}
       // the calendar could not be reached: the booking still comes to MarcoSEO below
     }
