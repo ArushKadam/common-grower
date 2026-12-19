@@ -133,7 +133,8 @@ if (form) {
   const LONG = { weekday: "long", month: "long", day: "numeric", year: "numeric" };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const svg = (d, w = 2.2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const ADD = svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>', 2);
+  const CAM = svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', 2);
+  const CAL = svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>', 2);
   // "9:00am" on a day: its start as a Date, and the end time in words
   const at = (d, t, extra = 0) => { let [, h, m, ap] = t.match(/(\d+):(\d+)(am|pm)/); h = (+h % 12) + (ap === "pm" ? 12 : 0); const x = new Date(d); x.setHours(h, +m + extra, 0, 0); return x; };
   const clock = (x) => x.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(" ", "").toLowerCase();
@@ -300,7 +301,7 @@ if (form) {
       <p>Your calendar invite has the new time, and we sent you an email.</p>
       <dl><dt>When</dt><dd>${say(day, LONG)}<br>${time} – ${clock(end)}, Pacific time</dd>
         <dt>Where</dt><dd>${meet ? `Google Meet: <a href="${esc(meet)}" target="_blank" rel="noopener">${esc(meet.replace(/^https?:\/\//, ""))}</a>` : "Google Meet. The link is in your invite."}</dd></dl>
-      <div class="bk__links">${meet ? `<a class="btn btn--primary" href="${esc(meet)}" target="_blank" rel="noopener">${svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', 2)}Join the call</a>` : ""}</div>
+      ${meet ? `<a class="bk__join" href="${esc(meet)}" target="_blank" rel="noopener">${CAM}Join the call</a>` : ""}
       <p class="bk__small">Need another change? Use the link in your email.</p>`;
     show(3);
     done.focus({ preventScroll: true });
@@ -310,7 +311,7 @@ if (form) {
     done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
       <h3>Your call is cancelled</h3>
       <p>We took it off the calendar and sent you an email. Thanks for letting us know, ${esc(changing.first)}.</p>
-      <div class="bk__links"><a class="btn btn--next" href="book.html">Book a new time</a></div>`;
+      <a class="bk__join" href="book.html">Book a new time</a>`;
     changing = null;
     show(3);
     done.focus({ preventScroll: true });
@@ -368,7 +369,7 @@ if (form) {
           body: JSON.stringify({ slot, name: answers.Name, email: answers.Email, business: answers.Business, where: answers.Where, website: answers.Website,
             services: answers.Services, message: answers["Help with"], guests: answers.Guests, botcheck: form.elements.botcheck.checked ? "on" : "" }) });
         const out = await res.json();
-        if (out.success) { busy(false); booked(answers, start, end, "invite", null, out.meet); return; }
+        if (out.success) { busy(false); booked(answers, start, end, "invite", null, out.meet, out.code); return; }
         if (out.taken) {
           busy(false);
           taken.add(slot); time = null; dateBox.hidden = true;
@@ -397,8 +398,9 @@ if (form) {
     }
   });
 
-  // "You're booked": the time, the call link and buttons to save it
-  function booked(a, start, end, sent, gmail, link) {
+  // "You're booked": the time, Join the call, then Open in Calendar, Reschedule and Cancel.
+  // With the booking code from the Google script, Reschedule and Cancel open book.html?booking=CODE; without it they email MarcoSEO
+  function booked(a, start, end, sent, gmail, link, code) {
     const MEET_ = link || MEET, invite = sent === "invite";
     gone.hidden = true;
     const p = (n) => String(n).padStart(2, "0");
@@ -408,6 +410,12 @@ if (form) {
     const ics = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MarcoSEO//Booking//EN", "BEGIN:VEVENT", `UID:${stamp(start)}-${Date.now()}@marcoseo`,
       `DTSTAMP:${stamp(new Date())}`, `DTSTART;TZID=America/Los_Angeles:${stamp(start)}`, `DTEND;TZID=America/Los_Angeles:${stamp(end)}`, `SUMMARY:${title}`, `DESCRIPTION:${note}`,
       MEET_ ? `LOCATION:${MEET_}` : "", "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n")], { type: "text/calendar" }));
+    // Open in Calendar: the calendar file on Apple devices (it opens in Calendar), Google Calendar everywhere else
+    const apple = /Mac|iPhone|iPad/.test(navigator.userAgent);
+    const when = `${say(start, { weekday: "short", month: "short", day: "numeric" })} at ${time}`;
+    const ask = (what) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${what} my call: ${when}`)}&body=${encodeURIComponent(`Hi MarcoSEO,\n\nPlease ${what === "Cancel" ? "cancel" : "move"} my free consultation on ${when}, Pacific time.\n\n${a.Name}, ${a.Business}`)}`;
+    const change = code ? `book.html?booking=${encodeURIComponent(code)}` : ask("Reschedule");
+    const stop = code ? `book.html?booking=${encodeURIComponent(code)}&cancel=1` : ask("Cancel");
     done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
       <h3>You're booked, ${esc(a.Name.split(" ")[0])}</h3>
       <p>${invite ? `A confirmation email and calendar invite are on their way to ${esc(a.Email)}.` : sent ? "We have your details. Here is your call."
@@ -415,16 +423,14 @@ if (form) {
       <dl><dt>When</dt><dd>${say(start, LONG)}<br>${time} – ${clock(end)}, Pacific time</dd>
         <dt>Where</dt><dd>${MEET_ ? `Google Meet: <a href="${esc(MEET_)}" target="_blank" rel="noopener">${esc(MEET_.replace(/^https?:\/\//, ""))}</a>` : "Google Meet. We will email you the link."}</dd>
         <dt>Business</dt><dd>${esc(a.Business)}</dd></dl>
-      <div class="bk__links">${MEET_ ? `<a class="btn btn--primary" href="${esc(MEET_)}" target="_blank" rel="noopener">${svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', 2)}Join the call</a>` : ""}
-        ${invite ? "" : `<a class="btn btn--next" href="${google}" target="_blank" rel="noopener">${ADD}Add to Google Calendar</a>
-        <a class="btn btn--quiet" href="${ics}" download="marcoseo-call.ics">${ADD}Apple or Outlook</a>`}</div>
-      <p class="bk__small">${invite ? "Wrong time? Use the Reschedule link in your email." : 'Wrong time? <button type="button" id="call-again">Book again</button>.'}</p>`;
+      ${MEET_ ? `<a class="bk__join" href="${esc(MEET_)}" target="_blank" rel="noopener">${CAM}Join the call</a>` : ""}
+      <div class="bk__more">
+        <a class="bk__alt" href="${apple ? ics : google}" ${apple ? 'download="marcoseo-call.ics"' : 'target="_blank" rel="noopener"'}>${CAL}Open in Calendar</a>
+        <a class="bk__alt" href="${esc(change)}">Reschedule</a>
+        <a class="bk__alt" href="${esc(stop)}">Cancel</a>
+      </div>`;
     show(3);
     done.focus({ preventScroll: true });
-    document.getElementById("call-again")?.addEventListener("click", () => {
-      form.reset(); time = null; dateBox.hidden = true; guestBtn.hidden = false; guests.hidden = true;
-      loadTaken(); drawTimes(); back();
-    });
   }
 }
 

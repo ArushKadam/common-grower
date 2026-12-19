@@ -590,17 +590,29 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .bk__move dd { font-weight: 500; }
 .bk__move .err { margin-bottom: 1rem; }
 .bk__move .bk__acts { justify-content: flex-end; }
-.bk__done { max-width: 600px; margin-inline: auto; text-align: center; }
-.bk__tick { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 1.1rem; border-radius: 99px; background: var(--next); }
+/* "You're booked": a white card on light grey, an orange tick, Join the call, then Open in Calendar, Reschedule and Cancel */
+.bk[data-step="3"] { border-color: #E5E7EB; background: #ECEEF0; }
+.bk[data-step="3"] .bk__main { padding: clamp(1rem, 3vw, 2.5rem); }
+.bk__done { max-width: 540px; margin-inline: auto; padding: clamp(1.6rem, 4vw, 2.5rem); border: 1px solid #E5E7EB; border-radius: 16px; background: #FFFFFF; color: #111827; text-align: center; box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 16px 40px -24px rgba(17,24,39,.18); }
+.bk__done:focus-visible { outline-offset: 4px; }
+.bk__tick { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 1.1rem; border-radius: 99px; background: #F97316; color: #FFFFFF; box-shadow: 0 0 0 6px #FFF1E6; }
 .bk__tick svg { width: 28px; height: 28px; }
-.bk__done h3 { font-size: clamp(1.8rem, 2.6vw, 2.3rem); line-height: 1.08; }
-.bk__done > p { margin-top: .5rem; color: var(--muted); }
-.bk__done dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem 1.4rem; margin: 1.5rem 0; padding: 1.2rem 1.3rem; border-radius: 14px; background: var(--raised); text-align: left; }
-.bk__done dt { color: var(--muted); }
-.bk__done dd { font-weight: 500; overflow-wrap: anywhere; }
-.bk__done .bk__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.bk__done h3 { color: #111827; font-size: clamp(1.6rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; }
+.bk__done > p { margin-top: .55rem; color: #6B7280; }
+.bk__done dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem 1.4rem; margin: 1.5rem 0; padding: 1.15rem 1.3rem; border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7; text-align: left; }
+.bk__done dt { color: #6B7280; }
+.bk__done dd { color: #111827; font-weight: 500; overflow-wrap: anywhere; }
+.bk__done dd a { white-space: nowrap; color: #111827; text-decoration: underline; text-decoration-color: #F97316; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.bk__done dd a:hover { color: #C2410C; }
 .bk__done .bk__small { margin-top: 1.1rem; font-size: .95rem; }
-.bk__small button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: 500 1em/1 var(--font); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.bk__join { display: flex; align-items: center; justify-content: center; gap: .55rem; width: 100%; min-height: 52px; padding: .7rem 1.4rem; border-radius: 99px; background: #F97316; color: #111827; font: 600 1.0625rem/1 var(--font); letter-spacing: -.01em; text-decoration: none; transition: background-color .2s, transform .12s; }
+.bk__join:hover { background: #FB8A3C; }
+.bk__join:active { transform: scale(.985); }
+.bk__join svg { flex: none; width: 1.2em; height: 1.2em; }
+.bk__more { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: .5rem; margin-top: .6rem; }
+.bk__alt { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; padding: .55rem .8rem; border: 1px solid #D1D5DB; border-radius: 99px; background: #FFFFFF; color: #111827; font: 500 .95rem/1.1 var(--font); white-space: nowrap; text-decoration: none; transition: background-color .2s, border-color .2s; }
+.bk__alt:hover { border-color: #9CA3AF; background: #F4F5F7; }
+.bk__alt svg { flex: none; width: 1.05em; height: 1.05em; color: #F97316; }
 .btn--next { background: var(--next); color: var(--text); }
 .btn--next:hover { background: #FFA675; }
 
@@ -1181,7 +1193,10 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
   .bk__acts .btn--primary { flex: 1; }
   .bk__done dl { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .bk__done dd + dt { margin-top: .6rem; }
-  .bk__links .btn { width: 100%; }
+  .bk[data-step="3"] .bk__main { padding: .75rem; }
+  .bk__done { padding: 1.6rem 1.15rem; }
+  .bk__more { grid-template-columns: 1fr 1fr; }
+  .bk__more .bk__alt:first-child { grid-column: 1 / -1; }
   .details { grid-template-columns: 1fr; gap: 1rem; }
   .asks details p { padding-right: 1rem; }
   .m-sync span:last-child { margin-left: 0; }
