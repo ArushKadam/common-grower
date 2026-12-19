@@ -272,7 +272,8 @@ function book(d) {
 
   // the call is booked; the emails can't undo that, whatever happens to them
   const sent = sendBookingEmails({ name, email, business, guests, start: slot.start, end: slot.end, meet, code, ev, rows });
-  return out({ success: true, meet: meet, emailed: sent.client });
+  // the code lets the "You're booked" screen on the site link straight to Reschedule and Cancel
+  return out({ success: true, meet: meet, emailed: sent.client, code: code });
 }
 
 // ---- move or cancel a booked call, from the link in the email ----
