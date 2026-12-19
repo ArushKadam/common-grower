@@ -6,7 +6,7 @@
  *  - GET  ?taken=1        tells the booking card which times are already busy in the Google Calendar,
  *                         so visitors only see free times. Only times are shared, never event names.
  *  - GET  ?booking=CODE   the booking behind a Reschedule or Cancel link, for the change page on the site.
- *  - GET  ?ics=CODE       the booking as a calendar file, for the "Add to Calendar" button in the visitor's email.
+ *  - GET  ?ics=CODE       the booking as a calendar file (kept for links in emails sent before Add to Calendar moved to Google Calendar).
  *  - POST (a booking)     checks the time is still free, puts the call in the Google Calendar with its own
  *                         Google Meet link (no Google invite goes to the visitor), then sends two emails,
  *                         each on its own: a branded "You're booked!" email to the visitor, and a lead notice
@@ -77,8 +77,14 @@ function findBooking(code) {
 // Reschedule and Cancel: the same two marcoseo.com links in the emails and on the site's "You're booked" screen
 const changeLink = (code) => SITE + "?booking=" + code;
 const cancelLink = (code) => changeLink(code) + "&cancel=1";
-// the outlined buttons under "Join the call" in the visitor's email
-const visitorLinks = (code) => [{ href: APP + "?ics=" + code, label: "Add to Calendar" },
+// the outlined buttons under "Join the call" in the visitor's email. Add to Calendar opens Google Calendar with the call filled in:
+// no file attached and no script.google.com link, both of which made Gmail treat the email as an invite or as spam.
+function calendarLink(start, end, meet, code) {
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Free consultation with MarcoSEO") +
+    "&dates=" + icsTime(start) + "/" + icsTime(end) + "&details=" + encodeURIComponent((meet ? "Join the call: " + meet + "\n" : "") + "Reschedule or cancel: " + changeLink(code)) +
+    (meet ? "&location=" + encodeURIComponent(meet) : "");
+}
+const visitorLinks = (code, start, end, meet) => [{ href: calendarLink(start, end, meet, code), label: "Add to Calendar" },
   { href: changeLink(code), label: "Reschedule" }, { href: cancelLink(code), label: "Cancel" }];
 
 // ---- the calendar file (.ics) ----
@@ -93,10 +99,6 @@ function icsOf(ev, start, end, code) {
     "DESCRIPTION:" + icsText((meet ? "Join the call: " + meet + "\n" : "") + "Reschedule or cancel: " + changeLink(code)),
     meet ? "LOCATION:" + icsText(meet) : "", meet ? "URL:" + meet : "", "END:VEVENT", "END:VCALENDAR"]
     .filter(Boolean).map((l) => l.match(/.{1,73}/g).join("\r\n ")).join("\r\n") + "\r\n";      // lines folded at 75 bytes
-}
-function icsFile(ev, start, end, code) {
-  try { return [Utilities.newBlob(icsOf(ev, start, end, code), "text/calendar", "marcoseo-consultation.ics")]; }
-  catch (err) { console.error("Could not make the calendar file: " + (err && err.stack || err)); return []; }
 }
 
 // ---- emails ----
@@ -179,9 +181,9 @@ function sendBookingEmails(b) {
   const client = mailVisitor(b.email, "Confirmed: Your Consultation with MarcoSEO", {
     title: "You're booked!", sub: "Hi " + first + ", your free " + LENGTH + "-minute consultation with MarcoSEO is confirmed.",
     rows: [["When", whenOf(b.start, b.end)], ["Duration", LENGTH + " minutes"]],
-    cta: b.meet ? { href: b.meet, label: "Join the call" } : null, links: visitorLinks(b.code),
+    cta: b.meet ? { href: b.meet, label: "Join the call" } : null, links: visitorLinks(b.code, b.start, b.end, b.meet),
     preview: "Free consultation on " + short + " Pacific time.",
-  }, icsFile(b.ev, b.start, b.end, b.code), b.guests);
+  }, [], b.guests);
   const brand = mailBrand("New Booking: " + b.name + " — " + short + " PT", b.email, {
     title: "New booking", sub: b.name + (b.business ? " from " + b.business : "") + " booked a free consultation.",
     rows: b.rows, cta: b.meet ? { href: b.meet, label: "Join the call" } : null,
@@ -304,9 +306,9 @@ function change(d) {
     "primary", b.ev.id, { sendUpdates: "all" });
   if (b.email) mailVisitor(b.email, "Moved: your call with MarcoSEO is now " + shortOf(slot.start), {
     title: "Your call has moved", sub: "Hi " + first + ", your free " + LENGTH + "-minute consultation with MarcoSEO is at a new time.",
-    rows: [["New time", whenOf(slot.start, slot.end)], ["Duration", LENGTH + " minutes"]], note: "The calendar file attached to this email has the new time.",
-    cta: meet ? { href: meet, label: "Join the call" } : null, links: visitorLinks(d.code), preview: "Your call is now " + shortOf(slot.start) + " Pacific time.",
-  }, icsFile(ev, slot.start, slot.end, d.code));
+    rows: [["New time", whenOf(slot.start, slot.end)], ["Duration", LENGTH + " minutes"]], note: "Use Add to Calendar below to save the new time.",
+    cta: meet ? { href: meet, label: "Join the call" } : null, links: visitorLinks(d.code, slot.start, slot.end, meet), preview: "Your call is now " + shortOf(slot.start) + " Pacific time.",
+  });
   mailBrand("Moved: " + b.name + " — " + shortOf(slot.start) + " PT", b.email, {
     title: "Booking moved", sub: who + " moved their free consultation.",
     rows: [["New time", whenOf(slot.start, slot.end)], ["Was", whenOf(b.start, b.end)], ["Email", b.email]],
