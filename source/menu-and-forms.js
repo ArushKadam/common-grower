@@ -384,8 +384,11 @@ if (form) {
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: KEY, subject: `New booking: ${answers.Name}, ${say(day, { weekday: "short", month: "short", day: "numeric" })} at ${time}`,
-          from_name: "MarcoSEO website", replyto: answers.Email, botcheck: form.elements.botcheck.checked ? "on" : "", ...answers }),
+        // the backup: says so in the subject, because this booking is not in the Google Calendar and the visitor got no invite or email
+        body: JSON.stringify({ access_key: KEY, subject: `Backup booking, not in calendar: ${answers.Name}, ${say(day, { weekday: "short", month: "short", day: "numeric" })} at ${time}`,
+          from_name: "MarcoSEO website", replyto: answers.Email, botcheck: form.elements.botcheck.checked ? "on" : "",
+          "Not in calendar": "This came through the backup form. It is not in Google Calendar, and the visitor got no invite or email. Add it to the calendar and email them the call link.",
+          ...answers }),
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.success) throw new Error(out.message || res.status);
