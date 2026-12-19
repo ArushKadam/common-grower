@@ -1,5 +1,5 @@
 // Where booking requests are sent
-const CONTACT_EMAIL = "team.strideup@gmail.com";
+const CONTACT_EMAIL = "arush@marcoseo.com";
 
 // The times visitors can pick on the booking card. These are examples until the owner gives real hours.
 // When BOOK_URL is set in build.js, times already busy in the MarcoSEO Google Calendar are hidden. Keep these the same as the top of google-calendar-booking.gs

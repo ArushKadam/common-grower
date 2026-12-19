@@ -1,5 +1,5 @@
 /**
- * MarcoSEO bookings: a small web app that runs in the team.strideup@gmail.com Google account.
+ * MarcoSEO bookings: a small web app that runs in the arush@marcoseo.com Google Workspace account (its emails come from there).
  * It is not part of the website files. It is pasted into script.google.com as Code.gs (steps in source/README.md).
  *
  * What it does
@@ -11,8 +11,6 @@
  *                         Google Meet link (no Google invite goes to the visitor), then sends two emails,
  *                         each on its own: a branded "You're booked!" email to the visitor, and a lead notice
  *                         with every answer to BRAND_EMAIL. If an email fails, the booking still succeeds.
- *                         Emails go out through Resend from FROM_EMAIL (bookings@marcoseo.com), with Gmail as the backup.
- *                         Needs the script property RESEND_API_KEY (Project Settings > Script properties).
  *  - POST action "move"   moves a booked call to a new free time.
  *  - POST action "cancel" cancels a booked call in three steps, each on its own: takes it off the calendar (the time opens up
  *                         again), sends the visitor a "We're sad to see you go" email, and sends BRAND_EMAIL every detail.
@@ -23,7 +21,7 @@
  * Keep DAYS, TIMES, CLOSED, WEEKS_AHEAD and LENGTH the same as BOOKING at the top of source/menu-and-forms.js,
  * and APP the same as BOOK_URL in source/build.js. Needs the Google Calendar API service (listed in appsscript.json).
  */
-const BRAND_EMAIL = "team.strideup@gmail.com";                           // gets the new booking notices; visitors' replies go here
+const BRAND_EMAIL = "arush@marcoseo.com";                    // gets the new booking notices; visitors' replies go here
 const APP = "https://script.google.com/macros/s/AKfycbwsmU2WYVU_1QU33DJ0xWdZDdLL5GztT7v8WY9YFGLcyXDIHq_4HZrh6L3jPJ8E4NGh6w/exec";
 const SITE = "https://marcoseo.com/book.html";                           // where the Reschedule and Cancel links go
 const TZ = "America/Los_Angeles";
@@ -156,50 +154,19 @@ function emailParts(m) {
   return { text, html };
 }
 
-// ---- sending: Resend first, Gmail as the backup ----
-// Emails go out through Resend (resend.com) from FROM_EMAIL, so inboxes see a marcoseo.com sender that the domain's
-// DNS records vouch for, instead of a free Gmail address (which is what sent the confirmations to spam).
-// The Resend API key is NOT in this file (the repository is public): it lives in Apps Script under
-// Project Settings > Script properties, as RESEND_API_KEY. With no key, or if Resend refuses (for example while the
-// domain is still being verified), the email goes out from Gmail as before, and the brand email says which way it went.
-const FROM_EMAIL = "bookings@marcoseo.com";
-function resendKey() {
-  try { return PropertiesService.getScriptProperties().getProperty("RESEND_API_KEY") || ""; } catch (err) { return ""; }
-}
-function viaResend(opts, key) {
-  const payload = { from: opts.name + " <" + FROM_EMAIL + ">", to: [opts.to], reply_to: opts.replyTo, subject: opts.subject, html: opts.htmlBody, text: opts.body };
-  if (opts.cc) payload.cc = opts.cc.split(",");
-  const r = UrlFetchApp.fetch("https://api.resend.com/emails", { method: "post", contentType: "application/json",
-    headers: { Authorization: "Bearer " + key }, payload: JSON.stringify(payload), muteHttpExceptions: true });
-  const code = r.getResponseCode(), body = r.getContentText();
-  if (code >= 200 && code < 300) { try { return JSON.parse(body).id || ""; } catch (err) { return ""; } }
-  throw new Error("Resend " + code + ": " + body.slice(0, 300));
-}
-
 // Every email goes through here, in its own try/catch: if one fails it is logged (Apps Script > Executions)
 // and the other email and the booking carry on. send.note keeps the outcome in words, for the brand email.
+// MailApp sends from the Google account the script runs in. Run it in the arush@marcoseo.com Workspace account, so
+// emails come from marcoseo.com (signed with its DKIM record) and land in the inbox, not spam.
 function send(what, opts) {
-  const to = opts.to + (opts.cc ? " (copy to " + opts.cc + ")" : ""), key = resendKey();
-  let resendSaid = "";
-  if (key) {
-    try {
-      const id = viaResend(opts, key);
-      send.note = "Sent from " + FROM_EMAIL + " to " + to + " (Resend" + (id ? " " + id : "") + ")";
-      console.log(what + " email: " + send.note);
-      return true;
-    } catch (err) {
-      resendSaid = String(err && err.message || err);
-      console.error(what + " email through Resend failed, trying Gmail: " + resendSaid);
-    }
-  }
+  const to = opts.to + (opts.cc ? " (copy to " + opts.cc + ")" : "");
   try {
     MailApp.sendEmail(opts);
-    send.note = (resendSaid ? "Resend failed (" + resendSaid + "), so sent from Gmail instead" : "Sent from Gmail (no RESEND_API_KEY set)") +
-      " to " + to + ". Gmail emails left today: " + MailApp.getRemainingDailyQuota();
+    send.note = "Sent to " + to + ". Emails left today: " + MailApp.getRemainingDailyQuota();
     console.log(what + " email: " + send.note);
     return true;
   } catch (err) {
-    send.note = "NOT sent to " + to + "." + (resendSaid ? " Resend said: " + resendSaid + "." : "") + " Google said: " + (err && err.message || err);
+    send.note = "NOT sent to " + to + ". Google said: " + (err && err.message || err);
     console.error(what + " email: " + send.note + " " + (err && err.stack || ""));
     return false;
   }

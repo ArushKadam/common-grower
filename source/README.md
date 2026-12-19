@@ -35,17 +35,15 @@ Work on a branch. Site changes pushed to `main` go live on their own.
 
 ## Booking emails and the Google Calendar
 
-`google-calendar-booking.gs` is a small script that runs in the team.strideup@gmail.com Google account. With it,
+`google-calendar-booking.gs` is a small script that runs in the arush@marcoseo.com Google Workspace account. With it,
 every booking goes into the Google Calendar with its own Google Meet link, the visitor gets a "You're booked" email
 (no Google calendar invite), MarcoSEO gets an email, and times already busy in the calendar are hidden on the site.
 
-The emails go out through Resend (resend.com, free plan: 100 a day) from bookings@marcoseo.com, so they land in the
-inbox instead of spam. marcoseo.com is verified in Resend through DNS records in Vercel (Domains, marcoseo.com).
-The Resend API key is kept in Apps Script under Project Settings, Script properties, as `RESEND_API_KEY`, never in this
-repository (it is public). Without the key, or if Resend refuses, the emails go out from Gmail as before, and the first
-line of the "New Booking" email says which way the client's email went.
+The emails come from the Google account the script runs in. Run it in the arush@marcoseo.com Workspace account:
+marcoseo.com's DNS in Vercel has Google's MX, SPF and DKIM records, so its emails land in the inbox. From a free
+Gmail address they went to spam.
 
-Setting it up, once (signed in to Google as team.strideup@gmail.com):
+Setting it up, once (signed in to Google as arush@marcoseo.com):
 
 1. Open script.google.com and click New project. Name it "MarcoSEO bookings".
 2. Delete what is in the editor, paste all of `google-calendar-booking.gs`, and save.

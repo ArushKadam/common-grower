@@ -8,7 +8,7 @@ build step.
 
 These are the owner's real details. To change one, change it everywhere listed:
 
-- **Email:** `team.strideup@gmail.com`, in `index.html` and `book.html` (two places each) and at
+- **Email:** `arush@marcoseo.com`, in `index.html` and `book.html` (two places each) and at
   the top of `main.js`. Booking requests go to the address in `main.js`.
 - **Phone:** 925-413-1735, in `index.html` and `book.html`.
 - **`og:image` and `og:url`:** set to https://marcoseo.com on all four pages (in
@@ -29,7 +29,7 @@ Cancel links in booking emails still point there, set by `SITE` in
 
 The form does not send anything by itself and nothing is stored. It opens the
 visitor's own email app with the request filled in, and they press send. The
-request arrives at team.strideup@gmail.com. If they never press send, nothing arrives.
+request arrives at arush@marcoseo.com. If they never press send, nothing arrives.
 
 Every booking button opens `book.html`. A calendar can take the place of the form there later
 without changing any button. The same form also stays at the bottom of the home page.

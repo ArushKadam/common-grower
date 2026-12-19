@@ -186,7 +186,7 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
           <p class="lead">Tell us about your business. We will write back to set a time.</p>
         </div>
         <dl class="details">
-          <div><dt>Email</dt><dd><a href="mailto:team.strideup@gmail.com">team.strideup@gmail.com</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:arush@marcoseo.com">arush@marcoseo.com</a></dd></div>
           <div><dt>Phone</dt><dd><a href="tel:+19254131735">925-413-1735</a></dd></div>
         </dl>
       </div>
