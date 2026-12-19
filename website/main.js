@@ -904,7 +904,7 @@ if (form) {
     const stop = code ? `book.html?booking=${encodeURIComponent(code)}&cancel=1` : ask("Cancel");
     done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
       <h3>You're booked, ${esc(a.Name.split(" ")[0])}</h3>
-      <p>${invite ? `A confirmation email and calendar invite are on their way to ${esc(a.Email)}.` : sent ? "We have your details. Here is your call."
+      <p>${invite ? `A confirmation email is on its way to ${esc(a.Email)}.` : sent ? "We have your details. Here is your call."
         : `One last step: send the pre-filled email in the Gmail tab that opened so we get your details.</p><p class="bk__small">No Gmail tab? <a href="${esc(gmail)}" target="_blank" rel="noopener noreferrer">Open Gmail</a>`}</p>
       <dl><dt>When</dt><dd>${say(start, LONG)}<br>${time} – ${clock(end)}, Pacific time</dd>
         <dt>Where</dt><dd>${MEET_ ? `Google Meet: <a href="${esc(MEET_)}" target="_blank" rel="noopener">${esc(MEET_.replace(/^https?:\/\//, ""))}</a>` : "Google Meet. We will email you the link."}</dd>
