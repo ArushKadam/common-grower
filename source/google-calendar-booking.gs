@@ -6,9 +6,9 @@
  *  - GET  ?taken=1        tells the booking card which times are already busy in the Google Calendar,
  *                         so visitors only see free times. Only times are shared, never event names.
  *  - GET  ?booking=CODE   the booking behind a Reschedule or Cancel link, for the change page on the site.
- *  - GET  ?ics=CODE       the booking as a calendar file, for the "Add to Calendar" button in the email.
+ *  - GET  ?ics=CODE       the booking as a calendar file, for the "Add to Calendar" button in the visitor's email.
  *  - POST (a booking)     checks the time is still free, puts the call in the Google Calendar with its own
- *                         Google Meet link (Google sends the visitor a calendar invite), then sends two emails,
+ *                         Google Meet link (no Google invite goes to the visitor), then sends two emails,
  *                         each on its own: a branded "You're booked!" email to the visitor, and a lead notice
  *                         with every answer to BRAND_EMAIL. If an email fails, the booking still succeeds.
  *  - POST action "move"   moves a booked call to a new free time.
@@ -75,12 +75,12 @@ function findBooking(code) {
   return { ev, start: new Date(ev.start.dateTime), end: new Date(ev.end.dateTime), name: p.name || "", email: p.email || "", business: p.business || "" };
 }
 const changeLink = (code) => SITE + "?booking=" + code;
-// the three buttons under "Join the call" in the visitor's email
+// the outlined buttons under "Join the call" in the visitor's email
 const visitorLinks = (code) => [{ href: APP + "?ics=" + code, label: "Add to Calendar" },
   { href: changeLink(code), label: "Reschedule" }, { href: changeLink(code) + "&cancel=1", label: "Cancel" }];
 
 // ---- the calendar file (.ics) ----
-// It carries the same UID as the Google Calendar invite, so calendar apps treat it as the same call, not a second one.
+// Its UID is the calendar event's, so a file from a "moved" email updates the same entry instead of adding a second one.
 const icsText = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const icsTime = (d) => Utilities.formatDate(d, "UTC", "yyyyMMdd'T'HHmmss'Z'");
 function icsOf(ev, start, end, code) {
@@ -106,26 +106,26 @@ const INK = "#1B1E22", MUTED = "#5F6670", LINE = "#E5E7EB", EDGE = "#D1D5DB", OR
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
 // m: { title, sub, rows: [[label, value]], note, cta: { href, label }, links: [{ href, label }], footer, preview }
+// Centered card: logo, big title, one-line greeting, a details box, an orange pill button, then outlined buttons.
 function emailParts(m) {
-  const links = m.links || [], footer = m.footer || "Questions? Just reply to this email.";
+  const links = m.links || [], footer = m.footer || "Questions? Just reply to this email.", f = "font-family:" + FONT + ";";
   const text = [
     m.title + "\n" + m.sub,
-    m.rows.map(([k, v]) => k + ": " + v).join("\n") + (m.note ? "\n\n" + m.note : ""),
+    m.rows.map(([k, v]) => k + ": " + v).join("\n") + (m.note ? "\n" + m.note : ""),
     m.cta ? m.cta.label + ": " + m.cta.href : "",
     links.map((l) => l.label + ": " + l.href).join("\n"),
     footer + "\n\nMarcoSEO · marcoseo.com",
   ].filter(Boolean).join("\n\n");
 
-  const row = ([k, v], i) => '<tr><td style="padding:' + (i ? "12px" : "0") + ' 0 0;font-family:' + FONT + '">' +
-    '<div style="font-size:13px;line-height:18px;color:' + MUTED + '">' + esc(k) + "</div>" +
-    '<div style="font-size:16px;line-height:24px;font-weight:' + (String(v).length > 80 ? 400 : 600) + ";color:" + INK + '">' + esc(v).replace(/\n/g, "<br>") + "</div></td></tr>";
-  const button = m.cta ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0"><tr>' +
-    '<td bgcolor="' + ORANGE + '" style="border-radius:8px;background:' + ORANGE + '">' +
-    '<a href="' + esc(m.cta.href) + '" target="_blank" style="display:inline-block;padding:14px 28px;font-family:' + FONT +
-    ';font-size:16px;line-height:20px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:8px">' + esc(m.cta.label) + "</a></td></tr></table>" : "";
-  const outline = (l) => '<a href="' + esc(l.href) + '" target="_blank" style="display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border:1px solid ' + EDGE +
-    ';border-radius:8px;background:#FFFFFF;font-family:' + FONT + ';font-size:14px;line-height:18px;font-weight:600;color:' + INK + ';text-decoration:none">' + esc(l.label) + "</a>";
-  const more = links.length ? '<div style="margin:' + (m.cta ? "14px" : "24px") + ' 0 0">' + links.map(outline).join("") + "</div>" : "";
+  const line = (inner, i) => '<p style="margin:' + (i ? "6px" : "0") + " 0 0;" + f + "font-size:15px;line-height:23px;color:" + INK + '">' + inner + "</p>";
+  const row = ([k, v], i) => line('<b style="font-weight:700">' + esc(k) + ":</b> " + esc(v).replace(/\n/g, "<br>"), i);
+  const button = m.cta ? '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:28px auto 0"><tr>' +
+    '<td align="center" bgcolor="' + ORANGE + '" style="border-radius:999px;background:' + ORANGE + '">' +
+    '<a href="' + esc(m.cta.href) + '" target="_blank" style="display:inline-block;padding:13px 30px;' + f +
+    'font-size:15px;line-height:20px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:999px">' + esc(m.cta.label) + "</a></td></tr></table>" : "";
+  const outline = (l) => '<a href="' + esc(l.href) + '" target="_blank" style="display:inline-block;margin:0 4px 8px;padding:10px 18px;border:1px solid ' + EDGE +
+    ';border-radius:8px;background:#FFFFFF;' + f + "font-size:15px;line-height:20px;font-weight:600;color:" + INK + ';text-decoration:none">' + esc(l.label) + "</a>";
+  const more = links.length ? '<div style="margin:' + (m.cta ? "16px" : "24px") + ' 0 0;text-align:center">' + links.map(outline).join("") + "</div>" : "";
 
   const html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>' + esc(m.title) + "</title></head>" +
@@ -133,20 +133,18 @@ function emailParts(m) {
     '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">' + esc(m.preview || m.sub) + "</div>" +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + PAGE + '" style="background:' + PAGE + '"><tr><td align="center" style="padding:32px 16px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:560px;background:#FFFFFF;border:1px solid ' + LINE +
-    ';border-radius:12px;border-collapse:separate"><tr><td style="padding:32px 32px 28px">' +
+    ';border-radius:12px;border-collapse:separate"><tr><td align="center" style="padding:36px 32px 30px;text-align:center">' +
     '<a href="' + HOME + '" target="_blank" style="text-decoration:none"><img src="' + LOGO + '" width="163" height="30" alt="MarcoSEO" border="0" ' +
-    'style="display:block;width:163px;height:30px;border:0;outline:none;text-decoration:none"></a>' +
-    '<h1 style="margin:28px 0 0;font-family:' + FONT + ';font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.5px;color:' + INK + '">' + esc(m.title) + "</h1>" +
-    '<p style="margin:8px 0 0;font-family:' + FONT + ';font-size:16px;line-height:24px;color:' + INK + '">' + esc(m.sub) + "</p>" +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + BOX + '" style="margin:24px 0 0;background:' + BOX + ";border:1px solid " + LINE +
-    ';border-radius:10px;border-collapse:separate"><tr><td style="padding:18px 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
-    m.rows.map(row).join("") + "</table>" +
-    (m.note ? '<p style="margin:14px 0 0;padding:12px 0 0;border-top:1px solid ' + LINE + ";font-family:" + FONT + ";font-size:14px;line-height:20px;color:" + MUTED + '">' + esc(m.note) + "</p>" : "") +
-    "</td></tr></table>" + button + more +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:32px 0 0"><tr><td style="border-top:1px solid ' + LINE + ';font-size:0;line-height:0">&nbsp;</td></tr></table>' +
-    '<p style="margin:20px 0 0;font-family:' + FONT + ";font-size:14px;line-height:20px;color:" + MUTED + '">' + esc(footer) + "</p>" +
-    '<p style="margin:6px 0 0;font-family:' + FONT + ';font-size:14px;line-height:20px"><a href="' + HOME + '" target="_blank" style="color:' + INK + ';font-weight:600;text-decoration:none">MarcoSEO</a>' +
-    ' <span style="color:' + MUTED + '">&middot;</span> <a href="' + HOME + '" target="_blank" style="color:' + MUTED + ';text-decoration:none">marcoseo.com</a></p>' +
+    'style="display:block;margin:0 auto;width:163px;height:30px;border:0;outline:none;text-decoration:none"></a>' +
+    '<h1 style="margin:28px 0 0;' + f + "font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.5px;color:" + INK + '">' + esc(m.title) + "</h1>" +
+    '<p style="margin:10px 0 0;' + f + "font-size:15px;line-height:22px;color:" + MUTED + '">' + esc(m.sub) + "</p>" +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + BOX + '" style="margin:26px 0 0;background:' + BOX + ";border:1px solid " + LINE +
+    ';border-radius:10px;border-collapse:separate"><tr><td align="left" style="padding:16px 18px;text-align:left">' +
+    m.rows.map(row).join("") + (m.note ? line(esc(m.note), 1) : "") + "</td></tr></table>" + button + more +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:30px 0 0"><tr><td style="border-top:1px solid ' + LINE + ';font-size:0;line-height:0">&nbsp;</td></tr></table>' +
+    '<p style="margin:20px 0 0;' + f + "font-size:13px;line-height:20px;color:" + MUTED + '">' + esc(footer) + "</p>" +
+    '<p style="margin:6px 0 0;' + f + "font-size:13px;line-height:20px;color:" + MUTED + '">MarcoSEO &middot; <a href="' + HOME +
+    '" target="_blank" style="color:' + MUTED + ';text-decoration:underline">marcoseo.com</a></p>' +
     "</td></tr></table></td></tr></table></body></html>";
   return { text, html };
 }
@@ -163,25 +161,25 @@ function send(what, opts) {
     return false;
   }
 }
-function mailVisitor(to, subject, m, attachments) {
-  const { text, html } = emailParts(m);
-  return send("Client", { to, replyTo: BRAND_EMAIL, name: "MarcoSEO", subject, body: text, htmlBody: html, attachments: attachments || [] });
+function mailVisitor(to, subject, m, attachments, cc) {
+  const { text, html } = emailParts(m), opts = { to, replyTo: BRAND_EMAIL, name: "MarcoSEO", subject, body: text, htmlBody: html, attachments: attachments || [] };
+  if (cc && cc.length) opts.cc = cc.join(",");
+  return send("Client", opts);
 }
 function mailBrand(subject, replyTo, m) {
   const { text, html } = emailParts(m);
   return send("Brand", { to: BRAND_EMAIL, replyTo: replyTo || BRAND_EMAIL, name: "MarcoSEO website", subject, body: text, htmlBody: html });
 }
 
-// Both emails for a new booking. b: { name, email, business, start, end, meet, code, ev, rows }
+// Both emails for a new booking. b: { name, email, business, guests, start, end, meet, code, ev, rows }
 function sendBookingEmails(b) {
   const first = b.name.split(" ")[0], short = shortOf(b.start);
   const client = mailVisitor(b.email, "Confirmed: Your Consultation with MarcoSEO", {
     title: "You're booked!", sub: "Hi " + first + ", your free " + LENGTH + "-minute consultation with MarcoSEO is confirmed.",
     rows: [["When", whenOf(b.start, b.end)], ["Duration", LENGTH + " minutes"]],
-    note: "A Google Calendar invite is on its way to " + b.email + " too.",
     cta: b.meet ? { href: b.meet, label: "Join the call" } : null, links: visitorLinks(b.code),
     preview: "Free consultation on " + short + " Pacific time.",
-  }, icsFile(b.ev, b.start, b.end, b.code));
+  }, icsFile(b.ev, b.start, b.end, b.code), b.guests);
   const brand = mailBrand("New Booking: " + b.name + " — " + short + " PT", b.email, {
     title: "New booking", sub: b.name + (b.business ? " from " + b.business : "") + " booked a free consultation.",
     rows: b.rows, cta: b.meet ? { href: b.meet, label: "Join the call" } : null,
@@ -256,24 +254,24 @@ function book(d) {
   const when = whenOf(slot.start, slot.end), code = Utilities.getUuid().replace(/-/g, "");
   const rows = answerRows(Object.assign({}, d, { name, email, business, guests: guests.join(", ") }), when);
 
-  // the call in the Google Calendar, with its own Meet link; Google emails the visitor (and guests) the invite.
+  // the call in the Google Calendar, with its own Meet link. No attendees, so Google sends no invite: the visitor gets only
+  // our email (guests are copied on it), and adds the call with the attached calendar file or the Add to Calendar button.
   // If this fails, doPost answers success: false and the site sends the booking through its backup form.
   const ev = Calendar.Events.insert({
     summary: "Free consultation: " + name + " (" + business + ")",
     description: rows.map(([k, v]) => k + ": " + v).join("\n") + "\n\nReschedule or cancel: " + changeLink(code),
     start: { dateTime: slot.start.toISOString(), timeZone: TZ },
     end: { dateTime: slot.end.toISOString(), timeZone: TZ },
-    attendees: [{ email: email, displayName: name }].concat(guests.map((g) => ({ email: g }))),
     conferenceData: { createRequest: { requestId: Utilities.getUuid(), conferenceSolutionKey: { type: "hangoutsMeet" } } },
     extendedProperties: { private: { booking: code, name: name, email: email, business: business } },
     reminders: { useDefault: true },
-  }, "primary", { conferenceDataVersion: 1, sendUpdates: "all" });
+  }, "primary", { conferenceDataVersion: 1, sendUpdates: "none" });
   const meet = ev.hangoutLink || "";
   cache.put(dayKey, String(+(cache.get(dayKey) || 0) + 1), 86400);
   cache.put(mailKey, String(+(cache.get(mailKey) || 0) + 1), 21600);
 
   // the call is booked; the emails can't undo that, whatever happens to them
-  const sent = sendBookingEmails({ name, email, business, start: slot.start, end: slot.end, meet, code, ev, rows });
+  const sent = sendBookingEmails({ name, email, business, guests, start: slot.start, end: slot.end, meet, code, ev, rows });
   return out({ success: true, meet: meet, emailed: sent.client });
 }
 
@@ -301,7 +299,7 @@ function change(d) {
     "primary", b.ev.id, { sendUpdates: "all" });
   if (b.email) mailVisitor(b.email, "Moved: your call with MarcoSEO is now " + shortOf(slot.start), {
     title: "Your call has moved", sub: "Hi " + first + ", your free " + LENGTH + "-minute consultation with MarcoSEO is at a new time.",
-    rows: [["New time", whenOf(slot.start, slot.end)], ["Duration", LENGTH + " minutes"]], note: "Your calendar invite has the new time too.",
+    rows: [["New time", whenOf(slot.start, slot.end)], ["Duration", LENGTH + " minutes"]], note: "The calendar file attached to this email has the new time.",
     cta: meet ? { href: meet, label: "Join the call" } : null, links: visitorLinks(d.code), preview: "Your call is now " + shortOf(slot.start) + " Pacific time.",
   }, icsFile(ev, slot.start, slot.end, d.code));
   mailBrand("Moved: " + b.name + " — " + shortOf(slot.start) + " PT", b.email, {
