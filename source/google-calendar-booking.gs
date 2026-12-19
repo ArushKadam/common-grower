@@ -22,7 +22,7 @@
  * and APP the same as BOOK_URL in source/build.js. Needs the Google Calendar API service (listed in appsscript.json).
  */
 const BRAND_EMAIL = "arush@marcoseo.com";                    // gets the new booking notices; visitors' replies go here
-const APP = "https://script.google.com/macros/s/AKfycbwsmU2WYVU_1QU33DJ0xWdZDdLL5GztT7v8WY9YFGLcyXDIHq_4HZrh6L3jPJ8E4NGh6w/exec";
+const APP = "https://script.google.com/macros/s/AKfycbxq1Ad5UMOn_zVOargEn_76okIrqM7ngMboEnP6KU_kcgF04_6FeCGkr48kO_5hv4p18Q/exec";
 const SITE = "https://marcoseo.com/book.html";                           // where the Reschedule and Cancel links go
 const TZ = "America/Los_Angeles";
 const DAYS = [1, 2, 3, 4, 5];                                            // 0 Sunday ... 6 Saturday

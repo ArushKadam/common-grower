@@ -166,7 +166,7 @@ const END_FONTS=`<link rel="prefetch" href="book.html">
 // call into the MarcoSEO Google Calendar with its own Meet link, the visitor gets a "You're booked" email and a calendar invite,
 // and busy times are hidden. If it cannot be reached, the booking still goes through Web3Forms.
 // The days and times visitors can pick are at the top of menu-and-forms.js (and in the .gs file)
-const BOOK_URL="https://script.google.com/macros/s/AKfycbwsmU2WYVU_1QU33DJ0xWdZDdLL5GztT7v8WY9YFGLcyXDIHq_4HZrh6L3jPJ8E4NGh6w/exec";
+const BOOK_URL="https://script.google.com/macros/s/AKfycbxq1Ad5UMOn_zVOargEn_76okIrqM7ngMboEnP6KU_kcgF04_6FeCGkr48kO_5hv4p18Q/exec";
 const FORM_KEY="28d92adf-9a5a-4b65-a4b4-00bbc0c6e49d", MEET_LINK="https://meet.google.com/atu-adjq-zvm";
 const SERVICE_CHOICES=["SEO","AEO","Google and Yelp profiles","AI-powered content","Review systems","24/7 lead follow-up","Live dashboard","Not sure yet"];
 const bkIco={
