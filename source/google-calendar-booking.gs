@@ -154,14 +154,16 @@ function emailParts(m) {
 }
 
 // Every email goes through here, in its own try/catch: if one fails it is logged (Apps Script > Executions)
-// and the other email and the booking carry on.
+// and the other email and the booking carry on. send.note keeps the outcome in words, for the brand email.
 function send(what, opts) {
   try {
     MailApp.sendEmail(opts);
-    console.log(what + " email sent to " + opts.to + ". Emails left today: " + MailApp.getRemainingDailyQuota());
+    send.note = "Sent to " + opts.to + (opts.cc ? " (copy to " + opts.cc + ")" : "") + ". Emails left today: " + MailApp.getRemainingDailyQuota();
+    console.log(what + " email: " + send.note);
     return true;
   } catch (err) {
-    console.error(what + " email to " + opts.to + " failed: " + (err && err.stack || err));
+    send.note = "NOT sent to " + opts.to + ". Google said: " + (err && err.message || err);
+    console.error(what + " email: " + send.note + " " + (err && err.stack || ""));
     return false;
   }
 }
@@ -184,9 +186,11 @@ function sendBookingEmails(b) {
     cta: b.meet ? { href: b.meet, label: "Join the call" } : null, links: visitorLinks(b.code, b.start, b.end, b.meet),
     preview: "Free consultation on " + short + " Pacific time.",
   }, [], b.guests);
+  // the brand email says whether the client's email went out, and if not, why (so nobody has to dig through the logs)
+  const clientNote = send.note;
   const brand = mailBrand("New Booking: " + b.name + " — " + short + " PT", b.email, {
     title: "New booking", sub: b.name + (b.business ? " from " + b.business : "") + " booked a free consultation.",
-    rows: b.rows, cta: b.meet ? { href: b.meet, label: "Join the call" } : null,
+    rows: [["Confirmation email to the client", clientNote]].concat(b.rows), cta: b.meet ? { href: b.meet, label: "Join the call" } : null,
     links: [b.ev.htmlLink ? { href: b.ev.htmlLink, label: "Open in Calendar" } : null,
       { href: changeLink(b.code), label: "Reschedule" }, { href: cancelLink(b.code), label: "Cancel" }].filter(Boolean),
     footer: "Reply to this email to write to " + first + " directly.", preview: short + " PT, " + b.email,
