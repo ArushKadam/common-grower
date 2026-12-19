@@ -33,7 +33,7 @@ const CLOSED = ["2026-12-25", "2027-01-01"];
 const WEEKS_AHEAD = 8;
 const LENGTH = 30;                                                       // minutes
 const MAX_PER_DAY = 30;                                                  // bookings a day, against spam
-const MAX_PER_EMAIL = 3;                                                 // bookings per visitor email in 6 hours
+const MAX_PER_EMAIL = 3;                                                 // upcoming calls one email can hold at once
 
 // ---- times ----
 const hm = (t) => { let [, h, m, ap] = t.match(/(\d+):(\d+)(am|pm)/); h = (+h % 12) + (ap === "pm" ? 12 : 0); return ("0" + h).slice(-2) + ":" + m; };
@@ -283,6 +283,21 @@ function doPost(e) {
   }
 }
 
+// how many upcoming website bookings this email has on the calendar (capital letters don't matter)
+function upcomingFor(email) {
+  const me = email.toLowerCase(), to = new Date(Date.now() + (WEEKS_AHEAD + 1) * 7 * 864e5);
+  let token, count = 0;
+  do {
+    const r = Calendar.Events.list("primary", { timeMin: new Date().toISOString(), timeMax: to.toISOString(), singleEvents: true, maxResults: 250, pageToken: token });
+    (r.items || []).forEach((ev) => {
+      const p = ev.extendedProperties && ev.extendedProperties.private;
+      if (p && p.booking && ev.status !== "cancelled" && String(p.email || "").toLowerCase() === me) count++;
+    });
+    token = r.nextPageToken;
+  } while (token);
+  return count;
+}
+
 // ---- a new booking ----
 function book(d) {
   const name = clean(d.name, 100), email = clean(d.email, 150), business = clean(d.business, 150);
@@ -292,10 +307,12 @@ function book(d) {
   if (!slot) return out({ success: false, taken: true, message: "That time can no longer be booked." });
 
   // limits against spam
-  const cache = CacheService.getScriptCache(), dayKey = "day-" + fmt(new Date(), "yyyy-MM-dd"), mailKey = "mail-" + email.toLowerCase();
+  const cache = CacheService.getScriptCache(), dayKey = "day-" + fmt(new Date(), "yyyy-MM-dd");
   // "limited" tells the site to show a message rather than send the booking through its backup form
   if (+(cache.get(dayKey) || 0) >= MAX_PER_DAY) return out({ success: false, limited: "day", message: "Too many bookings" });
-  if (+(cache.get(mailKey) || 0) >= MAX_PER_EMAIL) return out({ success: false, limited: "email", message: "Too many bookings" });
+  // one email can hold MAX_PER_EMAIL upcoming calls; cancelled and past calls don't count, so a cancel frees a place right away
+  const held = upcomingFor(email);
+  if (held >= MAX_PER_EMAIL) return out({ success: false, limited: "email", held: held, message: "Too many bookings" });
   if (clash(slot, busy(slot.start, slot.end))) return out({ success: false, taken: true, message: "That time was just taken." });
 
   const when = whenOf(slot.start, slot.end), code = Utilities.getUuid().replace(/-/g, "");
@@ -315,7 +332,6 @@ function book(d) {
   }, "primary", { conferenceDataVersion: 1, sendUpdates: "none" });
   const meet = ev.hangoutLink || "";
   cache.put(dayKey, String(+(cache.get(dayKey) || 0) + 1), 86400);
-  cache.put(mailKey, String(+(cache.get(mailKey) || 0) + 1), 21600);
 
   // the call is booked; the emails can't undo that, whatever happens to them
   const sent = sendBookingEmails({ name, email, business, guests, start: slot.start, end: slot.end, meet, code, ev, rows });

@@ -223,7 +223,7 @@ if (form) {
   cal.before(gone);
   // hide the times already busy in the calendar
   const firstFree = () => { if (!isOpen(day)) { day = new Date(today); do day.setDate(day.getDate() + 1); while (!isOpen(day) && day <= last); view = new Date(day.getFullYear(), day.getMonth(), 1); } };
-  const loadTaken = () => BOOK ? fetch(BOOK + "?taken=1").then((r) => r.json()).then((o) => {
+  const loadTaken = () => BOOK ? fetch(BOOK + "?taken=1&t=" + Date.now()).then((r) => r.json()).then((o) => {
     taken = new Set(o.taken || []);
     if (time && taken.has(ymd(day) + " " + time)) time = null;
     firstFree(); drawMonth(); drawTimes();
@@ -298,6 +298,7 @@ if (form) {
     const end = at(day, time, BOOKING.length);
     changing.day = new Date(day); changing.time = time;
     card.querySelector(".bk__now b").textContent = callText(day, time);
+    loadTaken();                   // the old time frees up, the new one is taken
     done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
       <h3>Your call has moved, ${esc(changing.first)}</h3>
       <p>Your calendar invite has the new time, and we sent you an email.</p>
@@ -318,6 +319,7 @@ if (form) {
       <p>We took it off the calendar and sent you an email. Thanks for letting us know, ${esc(changing.first)}.</p>
       <a class="bk__join" href="book.html">Book a new time</a>`;
     changing = null;
+    loadTaken();                   // the cancelled time shows as free again
     show(3);
     done.focus({ preventScroll: true });
   }
@@ -389,7 +391,7 @@ if (form) {
           busy(false);
           fail.textContent = out.limited === "day"
             ? `We can't take more bookings online today. Email us at ${CONTACT_EMAIL} and we'll find you a time.`
-            : `You've already booked a few calls today, so we couldn't add another. Email us at ${CONTACT_EMAIL} and we'll find you a time.`;
+            : `You already have ${out.held || 3} calls booked with us, so we couldn't add another. To change one, use the Reschedule link in your confirmation email, or email us at ${CONTACT_EMAIL}.`;
           fail.hidden = false;
           return;
         }
