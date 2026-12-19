@@ -292,6 +292,8 @@ if (form) {
     b.disabled = false;
     b.textContent = label;
   });
+  // "Your call has moved": Join the call, then Reschedule and Cancel, which reopen this change page for the same booking
+  // (book.html?booking=CODE, and &cancel=1), the same links as in the emails
   function moved(meet) {
     const end = at(day, time, BOOKING.length);
     changing.day = new Date(day); changing.time = time;
@@ -302,7 +304,10 @@ if (form) {
       <dl><dt>When</dt><dd>${say(day, LONG)}<br>${time} – ${clock(end)}, Pacific time</dd>
         <dt>Where</dt><dd>${meet ? `Google Meet: <a href="${esc(meet)}" target="_blank" rel="noopener">${esc(meet.replace(/^https?:\/\//, ""))}</a>` : "Google Meet. The link is in your invite."}</dd></dl>
       ${meet ? `<a class="bk__join" href="${esc(meet)}" target="_blank" rel="noopener">${CAM}Join the call</a>` : ""}
-      <p class="bk__small">Need another change? Use the link in your email.</p>`;
+      <div class="bk__more bk__more--two">
+        <a class="bk__alt" href="book.html?booking=${encodeURIComponent(CODE)}">Reschedule</a>
+        <a class="bk__alt" href="book.html?booking=${encodeURIComponent(CODE)}&amp;cancel=1">Cancel</a>
+      </div>`;
     show(3);
     done.focus({ preventScroll: true });
   }

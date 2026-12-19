@@ -610,6 +610,7 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .bk__join:active { transform: scale(.985); }
 .bk__join svg { flex: none; width: 1.2em; height: 1.2em; }
 .bk__more { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: .5rem; margin-top: .6rem; }
+.bk__more--two { grid-template-columns: 1fr 1fr; }
 .bk__alt { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; padding: .55rem .8rem; border: 1px solid #D1D5DB; border-radius: 99px; background: #FFFFFF; color: #111827; font: 500 .95rem/1.1 var(--font); white-space: nowrap; text-decoration: none; transition: background-color .2s, border-color .2s; }
 .bk__alt:hover { border-color: #9CA3AF; background: #F4F5F7; }
 .bk__alt svg { flex: none; width: 1.05em; height: 1.05em; color: #F97316; }
