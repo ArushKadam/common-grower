@@ -186,7 +186,7 @@ function sendBookingEmails(b) {
   const first = b.name.split(" ")[0], short = shortOf(b.start);
   const client = mailVisitor(b.email, "Confirmed: Your Consultation with MarcoSEO", {
     title: "You're booked!", sub: "Hi " + first + ", your free " + LENGTH + "-minute consultation with MarcoSEO is confirmed.",
-    rows: [["When", whenOf(b.start, b.end)], ["Duration", LENGTH + " minutes"]],
+    rows: b.rows,                                                        // the same details box as the brand email
     cta: b.meet ? { href: b.meet, label: "Join the call" } : null, links: visitorLinks(b.code, b.start, b.end, b.meet),
     preview: "Free consultation on " + short + " Pacific time.",
   }, [], b.guests);
