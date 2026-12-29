@@ -3,11 +3,13 @@
 The pages in `website/` are made from the files in this folder.
 
 - `build.js`: all the words, pages and example screens
+- `auto-detailing-seo.js`, `4-auto-detailing-seo.css`: the auto detailing SEO page
+- `hvac-seo.js`, `5-hvac-seo.css`: the HVAC SEO page, with its month dial and calculator
 - `1-base.css`, `2-screens.css`, `3-motion-and-phones.css`: joined into `website/style.css`
 - `menu-and-forms.js`, `motion.js`: joined into `website/main.js`
 
 Edit here, not in `website/`, then run `node source/build.js` from the project folder. It
-rewrites the four pages, `style.css` and `main.js`. Pictures, `website/README.md` and
+rewrites the pages, `style.css` and `main.js`. Pictures, `website/README.md` and
 `copy/brand-kit.md` are edited by hand.
 
 The pages ask for `style.css?v=...` and `main.js?v=...`. The build changes those letters whenever the

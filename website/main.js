@@ -723,16 +723,35 @@ if (form) {
   // "Change your call": opened from the Reschedule or Cancel link in the booking email
   const move = document.getElementById("call-move"), SHORT = { weekday: "short", month: "short", day: "numeric" };
   const callText = (d, t) => `${say(d, SHORT)} at ${t}`;
+  // The Cancel link opens the page fresh, and the booking takes a moment to come back from the Google script.
+  // Until it does, the card waits on "Finding your booking", so the calendar never shows on the way to "Cancel your call?"
+  const side = card.querySelector(".bk__side h3"), sideText = side.textContent;
+  const waiting = !!(CODE && query.get("cancel"));
+  if (waiting) {
+    card.classList.add("bk--change");
+    card.dataset.step = 2;
+    side.textContent = "Change your call";
+    move.innerHTML = '<p class="bk__wait" role="status"><span class="bk__spin" aria-hidden="true"></span>Finding your booking…</p>';
+  }
+  // no booking after all: back to the calendar, with a note above it
+  const noBooking = (text) => {
+    gone.textContent = text;
+    gone.hidden = false;
+    if (!waiting) return;
+    card.classList.remove("bk--change");
+    side.textContent = sideText;
+    move.innerHTML = "";
+    show(1);
+  };
   if (CODE) fetch(BOOK + "?booking=" + encodeURIComponent(CODE)).then((r) => r.json()).then((o) => {
     if (!o.found) {
-      gone.textContent = "We could not find that booking. It may have been cancelled or already happened. You can book a new time below.";
-      gone.hidden = false;
+      noBooking("We could not find that booking. It may have been cancelled or already happened. You can book a new time below.");
       return;
     }
     const [y, m, n] = o.slot.split(" ")[0].split("-").map(Number);
     changing = { day: new Date(y, m - 1, n), time: o.slot.split(" ")[1], first: o.first, business: o.business, meet: o.meet };
     card.classList.add("bk--change");
-    card.querySelector(".bk__side h3").textContent = "Change your call";
+    side.textContent = "Change your call";
     card.querySelector(".bk__about").textContent = `Hi ${o.first}. Pick a new time for your free consultation, or cancel it.`;
     pick.querySelector(".pick__h").textContent = "Pick a new time";
     const now = document.createElement("div");
@@ -741,7 +760,7 @@ if (form) {
     now.querySelector("button").addEventListener("click", askCancel);
     gone.after(now);
     if (query.get("cancel")) askCancel();
-  }).catch(() => {});
+  }).catch(() => noBooking("We could not load your booking just now. Try the link in your email again, or book a new time below."));
   function askMove() {
     move.innerHTML = `<h3>Move your call?</h3><p>We will update your calendar invite and email you.</p>
       <dl><dt>From</dt><dd>${callText(changing.day, changing.time)}</dd><dt>To</dt><dd>${callText(day, time)}, Pacific time</dd></dl>

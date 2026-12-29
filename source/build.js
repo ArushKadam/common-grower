@@ -142,7 +142,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
 const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a></nav>
+    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="hvac-seo.html">HVAC SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
@@ -226,7 +226,7 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
             <button class="bk__guests" type="button" id="call-add-guests">${bkIco.guest}Add guests</button>
             <div class="field" id="call-guests" hidden><label for="f-guests">Guest emails</label><input id="f-guests" name="guests" autocomplete="off" placeholder="name@example.com, another@example.com"></div>
             <div class="bk__foot">
-              <p>Your details go only to MarcoSEO.</p>
+              <p>We use these details to set up your call. See our <a href="privacy.html" target="_blank" rel="noopener">privacy policy<span class="vh"> (opens in a new tab)</span></a>.</p>
               <div class="bk__acts"><button class="btn btn--plain" type="button" id="call-back">Back</button><button class="btn btn--primary" type="submit">Confirm</button></div>
             </div>
             <p class="err bk__fail" id="call-fail" role="alert" hidden></p>
@@ -548,16 +548,63 @@ ${contact(`<h1 id="contact-h">${CTA}</h1>`)}
 </main>
 `+foot("book");
 
+// ---------- privacy ----------
+// Describes what the site really does. Update it whenever the forms, the booking script, the hosting or any tracking changes.
+const MAIL='<a href="mailto:arush@marcoseo.com">arush@marcoseo.com</a>';
+const PRIVACY=[
+ ["What we collect",`<p>When you book a call, the form asks for:</p>
+<ul>
+<li>your name and email address</li>
+<li>your business name, your city or area, and your website if you add it</li>
+<li>the services you are interested in and what you would like help with</li>
+<li>the day and time you pick</li>
+<li>the email addresses of any guests you add</li>
+</ul>
+<p>If you email or call us, we also have your email address or phone number and whatever you tell us.</p>
+<p>Like most websites, ours sends basic technical details to the companies that run it when a page loads, such as your IP address and the type of browser you use.</p>`],
+ ["How we use it",`<p>We use your details to book your call, send your confirmation and any changes, prepare for the call, and reply to you. Guests you add get a copy of the confirmation email, so please only add people who expect it.</p>
+<p>We also limit how many times one email address can book in a day, to stop spam.</p>`],
+ ["Who handles it",`<p>We do not sell your details or share them with advertisers. These companies handle them so the site can work:</p>
+<ul>
+<li><b>Google</b> runs our booking system, calendar, email and video calls. It also supplies the fonts on this site, so it receives your IP address when a page loads.</li>
+<li><b>Web3Forms</b> passes your booking to us by email if the booking system cannot be reached.</li>
+<li><b>Vercel</b> and <b>GitHub</b> host this website and may keep technical logs of visits.</li>
+</ul>
+<p>Each has its own privacy policy. We may also share details if the law requires it.</p>`],
+ ["The free check",`<p>The service and town you type into the free check stay in your browser. If you then choose to book a call, they are copied into the booking form, and we only get them if you press Confirm.</p>
+<p>The free check links open Google, Yelp or ChatGPT with your search filled in. From there, those companies' own policies apply.</p>`],
+ ["Cookies and tracking",`<p>We do not set cookies, show ads or use visitor tracking tools on this site. We do not follow you across other websites, and we do not allow other companies to do that here. Because of that, the site works the same way if your browser sends a Do Not Track signal.</p>`],
+ ["How long we keep it",`<p>We keep booking details and messages for as long as we need them to talk with you, work with you or meet legal duties. You can ask us to delete them sooner.</p>`],
+ ["See, change or delete your details",`<p>Email ${MAIL} and tell us what you would like to see, correct or delete. We may ask you to write from the address you booked with, so we know it is you.</p>
+<p>To move or cancel a call, use the links in your confirmation email. Anyone who has those links can see your first name, business and call time, and can change the booking, so keep them private.</p>`],
+ ["Children",`<p>This site is for business owners. It is not meant for children under 13, and we do not knowingly collect their details.</p>`],
+ ["Changes to this policy",`<p>If we change this policy, we will post the new version here. If a change is a big one, we will also say so on the home page.</p>`],
+ ["Contact",`<p>Questions about privacy? Email ${MAIL} or call <a href="tel:+19254131735">925-413-1735</a>.</p>`]];
+const priv=head("Privacy policy | MarcoSEO","What MarcoSEO collects when you visit this site or book a call, who handles it, and how to have it changed or deleted.","Privacy policy | MarcoSEO")+nav("privacy")+`
+<main id="main" class="policy">
+  <h1>Privacy policy</h1>
+  <p class="lead">This policy covers marcoseo.com, run by MarcoSEO. In short: we collect what you send us, use it to talk with you about your business, and do not sell it.</p>
+${PRIVACY.map(([t,b])=>`  <h2>${t}</h2>\n${b}`).join("\n")}
+  <p class="policy__date">Effective December 28, 2026</p>
+</main>
+`+foot("privacy");
+
+// ---------- auto detailing SEO ----------
+const detail=require("./auto-detailing-seo.js")({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS});
+
+// ---------- HVAC SEO ----------
+const hvac=require("./hvac-seo.js")({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS});
+
 const tidy=s=>s.replace(/(\d\.\d)00\b/g,"$1");
-fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);fs.writeFileSync(out+"book.html",book);
-for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("__HERE__",h))}
+fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);fs.writeFileSync(out+"book.html",book);fs.writeFileSync(out+"auto-detailing-seo.html",detail);fs.writeFileSync(out+"privacy.html",priv);fs.writeFileSync(out+"hvac-seo.html",hvac);
+for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["hvac-seo","hvac-seo.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
-fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css"));
+fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css"));
 const m=read("menu-and-forms.js"),from=m.indexOf("// Example screens on the Services"),to=m.indexOf("// Booking form:");
 if(from<0||to<0)throw Error("menu-and-forms.js has lost its markers");
 fs.writeFileSync(out+"main.js",m.slice(0,from)+read("motion.js")+m.slice(to));
 // Each new version of these two files gets its own address, so a browser never runs a new page with an old saved copy
 for(const f of["style.css","main.js"]){const v=require("crypto").createHash("sha256").update(fs.readFileSync(out+f)).digest("hex").slice(0,8);
-for(const p of["index","answers","book"]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
+for(const p of["index","answers","book","auto-detailing-seo","privacy","hvac-seo"]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
 console.log("Website rebuilt");

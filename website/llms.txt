@@ -1,0 +1,28 @@
+# MarcoSEO
+
+> MarcoSEO is a digital marketing agency that helps small, local service businesses get found on Google, Yelp and AI search tools like ChatGPT, then turns those searches into booked jobs.
+
+MarcoSEO works with owners of local service businesses who want more calls and booked jobs. New clients start with a free 30-minute consultation about how their business shows up on Google, Yelp and AI search, and what to fix first.
+
+## Services
+
+- Local SEO: helps people nearby find the business on Google.
+- Answer engine optimization (AEO): helps AI assistants understand and suggest the business.
+- Google and Yelp profiles: keeps hours, photos and details current.
+- 24/7 lead follow-up: replies to new leads day or night, and lets them book.
+- AI-powered content: fresh pages and posts that sound like the business.
+- Review systems: asks every customer for a review.
+- Live dashboard: shows every lead and booked job in one place.
+
+## Pages
+
+- [Home](https://marcoseo.com/): services, a free visibility check, current plans and prices, and common questions.
+- [Answers](https://marcoseo.com/answers.html): short answers about Google Maps, SEO, AEO, showing up in ChatGPT and getting reviews.
+- [Auto detailing SEO](https://marcoseo.com/auto-detailing-seo.html): SEO for detailing, PPF and ceramic coating shops, with costs and free first steps.
+- [HVAC SEO](https://marcoseo.com/hvac-seo.html): SEO for heating and cooling companies, with AC and furnace repair searches by month, costs, a break-even calculator and free first steps.
+- [Book a free consultation](https://marcoseo.com/book.html): pick a time to talk.
+
+## Contact
+
+- Email: arush@marcoseo.com
+- Phone: +1 925-413-1735
