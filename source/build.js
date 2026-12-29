@@ -501,6 +501,7 @@ const index=head("Local SEO for Service Businesses | MarcoSEO","MarcoSEO helps l
     <div class="wrap about__grid">
       <h2 id="about-h" class="rise"><span>A calm guide for your next step</span></h2>
       <p>We help small, local businesses grow online, one clear step at a time. See how it works for <a href="auto-detailing-seo.html">detailing, PPF and coating shops</a> or <a href="hvac-seo.html">HVAC companies</a>.</p>
+      <p>Fieldwork SEO Studio is MarcoSEO's keyword research and website planning tool. It helps research search demand, group related keywords, plan landing pages and review search performance using authorized Google data. <a href="privacy.html#fieldwork">Learn how Fieldwork handles Google data.</a></p>
     </div>
   </section>
 
@@ -594,6 +595,11 @@ const PRIVACY=[
 <p>Each has its own privacy policy. We may also share details if the law requires it.</p>`],
  ["The free check",`<p>The service and town you type into the free check stay in your browser. If you then choose to book a call, they are copied into the booking form, and we only get them if you press Confirm.</p>
 <p>The free check links open Google, Yelp or ChatGPT with your search filled in. From there, those companies' own policies apply. Numbers you type into the calculator on our HVAC page stay in your browser too.</p>`],
+ ["Fieldwork SEO Studio and Google data",`<p>Fieldwork SEO Studio, a MarcoSEO research tool, helps businesses plan website content using search demand and performance data. Connecting Google is optional; demonstration mode does not access your Google account.</p>
+<p>When you authorize the Google Ads connection, Fieldwork uses an OAuth access token and, where configured, a refresh token and your selected Ads customer ID. It sends keyword candidates, geographic targets and language settings to Google to request keyword ideas and historical metrics such as estimated search volume, advertiser competition and bid ranges. Fieldwork uses these results to prioritize search opportunities, organize page plans and prepare SEO reports. Its Ads integration performs planning reads; it does not create campaigns, change budgets or buy advertising.</p>
+<p>Optional Google Search Console and Google Analytics connections, when separately authorized, read search query and page performance and aggregate organic conversion statistics to identify improvement opportunities.</p>
+<p>Fieldwork runs locally in its current version. Connection credentials are configured on the host rather than included in public pages or project exports. Research results, cached metrics, page plans and performance reports are stored in a local SQLite database; cached keyword metrics are eligible for reuse for 30 days, and saved research remains until removed. Authorized operators may export reports for the relevant client. We do not sell Google user data or use it for targeted advertising. Google data is used only to deliver the requested SEO research and reporting features, subject to the Google API Services User Data Policy, including its Limited Use requirements. Optional third-party search and AI integrations require separate configuration and approval; Google user data must not be transferred to them unless permitted by Google's policies and necessary for the requested feature.</p>
+<p>You can revoke Fieldwork's Google access through <a href="https://myaccount.google.com/connections">your Google Account connections</a>. Revocation stops future authorized API access but does not automatically erase locally saved research or exports. Contact <a href="mailto:arush@marcoseo.com">arush@marcoseo.com</a> for help accessing or deleting stored data and disconnecting the integration.</p>`],
  ["Cookies and tracking",`<p>We do not set cookies, show ads or use visitor tracking tools on this site. We do not follow you across other websites, and we do not allow other companies to do that here. Because of that, the site works the same way if your browser sends a Do Not Track signal.</p>`],
  ["How long we keep it",`<p>We keep booking details and messages for as long as we need them to talk with you, work with you or meet legal duties. You can ask us to delete them sooner.</p>`],
  ["See, change or delete your details",`<p>Email ${MAIL} and tell us what you would like to see, correct or delete. We may ask you to write from the address you booked with, so we know it is you.</p>
@@ -601,12 +607,12 @@ const PRIVACY=[
  ["Children",`<p>This site is for business owners. It is not meant for children under 13, and we do not knowingly collect their details.</p>`],
  ["Changes to this policy",`<p>If we change this policy, we will post the new version here. If a change is a big one, we will also say so on the home page.</p>`],
  ["Contact",`<p>Questions about privacy? Email ${MAIL} or call <a href="tel:+19254131735">925-413-1735</a>.</p>`]];
-const priv=head("Privacy policy | MarcoSEO","What MarcoSEO collects when you visit this site or book a call, who handles it, and how to have it changed or deleted.","Privacy policy | MarcoSEO")+nav("privacy")+`
+const priv=head("Privacy policy | MarcoSEO","How MarcoSEO handles website, booking and Fieldwork SEO Studio data, including authorized Google data.","Privacy policy | MarcoSEO")+nav("privacy")+`
 <main id="main" class="policy">
   <h1>Privacy policy</h1>
-  <p class="lead">This policy covers marcoseo.com, run by MarcoSEO. In short: we collect what you send us, use it to talk with you about your business, and do not sell it.</p>
-${PRIVACY.map(([t,b])=>`  <h2>${t}</h2>\n${b}`).join("\n")}
-  <p class="policy__date">Effective December 28, 2026</p>
+  <p class="lead">This policy covers marcoseo.com and Fieldwork SEO Studio, run by MarcoSEO. In short: we collect what you send us, use it to talk with you about your business, and do not sell it.</p>
+${PRIVACY.map(([t,b])=>`  <h2${t==="Fieldwork SEO Studio and Google data"?' id="fieldwork"':""}>${t}</h2>\n${b}`).join("\n")}
+  <p class="policy__date">Effective December 29, 2026</p>
 </main>
 `+foot("privacy");
 
