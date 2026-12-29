@@ -14,6 +14,12 @@ These are the owner's real details. To change one, change it everywhere listed:
 - **`og:image` and `og:url`:** set to https://marcoseo.com on all four pages (in
   `source/build.js`). Change them if the site moves to its own domain.
 
+## Privacy policy
+
+`privacy.html`, linked in the footer and on the booking form. The words are in `source/build.js`
+(search for `PRIVACY`). Update them and the date at the end of the page whenever the form, the booking script or the
+hosting changes, or if you add visitor tracking or ads.
+
 ## Where it is published
 
 https://marcoseo.com/ on Vercel (project `strideup`, root directory
