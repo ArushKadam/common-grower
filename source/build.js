@@ -258,7 +258,7 @@ const G2={back:gi('<path d="M19 12H5M11 6l-6 6 6 6"/>'),fwd:gi('<path d="M5 12h1
  down:gi('<path d="M6 9l6 6 6-6"/>')};
 // A made-up roofer's website. It appears inside the search result on the home page
 // the picture is a 3D model of a made-up house; every word on it is real text
-const yours=`<div class="yours"><picture><source media="(max-width: 680px) and (max-aspect-ratio: 4/5)" srcset="assets/img/oakridge-tall.jpg"><img src="assets/img/oakridge.jpg" alt="" width="1760" height="1100" decoding="async"></picture><div class="yours__bar">${fav}<b>Oakridge Roofing Co.</b><span>Call now</span></div><p class="yours__h">Roof repair in your town</p><p class="yours__p">Local crew. Clear quotes.</p><span class="yours__btn">Book online</span></div>`;
+const yours=`<div class="yours"><picture><source media="(max-width: 680px) and (max-aspect-ratio: 4/5)" srcset="assets/img/oakridge-tall.jpg"><img src="assets/img/oakridge.jpg" alt="" width="720" height="450" decoding="async"></picture><div class="yours__bar">${fav}<b>Oakridge Roofing Co.</b><span>Call now</span></div><p class="yours__h">Roof repair in your town</p><p class="yours__p">Local crew. Clear quotes.</p><span class="yours__btn">Book online</span></div>`;
 // a made-up competitor, so the results page reads like a real one
 const rival='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1E3A5F"/><path d="M7 19.500L16 10l9 9.500h-5L16 15.200l-4 4.300z" fill="#fff"/></svg>';
 const serp=`<div class="serp" aria-hidden="true">
@@ -395,7 +395,7 @@ const heroSearch=`<div class="hs">
               </div>
               <div class="hs__pop" id="hs-pop" hidden>
                 <p class="hs__h" id="hs-h">Open each one and look for your name</p>
-                <ol aria-labelledby="hs-h">${[["google","Google"],["yelp","Yelp"],["chatgpt","ChatGPT"]].map(([k,n],i)=>`<li><a data-go="${k}" target="_blank" rel="noopener noreferrer"><span class="hs__n" aria-hidden="true">${i+1}</span><span><b>${n}:</b> <span class="hs__q"></span></span><span class="vh"> (opens in a new tab)</span></a></li>`).join("")}</ol>
+                <ol aria-labelledby="hs-h">${[["google","Google","https://www.google.com/"],["yelp","Yelp","https://www.yelp.com/"],["chatgpt","ChatGPT","https://chatgpt.com/"]].map(([k,n,u],i)=>`<li><a data-go="${k}" href="${u}" target="_blank" rel="noopener noreferrer"><span class="hs__n" aria-hidden="true">${i+1}</span><span><b>${n}:</b> <span class="hs__q"></span></span><span class="vh"> (opens in a new tab)</span></a></li>`).join("")}</ol>
                 <p class="hs__next">Don&rsquo;t see your business? <a class="hs__book" href="book.html">${CTA}</a></p>
               </div>
             </div>
