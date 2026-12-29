@@ -112,6 +112,7 @@ const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <meta property="og:title" content="${ogt}">
 <meta property="og:description" content="${desc}">
 <meta property="og:image" content="https://marcoseo.com/assets/img/og.jpg">
+<link rel="canonical" href="https://marcoseo.com/__HERE__">
 <meta property="og:url" content="https://marcoseo.com/__HERE__">
 <link rel="icon" href="${icon}">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -657,7 +658,7 @@ ${TERMS.map(([t,b])=>`  <h2>${t}</h2>\n${b}`).join("\n")}
 
 const tidy=s=>s.replace(/(\d\.\d)00\b/g,"$1");
 fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);fs.writeFileSync(out+"book.html",book);fs.writeFileSync(out+"auto-detailing-seo.html",detail);fs.writeFileSync(out+"privacy.html",priv);fs.writeFileSync(out+"terms.html",terms);fs.writeFileSync(out+"hvac-seo.html",hvac);
-for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("__HERE__",h))}
+for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
 fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css"));

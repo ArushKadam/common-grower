@@ -100,7 +100,7 @@ module.exports=({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS})=>{
   ["Do you also work for the company across town?","City exclusivity comes with Dominate only. On Starter and Growth we do not promise it, so ask us before you sign."],
   ["What will you do for me in April?","Listen for tune-ups and plan members, not just more traffic. Our answer: push AC checkups, bring people into your maintenance plan, and have the AC repair pages live before June."]];
  return head("HVAC SEO for Heating and Cooling Companies | MarcoSEO","HVAC SEO planned around no-cool calls, no-heat calls and the slow months between. See when homeowners search, what it costs and what you can do free.","HVAC SEO that works one season ahead",
-  `<link rel="canonical" href="${url}">\n<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("hvac")+`
+  `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("hvac")+`
 <main id="main" class="hvac">
   <section class="duo">
     <div class="duo__in">

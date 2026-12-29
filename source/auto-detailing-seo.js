@@ -49,7 +49,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   ['<div class="i-turn"><p class="i-type"><i></i><i></i><i></i></p><p class="bub-out">Yes, we can help. Is everyone safe? We have 8:00 AM tomorrow open.</p></div><p class="i-sent">Delivered</p>','<p class="i-sent">Delivered</p><p class="bub-in">New truck, 200 miles on it. How much for PPF on the front?</p><p class="bub-out">Good time to do it. Can you bring it by Thursday at 10? We will look at the paint and give you a price.</p>'],
   ["8 works. Thank you!","10 works. Thanks!"],["Booked for 8:00 AM","Booked: Thu 10:00 AM"]]);
  return head("Auto Detailing SEO for PPF and Ceramic Coating Shops | MarcoSEO","Auto detailing SEO in plain words: what it is, what to put on your PPF and ceramic coating pages, what it costs and what you can do free this week.","Auto detailing SEO for PPF and ceramic coating shops",
-  `<link rel="canonical" href="${url}">\n<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("detailing")+`
+  `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("detailing")+`
 <main id="main" class="detailing">
   <section class="duo">
     <div class="duo__in">
