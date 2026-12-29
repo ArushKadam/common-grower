@@ -457,7 +457,7 @@ hasOfferCatalog:{"@type":"OfferCatalog",name:"Services",itemListElement:[
 ].map(([name,description])=>({"@type":"Offer",itemOffered:{"@type":"Service",name,description,provider:{"@id":ORG}}}))}},
 {"@type":"WebSite","@id":HOME+"#website",name:"MarcoSEO",url:HOME,inLanguage:"en-US",publisher:{"@id":ORG}}
 ]});
-const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","MarcoSEO | Get found. Get booked.",'<script type="application/ld+json">'+homeLd+"</script>\n"+ARRIVE+END_FONTS)+nav("home")+`
+const index=head("Local SEO for Service Businesses | MarcoSEO","MarcoSEO helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","MarcoSEO | Get found. Get booked.",'<script type="application/ld+json">'+homeLd+"</script>\n"+ARRIVE+END_FONTS)+nav("home")+`
 <main id="main">
   <section class="stage" id="free-check">
     <div class="stage__pin">
