@@ -85,7 +85,7 @@ dash:`<div class="shot shot--dash"><div class="l-top r"><p><b>Overview</b> &midd
 const QA=[
  ["Google",[
   ["Why isn't my business on Google Maps?","You may not have a Google Business Profile, or it may not be verified yet. Claim it, verify it, then fill in every detail."],
-  ["How long does SEO take?","Usually a couple of weeks. Fixes to your profile can show sooner than new pages on your website."],
+  ["How long does SEO take?","Often months. Fixes to your Google profile can show sooner than new pages, and a new website in a busy city takes longest."],
   ["What is SEO?","SEO (Search Engine Optimization) is how your business shows up higher on Google when people nearby search for your services, turning local searches into calls and booked jobs."]]],
  ["AI search",[
   ["What is AEO?","Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it."],
