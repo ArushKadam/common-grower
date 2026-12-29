@@ -1321,3 +1321,132 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
   .ds-fit, .ds-cards, .ds-first ol { grid-template-columns: minmax(0, 1fr); }
   .ds-call dl div, .ds-us dl div { grid-template-columns: minmax(0, 1fr); }
 }
+/* ---------- hvac-seo.html ---------- */
+.hvac { --cool: #2B6C8F; --warm: #E06A24; }
+.hvac section[class^="hv-"] { padding-block: calc(var(--gap) * .8); }
+.hvac .duo { padding-bottom: clamp(3.5rem, 7vh, 5rem); }
+.hvac .duo h1 { font-size: clamp(2.7rem, 4.8vw, 4.6rem); }
+.hvac h2 { max-width: 17em; font-size: clamp(2.1rem, 3.8vw, 3.4rem); }
+.hvac .quick h2 { margin-inline: auto; }
+.hvac .lead { max-width: 38em; margin-top: 1.1rem; }
+.hvac h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; }
+.hv-src { max-width: 50em; margin-top: 1.6rem; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.hvac .duo__copy .hv-from { margin: 1.1rem 0 0; font-size: 1rem; }
+.hv-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.8rem clamp(2rem, 6vw, 6rem); align-items: start; }
+
+/* the year as a thermostat */
+.hv-dial { width: min(100%, 480px); margin: 0 auto; }
+.hv-face { position: relative; aspect-ratio: 1; }
+.hv-face > svg { display: block; width: 100%; height: 100%; }
+.hv-now { fill: #FFE3D2; }
+.hv-b1 { fill: var(--cool); }
+.hv-b2 { fill: var(--warm); }
+.hv-face button { position: absolute; display: grid; place-items: center; width: 46px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--muted); font: 500 .9375rem/1 var(--font); cursor: pointer; transform: translate(-50%, -50%); }
+.hv-face button:hover { color: var(--text); background: var(--stage); }
+.hv-face button[aria-pressed="true"] { background: var(--next); color: var(--text); font-weight: 600; }
+.hvac .hv-mid { position: absolute; inset: 27.5%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; margin: 0; color: #FFFFFF; font-size: clamp(.8125rem, 3.4vw, 1rem); line-height: 1.25; text-align: center; pointer-events: none; }
+.hv-mid b { margin-bottom: .2rem; font-size: clamp(1.35rem, 5.6vw, 1.9rem); font-weight: 500; line-height: 1; letter-spacing: -.04em; }
+.hv-mid i { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hvac figcaption p { margin: 0; }
+.hvac .hv-key { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.4rem; margin-top: 1.1rem; font-size: .9375rem; }
+.hv-key span { display: inline-flex; align-items: center; gap: .5rem; }
+.hv-key i { width: 12px; height: 12px; border-radius: 3px; background: var(--cool); }
+.hv-key .hv-k2 { background: var(--warm); }
+.hvac .hv-note { min-height: 5.6em; margin-top: 1rem; padding: 1rem 1.2rem; border-radius: var(--round); background: var(--stage); line-height: 1.45; }
+.hvac .hv-dial .hv-src { margin-top: .8rem; text-align: center; }
+
+.hv-what p { max-width: 36em; margin-top: 1rem; }
+.hvac .hv-big { margin: 0 0 1.6rem; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.45; letter-spacing: -.015em; }
+
+/* the seasons */
+.hv-table { margin-top: clamp(2rem, 3.5vw, 3rem); border-bottom: 1px solid var(--hair); }
+.hv-row { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr 1.25fr; gap: 0 2rem; padding-block: 1.4rem; border-top: 1px solid var(--hair); }
+.hv-row--h { padding-block: .8rem; border: 0; font-size: .9375rem; color: var(--muted); }
+.hv-row small { font-size: .9375rem; color: var(--muted); }
+.hv-row em { display: none; font-style: normal; }
+.hv-row p:nth-of-type(2) { font-weight: 600; }
+.hv-nums { max-width: 620px; margin-top: 1.4rem; }
+.hv-nums summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; cursor: pointer; text-decoration: underline; text-decoration-color: var(--leaf); text-underline-offset: .2em; }
+.hv-nums table { width: 100%; margin-block: .6rem 1rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hv-nums :is(th, td) { padding: .45rem .5rem .45rem 0; border-bottom: 1px solid var(--hair); font-weight: 400; text-align: left; }
+.hv-nums thead th { font-weight: 600; }
+.hv-nums p { font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+
+/* the four homeowners */
+.hv-calls ol { margin: clamp(2rem, 3.5vw, 3rem) 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--hair); }
+.hv-calls ol > li { display: grid; grid-template-columns: 1.15fr 1fr 1.25fr; gap: 1rem 2.5rem; align-items: start; padding-block: 1.8rem; border-top: 1px solid var(--hair); }
+.hv-q { display: inline-flex; justify-self: start; align-items: center; gap: .6rem; padding: .7rem 1.2rem .7rem 1rem; border: 1px solid var(--hair); border-radius: 99px; background: #FFFFFF; line-height: 1.3; }
+.hv-q svg { flex: none; width: 18px; height: 18px; color: var(--muted); }
+.hv-calls h3 + p { margin-top: .3rem; color: var(--muted); }
+
+.hv-plan__in { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2.2rem, 6vw, 6rem); align-items: center; }
+.hv-plan dl, .hv-text dl { margin-top: clamp(1.8rem, 3vw, 2.4rem); }
+.hv-plan dl div { padding-block: 1.1rem; border-top: 1px solid var(--hair); }
+.hv-plan dt, .hv-text dt { font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
+.hv-plan dd, .hv-text dd { max-width: 34em; margin-top: .2rem; color: var(--muted); }
+.hv-fine { max-width: 36em; padding-top: 1.1rem; border-top: 1px solid var(--hair); }
+.hv-plan aside { padding: clamp(1.5rem, 3vw, 2.4rem); border-radius: var(--round); background: var(--text); color: #FFFFFF; }
+.hv-plan aside .ticks { margin-top: 1.4rem; color: #FFFFFF; }
+.hv-plan aside .ticks svg { color: var(--next); }
+.hv-plan aside p { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid #454B53; color: #CDD2D6; }
+
+.hv-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.hv-phones figure { display: grid; grid-template-rows: 1fr auto; padding: clamp(24px, 3.5vw, 44px) 18px clamp(20px, 2.5vw, 30px); border-radius: var(--round); background: var(--stage); }
+.hv-phones figure > div { display: grid; align-items: center; }
+.hv-phone { width: min(100%, 370px); }
+.hv-phones figcaption { max-width: 370px; margin: 1.8rem auto 0; text-align: center; }
+.hv-phones figcaption p { margin-top: .3rem; color: var(--muted); }
+.hv-text dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 16px; }
+
+.hv-first ol { counter-reset: job; margin: 0; padding: 0; list-style: none; }
+.hv-first li { counter-increment: job; position: relative; padding: 0 0 1.7rem 3.6rem; }
+.hv-first li::before { content: counter(job); position: absolute; left: 0; top: -.35rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--next); font-weight: 600; }
+.hv-first li p { max-width: 36em; margin-top: .35rem; color: var(--muted); }
+.hv-first h2 { max-width: 9em; }
+
+.hv-cost { scroll-margin-top: 3rem; }
+.hv-cost__in { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.hv-sum, .hv-price { padding: clamp(1.4rem, 2.8vw, 2.4rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.hvac :is(.hv-sum, .hv-price) h3 { font-size: 1.5rem; }
+.hv-sum label { display: block; margin: 1.2rem 0 .4rem; font-weight: 500; }
+.hv-sum :is(select, .hv-in) { width: 100%; min-height: 50px; border: 1px solid #868E96; border-radius: 10px; background: #FFFFFF; font: 400 1.0625rem/1.3 var(--font); color: var(--text); }
+.hv-sum select { padding: 0 .8rem; }
+.hv-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: end; }
+.hv-in { display: flex; align-items: center; gap: .3rem; padding-inline: 1rem; }
+.hv-in i { font-style: normal; color: var(--muted); }
+.hv-in input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; }
+.hv-in:focus-within { outline: 2px solid var(--text); outline-offset: 2px; }
+.hv-out { min-height: 6.4rem; margin-top: 1.5rem; padding: 1.2rem 1.4rem; border-radius: 12px; background: var(--next); }
+.hv-out b { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.04em; }
+.hv-price__n { margin-top: .7rem; color: var(--muted); }
+.hv-price__n b { font: 600 clamp(2.2rem, 3vw, 2.7rem)/1 var(--font); letter-spacing: -.045em; color: var(--text); }
+.hv-price__s { margin-top: .4rem; font-size: .9375rem; color: var(--muted); }
+.hv-price .ticks { margin-top: 1.3rem; padding-top: 1.3rem; border-top: 1px solid var(--hair); }
+.hv-price .btn { width: 100%; margin-top: 1.5rem; }
+.hv-price__all { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .4rem; font-weight: 500; text-decoration-color: var(--leaf); }
+.hvac .hv-steps__h { margin-top: clamp(2.6rem, 5vw, 4rem); font-size: 1.5rem; }
+.hv-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 2rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.hv-steps li { padding-top: 1.1rem; border-top: 2px solid var(--text); }
+.hv-steps p { margin-top: .3rem; color: var(--muted); }
+
+.hv-ask dl { margin-top: clamp(2rem, 3.5vw, 3rem); border-bottom: 1px solid var(--hair); }
+.hv-ask dl div { display: grid; grid-template-columns: 1fr 1.35fr; gap: .4rem clamp(2rem, 6vw, 6rem); padding-block: 1.6rem; border-top: 1px solid var(--hair); }
+.hv-ask dt { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; text-wrap: balance; }
+.hv-ask dd { max-width: 40em; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .hv-split, .hv-plan__in, .hv-cost__in { grid-template-columns: minmax(0, 1fr); }
+  .hv-first h2 { max-width: 14em; }
+  .hv-calls ol > li { grid-template-columns: minmax(0, 1fr); }
+  .hv-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hv-row--h { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .hv-row { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .hv-row em { display: block; font-size: .875rem; font-weight: 400; color: var(--muted); }
+  .hv-phones, .hv-text dl, .hv-ask dl div { grid-template-columns: minmax(0, 1fr); }
+  .hv-face button { width: 40px; font-size: .8125rem; }
+}
+@media (max-width: 520px) {
+  .hv-pair, .hv-steps { grid-template-columns: minmax(0, 1fr); }
+}
