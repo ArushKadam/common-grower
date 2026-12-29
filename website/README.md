@@ -20,6 +20,13 @@ These are the owner's real details. To change one, change it everywhere listed:
 (search for `PRIVACY`). Update them and the date at the end of the page whenever the form, the booking script or the
 hosting changes, or if you add visitor tracking or ads.
 
+## Terms and conditions
+
+`terms.html`, linked in the footer and on the booking form. The words are in `source/build.js`
+(search for `TERMS`). It covers the website, the free check and the free call. Payment, refund and
+cancellation rules belong in the signed client agreement. Update it if the plans, the guarantee or
+the way people pay changes.
+
 ## Where it is published
 
 https://marcoseo.com/ on Vercel (project `strideup`, root directory
@@ -33,12 +40,12 @@ Cancel links in booking emails still point there, set by `SITE` in
 
 ## Where a booking request goes
 
-The form does not send anything by itself and nothing is stored. It opens the
-visitor's own email app with the request filled in, and they press send. The
-request arrives at arush@marcoseo.com. If they never press send, nothing arrives.
+Confirm sends the booking to the Google script (`source/google-calendar-booking.gs`). It goes into
+the MarcoSEO Google Calendar, and the visitor, any guests and arush@marcoseo.com get an email. If the
+script cannot be reached, Web3Forms emails the booking to MarcoSEO instead. The privacy policy
+describes this, so update it if this changes.
 
-Every booking button opens `book.html`. A calendar can take the place of the form there later
-without changing any button. The same form also stays at the bottom of the home page.
+Every booking button opens `book.html`. The same form also stays at the bottom of the home page.
 
 ## The free check
 

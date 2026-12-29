@@ -142,7 +142,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
 const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="hvac-seo.html">HVAC SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a></nav>
+    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="hvac-seo.html">HVAC SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
@@ -183,7 +183,7 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
       <div class="contact__top">
         <div class="contact__side">
           ${title}
-          <p class="lead">Tell us about your business. We will write back to set a time.</p>
+          <p class="lead">Pick a time and tell us about your business.</p>
         </div>
         <dl class="details">
           <div><dt>Email</dt><dd><a href="mailto:arush@marcoseo.com">arush@marcoseo.com</a></dd></div>
@@ -226,7 +226,7 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
             <button class="bk__guests" type="button" id="call-add-guests">${bkIco.guest}Add guests</button>
             <div class="field" id="call-guests" hidden><label for="f-guests">Guest emails</label><input id="f-guests" name="guests" autocomplete="off" placeholder="name@example.com, another@example.com"></div>
             <div class="bk__foot">
-              <p>We use these details to set up your call. See our <a href="privacy.html" target="_blank" rel="noopener">privacy policy<span class="vh"> (opens in a new tab)</span></a>.</p>
+              <p>By pressing Confirm, you agree to our <a href="terms.html" target="_blank" rel="noopener">terms<span class="vh"> (opens in a new tab)</span></a>. We use these details to set up your call, as our <a href="privacy.html" target="_blank" rel="noopener">privacy policy<span class="vh"> (opens in a new tab)</span></a> explains.</p>
               <div class="bk__acts"><button class="btn btn--plain" type="button" id="call-back">Back</button><button class="btn btn--primary" type="submit">Confirm</button></div>
             </div>
             <p class="err bk__fail" id="call-fail" role="alert" hidden></p>
@@ -542,7 +542,7 @@ ${q.map((x,i)=>"        "+ask(x)).join("\n")}
 `+end()+foot("answers");
 
 // ---------- booking ----------
-const book=head("Book a free consultation | MarcoSEO","Tell us about your business and book a free consultation with MarcoSEO. We will write back to set a time.","Book a free consultation | MarcoSEO")+nav("book")+`
+const book=head("Book a free consultation | MarcoSEO","Pick a time for a free 30-minute consultation with MarcoSEO and tell us about your business.","Book a free consultation | MarcoSEO")+nav("book")+`
 <main id="main" class="booking">
 ${contact(`<h1 id="contact-h">${CTA}</h1>`)}
 </main>
@@ -562,8 +562,8 @@ const PRIVACY=[
 </ul>
 <p>If you email or call us, we also have your email address or phone number and whatever you tell us.</p>
 <p>Like most websites, ours sends basic technical details to the companies that run it when a page loads, such as your IP address and the type of browser you use.</p>`],
- ["How we use it",`<p>We use your details to book your call, send your confirmation and any changes, prepare for the call, and reply to you. Guests you add get a copy of the confirmation email, so please only add people who expect it.</p>
-<p>We also limit how many times one email address can book in a day, to stop spam.</p>`],
+ ["How we use it",`<p>We use your details to book your call, send your confirmation and any changes, prepare for the call, and reply to you. Guests you add get a copy of the confirmation email, with the answers you gave us, and of the email if the call is moved or cancelled. Please only add people who expect it.</p>
+<p>We also limit how many upcoming calls one email address can hold, to stop spam.</p>`],
  ["Who handles it",`<p>We do not sell your details or share them with advertisers. These companies handle them so the site can work:</p>
 <ul>
 <li><b>Google</b> runs our booking system, calendar, email and video calls. It also supplies the fonts on this site, so it receives your IP address when a page loads.</li>
@@ -572,7 +572,7 @@ const PRIVACY=[
 </ul>
 <p>Each has its own privacy policy. We may also share details if the law requires it.</p>`],
  ["The free check",`<p>The service and town you type into the free check stay in your browser. If you then choose to book a call, they are copied into the booking form, and we only get them if you press Confirm.</p>
-<p>The free check links open Google, Yelp or ChatGPT with your search filled in. From there, those companies' own policies apply.</p>`],
+<p>The free check links open Google, Yelp or ChatGPT with your search filled in. From there, those companies' own policies apply. Numbers you type into the calculator on our HVAC page stay in your browser too.</p>`],
  ["Cookies and tracking",`<p>We do not set cookies, show ads or use visitor tracking tools on this site. We do not follow you across other websites, and we do not allow other companies to do that here. Because of that, the site works the same way if your browser sends a Do Not Track signal.</p>`],
  ["How long we keep it",`<p>We keep booking details and messages for as long as we need them to talk with you, work with you or meet legal duties. You can ask us to delete them sooner.</p>`],
  ["See, change or delete your details",`<p>Email ${MAIL} and tell us what you would like to see, correct or delete. We may ask you to write from the address you booked with, so we know it is you.</p>
@@ -595,9 +595,49 @@ const detail=require("./auto-detailing-seo.js")({head,nav,foot,end,ask,serp,shot
 // ---------- HVAC SEO ----------
 const hvac=require("./hvac-seo.js")({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS});
 
+// ---------- terms ----------
+// Rules for the website, the free check and the free call only. Paid work is covered by the signed client agreement, so no refund,
+// cancellation or payment rules are set here. Keep it in step with `plans` (setup fees, ad spend, the Dominate guarantee).
+const TERMS=[
+ ["What these terms cover",`<p>These terms cover this website, the free check, the example calculators and the free consultation. By using them, you agree to these terms. If you do not agree, please do not use them.</p>
+<p>Paid work is separate. It starts only after you and MarcoSEO both agree to it in writing. If that agreement and this page say different things, the agreement wins.</p>`],
+ ["The free consultation",`<p>The call is free, lasts about 30 minutes and does not commit you to anything. You need to be at least 18 and booking for a business you own or can speak for.</p>
+<p>You can move or cancel your call with the links in your confirmation email. We may need to move or cancel a call too, and we may turn down bookings that look like spam.</p>
+<p>What we say on the call is general marketing advice based on what you tell us. It is not legal, tax or financial advice.</p>`],
+ ["Plans, prices and refunds",`<p>The plans on this site describe what we offer. They are not a contract. Setup fees are extra unless the plan says they are waived, and ad spend on the Dominate plan is extra too. Prices and sales can change, but a change here does not alter an agreement you have already made with us.</p>
+<p>We do not take payments on this website. Before you pay for anything, we will give you the price, what is included, how long it runs, how to cancel and any refund terms in writing, so you can read them first.</p>`],
+ ["Results",`<p>Google, Yelp, ChatGPT and similar services decide what they show, and they change often. We cannot control them, so we do not promise a certain ranking, number of calls or amount of sales.</p>
+<p>The Dominate plan has a results guarantee, shown with that plan. It is a promise about your bill, not about what Google will do: if you are not in the top 3 on Google Maps in 90 days, the next month is free. Your written agreement will say which searches and area count, how we measure them and when the 90 days start.</p>`],
+ ["The free check and calculators",`<p>The free check opens a search on Google, Yelp or ChatGPT. Those companies choose the results, and what you see can differ from what your customers see.</p>
+<p>Calculators and charts on this site give estimates from the numbers shown or typed in. Use them as a rough guide, not a forecast.</p>`],
+ ["Example screens",`<p>The businesses, people, ratings, reviews and messages on our example screens are made up. They show how our work looks. They are not real clients or real results.</p>`],
+ ["Using the site fairly",`<p>Please do not:</p>
+<ul>
+<li>make fake bookings, or book in someone else's name without their OK</li>
+<li>add guests who have not agreed to get the emails</li>
+<li>try to break into the site, overload it or get around its limits</li>
+<li>use the site for anything illegal</li>
+</ul>`],
+ ["Who owns what",`<p>The MarcoSEO name, logo, words and designs on this site belong to us or to people who let us use them. You are welcome to share links to our pages. Please ask before copying our work for your own business.</p>
+<p>Google, Yelp, ChatGPT and other names belong to their owners. They do not sponsor or endorse us.</p>`],
+ ["Links to other websites",`<p>Some links go to websites we do not run. We are not responsible for what they say or do, and their own terms apply.</p>`],
+ ["Our responsibility to you",`<p>We work to keep this site correct and running, but we offer the site, the free check and the free call as they are, without promises that they will always be available or free of mistakes.</p>
+<p>As far as the law allows, we are not responsible for losses that come from using them, such as lost sales or lost data. Nothing here takes away rights you have by law, or limits responsibility that the law does not let us limit.</p>`],
+ ["The law that applies",`<p>California law applies to these terms. If we ever disagree, please email us first so we can try to fix it. If we cannot, the courts in California will decide.</p>`],
+ ["Changes to these terms",`<p>If we change these terms, we will post the new version here with a new date. The version posted when you book is the one that applies to that booking.</p>`],
+ ["Contact",`<p>Questions? Email ${MAIL} or call <a href="tel:+19254131735">925-413-1735</a>. Our <a href="privacy.html">privacy policy</a> explains how we handle your details.</p>`]];
+const terms=head("Terms and conditions | MarcoSEO","The rules for using the MarcoSEO website, the free check and the free consultation, in plain words.","Terms and conditions | MarcoSEO")+nav("terms")+`
+<main id="main" class="policy">
+  <h1>Terms and conditions</h1>
+  <p class="lead">These are the rules for using marcoseo.com, run by MarcoSEO. In short: the site and the first call are free, paid work needs a written agreement, and nobody can promise what Google will do.</p>
+${TERMS.map(([t,b])=>`  <h2>${t}</h2>\n${b}`).join("\n")}
+  <p class="policy__date">Effective December 28, 2026</p>
+</main>
+`+foot("terms");
+
 const tidy=s=>s.replace(/(\d\.\d)00\b/g,"$1");
-fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);fs.writeFileSync(out+"book.html",book);fs.writeFileSync(out+"auto-detailing-seo.html",detail);fs.writeFileSync(out+"privacy.html",priv);fs.writeFileSync(out+"hvac-seo.html",hvac);
-for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["hvac-seo","hvac-seo.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("__HERE__",h))}
+fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);fs.writeFileSync(out+"book.html",book);fs.writeFileSync(out+"auto-detailing-seo.html",detail);fs.writeFileSync(out+"privacy.html",priv);fs.writeFileSync(out+"terms.html",terms);fs.writeFileSync(out+"hvac-seo.html",hvac);
+for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
 fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css"));
@@ -606,5 +646,5 @@ if(from<0||to<0)throw Error("menu-and-forms.js has lost its markers");
 fs.writeFileSync(out+"main.js",m.slice(0,from)+read("motion.js")+m.slice(to));
 // Each new version of these two files gets its own address, so a browser never runs a new page with an old saved copy
 for(const f of["style.css","main.js"]){const v=require("crypto").createHash("sha256").update(fs.readFileSync(out+f)).digest("hex").slice(0,8);
-for(const p of["index","answers","book","auto-detailing-seo","privacy","hvac-seo"]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
+for(const p of["index","answers","book","auto-detailing-seo","privacy","terms","hvac-seo"]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
 console.log("Website rebuilt");
