@@ -42,8 +42,14 @@ every booking goes into the Google Calendar with its own Google Meet link, the v
 (no Google calendar invite), MarcoSEO gets an email, and times already busy in the calendar are hidden on the site.
 
 The emails come from the Google account the script runs in. Run it in the arush@marcoseo.com Workspace account:
-marcoseo.com's DNS in Vercel has Google's MX, SPF and DKIM records, so its emails land in the inbox. From a free
-Gmail address they went to spam.
+marcoseo.com's DNS in Vercel has Google's MX, SPF, DKIM and DMARC records.
+
+The script needs the Gmail API service. Without it, emails go out through MailApp, and on this account Google drops those
+when they are addressed outside marcoseo.com: they show in Sent but never arrive, with no bounce (tested 2026-12-28).
+In Project Settings tick "Show appsscript.json", then in that file add the service
+`{ "userSymbol": "Gmail", "serviceId": "gmail", "version": "v1" }` and these permissions, which let it send but not read mail:
+`"oauthScopes": ["https://www.googleapis.com/auth/gmail.send", "https://www.googleapis.com/auth/script.send_mail", "https://www.googleapis.com/auth/calendar"]`.
+Run testEmails once and click Allow BEFORE deploying a version with this, or bookings stop working until it is allowed.
 
 Setting it up, once (signed in to Google as arush@marcoseo.com):
 
