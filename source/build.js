@@ -96,8 +96,8 @@ const QA=[
   ["Should I reply to bad reviews?","Yes, calmly and briefly. Future customers read your reply as closely as the review."]]],
  ["Working with us",[
   ["What happens on the free consultation?","You tell us about your business. We talk through how people find you and suggest a first step."],
-  ["Who do you work with?","Small, local service businesses that want steady, clear help getting found and booked."]]]];
-const ld=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:QA.flatMap(([,q])=>q.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:a}})))});
+  ["Who do you work with?","Small, local service businesses that want steady, clear help getting found and booked. We have a guide to <a href=\"auto-detailing-seo.html\">SEO for auto detailing, PPF and ceramic coating shops</a>, and one to <a href=\"hvac-seo.html\">SEO for HVAC companies</a>."]]]];
+const ld=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:QA.flatMap(([,q])=>q.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:a.replace(/<[^>]+>/g,"")}})))});
 // ---------- shared ----------
 const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <html lang="en">
@@ -500,7 +500,7 @@ const index=head("Local SEO for Service Businesses | MarcoSEO","MarcoSEO helps l
   <section class="about ruled" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
       <h2 id="about-h" class="rise"><span>A calm guide for your next step</span></h2>
-      <p>We help small, local businesses grow online, one clear step at a time.</p>
+      <p>We help small, local businesses grow online, one clear step at a time. See how it works for <a href="auto-detailing-seo.html">detailing, PPF and coating shops</a> or <a href="hvac-seo.html">HVAC companies</a>.</p>
     </div>
   </section>
 
