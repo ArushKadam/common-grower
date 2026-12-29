@@ -78,7 +78,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
       <h2 id="ds-pages-h" class="rise"><span>What each service page should answer</span></h2>
       <p class="lead">Someone pricing film and someone booking a wash want different things. Give each service its own page and answer these first.</p>
       <div class="ds-cards">${PAGES.map(([n,q,a])=>`<article><h3>${n}</h3><p class="ds-q">${I("search")}<span>${q}</span></p><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")}</div>
-      <p class="ds-src">The searches are examples of what a car owner might type.</p>
+      <p class="ds-src">The searches are examples of what a car owner might type. For more on the last two, read about <a href="ceramic-coating-marketing.html">ceramic coating marketing</a> and <a href="ppf-marketing.html">PPF marketing</a>.</p>
     </div>
   </section>
 

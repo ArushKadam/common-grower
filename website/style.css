@@ -1449,3 +1449,86 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 @media (max-width: 520px) {
   .hv-pair, .hv-steps { grid-template-columns: minmax(0, 1fr); }
 }
+/* ---------- ppf-marketing.html and ceramic-coating-marketing.html ---------- */
+.film .lead + .lead { margin-top: .9rem; }
+.film .duo__copy h1 { text-wrap: balance; }
+.film figure { margin: 0; }
+.film blockquote { margin: 0; }
+.pf-two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+.pf-more { padding-block: 0 calc(var(--gap) * .8); text-align: center; color: var(--muted); }
+
+/* the car seen from above */
+.pf-car { padding: clamp(1.1rem, 2.4vw, 2rem); border-radius: var(--round); background: var(--stage); }
+.pf-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: var(--raised); }
+.pf-tabs button { min-height: 44px; padding: .3rem .4rem; border: 0; border-radius: 10px; background: none; color: var(--muted); font: 500 1rem/1.2 var(--font); cursor: pointer; }
+.pf-tabs button:hover { color: var(--text); }
+.pf-tabs button[aria-pressed="true"] { background: #FFFFFF; color: var(--text); font-weight: 600; }
+.pf-car > svg { display: block; width: min(100%, 600px); margin: clamp(1.2rem, 2.6vw, 2rem) auto; }
+.pf-car svg path, .pf-car svg ellipse { fill: #FFFFFF; stroke: #AEB5BB; stroke-width: 1.5; transition: fill .3s ease; }
+.pf-car svg .gl { fill: #51575E; stroke: none; }
+.pf-car .p1, .pf-car[data-cover="2"] .p2, .pf-car[data-cover="3"] .p2, .pf-car[data-cover="3"] .p3 { fill: var(--next) !important; stroke: var(--leaf) !important; }
+.pf-car dl { display: grid; gap: .55rem; }
+.pf-car dl div { display: grid; grid-template-columns: 7.2rem 1fr; gap: .8rem; line-height: 1.45; }
+.pf-car dt { font-weight: 600; }
+.pf-car dt i { display: inline-block; width: 12px; height: 12px; margin-right: .5rem; border: 1px solid #AEB5BB; border-radius: 3px; background: #FFFFFF; }
+.pf-car dt .pf-on { border-color: var(--leaf); background: var(--next); }
+.pf-car dd { min-height: 2.9em; margin: 0; color: var(--muted); }
+.pf-car .ds-src { margin-top: .8rem; }
+
+.pf-rows { margin-top: clamp(1.8rem, 3vw, 2.6rem); border-bottom: 1px solid var(--hair); }
+.pf-rows div { display: grid; grid-template-columns: 1fr 1.3fr; gap: .4rem clamp(1.5rem, 5vw, 5rem); padding-block: 1.4rem; border-top: 1px solid var(--hair); }
+.pf-rows dt { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; }
+.pf-rows dd { max-width: 36em; margin: 0; color: var(--muted); }
+
+.pf-note, .cc-quote, .cc-card, .cc-sheet { padding: clamp(1.4rem, 2.6vw, 2.2rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.pf-note figcaption, .cc-quote figcaption, .cc-sheet figcaption, .cc-text > p { font-size: .9375rem; color: var(--muted); }
+.pf-note blockquote p { margin-top: 1rem; font-size: 1.2rem; line-height: 1.5; letter-spacing: -.01em; }
+
+.pf-table { margin-top: clamp(1.8rem, 3vw, 2.6rem); border-bottom: 1px solid var(--hair); }
+.pf-tr { display: grid; grid-template-columns: 1.1fr 1.3fr 1.4fr .55fr; gap: .4rem 2rem; padding-block: 1.3rem; border-top: 1px solid var(--hair); }
+.pf-tr--h { padding-block: .7rem; border-top: 0; font-size: .9375rem; color: var(--muted); }
+.pf-tr p { color: var(--muted); }
+.pf-tr p:last-child { color: var(--text); font-weight: 500; }
+.pf-tr em { display: none; font-style: normal; font-weight: 500; color: var(--text); }
+
+/* the example coating page */
+.cc-sheet { padding: clamp(1.5rem, 3vw, 2.6rem); }
+.cc-sheet__shop { margin-top: 1.4rem; font-weight: 500; }
+.cc-sheet__t { font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; }
+.cc-sheet dl { margin-top: 1.3rem; }
+.cc-sheet dl div { padding-block: .95rem; border-top: 1px solid var(--hair); }
+.cc-sheet dl div:last-child { padding-bottom: 0; }
+.cc-sheet dt { font-weight: 600; }
+.cc-sheet dd { margin: .15rem 0 0; color: var(--muted); }
+
+.cc-claims { margin-top: clamp(1.8rem, 3vw, 2.6rem); border-bottom: 1px solid var(--hair); }
+.cc-claims article { display: grid; grid-template-columns: 1fr 1.6fr; gap: .8rem clamp(1.5rem, 5vw, 5rem); padding-block: 1.5rem; border-top: 1px solid var(--hair); }
+.cc-claims span { display: block; margin-bottom: .2rem; font-size: .9375rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.cc-old s { font-size: 1.2rem; color: var(--muted); text-decoration-color: var(--leaf); text-decoration-thickness: 2px; }
+.cc-new { max-width: 30em; font-size: 1.3rem; font-weight: 500; line-height: 1.35; letter-spacing: -.02em; }
+.cc-why { max-width: 38em; margin-top: .6rem; color: var(--muted); }
+
+.cc-quote ol { margin-top: .8rem; padding: 0; list-style: none; }
+.cc-quote li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--hair); }
+.cc-quote li p { margin-top: .2rem; color: var(--muted); }
+.cc-quote li:last-child { padding-bottom: 0; }
+
+.cc-tool label { display: block; font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; }
+.cc-tool input { width: 100%; min-height: 50px; margin-top: .8rem; padding: .5rem .9rem; border: 1px solid #868E96; border-radius: 12px; background: #FFFFFF; color: var(--text); font: 500 1.0625rem/1.2 var(--font); }
+#cc-out { margin-top: 1rem; font-size: 1.2rem; line-height: 1.45; }
+#cc-out b { font-weight: 600; }
+.cc-tool .ds-src { margin-top: .4rem; }
+.cc-tool:not([hidden]) + .cc-text { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--hair); }
+.cc-text blockquote { margin-top: .6rem; padding: .9rem 1.1rem; border-radius: 18px 18px 18px 4px; background: var(--stage); }
+
+@media (max-width: 900px) {
+  .pf-two { grid-template-columns: minmax(0, 1fr); }
+  .pf-tr { grid-template-columns: minmax(0, 1fr); }
+  .pf-tr--h { display: none; }
+  .pf-tr em { display: inline; margin-right: .5rem; }
+}
+@media (max-width: 680px) {
+  .pf-rows div, .cc-claims article { grid-template-columns: minmax(0, 1fr); }
+  .pf-car dl div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .pf-car dd { min-height: 0; }
+}
