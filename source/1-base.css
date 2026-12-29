@@ -581,6 +581,8 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 /* Changing a booked call, from the Reschedule and Cancel links in the email */
 .bk:not(.bk--change) #call-move, .bk:not([data-step="2"]) #call-move, .bk--change #call-form { display: none; }
 .bk__now { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem 1rem; margin-bottom: 1.2rem; padding: .5rem 1rem; border-radius: 12px; background: var(--raised); }
+/* the "Booked now" bar and the notes above the calendar run across both columns */
+.pick__grid > .bk__now, .pick__grid > .err { grid-column: 1 / -1; margin-bottom: 0; }
 .bk__now b { font-weight: 600; }
 .bk__now button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: 500 .95rem/1 var(--font); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .bk__move h3 { font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; }
