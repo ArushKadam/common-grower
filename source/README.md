@@ -3,6 +3,7 @@
 The pages in `website/` are made from the files in this folder.
 
 - `build.js`: all the words, pages and example screens
+- `auto-detailing-seo.js`, `4-auto-detailing-seo.css`: the auto detailing SEO page
 - `1-base.css`, `2-screens.css`, `3-motion-and-phones.css`: joined into `website/style.css`
 - `menu-and-forms.js`, `motion.js`: joined into `website/main.js`
 
