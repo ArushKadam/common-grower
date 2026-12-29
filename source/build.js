@@ -437,7 +437,26 @@ ${homes.map(([x,y],i)=>`<svg class="map__at map__home" style="--l:${x-16};--t:${
 const mapChips=[[210,125,"chat","New lead: leaking roof",445,118],[890,115,"cal","Booked: Tue 2:00 PM",760,175],[1000,285,"star","New 5-star review"],[300,330,"pin","Call from Google Maps",440,375],[780,360,"search","ChatGPT suggested you"]];
 const map=`<figure class="map"><div class="map__plane">${mapSvg}${mapChips.map(([x,y,i,t,px,py])=>`<span class="map__chip"${px?"":' data-ph="0"'} style="--x:${x};--y:${y};--px:${px||x};--py:${py||y};--i:${["chat","cal","pin","star","search"].indexOf(i)}" aria-hidden="true">${MI[i]}${t}</span>`).join("")}<span class="map__you" style="--x:600;--y:262" aria-hidden="true">Your business</span></div>
           <figcaption class="vh">A made-up map of new customers coming in from the homes around your business</figcaption></figure>`;
-const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","MarcoSEO | Get found. Get booked.",ARRIVE+END_FONTS)+nav("home")+`
+// Home page only: tells search engines and AI tools who MarcoSEO is. Keep it matched to the words on the page
+const HOME="https://marcoseo.com/",ORG=HOME+"#organization";
+const homeLd=JSON.stringify({"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":ORG,name:"MarcoSEO",url:HOME,logo:HOME+"assets/img/apple-touch-icon.png",image:HOME+"assets/img/og.jpg",
+description:"MarcoSEO is a digital marketing agency that helps small, local service businesses get found on Google, Yelp and AI search, then booked.",
+email:"arush@marcoseo.com",telephone:"+1-925-413-1735",areaServed:{"@type":"Country",name:"United States"},
+contactPoint:{"@type":"ContactPoint",contactType:"sales",email:"arush@marcoseo.com",telephone:"+1-925-413-1735",url:HOME+"book.html"},
+knowsAbout:["Local SEO","Answer engine optimization","Google Business Profile","Yelp profiles","Online reviews","Lead follow-up"],
+hasOfferCatalog:{"@type":"OfferCatalog",name:"Services",itemListElement:[
+["Local SEO","Helps people nearby find your business on Google."],
+["Answer engine optimization (AEO)","Helps AI assistants understand and suggest your business."],
+["Google and Yelp profiles","Keeps your hours, photos and details current."],
+["24/7 lead follow-up","New leads hear back, day or night, and can book while you are on a job."],
+["AI-powered content","Fresh pages and posts that sound like you."],
+["Review systems","Asks every customer for a review."],
+["Live dashboard","Shows every lead and booked job in one place."]
+].map(([name,description])=>({"@type":"Offer",itemOffered:{"@type":"Service",name,description,provider:{"@id":ORG}}}))}},
+{"@type":"WebSite","@id":HOME+"#website",name:"MarcoSEO",url:HOME,inLanguage:"en-US",publisher:{"@id":ORG}}
+]});
+const index=head("MarcoSEO | Get found on Google, Yelp and AI search","MarcoSEO helps local service businesses get found on Google, Yelp and AI search, then booked. Book a free consultation.","MarcoSEO | Get found. Get booked.",'<script type="application/ld+json">'+homeLd+"</script>\n"+ARRIVE+END_FONTS)+nav("home")+`
 <main id="main">
   <section class="stage" id="free-check">
     <div class="stage__pin">
