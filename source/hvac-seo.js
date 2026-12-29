@@ -201,18 +201,18 @@ module.exports=({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS})=>{
         <form id="hv-sum" class="hv-sum" novalidate>
           <h3>Would it pay for you?</h3>
           <label for="hv-p">Plan</label>
-          <select id="hv-p" name="plan">${plans.map(p=>`<option data-month="${p.price}" data-setup="${setup(p)}">${p.name}, ${SALE?"regular price ":""}$${usd(p.price)}</option>`).join("")}</select>
+          <select id="hv-p" name="plan">${plans.map(p=>`<option data-month="${p.price-SALE}" data-setup="${setup(p)}">${p.name}, $${now(p)}</option>`).join("")}</select>
           <div class="hv-pair">
             <div><label for="hv-g">Profit on an average job</label><span class="hv-in"><i>$</i><input id="hv-g" name="profit" type="number" inputmode="numeric" min="1" value="400"></span></div>
             <div><label for="hv-r">Calls you turn into jobs</label><span class="hv-in"><input id="hv-r" name="rate" type="number" inputmode="numeric" min="1" max="100" value="60"><i>%</i></span></div>
           </div>
           <div class="hv-out" id="hv-out" aria-live="polite"></div>
-          <p class="hv-src">$400 and 60% are only examples, so type your own. Profit means what is left after parts, equipment and labor. We used ${SALE?"the regular price, not the sale price, and ":""}spread the setup fee over 12 months. Ad spend is not included.</p>
+          <p class="hv-src">$400 and 60% are only examples, so type your own. Profit means what is left after parts, equipment and labor. We used today's price and spread the setup fee over 12 months. Ad spend is not included.</p>
         </form>
         <aside class="hv-price" aria-labelledby="hv-price-h">
           <h3 id="hv-price-h">Starter plan</h3>
           <p class="hv-price__n"><b>$${low}</b> a month</p>
-          <p class="hv-price__s">${SALE?`Christmas Sale. Regular price $${usd(s.price)}. `:""}${s.fee}.</p>
+          <p class="hv-price__s">${SALE?`Christmas Sale price. `:""}${s.fee}.</p>
           <ul class="ticks">${s.list.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
           <a class="btn btn--primary btn--big" href="book.html?plan=starter">Ask about Starter</a>
           <a class="hv-price__all" href="index.html#pricing">Compare all plans</a>

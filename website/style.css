@@ -693,9 +693,6 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .pricing--sale h2 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); text-wrap: balance; }
 .pricing--sale .tier { position: relative; }
 .tier__snow { position: absolute; top: -13px; left: -5px; width: calc(100% + 10px); height: 31px; pointer-events: none; filter: drop-shadow(0 1px 1.5px rgba(27,30,34,.2)); }
-.tier__deal { display: flex; align-items: center; gap: .55rem; margin-bottom: .3rem; }
-.tier__deal s { font-size: 1.0625rem; font-variant-numeric: tabular-nums; color: var(--muted); text-decoration-thickness: 1.5px; }
-.tier__off { padding: .22rem .6rem; border-radius: 99px; background: #FFE4D3; color: #9A4310; font: 600 .8125rem/1.2 var(--font); font-style: normal; }
 @media (max-width: 860px) {
   .lights--wide { display: none; }
   .lights--narrow { display: block; width: 100%; }

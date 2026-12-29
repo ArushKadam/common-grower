@@ -322,6 +322,7 @@ const plans=[
 const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 // Christmas sale: dollars off every plan. Set SALE to 0 when the sale ends: the old heading,
 // plain prices, and no lights, snow caps or snowfall come back on their own.
+// The cards show only what a plan costs today, with no crossed-out regular price.
 const SALE=500;
 const usd=n=>n.toLocaleString("en-US");
 const r1=n=>Math.round(n*10)/10;
@@ -356,7 +357,7 @@ ${SALE?`        <p class="sale-pill"><span aria-hidden="true">🎄</span> Christ
 ${plans.map((p,i)=>`        <article class="tier${p.pop?" tier--main on":""}" id="plan-${p.id}" aria-labelledby="${p.id}">
           ${SALE?cap(7919*(i+3)):""}<div class="tier__top"><h3 id="${p.id}">${p.name}</h3>${p.pop?'<span class="tier__pop">Most popular</span>':""}</div>
           <p class="tier__for">${p.line}</p>
-          <p class="tier__price">${SALE?`<span class="tier__deal"><s><span class="vh">Regular price </span>$${usd(p.price)}</s><em class="tier__off">-$${SALE} off</em></span><span class="vh">Christmas price </span>`:""}<b>$${usd(p.price-SALE)}</b> a month<small>${p.fee}</small></p>
+          <p class="tier__price">${SALE?`<span class="vh">Christmas price </span>`:""}<b>$${usd(p.price-SALE)}</b> a month<small>${p.fee}</small></p>
           <ul class="ticks tier__key">${p.key.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
           <a class="btn ${p.btn} btn--big" href="book.html?plan=${p.id}">Ask about ${p.name}</a>
           <div class="tier__all" id="all-${p.id}">

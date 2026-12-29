@@ -118,7 +118,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
       <aside class="ds-price" aria-labelledby="ds-price-h">
         <h3 id="ds-price-h">Starter plan</h3>
         <p class="ds-price__n"><b>$${price.now}</b> a month</p>
-        <p class="ds-price__s">${SALE?`Christmas Sale. Regular price $${usd(s.price)}. `:""}${s.fee}.</p>
+        <p class="ds-price__s">${SALE?`Christmas Sale price. `:""}${s.fee}.</p>
         <ul class="ticks">${s.list.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
         <a class="btn btn--primary btn--big" href="book.html?plan=starter">Ask about Starter</a>
         <a class="ds-price__all" href="index.html#pricing">Compare all plans</a>
