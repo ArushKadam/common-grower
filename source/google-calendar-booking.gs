@@ -73,13 +73,18 @@ function findBooking(code) {
   const ev = (r.items || [])[0];
   if (!ev || ev.status === "cancelled") return null;
   const p = ev.extendedProperties.private;
-  return { ev, start: new Date(ev.start.dateTime), end: new Date(ev.end.dateTime), name: p.name || "", email: p.email || "", business: p.business || "" };
+  return { ev, start: new Date(ev.start.dateTime), end: new Date(ev.end.dateTime), name: p.name || "", email: p.email || "", business: p.business || "", guests: guestsOf(ev, p) };
+}
+// the people copied on the emails. Bookings made before guests were saved on the event have them in its description only
+function guestsOf(ev, p) {
+  const line = p.guests || (String(ev.description || "").match(/^Guests: (.*)$/m) || [])[1] || "";
+  return line.split(/[\s,;]+/).filter(isEmail).slice(0, 3);
 }
 // Reschedule and Cancel: the same two marcoseo.com links in the emails and on the site's "You're booked" screen
 const changeLink = (code) => SITE + "?booking=" + code;
 const cancelLink = (code) => changeLink(code) + "&cancel=1";
-// the outlined buttons under "Join the call" in the visitor's email. Add to Calendar opens Google Calendar with the call filled in:
-// no file attached and no script.google.com link, both of which made Gmail treat the email as an invite or as spam.
+// the outlined buttons under "Join the call" in the visitor's email. Add to Calendar opens Google Calendar with the call filled in;
+// Apple Calendar and Outlook use the calendar file attached to the same email (icsBlob).
 function calendarLink(start, end, meet, code) {
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Free consultation with MarcoSEO") +
     "&dates=" + icsTime(start) + "/" + icsTime(end) + "&details=" + encodeURIComponent((meet ? "Join the call: " + meet + "\n" : "") + "Reschedule or cancel: " + changeLink(code)) +
@@ -102,6 +107,9 @@ function icsOf(ev, start, end, code) {
     .filter(Boolean).map((l) => l.match(/.{1,73}/g).join("\r\n ")).join("\r\n") + "\r\n";      // lines folded at 75 bytes
 }
 
+const icsBlob = (ev, start, end, code) => Utilities.newBlob(icsOf(ev, start, end, code), "text/calendar", "marcoseo-consultation.ics");
+const SAVE = "Google Calendar: use the button below. Apple or Outlook: open the attached calendar file.";
+
 // ---- emails ----
 // One branded layout for every email: a white card on light gray, built from tables with inline styles so it holds up
 // in Gmail, Apple Mail, Outlook and on phones. The logo is a PNG on the live site (don't rename or remove it).
@@ -109,6 +117,10 @@ const HOME = "https://marcoseo.com";
 const LOGO = HOME + "/assets/img/email-logo.png";                       // 489 x 90 file, shown at 163 x 30
 const INK = "#1B1E22", MUTED = "#5F6670", LINE = "#E5E7EB", EDGE = "#D1D5DB", ORANGE = "#F97316", PAGE = "#ECEEF0", BOX = "#F7F8F9";
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+
+// on phones: slimmer margins, and every button the full width of the card, one under the other
+const PHONE = "<style>@media (max-width:480px){.page{padding:16px 10px!important}.card{padding:28px 18px 24px!important}" +
+  ".title{font-size:26px!important;line-height:32px!important}.cta{width:100%!important}.cta a,.alt{display:block!important}.alt{margin:0 0 10px!important}}</style>";
 
 // m: { title, sub, rows: [[label, value]], note, cta: { href, label }, links: [{ href, label }], footer, preview }
 // Centered card: logo, big title, one-line greeting, a details box, an orange pill button, then outlined buttons.
@@ -124,24 +136,24 @@ function emailParts(m) {
 
   const line = (inner, i) => '<p style="margin:' + (i ? "6px" : "0") + " 0 0;" + f + "font-size:15px;line-height:23px;color:" + INK + '">' + inner + "</p>";
   const row = ([k, v], i) => line('<b style="font-weight:700">' + esc(k) + ":</b> " + esc(v).replace(/\n/g, "<br>"), i);
-  const button = m.cta ? '<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:28px auto 0"><tr>' +
+  const button = m.cta ? '<table role="presentation" class="cta" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:28px auto 0"><tr>' +
     '<td align="center" bgcolor="' + ORANGE + '" style="border-radius:999px;background:' + ORANGE + '">' +
     '<a href="' + esc(m.cta.href) + '" target="_blank" style="display:inline-block;padding:13px 30px;' + f +
     'font-size:15px;line-height:20px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:999px">' + esc(m.cta.label) + "</a></td></tr></table>" : "";
-  const outline = (l) => '<a href="' + esc(l.href) + '" target="_blank" style="display:inline-block;margin:0 4px 8px;padding:10px 18px;border:1px solid ' + EDGE +
+  const outline = (l) => '<a class="alt" href="' + esc(l.href) + '" target="_blank" style="display:inline-block;margin:0 4px 8px;padding:10px 18px;border:1px solid ' + EDGE +
     ';border-radius:8px;background:#FFFFFF;' + f + "font-size:15px;line-height:20px;font-weight:600;color:" + INK + ';text-decoration:none">' + esc(l.label) + "</a>";
   const more = links.length ? '<div style="margin:' + (m.cta ? "16px" : "24px") + ' 0 0;text-align:center">' + links.map(outline).join("") + "</div>" : "";
 
   const html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>' + esc(m.title) + "</title></head>" +
+    '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>' + esc(m.title) + "</title>" + PHONE + "</head>" +
     '<body style="margin:0;padding:0;background:' + PAGE + ';-webkit-text-size-adjust:100%">' +
     '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">' + esc(m.preview || m.sub) + "</div>" +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + PAGE + '" style="background:' + PAGE + '"><tr><td align="center" style="padding:32px 16px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + PAGE + '" style="background:' + PAGE + '"><tr><td class="page" align="center" style="padding:32px 16px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:560px;background:#FFFFFF;border:1px solid ' + LINE +
-    ';border-radius:12px;border-collapse:separate"><tr><td align="center" style="padding:36px 32px 30px;text-align:center">' +
+    ';border-radius:12px;border-collapse:separate"><tr><td class="card" align="center" style="padding:36px 32px 30px;text-align:center">' +
     '<a href="' + HOME + '" target="_blank" style="text-decoration:none"><img src="' + LOGO + '" width="163" height="30" alt="MarcoSEO" border="0" ' +
     'style="display:block;margin:0 auto;width:163px;height:30px;border:0;outline:none;text-decoration:none"></a>' +
-    '<h1 style="margin:28px 0 0;' + f + "font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.5px;color:" + INK + '">' + esc(m.title) + "</h1>" +
+    '<h1 class="title" style="margin:28px 0 0;' + f + "font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.5px;color:" + INK + '">' + esc(m.title) + "</h1>" +
     '<p style="margin:10px 0 0;' + f + "font-size:15px;line-height:22px;color:" + MUTED + '">' + esc(m.sub) + "</p>" +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + BOX + '" style="margin:26px 0 0;background:' + BOX + ";border:1px solid " + LINE +
     ';border-radius:10px;border-collapse:separate"><tr><td align="left" style="padding:16px 18px;text-align:left">' +
@@ -156,20 +168,51 @@ function emailParts(m) {
 
 // Every email goes through here, in its own try/catch: if one fails it is logged (Apps Script > Executions)
 // and the other email and the booking carry on. send.note keeps the outcome in words, for the brand email.
-// MailApp sends from the Google account the script runs in. Run it in the arush@marcoseo.com Workspace account, so
-// emails come from marcoseo.com (signed with its DKIM record) and land in the inbox, not spam.
+//
+// Two ways out:
+//  - Gmail (the Gmail API service, in the project's Services list): the same way as an email typed in Gmail. Use this one.
+//  - MailApp, when that service isn't there or fails. On this Workspace account Google accepts MailApp emails, shows them in
+//    Sent, and never delivers them outside marcoseo.com, with no bounce (tested 2026-12-28). So "accepted" is not "arrived".
 function send(what, opts) {
   const to = opts.to + (opts.cc ? " (copy to " + opts.cc + ")" : "");
+  let problem = "The Gmail service is off";
+  if (typeof Gmail !== "undefined") {
+    try {
+      Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(mimeOf(opts), Utilities.Charset.UTF_8) }, "me");
+      send.note = "Sent to " + to;
+      console.log(what + " email: " + send.note);
+      return true;
+    } catch (err) {
+      problem = "Gmail said: " + (err && err.message || err);
+      console.error(what + " email through Gmail: " + problem);
+    }
+  }
   try {
     MailApp.sendEmail(opts);
-    send.note = "Sent to " + to + ". Emails left today: " + MailApp.getRemainingDailyQuota();
+    send.note = "MAY NOT ARRIVE at " + to + ", please write to them yourself. " + problem;
     console.log(what + " email: " + send.note);
     return true;
   } catch (err) {
-    send.note = "NOT sent to " + to + ". Google said: " + (err && err.message || err);
+    send.note = "NOT sent to " + to + ". " + problem + ". Google said: " + (err && err.message || err);
     console.error(what + " email: " + send.note + " " + (err && err.stack || ""));
     return false;
   }
+}
+// the email as Gmail's API wants it: plain text and HTML versions, then any attached files
+function mimeOf(o) {
+  const b64 = (v) => (typeof v === "string" ? Utilities.base64Encode(v, Utilities.Charset.UTF_8) : Utilities.base64Encode(v)).replace(/.{76}(?=.)/g, "$&\r\n");
+  // header text in short encoded pieces, so names with accents (or line breaks) can't break the headers
+  const head = (v) => (Array.from(String(v).replace(/\s+/g, " ")).join("\u0000").match(/(?:[^\u0000]+\u0000?){1,10}/g) || [""])
+    .map((x) => "=?UTF-8?B?" + Utilities.base64Encode(x.replace(/\u0000/g, ""), Utilities.Charset.UTF_8) + "?=").join("\r\n ");
+  const mark = "m" + Utilities.getUuid().replace(/-/g, ""), alt = "a" + mark;
+  const part = (type) => "Content-Type: " + type + "\r\nContent-Transfer-Encoding: base64\r\n";
+  return ["From: " + head(o.name || "MarcoSEO") + " <" + BRAND_EMAIL + ">", "To: " + o.to, o.cc ? "Cc: " + o.cc : "", "Reply-To: " + (o.replyTo || BRAND_EMAIL),
+    "Subject: " + head(o.subject), "MIME-Version: 1.0", 'Content-Type: multipart/mixed; boundary="' + mark + '"'].filter(Boolean).join("\r\n") + "\r\n\r\n" +
+    "--" + mark + '\r\nContent-Type: multipart/alternative; boundary="' + alt + '"\r\n\r\n' +
+    "--" + alt + "\r\n" + part("text/plain; charset=UTF-8") + "\r\n" + b64(o.body) + "\r\n" +
+    "--" + alt + "\r\n" + part("text/html; charset=UTF-8") + "\r\n" + b64(o.htmlBody) + "\r\n--" + alt + "--\r\n" +
+    (o.attachments || []).map((f) => "--" + mark + "\r\n" + part(f.getContentType() + '; name="' + f.getName() + '"') +
+      'Content-Disposition: attachment; filename="' + f.getName() + '"\r\n\r\n' + b64(f.getBytes()) + "\r\n").join("") + "--" + mark + "--\r\n";
 }
 function mailVisitor(to, subject, m, attachments, cc) {
   const { text, html } = emailParts(m), opts = { to, replyTo: BRAND_EMAIL, name: "MarcoSEO", subject, body: text, htmlBody: html, attachments: attachments || [] };
@@ -187,9 +230,10 @@ function sendBookingEmails(b) {
   const client = mailVisitor(b.email, "Confirmed: Your Consultation with MarcoSEO", {
     title: "You're booked!", sub: "Hi " + first + ", your free " + LENGTH + "-minute consultation with MarcoSEO is confirmed.",
     rows: b.rows,                                                        // the same details box as the brand email
+    note: SAVE,
     cta: b.meet ? { href: b.meet, label: "Join the call" } : null, links: visitorLinks(b.code, b.start, b.end, b.meet),
     preview: "Free consultation on " + short + " Pacific time.",
-  }, [], b.guests);
+  }, [icsBlob(b.ev, b.start, b.end, b.code)], b.guests);
   // the brand email says whether the client's email went out, and if not, why (so nobody has to dig through the logs)
   const clientNote = send.note;
   const brand = mailBrand("New Booking: " + b.name + " — " + short + " PT", b.email, {
@@ -286,7 +330,7 @@ function book(d) {
   const rows = answerRows(Object.assign({}, d, { name, email, business, guests: guests.join(", ") }), when);
 
   // the call in the Google Calendar, with its own Meet link. No attendees, so Google sends no invite: the visitor gets only
-  // our email (guests are copied on it), and adds the call with the attached calendar file or the Add to Calendar button.
+  // our emails (guests are copied on them), and adds the call with the attached calendar file or the Add to Calendar button.
   // If this fails, doPost answers success: false and the site sends the booking through its backup form.
   const ev = Calendar.Events.insert({
     summary: "Free consultation: " + name + " (" + business + ")",
@@ -294,7 +338,7 @@ function book(d) {
     start: { dateTime: slot.start.toISOString(), timeZone: TZ },
     end: { dateTime: slot.end.toISOString(), timeZone: TZ },
     conferenceData: { createRequest: { requestId: Utilities.getUuid(), conferenceSolutionKey: { type: "hangoutsMeet" } } },
-    extendedProperties: { private: { booking: code, name: name, email: email, business: business } },
+    extendedProperties: { private: { booking: code, name: name, email: email, business: business, guests: guests.join(",") } },
     reminders: { useDefault: true },
   }, "primary", { conferenceDataVersion: 1, sendUpdates: "none" });
   const meet = ev.hangoutLink || "";
@@ -319,17 +363,38 @@ function change(d) {
 
   const slot = slots().find((s) => s.key === d.slot);
   if (!slot || blocked(slot, b.ev.id)) return out({ success: false, taken: true, message: "That time was just taken." });
-  const ev = Calendar.Events.patch({ start: { dateTime: slot.start.toISOString(), timeZone: TZ }, end: { dateTime: slot.end.toISOString(), timeZone: TZ } },
-    "primary", b.ev.id, { sendUpdates: "all" });
-  if (b.email) mailVisitor(b.email, "Moved: your call with MarcoSEO is now " + shortOf(slot.start), {
-    title: "Your call has moved", sub: "Hi " + first + ", your free " + LENGTH + "-minute consultation with MarcoSEO is at a new time.",
-    rows: [["New time", whenOf(slot.start, slot.end)], ["Duration", LENGTH + " minutes"]], note: "Use Add to Calendar below to save the new time.",
-    cta: meet ? { href: meet, label: "Join the call" } : null, links: visitorLinks(d.code, slot.start, slot.end, meet), preview: "Your call is now " + shortOf(slot.start) + " Pacific time.",
-  });
-  mailBrand("Moved: " + b.name + " — " + shortOf(slot.start) + " PT", b.email, {
-    title: "Booking moved", sub: who + " moved their free consultation.",
-    rows: [["New time", whenOf(slot.start, slot.end)], ["Was", whenOf(b.start, b.end)], ["Email", b.email]],
-    cta: meet ? { href: meet, label: "Join the call" } : null, footer: "Reply to this email to write to " + first + " directly." });
+  const when = whenOf(slot.start, slot.end), was = whenOf(b.start, b.end), now = shortOf(slot.start);
+  const ev = Calendar.Events.patch({ start: { dateTime: slot.start.toISOString(), timeZone: TZ }, end: { dateTime: slot.end.toISOString(), timeZone: TZ },
+    description: String(b.ev.description || "").replace(/^When: .*$/m, () => "When: " + when) }, "primary", b.ev.id, { sendUpdates: "all" });
+
+  // the call has moved; the emails can't undo that, whatever happens to them
+  const rows = [["New time", when], ["Was", was], ["Duration", LENGTH + " minutes"]].concat(bookingDetails(b));
+  const join = meet ? { href: meet, label: "Join the call" } : null;
+  let clientNote = "No email address on the booking, so nothing was sent.";
+  try {
+    if (b.email) {
+      mailVisitor(b.email, "Moved: your call with MarcoSEO is now " + now, {
+        title: "Your call has moved", sub: "Hi " + first + ", your free " + LENGTH + "-minute consultation with MarcoSEO is at a new time.",
+        rows: rows, note: SAVE + " If you saved the old time, delete it.",
+        cta: join, links: visitorLinks(d.code, slot.start, slot.end, meet), preview: "Your call is now " + now + " Pacific time.",
+      }, [icsBlob(ev, slot.start, slot.end, d.code)], b.guests);
+      clientNote = send.note;
+    }
+  } catch (err) {
+    clientNote = "NOT sent. " + (err && err.message || err);
+    console.error("Move: client email: " + (err && err.stack || err));
+  }
+  try {
+    mailBrand("Moved: " + b.name + " — " + now + " PT", b.email, {
+      title: "Booking moved", sub: who + " moved their free consultation. Your Google Calendar has the new time.",
+      rows: [["Email to the client", clientNote]].concat(rows), cta: join,
+      links: [ev.htmlLink ? { href: ev.htmlLink, label: "Open in Calendar" } : null,
+        { href: changeLink(d.code), label: "Reschedule" }, { href: cancelLink(d.code), label: "Cancel" }].filter(Boolean),
+      footer: "Reply to this email to write to " + first + " directly.", preview: now + " PT, was " + old + ", " + b.email,
+    });
+  } catch (err) {
+    console.error("Move: brand email: " + (err && err.stack || err));
+  }
   return out({ success: true, meet: meet });
 }
 
@@ -361,9 +426,9 @@ function cancelBooking(b) {
       client = mailVisitor(b.email, "Cancelled: your call with MarcoSEO, " + old, {
         title: "We're sad to see you go" + (first ? ", " + first : ""),
         sub: "Your free consultation with MarcoSEO is cancelled. If you change your mind, you can book a new time any day.",
-        rows: [["Status", "Cancelled"], ["Was", was]],
+        rows: [["Status", "Cancelled"], ["Was", was]], note: "If you saved the call to your own calendar, delete it there.",
         cta: { href: SITE, label: "Book a new time" }, preview: "Your call on " + old + " Pacific time is cancelled.",
-      });
+      }, [], b.guests);
       clientNote = send.note;
     } catch (err) {
       clientNote = "NOT sent. " + (err && err.message || err);

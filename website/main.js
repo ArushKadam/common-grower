@@ -762,7 +762,7 @@ if (form) {
     if (query.get("cancel")) askCancel();
   }).catch(() => noBooking("We could not load your booking just now. Try the link in your email again, or book a new time below."));
   function askMove() {
-    move.innerHTML = `<h3>Move your call?</h3><p>We will update your calendar invite and email you.</p>
+    move.innerHTML = `<h3>Move your call?</h3><p>We will move it on our calendar and email you the new time.</p>
       <dl><dt>From</dt><dd>${callText(changing.day, changing.time)}</dd><dt>To</dt><dd>${callText(day, time)}, Pacific time</dd></dl>
       <p class="err" role="alert" hidden></p>
       <div class="bk__acts"><button class="btn btn--plain" type="button" data-act="back">Back</button><button class="btn btn--primary" type="button" data-act="move">Move my call</button></div>`;
@@ -810,9 +810,9 @@ if (form) {
     loadTaken();                   // the old time frees up, the new one is taken
     done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
       <h3>Your call has moved, ${esc(changing.first)}</h3>
-      <p>Your calendar invite has the new time, and we sent you an email.</p>
+      <p>We sent you an email with the new time. If you saved the old time to your calendar, delete it.</p>
       <dl><dt>When</dt><dd>${say(day, LONG)}<br>${time} – ${clock(end)}, Pacific time</dd>
-        <dt>Where</dt><dd>${meet ? `Google Meet: <a href="${esc(meet)}" target="_blank" rel="noopener">${esc(meet.replace(/^https?:\/\//, ""))}</a>` : "Google Meet. The link is in your invite."}</dd></dl>
+        <dt>Where</dt><dd>${meet ? `Google Meet: <a href="${esc(meet)}" target="_blank" rel="noopener">${esc(meet.replace(/^https?:\/\//, ""))}</a>` : "Google Meet. The link is in your email."}</dd></dl>
       ${meet ? `<a class="bk__join" href="${esc(meet)}" target="_blank" rel="noopener">${CAM}Join the call</a>` : ""}
       <div class="bk__more bk__more--two">
         <a class="bk__alt" href="book.html?booking=${encodeURIComponent(CODE)}">Reschedule</a>
