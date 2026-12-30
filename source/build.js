@@ -642,7 +642,7 @@ const film=require("./ppf-and-coating.js")({head,nav,foot,end,ask,CTA,I,plans,SA
 const hvac=require("./hvac-seo.js")({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS});
 
 // ---------- guides (one question each) ----------
-const guides=require("./guides.js")({head,nav,foot,end,ask,END_FONTS});
+const guides=require("./guides.js")({head,nav,foot,end,ask,plans,SALE,usd,END_FONTS});
 
 // ---------- terms ----------
 // Rules for the website, the free check and the free call only. Paid work is covered by the signed client agreement, so no refund,

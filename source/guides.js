@@ -1,9 +1,11 @@
 // The words and layout of the guides: pages that answer one question. build.js passes in the shared parts of the site.
-// To add a guide, add an entry to GUIDES. build.js makes the page. Add it to sitemap.xml and llms.txt by hand.
+// To add a guide, add an entry to the list. build.js makes the page. Add it to sitemap.xml and llms.txt by hand.
 // Sources for each guide are kept in keywords/owner-questions/sources.md in the main folder.
 const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}<span class="vh"> (opens in a new tab)</span></a>`;
 const G=(id,words)=>out("https://support.google.com/business/answer/"+id+"?hl=en",words);
-const GUIDES=[{
+const AH=words=>out("https://ahrefs.com/blog/seo-pricing/",words),SE=words=>out("https://seranking.com/blog/seo-pricing/",words),GO=words=>out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo",words);
+// Prices always come from the plans in build.js, so a guide changes when they do. keep: the made-up profit per job in the cost example
+const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.map(p=>p.price-sale),lowN=Math.min(...all),low=usd(lowN),high=usd(Math.max(...all)),keep=300;return [{
  // Main search: "why is my business not showing up on google". Also: "why is my business not on google maps"
  file:"not-on-google-maps",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",
  title:"Why Your Business Is Not Showing Up on Google Maps | MarcoSEO",
@@ -44,8 +46,52 @@ const GUIDES=[{
   ["Why can I see my business on Google when customers can't?","You may be signed in to the account that manages it. A suspended profile is hidden from other people, but you can still find it in your account. Search again in a private window to see what customers see."],
   ["Can I pay Google to show up higher on Maps?","No, not in the regular results. You can buy ads, which are marked as ads and stop when you stop paying."],
   ["Should I make a new profile if the old one won't show up?","No. A second profile for the same business can be treated as a duplicate and hidden. Find the old login, or ask Google for access to the profile."]]
-}];
-module.exports=({head,nav,foot,end,ask,END_FONTS})=>GUIDES.map(g=>{
+},{
+ // Main search: "how much does seo cost for a small business". Also: "seo services cost", "local seo cost", "seo cost per month"
+ file:"seo-cost-small-business",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Surveys and prices checked on",
+ title:"How Much Does SEO Cost for a Small Business? | MarcoSEO",
+ desc:"What SEO companies say they charge, what our own plans cost and include, and how many extra jobs a monthly price has to bring in to pay for itself.",
+ h1:"How much does SEO cost for a small business?",
+ answer:`SEO companies most commonly charge $500 to $1,000 a month, according to two surveys of the people who sell it. In the US and Canada, many charge more. Our own plans at MarcoSEO cost $${low} to $${high} a month plus setup, and cover more than SEO. Before you compare prices, compare what each one includes.`,
+ table:{h:"What two surveys found",lead:"Both asked companies what they charge, not owners what they paid.",
+  heads:["What they asked","What they found"],
+  rows:[["Most common monthly price",`$500 to $1,000 in ${AH("Ahrefs' survey")} of 439 sellers, and in ${SE("SE Ranking's survey")} of 260`],
+   ["How many charge less than $1,000","64% in the SE Ranking survey, where most of the agencies had fewer than 10 people"],
+   ["How many charge $2,000 or less","About 69% in the Ahrefs survey"],
+   ["US and Canada only","79% charge more than $1,000 in the Ahrefs survey. 22% charge more than $2,000 in the SE Ranking survey"]]},
+ steps:[
+  ["limits","Be careful with the word \"average\"",`<p>You may see that an SEO agency costs ${AH("$3,209 a month on average")}. To get that number, Ahrefs assumed that everyone charges the top of their price range. So it runs high.</p>
+<p>The surveys have limits too. Ahrefs last updated its page in August 2024. SE Ranking says its own sample may be too small to be sure of. Use them to see if a quote is in the normal range, not to decide if it is fair.</p>`],
+  ["ours","What we charge, and what you get",`<p>${sale?"These are our Christmas Sale prices. ":""}Each plan includes everything in the one above it.</p>
+<table class="gd-table"><thead><tr><th scope="col">Plan</th><th scope="col">What is in it</th></tr></thead><tbody>${plans.map((p,i)=>`<tr><th scope="row">${p.name}<br>$${now(p)} a month<small>${p.fee}</small></th><td>${p.key.filter(x=>!/^Everything in/.test(x)).map(x=>x.replace("Show up when people ask ChatGPT","AEO, the work that helps ChatGPT understand and mention you").replace("Top 3 on Maps in 90 days, guaranteed","If you are not in the top 3 on Google Maps in 90 days, the next month is free")).join(". ")}.</td></tr>`).join("")}</tbody></table>
+<p>We are not the cheapest. Part of the price is not SEO at all: even Starter texts back the calls you miss. If all you want is a few pages improved, a smaller job from someone else may suit you better.</p>
+<p>The free month is a promise about your bill. It is not a promise about what Google will do, because ${GO("nobody can guarantee first place")}. <a href="index.html#pricing">See the full list for each plan</a>.</p>`],
+  ["why","Why one quote is $500 and another is $3,000",`<p>They are often not for the same work. These things move the price:</p>
+<ul>
+<li><b>How much gets made:</b> two articles a month is less work than twelve.</li>
+<li><b>How many pages you need:</b> one trade in one town is a smaller job than six services in ten towns.</li>
+<li><b>What shape your site is in:</b> a site that has to be fixed first takes longer.</li>
+<li><b>What else is included:</b> ads, reviews, call answering and booking are not SEO, but they can be in the same bill.</li>
+</ul>`],
+  ["ask","Ask these five questions about any quote",`<ul>
+<li>What will you do each month? Ask for a number of pages, articles or fixes.</li>
+<li>What is extra? Ask about setup, ads and changes to the website.</li>
+<li>Who owns the website, the articles and the Google profile if we stop?</li>
+<li>How long am I signed up for, and how do I cancel?</li>
+<li>How will you measure it, and ${GO("will you share every change you make")}?</li>
+</ul>
+<p>Ask us the same five. If a company will not answer in plain words, keep looking.</p>`],
+  ["earn","Work out what it has to earn",`<p>Take the monthly price and divide it by what you keep from one job, after parts and labor. That is how many extra jobs a month it takes to break even.</p>
+<p>For example, say you keep $${usd(keep)} from a job. A plan at $${low} a month needs ${Math.ceil(lowN/keep)} extra jobs a month. At $500 a month, you need ${Math.ceil(500/keep)}. Setup is on top of that.</p>
+<p>SEO often takes months, so plan to pay for a while before those jobs come.</p>`]],
+ stop:["When not to pay for SEO yet",`<p>Google says a small local business can ${GO("probably do much of the work")} itself. Start there if money is tight. Fill in your Google profile, ask every customer for an honest review, and give each main service its own page. Our guide to <a href="not-on-google-maps.html">showing up on Google Maps</a> covers the first checks.</p>
+<p>Wait if you need calls this week, if you are already booked out, or if calls go unanswered now. More calls will not help until someone picks up.</p>`],
+ faq:[
+  ["Do I have to pay Google for SEO?",`No. ${GO("It costs nothing")} to appear in the regular results, and Google does not take money to rank a site there. You pay for the work, not the spot. Ads are separate.`],
+  ["Can I pay once instead of every month?",`Sometimes. In ${SE("SE Ranking's survey")}, one-time projects most commonly cost $500 to $2,000. That can suit a clear job, such as fixing five pages. Writing new pages and asking for reviews is work that goes on.`],
+  ["Does a higher price mean better results?","Not by itself, and neither survey shows that it does. Look at what gets done each month and whether calls go up."]]
+}];};
+module.exports=({head,nav,foot,end,ask,plans,SALE,usd,END_FONTS})=>list({plans,SALE,usd}).map(g=>{
  const url="https://marcoseo.com/"+g.file+".html",plain=t=>t.replace(/<[^>]+>/g,"");
  const org={"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"};
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
@@ -58,7 +104,7 @@ module.exports=({head,nav,foot,end,ask,END_FONTS})=>GUIDES.map(g=>{
     <header class="gd-top">
       <h1>${g.h1}</h1>
       <p class="gd-answer" data-answer>${g.answer}</p>
-      <p class="gd-by">By MarcoSEO. Checked against Google's help pages on <time datetime="${g.checked}">${g.checkedWords}</time>.</p>
+      <p class="gd-by">By MarcoSEO. ${g.by||"Checked against Google's help pages on"} <time datetime="${g.checked}">${g.checkedWords}</time>.</p>
     </header>
     <section aria-labelledby="gd-start">
       <h2 id="gd-start">${t.h}</h2>
