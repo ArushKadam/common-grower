@@ -131,6 +131,7 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .bk[data-step] .bq, .bk:not([data-step="2"]) .bk__move { display: none; }
 /* changing a booked call shows only the day and time */
 .bk--change :is(.bq__top, .bq__foot, .bq__legal) { display: none; }
+.bk--change .bq__step { padding-top: 0; }
 .bk--change .bq, .bk--change .bk__move { max-width: 46rem; margin-inline: auto; }
 .bk__move { padding: clamp(1.25rem, 3vw, 2.6rem); }
 .bk__acts { display: flex; gap: .5rem; margin-left: auto; }
@@ -192,14 +193,14 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
   .bq__dashes i { width: 22px; }
   .bq__host { gap: .55rem; font-size: 1rem; white-space: nowrap; }
   .pills { gap: .5rem; }
-  .pill > span { min-height: 50px; padding: .45rem 1.05rem .45rem .85rem; gap: .55rem; font-size: 1rem; }
+  .pill > span { min-height: 46px; padding: .4rem 1.05rem .45rem .85rem; gap: .55rem; font-size: 1rem; }
   .days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .day { min-height: 60px; }
   .pick__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bq__step[data-q="you"] .bq__body { grid-template-columns: minmax(0, 1fr); }
   .bq__foot .btn--primary { flex: 1; max-width: 15rem; }
   /* the long list of answers: Next stays in reach of the thumb */
-  .js .bq[data-at="help"] .bq__foot { position: sticky; bottom: 0; z-index: 1; margin: 1rem calc(var(--pad) * -1) calc(var(--pad) * -1); padding: .7rem var(--pad) calc(.8rem + env(safe-area-inset-bottom)); border-radius: 0 0 20px 20px; background: var(--b-card); }
+  .js .bq[data-at="help"] .bq__foot { position: sticky; bottom: 0; z-index: 1; margin: 1rem calc(var(--pad) * -1) calc(var(--pad) * -1); padding: .7rem var(--pad) calc(.8rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--b-line); border-radius: 0 0 20px 20px; background: var(--b-card); }
   .js .bq[data-at="help"] .bq__foot .btn--primary { max-width: none; }
   .bq[data-at="help"] .pill input { scroll-margin-bottom: 7rem; }
   .bk__acts { width: 100%; }
@@ -221,7 +222,7 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .contact:has(.bk) .contact__side { margin-bottom: 1.6rem; }
 .contact:has(.bk) .details { order: 3; margin-top: 1.8rem; }
 .bq__top { padding-bottom: 1.2rem; border-bottom: 1px solid var(--b-line); }
-.bq__step { padding-top: clamp(1.6rem, 3.4vw, 2.6rem); }
+.bk:not(.bk--change) .bq__step { padding-top: clamp(1.6rem, 3.4vw, 2.6rem); }
 @media (min-width: 641px) {
   .bk:not(.bk--change) .bq { min-height: 32rem; }
   .bq__step:not([hidden]) { flex: 1; }
