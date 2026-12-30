@@ -21,7 +21,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
  steps:[
   ["verified","Check that your profile is verified",`<p>Sign in to the Google Account you use for the business and search Google for "my business". If you see a button that says "Get verified", you are not finished. Google says ${G("145585","only verified businesses")} can show their details on Maps and Search.</p>
 <p>If no profile comes up, ${G("2911778","add or claim one")}. It is free.</p>
-<p>Google ${G("7107242","chooses how you verify")}, and you cannot change the method. If it asks for a video, ${G("14271705","film it in one take, for at least 30 seconds")}. Show a street sign or landmark, your tools or sign, and something only the owner can open, such as the van. The review can take up to 5 business days.</p>`],
+<p>Google ${G("7107242","chooses how you verify")}, and you cannot change the method. If it asks for a video, ${G("14271705","film it in one take, for at least 30 seconds")}. Show a street sign or landmark, your tools or sign, and something only the owner can open, such as the van. The review can take up to 5 business days. Our guide has <a href="google-business-profile-video-verification.html">a shot list for the verification video</a>.</p>`],
   ["new","Give a new profile up to 30 days",`<p>A new or newly verified profile can take ${G("2911778","up to 30 days")} to show up steadily. Changes to a profile you already have can take ${G("145585","up to 3 days")}.</p>
 <p>Write down the date you verified or edited it. If you are still inside that time, wait. Do not make a second profile.</p>`],
   ["suspended","Look for a suspension notice",`<p>If Google suspends your profile, ${G("145585","other people cannot see it")}. The notice goes to the Google Account that manages the profile, so check that inbox. If an old employee or agency set it up, the notice may have gone to them.</p>
@@ -140,6 +140,65 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Why was my profile suspended when I did nothing wrong?","The appeals tool should show the reason. It may not be something you did this week. Google also uses reports from other people, and a problem with your Google Account can suspend the profile too."],
   ["Will I lose my reviews?","Google's help pages on suspension do not say, so we will not guess. They do say that if your appeal works, Google brings back both the profile and its owner. Check your reviews when it returns, and contact Google if any are missing."],
   ["Can I still show up on Google while I am suspended?","Your profile will not show, but your website is separate and can still come up in the regular results."]]
+},{
+ // Main search: "google business profile video verification"
+ file:"google-business-profile-video-verification",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",
+ title:"Google Won't Verify My Business: Video Verification Help | MarcoSEO",
+ desc:"What to film for Google's verification video, with a shot list for businesses that go to customers, and what to do when Google says no.",
+ h1:"Why won't Google verify my business, and how does video verification work?",
+ answer:"Google may not have enough proof of where your business is, that it is real and that you run it. For video verification, you film all three on your phone, in one take of at least 30 seconds. If Google says no, open Review issues, see what was missing and film again.",
+ table:{h:"Start with what you see",lead:"Sign in to the Google Account that manages your profile, then open the profile.",
+  heads:["What you see","What to do first"],
+  rows:[["You are asked for a video",'<a href="#before">Get ready</a>, then <a href="#film">follow the shot list</a>'],
+   ['A "Review issues" button','<a href="#rejected">Find out what was missing</a>'],
+   ["You are waiting for a code",'<a href="#code">Check what can stop a code</a>'],
+   ['"Get verified" has come back','<a href="#again">Verify again</a>'],
+   ["You sent everything and heard nothing",'<a href="#wait">Check how long it has been</a>']]},
+ steps:[
+  ["before","Before you film",`<p>You have to ${G("14271705","record the video live from your profile, on a phone")}. You cannot send one you made earlier. Check these first:</p>
+<ul>
+<li><b>Your name:</b> the name on your sign, van or papers must match your profile.</li>
+<li><b>Your address:</b> if customers do not come to you, take the address off your profile.</li>
+<li><b>Your signal:</b> you cannot record offline, so check your connection where you will film.</li>
+<li><b>Your route:</b> walk it once. The video has to be one take, with no cuts, and ${G("14271705","at least 30 seconds long")}.</li>
+</ul>
+<p>Keep other people's faces out of it. Do not show bank, tax or ID numbers.</p>`],
+  ["film","What to film",`<p>Google wants ${G("14271705","three things")}, and they depend on how you work.</p>
+<h3>If you go to customers</h3>
+<table class="gd-table"><thead><tr><th scope="col">What Google wants to see</th><th scope="col">What to show</th></tr></thead><tbody>
+<tr><th scope="row">1. Where you are</th><td>A street sign, a landmark or your building number. If you work from home, signs and landmarks near your home are fine</td></tr>
+<tr><th scope="row">2. That the business is real</th><td>Your tools, equipment, business cards or a shirt with your name on it</td></tr>
+<tr><th scope="row">3. That you run it</th><td>Open the van with your key, with your name showing on it, or do some of the work. You can also show a permit, invoice or utility bill with your business name</td></tr>
+</tbody></table>
+<h3>If customers come to you</h3>
+<table class="gd-table"><thead><tr><th scope="col">What Google wants to see</th><th scope="col">What to show</th></tr></thead><tbody>
+<tr><th scope="row">1. Where you are</th><td>The street sign, your building number and the businesses next door</td></tr>
+<tr><th scope="row">2. That the business is real</th><td>Your permanent sign, with the same name as your profile</td></tr>
+<tr><th scope="row">3. That you run it</th><td>Something only staff can do, such as opening the register, the kitchen or the storage room</td></tr>
+</tbody></table>
+<h3>An example</h3>
+<p>Here is a made-up example for a plumber who works from home. Start at the street sign on the corner. Walk to the van and show the name on the side. Open it with your key and show the tools. Finish on an invoice with the business name, with the customer's details covered.</p>
+<p>To begin, open your profile on your phone and tap Get verified, then Business video. Watch the video before you upload it. You can record it again if something is missing.</p>`],
+  ["rejected","If Google says no to your video",`<p>Tap ${G("14271705","Review issues")} on your profile. Google gives the reasons there. Its own examples are a business name that cannot be seen on the storefront, no nearby area shown, and no proof that you run the business.</p>
+<p>Then film a new video. Show everything from the first one again, plus what was missing. Do not send only the missing part.</p>`],
+  ["code","If you are waiting for a code",`<p>Google ${G("7107242","chooses the ways you can verify")}. If you see more than one, you can try another.</p>
+<ul>
+<li><b>Phone:</b> a person has to answer. A phone menu ("press 1 for sales") cannot take the code.</li>
+<li><b>Mail:</b> ${G("7107242","most codes arrive within 14 days")}, and a code stops working after 30 days. Do not change your name, address or category while you wait, and do not ask for a second code. Either one cancels the first.</li>
+</ul>
+<p>Do not give the code to anyone. Google says it will never ask you for it.</p>`],
+  ["again","If Google asks you to verify again",`<p>When "Get verified" comes back, ${G("7107242","Google could not fully verify you")}. Go through the steps again, and try another method if you see one.</p>
+<p>It can also happen after you change your business details. Make sure the new details are right, then verify again.</p>`],
+  ["wait","If you have heard nothing",`<p>Google says a review takes ${G("7107242","up to 5 business days")}, and on rare occasions longer. Once you are verified, you get an email.</p>
+<p>If that time has passed, open your profile and look for a new button or message. Try any other method it offers. If none works, ${out("https://support.google.com/business/gethelp?symptom=no_way_to_verify_is_offered","contact Google's support team")}. Google asks you to try the methods you have first.</p>`]],
+ stop:["When you do not need help, and when it will not work",`<p>Adding and verifying a business is ${G("2911778","free")}, and you can do it yourself. The video has to be filmed where you work, so we cannot do that part for you.</p>
+<p>An online-only business ${G("14271705","cannot be verified")}, however good the video is. You have to serve customers in person.</p>
+<p>Once you are verified, help can make sense if you want more calls from your profile. <a href="index.html#pricing">Our plans and prices are on our home page</a>. If your profile says suspended, that is a different problem. See <a href="google-business-profile-suspended.html">how to get a suspended profile back</a>.</p>`],
+ faq:[
+  ["What if my van has no name on it?",`Show something else. Google also accepts ${G("14271705","a permit, invoice or utility bill")} that matches the name on your profile. You can also film your tools and yourself doing the work.`],
+  ["Do I have to show my home address?",`Not on your profile. If customers do not come to you, Google says to leave the address off. In the video, you can film ${G("14271705","signs and landmarks near your home")}.`],
+  ["Can I delete the video afterward?",`Yes. Google lets you ${G("14271705","delete it at any time")} in your profile's advanced settings. If you do not, Google says it will delete it later.`],
+  ["How soon will I show up after I am verified?",`It can take ${G("2911778","up to 30 days")} to show up steadily. If you are still missing after that, see <a href="not-on-google-maps.html">why a business does not show up on Google Maps</a>.`]]
 }];};
 module.exports=({head,nav,foot,end,ask,plans,SALE,usd,END_FONTS})=>list({plans,SALE,usd}).map(g=>{
  const url="https://marcoseo.com/"+g.file+".html",plain=t=>t.replace(/<[^>]+>/g,"");
