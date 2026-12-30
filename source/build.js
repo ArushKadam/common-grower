@@ -104,7 +104,7 @@ const QA=[
 // opened right after one, because that address holds the private code that can move or cancel the call.
 // data-clarity-mask="true" hides an element's words in recordings; it is on every place that repeats what a visitor typed.
 // The privacy policy and the footer describe it: change them too if it goes.
-const CLARITY="";
+const CLARITY="101bhiogcx2";
 const clarity=CLARITY&&`<script>if(location.hostname==="marcoseo.com"&&!/[?&]booking=/.test(location.search+document.referrer))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY}");</script>\n`;
 const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <html lang="en">
