@@ -694,7 +694,7 @@ for(const g of guides)fs.writeFileSync(out+g.file+".html",g.html);
 for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"],["ppf-marketing","ppf-marketing.html"],["ceramic-coating-marketing","ceramic-coating-marketing.html"],...guides.map(g=>[g.file,g.file+".html"])]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
-fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-guides.css")+read("8-booking.css"));
+fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-guides.css")+read("8-booking.css")+read("9-coating-hood.css"));
 const m=read("menu-and-forms.js"),from=m.indexOf("// Example screens on the Services"),to=m.indexOf("// Booking form:");
 if(from<0||to<0)throw Error("menu-and-forms.js has lost its markers");
 fs.writeFileSync(out+"main.js",m.slice(0,from)+read("motion.js")+m.slice(to));

@@ -1,0 +1,35 @@
+/* ---------- the half coated hood on ceramic-coating-marketing.html ---------- */
+.cc-hero { padding-top: clamp(5.4rem, 10vh, 7.5rem); padding-bottom: clamp(3rem, 6vh, 5rem); }
+.cc-hero .duo__in { grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); }
+.cc-hood__stage { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--round); background: #C2C8C8; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cc-hood__stage.is-live { cursor: crosshair; }
+.cc-hood__stage img, .cc-hood__stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.cc-hood__stage img { -webkit-user-drag: none; pointer-events: none; }
+.cc-hood__stage canvas { opacity: 0; }
+.cc-hood__stage.is-live canvas { opacity: 1; }
+.cc-hood__tag { position: absolute; z-index: 1; padding: .3rem .75rem; border-radius: 8px; background: #FFFFFF; color: var(--text); font-size: .9375rem; font-weight: 600; line-height: 1.4; pointer-events: none; }
+.cc-hood__tag--bare { left: 1rem; bottom: 1rem; }
+.cc-hood__tag--coated { right: 1rem; top: 1rem; }
+.cc-hood__tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; max-width: 24rem; margin: 1rem auto 0; padding: 4px; border-radius: 14px; background: var(--stage); }
+.cc-hood__tools button { min-height: 46px; padding: .3rem .4rem; border: 0; border-radius: 10px; background: none; color: var(--muted); font: 500 1rem/1.2 var(--font); cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .12s ease; }
+.cc-hood__tools button:active { transform: scale(.98); }
+.cc-hood__tools button[aria-pressed="true"] { background: #FFFFFF; color: var(--text); font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .cc-hood__tools button:hover { color: var(--text); } }
+.cc-hood__hint { margin-top: .5rem; text-align: center; font-size: .9375rem; color: var(--muted); visibility: hidden; }   /* its space is kept, so nothing jumps when the water is ready */
+.cc-hood.is-live .cc-hood__hint { visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .cc-hood__hint { display: none; } }
+.cc-hood__touch { display: none; }
+@media (hover: none) { .cc-hood__mouse { display: none; } .cc-hood__touch { display: inline; } }
+.cc-hood dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem clamp(1rem, 2vw, 2rem); margin-top: 1.4rem; font-size: 1rem; line-height: 1.45; }
+.cc-hood dt { font-weight: 600; }
+.cc-hood dd { margin: .2rem 0 0; color: var(--muted); }
+.cc-hood .ds-src { max-width: none; margin-top: 1rem; font-size: .875rem; }
+@media (max-width: 1000px) {
+  .cc-hero .duo__in { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+}
+@media (max-width: 680px) {
+  .cc-hood__stage { aspect-ratio: 4 / 5; }
+  .cc-hood dl { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .cc-hood dl div { display: grid; grid-template-columns: 6.6rem 1fr; gap: .6rem; }
+  .cc-hood dd { margin: 0; }
+}

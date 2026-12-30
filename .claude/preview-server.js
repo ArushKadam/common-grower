@@ -1,7 +1,7 @@
 // Local preview of the website folder. Not part of the published site.
 const http = require("http"), fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..", "website");
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".mp4": "video/mp4" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".mp4": "video/mp4" };
 http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split("?")[0]);
   const file = path.join(root, url.endsWith("/") ? url + "index.html" : url);

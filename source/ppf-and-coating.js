@@ -39,6 +39,7 @@ const PPF_FAQ=[
  ["Can you promise me a number of film jobs?","No. We cannot know how many people near you want film this month, or how you price it. We can show you the calls, the reviews and where you rank, and tell you what we would change."]];
 
 // ---------- ceramic coating ----------
+const {hood,hoodJs}=require("./coating-hood.js");
 const CLAIMS=[
  ["Stops rock chips","Makes washing easier and helps with light marks. For rock chips, ask us about film.",`Ceramic Pro, a coating maker, says coatings ${out(CPRO,"do not give enough protection from rock chips")}.`],
  ["9H, so it will not scratch","It can resist light scratches. It will not stop a key, a branch or a gritty sponge.",`9H is a ${out(CPRO,"grade on a pencil hardness scale")}, not a promise about scratches.`],
@@ -209,14 +210,14 @@ f.value=t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());f.addEventListe
  const coating=head("Ceramic Coating Marketing for Detail Shops | MarcoSEO","Ceramic coating marketing in plain words: five claims to fix on your page, how to explain the price, how to bring customers back each year and what it costs.","Ceramic coating marketing for detail shops",
   ld("Ceramic coating marketing","Marketing for ceramic coating and detail shops","ceramic-coating-marketing.html",cf)+END_FONTS)+nav("coating")+`
 <main id="main" class="detailing film">
-  <section class="duo">
+  <section class="duo cc-hero">
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Ceramic coating marketing for detail shops.</h1>
         <p>We help car owners nearby find your coating page, understand what they are paying for and come back for the yearly check.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
       </div>
-      ${sheet}
+      ${hood}
     </div>
   </section>
 
@@ -233,6 +234,17 @@ f.value=t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());f.addEventListe
       <h2 id="cc-claims-h" class="rise"><span>Five coating claims to fix on your page</span></h2>
       <p class="lead">A big claim can win the job and lose the customer, the day they find a rock chip. Here is what to write in their place.</p>
       <div class="cc-claims">${CLAIMS.map(([a,b,c])=>`<article><p class="cc-old"><span>Instead of</span><s>${a}</s></p><div><p class="cc-new"><span>Write</span>${b}</p><p class="cc-why">${c}</p></div></article>`).join("")}</div>
+    </div>
+  </section>
+
+  <section class="ds-page ruled" aria-labelledby="cc-page-h">
+    <div class="wrap pf-two">
+      <div>
+        <h2 id="cc-page-h" class="rise"><span>Four things to put on your coating page</span></h2>
+        <p class="lead">Put the limits right next to the promise. A buyer who knows both before they pay has less to be upset about later.</p>
+        <p class="lead">Then add your own photos and a starting price.</p>
+      </div>
+      ${sheet}
     </div>
   </section>
 
@@ -275,6 +287,7 @@ f.value=t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());f.addEventListe
 
   ${asks("cc-quick-h","Questions from coating shops",cf)}
   <p class="pf-more wrap">Also install film? Read about <a href="ppf-marketing.html">PPF marketing</a>. For the Google side of the whole shop, see <a href="auto-detailing-seo.html">auto detailing SEO</a>.</p>
+${hoodJs}
 ${dateJs}
 `+end()+foot("coating");
  return {ppf,coating}};
