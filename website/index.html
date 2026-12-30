@@ -19,8 +19,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=077bc772">
-<script>if(location.hostname==="marcoseo.com"&&!/[?&]booking=/.test(location.search+document.referrer))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","101bhiogcx2");</script>
+<link rel="stylesheet" href="style.css?v=b706b11e">
+<script>
+// Visit recording: off until the visitor says yes. sync() makes this page match the saved answer
+window.recording={
+  page:!/[?&]booking=/.test(location.search+document.referrer),
+  answer(){try{return localStorage.getItem("recording")}catch(e){return this.said}},
+  save(a){this.said=a;try{localStorage.setItem("recording",a)}catch(e){}this.sync()},
+  sync(){
+    if(this.answer()==="yes"){
+      if(this.on||!this.page||location.hostname!=="marcoseo.com")return;
+      this.on=true;
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","101bhiogcx2");
+      clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
+    }else{
+      // "stop" and not a "denied" signal: after "denied" Clarity carries on recording without cookies
+      if(this.on&&window.clarity)clarity("stop");
+      for(const n of["_clck","_clsk"])for(const d of["","; domain=marcoseo.com"])document.cookie=n+"=; path=/; max-age=0"+d;
+      try{sessionStorage.removeItem("_cltk")}catch(e){}
+    }
+  }
+};
+// A page fetched early waits until it is opened. Pages brought back, and other open tabs, follow the newest answer
+document.prerendering?document.addEventListener("prerenderingchange",()=>recording.sync(),{once:true}):recording.sync();
+addEventListener("pageshow",e=>{if(e.persisted)recording.sync()});
+addEventListener("storage",e=>{if(e.key==="recording"||e.key===null)recording.sync()});
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://marcoseo.com/#organization","name":"MarcoSEO","url":"https://marcoseo.com/","logo":"https://marcoseo.com/assets/img/apple-touch-icon.png","image":"https://marcoseo.com/assets/img/og.jpg","description":"MarcoSEO is a digital marketing agency that helps small, local service businesses get found on Google, Yelp and AI search, then booked.","email":"arush@marcoseo.com","telephone":"+1-925-413-1735","areaServed":{"@type":"Country","name":"United States"},"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"arush@marcoseo.com","telephone":"+1-925-413-1735","url":"https://marcoseo.com/book.html"},"knowsAbout":["Local SEO","Answer engine optimization","Google Business Profile","Yelp profiles","Online reviews","Lead follow-up"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Local SEO","description":"Helps people nearby find your business on Google.","provider":{"@id":"https://marcoseo.com/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Answer engine optimization (AEO)","description":"Helps AI assistants understand and suggest your business.","provider":{"@id":"https://marcoseo.com/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Google and Yelp profiles","description":"Keeps your hours, photos and details current.","provider":{"@id":"https://marcoseo.com/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"24/7 lead follow-up","description":"New leads hear back, day or night, and can book while you are on a job.","provider":{"@id":"https://marcoseo.com/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI-powered content","description":"Fresh pages and posts that sound like you.","provider":{"@id":"https://marcoseo.com/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Review systems","description":"Asks every customer for a review.","provider":{"@id":"https://marcoseo.com/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Live dashboard","description":"Shows every lead and booked job in one place.","provider":{"@id":"https://marcoseo.com/#organization"}}}]}},{"@type":"WebSite","@id":"https://marcoseo.com/#website","name":"MarcoSEO","url":"https://marcoseo.com/","inLanguage":"en-US","publisher":{"@id":"https://marcoseo.com/#organization"}}]}</script>
 <script>if(/^#(services|free-check|about|pricing)$/.test(location.hash))document.head.insertAdjacentHTML("beforeend",'<link rel="expect" href="#page-ready" blocking="render">')</script>
 <link rel="prefetch" href="book.html">
@@ -28,6 +52,11 @@
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
+<section class="rec" id="rec" aria-labelledby="rec-title" tabindex="-1" hidden>
+  <h2 id="rec-title">Can we record how you use this site?</h2>
+  <p>We use Microsoft Clarity to find and fix confusing pages. It sets cookies and records your clicks and scrolling, and Microsoft may also use the data for advertising. <a href="privacy.html#cookies">Privacy policy</a></p>
+  <div class="rec__acts"><button class="btn btn--quiet" type="button" data-say="no">No thanks</button><button class="btn btn--quiet" type="button" data-say="yes">Yes, that's OK</button></div>
+</section>
 <header class="bar">
   <div class="bar__in">
     <a class="wordmark" href="#top" aria-current="page"><svg viewBox="4 2 44 42" aria-hidden="true"><path d="M4 44V14H12L22 30L32 16V14H43V44H35V28L25 42H19L12 30V44z" fill="currentColor"/><path d="M27 14L38 2L48 14z" fill="#FF6829"/></svg>MarcoSEO</a>
@@ -294,12 +323,12 @@
   <div class="wrap">
     <nav aria-label="Footer"><a href="#top">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html">Guides</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="#about">About</a><a href="book.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
-    <p class="foot__legal">We use Microsoft Clarity to see how visitors use this site. It sets cookies and records visits. Our <a href="privacy.html#cookies">privacy policy</a> explains how.</p>
+    <p class="foot__legal">With your OK, we use Microsoft Clarity to see how visitors use this site. It sets cookies and records visits. Our <a href="privacy.html#cookies">privacy policy</a> explains how. <span class="foot__choice"><button type="button" id="rec-open">Cookie choices</button> <span id="rec-now" role="status"></span></span></p>
   </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
 </footer>
 
-<script src="main.js?v=63c625a4"></script>
+<script src="main.js?v=1688da5e"></script>
 <i id="page-ready" hidden></i>
 </body>
 </html>

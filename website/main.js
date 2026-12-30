@@ -25,6 +25,33 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
 });
 
+// "Can we record how you use this site?" The answer is kept by `recording`, in the head of each page (build.js).
+// Clarity waits for a yes. The question steps aside while the free search on Home's first screen or the booking form is in view, and "Cookie choices" in the footer opens it again
+const askBox = document.getElementById("rec");
+if (askBox && window.recording) {
+  const open = document.getElementById("rec-open"), now = document.getElementById("rec-now");
+  const busy = new Set(), forms = document.querySelectorAll("#hs-form, #contact");
+  let byHand = false;
+  const draw = () => {
+    const said = recording.answer();
+    askBox.hidden = !(byHand || (!said && !busy.size && recording.page));
+    now.textContent = said === "yes" ? "Recording is on." : "Recording is off.";
+  };
+  const close = () => { const back = byHand; byHand = false; draw(); if (back) open.focus(); };
+  open.addEventListener("click", () => { byHand = true; draw(); askBox.focus(); });
+  askBox.addEventListener("click", (e) => {
+    const say = e.target.closest("[data-say]");
+    if (say) { recording.save(say.dataset.say); close(); }
+  });
+  askBox.addEventListener("keydown", (e) => { if (e.key === "Escape" && byHand) close(); });
+  const watch = new IntersectionObserver((seen) => { for (const e of seen) busy[e.isIntersecting ? "add" : "delete"](e.target); draw(); });
+  forms.forEach((f) => watch.observe(f));
+  if (!forms.length) draw();
+  document.addEventListener("prerenderingchange", draw);
+  window.addEventListener("pageshow", (e) => { if (e.persisted) draw(); });
+  window.addEventListener("storage", draw);
+}
+
 // The free search on Home's first screen. Enter runs it and the three searches open in a panel right under the box.
 // A screen reader hears that they are ready; the down and up arrows go through them, Escape closes the panel.
 // Nothing is sent to us

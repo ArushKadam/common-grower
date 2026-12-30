@@ -100,12 +100,38 @@ const QA=[
   ["Who do you work with?","Small, local service businesses that want steady, clear help getting found and booked. We have a guide to <a href=\"auto-detailing-seo.html\">SEO for auto detailing, PPF and ceramic coating shops</a>, and one to <a href=\"hvac-seo.html\">SEO for HVAC companies</a>."]]]];
 // ---------- shared ----------
 // Microsoft Clarity (visit recordings and heatmaps). The ID is in Clarity under Settings, Setup. "" turns it off.
+// It starts only after a visitor says yes to the question in menu-and-forms.js ("Can we record"). The answer is kept in their
+// browser as "recording": yes or no. Until then nothing is asked of Microsoft and no Clarity cookie is set.
 // It runs only on marcoseo.com, so previews are not counted. It never runs on a booking's change page, or on the page
 // opened right after one, because that address holds the private code that can move or cancel the call.
 // data-clarity-mask="true" hides an element's words in recordings; it is on every place that repeats what a visitor typed.
 // The privacy policy and the footer describe it: change them too if it goes.
 const CLARITY="101bhiogcx2";
-const clarity=CLARITY&&`<script>if(location.hostname==="marcoseo.com"&&!/[?&]booking=/.test(location.search+document.referrer))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY}");</script>\n`;
+const clarity=CLARITY&&`<script>
+// Visit recording: off until the visitor says yes. sync() makes this page match the saved answer
+window.recording={
+  page:!/[?&]booking=/.test(location.search+document.referrer),
+  answer(){try{return localStorage.getItem("recording")}catch(e){return this.said}},
+  save(a){this.said=a;try{localStorage.setItem("recording",a)}catch(e){}this.sync()},
+  sync(){
+    if(this.answer()==="yes"){
+      if(this.on||!this.page||location.hostname!=="marcoseo.com")return;
+      this.on=true;
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY}");
+      clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
+    }else{
+      // "stop" and not a "denied" signal: after "denied" Clarity carries on recording without cookies
+      if(this.on&&window.clarity)clarity("stop");
+      for(const n of["_clck","_clsk"])for(const d of["","; domain=marcoseo.com"])document.cookie=n+"=; path=/; max-age=0"+d;
+      try{sessionStorage.removeItem("_cltk")}catch(e){}
+    }
+  }
+};
+// A page fetched early waits until it is opened. Pages brought back, and other open tabs, follow the newest answer
+document.prerendering?document.addEventListener("prerenderingchange",()=>recording.sync(),{once:true}):recording.sync();
+addEventListener("pageshow",e=>{if(e.persisted)recording.sync()});
+addEventListener("storage",e=>{if(e.key==="recording"||e.key===null)recording.sync()});
+</script>\n`
 const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -131,7 +157,12 @@ const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 ${clarity}${extra}</head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-`;
+${CLARITY&&`<section class="rec" id="rec" aria-labelledby="rec-title" tabindex="-1" hidden>
+  <h2 id="rec-title">Can we record how you use this site?</h2>
+  <p>We use Microsoft Clarity to find and fix confusing pages. It sets cookies and records your clicks and scrolling, and Microsoft may also use the data for advertising. <a href="privacy.html#cookies">Privacy policy</a></p>
+  <div class="rec__acts"><button class="btn btn--quiet" type="button" data-say="no">No thanks</button><button class="btn btn--quiet" type="button" data-say="yes">Yes, that's OK</button></div>
+</section>
+`}`;
 const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p?' aria-current="page"':"";return `<header class="bar">
   <div class="bar__in">
     <a class="wordmark" href="${home?"#top":"index.html"}"${cur("home")}><svg viewBox="${MARK_VB}" aria-hidden="true">${mark("currentColor")}</svg>MarcoSEO</a>
@@ -153,7 +184,7 @@ const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
   <div class="wrap">
     <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html"${page=="guides"?' aria-current="page"':""}>Guides</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
-${CLARITY&&`    <p class="foot__legal">We use Microsoft Clarity to see how visitors use this site. It sets cookies and records visits. Our <a href="privacy.html#cookies">privacy policy</a> explains how.</p>\n`}  </div>
+${CLARITY&&`    <p class="foot__legal">With your OK, we use Microsoft Clarity to see how visitors use this site. It sets cookies and records visits. Our <a href="privacy.html#cookies">privacy policy</a> explains how. <span class="foot__choice"><button type="button" id="rec-open">Cookie choices</button> <span id="rec-now" role="status"></span></span></p>\n`}  </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
 </footer>
 
@@ -610,7 +641,7 @@ const PRIVACY=[
 </ul>
 <p>If you email or call us, we also have your email address or phone number and whatever you tell us.</p>
 <p>Like most websites, ours sends basic technical details to the companies that run it when a page loads, such as your IP address and the type of browser you use.</p>
-<p>We also record how visitors use the site, such as the pages they open and where they click and scroll. <a href="#cookies">Cookies and tracking</a> explains this.</p>`],
+<p>If you agree, we also record how you use the site, such as the pages you open and where you click and scroll. <a href="#cookies">Cookies and tracking</a> explains this.</p>`],
  ["How we use it",`<p>We use your details to book your call, send your confirmation and any changes, prepare for the call, and reply to you. Guests you add get a copy of the confirmation email, with the answers you gave us, and of the email if the call is moved or cancelled. Please only add people who expect it.</p>
 <p>We also limit how many upcoming calls one email address can hold, to stop spam.</p>`],
  ["Who handles it",`<p>We do not sell the details you send us or share them with advertisers. These companies handle them so the site can work:</p>
@@ -618,10 +649,10 @@ const PRIVACY=[
 <li><b>Google</b> runs our booking system, calendar, email and video calls. It also supplies the fonts on this site, so it receives your IP address when a page loads.</li>
 <li><b>Web3Forms</b> passes your booking to us by email if the booking system cannot be reached.</li>
 <li><b>Vercel</b> and <b>GitHub</b> host this website and may keep technical logs of visits.</li>
-<li><b>Microsoft</b> runs Clarity, the tool that records how visitors use this site. It does not get the details you type into the booking form.</li>
+<li><b>Microsoft</b> runs Clarity, the tool that records how visitors use this site, only if they agree. It does not get the details you type into the booking form.</li>
 </ul>
 <p>Each has its own privacy policy. We may also share details if the law requires it.</p>`],
- ["The free check",`<p>The free check builds its searches in your browser and does not send them to us. The words are hidden in our visit recordings, but Clarity may record the address of a search link, which contains them. If you then choose to book a call, the service and town are copied into the booking form, and we only get them there if you press Book my call.</p>
+ ["The free check",`<p>The free check builds its searches in your browser and does not send them to us. If you agreed to visit recording, the words are hidden in the recordings, but Clarity may record the address of a search link, which contains them. If you then choose to book a call, the service and town are copied into the booking form, and we only get them there if you press Book my call.</p>
 <p>While you answer the booking questions, your answers are kept in your browser tab so a reload does not lose them. They are removed once you book, or when you close the tab.</p>
 <p>The free check links open Google, Yelp or ChatGPT with your search filled in. From there, those companies' own policies apply. Numbers you type into the calculator on our HVAC page are not sent to us.</p>`],
  ["Fieldwork SEO Studio and Google data",`<p>Fieldwork SEO Studio, a MarcoSEO research tool, helps businesses plan website content using search demand and performance data. Connecting Google is optional; demonstration mode does not access your Google account.</p>
@@ -629,11 +660,12 @@ const PRIVACY=[
 <p>Optional Google Search Console and Google Analytics connections, when separately authorized, read search query and page performance and aggregate organic conversion statistics to identify improvement opportunities.</p>
 <p>Fieldwork runs locally in its current version. Connection credentials are configured on the host rather than included in public pages or project exports. Research results, cached metrics, page plans and performance reports are stored in a local SQLite database; cached keyword metrics are eligible for reuse for 30 days, and saved research remains until removed. Authorized operators may export reports for the relevant client. We do not sell Google user data or use it for targeted advertising. Google data is used only to deliver the requested SEO research and reporting features, subject to the Google API Services User Data Policy, including its Limited Use requirements. Optional third-party search and AI integrations require separate configuration and approval; Google user data must not be transferred to them unless permitted by Google's policies and necessary for the requested feature.</p>
 <p>You can revoke Fieldwork's Google access through <a href="https://myaccount.google.com/connections">your Google Account connections</a>. Revocation stops future authorized API access but does not automatically erase locally saved research or exports. Contact <a href="mailto:arush@marcoseo.com">arush@marcoseo.com</a> for help accessing or deleting stored data and disconnecting the integration.</p>`],
- ["Cookies and tracking",`<p>We use Microsoft Clarity to see how people use this site, so we can fix what is confusing and make it better. It records the pages you open, your clicks, scrolling and mouse movement, and details such as your device, browser and rough location. We can watch these visits as recordings, and see them added together as heatmaps.</p>
+ ["Cookies and tracking",`<p>If you agree, we use Microsoft Clarity to see how you use this site, so we can fix what is confusing and make it better. Clarity does not start unless you say yes. It records the pages you open, your clicks, scrolling and mouse movement, and details such as your device, browser and rough location. We can watch these visits as recordings, and see them added together as heatmaps.</p>
 <p>What you type into boxes on this site is hidden in the recordings. Recording stops when a booking is confirmed, and it is off on the page where you move or cancel a call.</p>
 <p>Clarity sets cookies from our site and from Microsoft. They let it recognize your browser and join the pages of a visit together. Microsoft also uses this data for its own purposes, including security and advertising, and its cookies can recognize your browser on other websites. The <a href="https://www.microsoft.com/privacy/privacystatement">Microsoft Privacy Statement</a> explains how it uses the data.</p>
 <p>Clarity keeps most recordings for 30 days, and heatmaps and click data for 9 months.</p>
-<p>You can block or delete cookies in your browser settings, and the site will still work. A browser extension that blocks trackers can stop Clarity completely. We do not show ads on this site, and it does not respond to Do Not Track signals.</p>`],
+<p>You can change your answer at any time with "Cookie choices" at the bottom of any page. If you change it to no, recording stops and we remove the Clarity cookies set by our site. We cannot remove the ones set by Microsoft, or visits already recorded; you can delete Microsoft's cookies in your browser settings. The site works the same if you say no.</p>
+<p>We keep your answer in your browser, so we do not have to ask on every page. We do not show ads on this site, and it does not respond to Do Not Track signals.</p>`],
  ["How long we keep it",`<p>We keep booking details and messages for as long as we need them to talk with you, work with you or meet legal duties. You can ask us to delete them sooner.</p>`],
  ["See, change or delete your details",`<p>Email ${MAIL} and tell us what you would like to see, correct or delete. We may ask you to write from the address you booked with, so we know it is you.</p>
 <p>To move or cancel a call, use the links in your confirmation email. Anyone who has those links can see your first name, business and call time, and can change the booking, so keep them private.</p>`],
