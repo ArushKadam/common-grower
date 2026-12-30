@@ -1,5 +1,5 @@
 /* The booking card: one question at a time, then "You're booked". menu-and-forms.js moves between the questions; without
-   JavaScript they all show. This file is how it works and its plain shape. The look on top comes from booking-looks/ */
+   JavaScript they all show. */
 .bk { --b-card: var(--card); --b-text: var(--text); --b-muted: var(--muted); --b-line: var(--hair); --b-edge: #868E95; --b-field: #FFFFFF; --b-on: var(--text); --b-on-text: #FFFFFF; --b-bad: #B3341B;
   --out: cubic-bezier(.23, 1, .32, 1);
   position: relative; border: 1px solid var(--b-line); border-radius: 20px; background: var(--b-card); color: var(--b-text); }
@@ -13,7 +13,7 @@
 .bq__host { display: flex; align-items: center; gap: .7rem; font-weight: 500; letter-spacing: -.01em; }
 .bq__dashes { display: flex; flex: none; gap: 6px; }
 .bq__dashes i { position: relative; width: 34px; height: 5px; border-radius: 99px; background: var(--b-line); overflow: hidden; }
-.bq__dashes i::after { content: ""; position: absolute; inset: 0; border-radius: 99px; background: var(--dash, #F0702B); transform: translateX(calc((var(--full, 0) - 1) * 101%)); transition: transform .45s var(--out); }
+.bq__dashes i::after { content: ""; position: absolute; inset: 0; border-radius: 99px; background: #F0702B; transform: translateX(calc((var(--full, 0) - 1) * 101%)); transition: transform .45s var(--out); }
 .bq__h { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.06; letter-spacing: -.04em; }
 .bq__sub { margin-top: .6rem; color: var(--b-muted); }
 .bq__body { margin-top: clamp(1.4rem, 2.6vw, 2rem); }
@@ -28,7 +28,7 @@
 .bq__legal { margin-top: 1.1rem; font-size: .875rem; line-height: 1.5; color: var(--b-muted); }
 .js .bq:not([data-at="email"]) .bq__legal { display: none; }
 html:not(.js) .bq__step + .bq__step { margin-top: 2.5rem; }
-html:not(.js) :is(.bq__step[data-q="time"], #call-back, .bq__dashes, .slip) { display: none; }
+html:not(.js) :is(.bq__step[data-q="time"], #call-back, .bq__dashes) { display: none; }
 
 /* the answers: pills with an icon that turns into a tick */
 .pills { display: flex; flex-wrap: wrap; gap: .6rem; }
@@ -66,7 +66,6 @@ html:not(.js) :is(.bq__step[data-q="time"], #call-back, .bq__dashes, .slip) { di
 .textbtn:hover { text-decoration-color: currentColor; }
 .pick > .textbtn { margin-top: .6rem; }
 .cal { max-width: 27rem; user-select: none; }
-.cal { user-select: none; }
 .cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
 .cal__head p { font-weight: 600; font-size: 1.1rem; letter-spacing: -.02em; }
 .cal__head p span { color: var(--muted); font-weight: 500; }
@@ -105,11 +104,6 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .bq__when { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; margin-top: .4rem; }
 .bq__when b { font-weight: 600; }
 
-/* the slip: the call, and each answer as it is given */
-.slip__host, .slip__facts li { display: flex; align-items: center; gap: .7rem; }
-.slip__facts svg { flex: none; width: 19px; height: 19px; }
-.slip__row button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; overflow-wrap: anywhere; cursor: pointer; }
-
 /* one question leaves, the next arrives from the side it is on; its answers follow a beat behind */
 @media (prefers-reduced-motion: no-preference) {
   .bq__step.in > :is(.bq__h, .bq__sub), .bq__step.in[data-q="you"] .bq__body, .bq__step.in[data-q="email"] .bq__body, .bq__step.in[data-q="time"] .bq__body { animation: ask-next .34s var(--out) backwards; }
@@ -134,7 +128,7 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .bk__note { margin-top: 1.2rem; padding: .8rem 1rem; border-radius: 12px; background: var(--raised); color: var(--text); font-weight: 500; }
 
 /* which part of the card shows: the questions, "move or cancel" (data-step 2), "You're booked" (3) */
-.bk[data-step] .bq, .bk:not([data-step="2"]) .bk__move, .bk:is(.bk--change, [data-step]) .slip { display: none; }
+.bk[data-step] .bq, .bk:not([data-step="2"]) .bk__move { display: none; }
 /* changing a booked call shows only the day and time */
 .bk--change :is(.bq__top, .bq__foot, .bq__legal) { display: none; }
 .bk--change .bq, .bk--change .bk__move { max-width: 46rem; margin-inline: auto; }
@@ -186,7 +180,7 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .booking h1 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
 .booking .contact__side .lead { margin-top: .7rem; }
 .booking .contact__top { margin-bottom: clamp(1.3rem, 2.4vw, 1.9rem); }
-@media (hover: none) { .bq .btn--primary:hover { background: var(--b-go, var(--accent)); } }
+@media (hover: none) { .bq .btn--primary:hover { background: var(--accent); } }
 @media (max-width: 900px) {
   .booking .contact { padding-top: 5.4rem; }
   .booking .contact__side { margin-bottom: 1.1rem; }
@@ -217,4 +211,18 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
   .bk__more { grid-template-columns: 1fr 1fr; }
   .bk__more .bk__alt:first-child { grid-column: 1 / -1; }
   .bk__more--two .bk__alt:first-child { grid-column: auto; }
+}
+
+/* one centred card with nothing in it but the question */
+/* email and phone go under the card */
+.contact:has(.bk) > .wrap { display: flex; flex-direction: column; }
+.contact:has(.bk) .contact__top { display: contents; }
+.contact:has(.bk) :is(.contact__side, .details, .bk:not([data-step="3"])) { width: 100%; max-width: 860px; margin-inline: auto; }
+.contact:has(.bk) .contact__side { margin-bottom: 1.6rem; }
+.contact:has(.bk) .details { order: 3; margin-top: 1.8rem; }
+.bq__top { padding-bottom: 1.2rem; border-bottom: 1px solid var(--b-line); }
+.bq__step { padding-top: clamp(1.6rem, 3.4vw, 2.6rem); }
+@media (min-width: 641px) {
+  .bk:not(.bk--change) .bq { min-height: 32rem; }
+  .bq__step:not([hidden]) { flex: 1; }
 }

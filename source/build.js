@@ -169,8 +169,6 @@ const END_FONTS=`<link rel="prefetch" href="book.html">
 // The days and times visitors can pick are at the top of menu-and-forms.js (and in the .gs file)
 const BOOK_URL="https://script.google.com/macros/s/AKfycbxq1Ad5UMOn_zVOargEn_76okIrqM7ngMboEnP6KU_kcgF04_6FeCGkr48kO_5hv4p18Q/exec";
 const FORM_KEY="28d92adf-9a5a-4b65-a4b4-00bbc0c6e49d", MEET_LINK="https://meet.google.com/atu-adjq-zvm";
-// How the booking card looks: the name of a file in source/booking-looks
-const BOOKING_LOOK="card";
 const bkIco={
   clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
   video:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>`};
@@ -194,19 +192,19 @@ const GOAL=[
 const TICK='<svg class="pill__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const pills=(type,name,list)=>`<div class="pills">${list.map(([t,d])=>`<label class="pill"><input type="${type}" name="${name}" value="${t}"><span><i>${qi(d)}${TICK}</i>${t}</span></label>`).join("")}</div>`;
 const QUESTIONS=[
- {id:"help",slip:"Help with",q:"What do you need help with?",sub:"Select all that apply",err:"Pick at least one. Not sure yet is fine.",role:"group",
+ {id:"help",q:"What do you need help with?",sub:"Select all that apply",err:"Pick at least one. Not sure yet is fine.",role:"group",
   body:pills("checkbox","services",HELP)},
- {id:"goal",slip:"Main goal",q:"What&rsquo;s your main goal?",sub:"Pick the one that matters most",err:"Pick the closest one.",role:"radiogroup",
+ {id:"goal",q:"What&rsquo;s your main goal?",sub:"Pick the one that matters most",err:"Pick the closest one.",role:"radiogroup",
   body:pills("radio","main_goal",GOAL)},
- {id:"time",slip:"When",q:"When should we talk?",sub:"All times are Pacific.",err:"Pick a time that works for you.",role:"group",
+ {id:"time",q:"When should we talk?",sub:"All times are Pacific.",err:"Pick a time that works for you.",role:"group",
   body:`<!-- drawn by main.js -->
               <div class="pick" id="call-pick"><p class="err pick__gone" id="call-gone" role="alert" hidden></p><div class="days"></div><div class="cal" hidden></div>
                 <div class="pick__times"><p class="pick__day" id="call-day" aria-live="polite"></p><div class="pick__list" role="group" aria-labelledby="call-day"></div></div>
                 <button class="textbtn" type="button" id="call-more">See more dates</button></div>`},
- {id:"you",slip:"Who",q:"Who is the call for?",sub:"",role:"group",
+ {id:"you",q:"Who is the call for?",sub:"",role:"group",
   body:fld("name","Your name",`<input id="f-name" name="name" autocomplete="name" enterkeyhint="next" required aria-describedby="e-name">`,"Add your name so we know who to ask for.")+
        fld("biz","Business name",`<input id="f-biz" name="business" autocomplete="organization" enterkeyhint="next" required aria-describedby="e-biz">`,"Add your business name.")},
- {id:"email",slip:"Email",q:"Where should we send the call link?",sub:"Your confirmation comes here, with links to move or cancel.",role:"group",
+ {id:"email",q:"Where should we send the call link?",sub:"Your confirmation comes here, with links to move or cancel.",role:"group",
   body:fld("email","Email address",`<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" required aria-describedby="e-email">`,"Add your email, like name@example.com.")+
   `<p class="hint" id="call-hint" role="status"></p>
               <details class="more" id="call-extra"><summary>Optional note, website or guest</summary>
@@ -216,7 +214,7 @@ const QUESTIONS=[
               </details>
               <p class="bq__when" id="call-when" hidden><span>Your call: <b></b></span><button class="textbtn" type="button" id="call-change">Change</button></p>`}];
 // The booking card: at the bottom of Home, and on its own page (book.html).
-// One question at a time, then "You're booked". The slip beside it fills in with the answers
+// One question at a time, then "You're booked".
 const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby="contact-h" data-key="${FORM_KEY}" data-meet="${MEET_LINK}" data-book="${BOOK_URL}">
     <div class="wrap">
       <div class="contact__top">
@@ -230,14 +228,6 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
         </dl>
       </div>
       <div class="bk" id="call-card">
-        <aside class="slip" aria-label="Your call so far">
-          <p class="slip__host"><span class="bk__mark"><svg viewBox="${MARK_VB}" aria-hidden="true">${mark("#FFFFFF")}</svg></span>MarcoSEO</p>
-          <p class="slip__title">Free consultation</p>
-          <ul class="slip__facts"><li>${bkIco.clock}30 min</li><li>${bkIco.video}Google Meet</li></ul>
-          <dl class="slip__rows">
-            ${QUESTIONS.map(x=>`<div class="slip__row" data-row="${x.id}"><dt><span class="slip__short">${x.slip}</span><span class="slip__q">${x.q}</span></dt><dd></dd></div>`).join("\n            ")}
-          </dl>
-        </aside>
         <div class="bk__main">
           <!-- main.js shows one question at a time. Without JavaScript they all show, and Book my call sends them by email -->
           <form class="bq" id="call-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
@@ -696,7 +686,7 @@ fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.htm
 for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"],["ppf-marketing","ppf-marketing.html"],["ceramic-coating-marketing","ceramic-coating-marketing.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
-fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-booking.css")+"/* booking look */\n"+read("booking-looks/"+BOOKING_LOOK+".css"));
+fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-booking.css"));
 const m=read("menu-and-forms.js"),from=m.indexOf("// Example screens on the Services"),to=m.indexOf("// Booking form:");
 if(from<0||to<0)throw Error("menu-and-forms.js has lost its markers");
 fs.writeFileSync(out+"main.js",m.slice(0,from)+read("motion.js")+m.slice(to));

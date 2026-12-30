@@ -665,7 +665,7 @@ if (form) {
   function drawTimes() {
     dayLine.textContent = say(day, { weekday: "long", month: "long", day: "numeric" });
     list.innerHTML = free(day).map((t) => `<button class="pick__time" type="button" aria-pressed="${t === time}">${t}</button>`).join("");
-    slip();
+    showCall();
   }
   cal.addEventListener("click", (e) => {
     const go = e.target.closest(".cal__go");
@@ -690,7 +690,7 @@ if (form) {
     list.querySelectorAll(".pick__time").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     gone.hidden = true;
     problem("time", false);
-    save(); slip();
+    save(); showCall();
     if (changing) askMove(); else advance(e);
   });
 
@@ -710,31 +710,19 @@ if (form) {
   };
   let now = 0, depth = 0, returnTo = null, finished = false, nudge = 0, sending = false, drawn = 0;
 
-  // the slip beside the questions: what has been answered so far. Each answer is a button that goes back to its question
-  function slip() {
+  // the last question repeats the time they picked, with a way to change it
+  function showCall() {
     if (!steps.length) return;
-    for (const row of card.querySelectorAll(".slip__row")) {
-      const id = row.dataset.row, text = answer[id](), on = !!text && (ids.indexOf(id) !== now || id === "time");
-      row.classList.toggle("is-full", on);
-      row.classList.toggle("is-now", ids.indexOf(id) === now);
-      row.classList.toggle("is-past", !!text && ids.indexOf(id) < now);
-      const dd = row.querySelector("dd");
-      if (dd.textContent !== (on ? text : "")) {
-        dd.innerHTML = on ? `<button type="button">${esc(text)}</button>` : "";
-        if (on) dd.firstChild.setAttribute("aria-label", `${row.querySelector(".slip__short").textContent}: ${text}. Change`);
-      }
-    }
     const line = get("call-when");
     line.hidden = !time;
     line.querySelector("b").textContent = time ? `${callText(day, time)}, Pacific time` : "";
   }
-  card.querySelector(".slip__rows").addEventListener("click", (e) => { if (e.target.closest("button")) change(e.target.closest(".slip__row").dataset.row); });
   get("call-change").addEventListener("click", () => change("time"));
   // change an earlier answer, then come straight back to the question they left
   function change(id) { const to = ids.indexOf(id); if (to === now) return; if (to < now) returnTo = returnTo ?? now; go(to); }
 
   // keep the question on screen: below the menu, and with its buttons showing when they fit. A card too tall for the
-  // screen (the text thread) lines up on the question instead. It moves no more than it has to
+  // screen lines up on the question instead. It moves no more than it has to
   function inView() {
     const foot = form.querySelector(".bq__foot").getBoundingClientRect().bottom;
     const box = (foot - card.getBoundingClientRect().top < innerHeight - 90 ? card : steps[now]).getBoundingClientRect();
@@ -754,7 +742,7 @@ if (form) {
     backBtn.hidden = now === 0;
     send.textContent = now === steps.length - 1 ? "Book my call" : "Next";
     fail.hidden = true;
-    slip();
+    showCall();
     if (!focus) return;
     drawn = performance.now();
     // typing questions open ready to type; the others start at the question, so it is read out
@@ -829,14 +817,14 @@ if (form) {
     }
     if (i.name === "services") problem("help", false);
     if (i.name === "main_goal") problem("goal", false);
-    save(); slip();
+    save(); showCall();
   });
   // a tap on a goal, even the one already chosen, moves on
   form.querySelector('[data-q="goal"]').addEventListener("click", (e) => { if (e.target.closest(".pill") && e.target.tagName !== "INPUT" && e.detail) advance(e); });
   form.addEventListener("input", (e) => {
     if (e.target.getAttribute("aria-invalid") === "true") check(e.target);
     if (e.target === el.email) hint.textContent = "";
-    if (e.target.matches(".field input, .field textarea")) { save(); slip(); }
+    if (e.target.matches(".field input, .field textarea")) { save(); showCall(); }
   });
   // a slip in a common address: the confirmation would never arrive
   const TYPO = [[/@(gmial|gmal|gamil|gmai|gnail|gmaill|gmil)\.com$/i, "@gmail.com"], [/@gmail\.(con|co|cm|om)$/i, "@gmail.com"], [/@(yaho|yahooo|yhoo)\.com$/i, "@yahoo.com"],
@@ -846,7 +834,7 @@ if (form) {
     if (!hit) { hint.textContent = ""; return; }
     const fixed = typed.replace(hit[0], hit[1]);
     hint.innerHTML = `Did you mean <button class="textbtn" type="button">${esc(fixed)}</button>?`;
-    hint.querySelector("button").addEventListener("click", () => { el.email.value = fixed; hint.textContent = ""; check(el.email); save(); slip(); el.email.focus(); });
+    hint.querySelector("button").addEventListener("click", () => { el.email.value = fixed; hint.textContent = ""; check(el.email); save(); showCall(); el.email.focus(); });
   });
 
   // answers stay in this browser tab until the call is booked, so a reload or a trip to another app loses nothing
