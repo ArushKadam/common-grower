@@ -17,7 +17,7 @@ const frame=(x,d)=>`<g transform="translate(${x} 0)">${box(0,196,230,208,W,8)}${
 
 const COVERS={
  // the pin that is not on the map drops into its place
- "not-on-google-maps":{ground:"ink",art:`${streets(K2)}${pin(150,250,.62,K3,K)}${pin(690,205,.62,K3,K)}${pin(620,560,.62,K3,K)}${pin(110,590,.62,K3,K)}${pin(980,420,.62,K3,K)}${pin(-190,420,.62,K3,K)}
+ "not-on-google-maps":{ground:"ink",art:`${streets(K2)}${pin(150,250,.62,K3,K)}${pin(690,205,.62,K3,K)}${pin(620,560,.62,K3,K)}${pin(110,590,.62,K3,K)}${pin(980,420,.62,K3,K)}
   <ellipse cx="400" cy="482" rx="58" ry="15" fill="${K2}"/><g class="gap" transform="translate(400 480) scale(2.05)"><path d="${PIN}" fill="${K}" stroke="${O}" stroke-width="4" stroke-dasharray="11 9" stroke-linecap="round"/></g><g class="a">${pin(400,480,2.05,O,K)}</g>`},
  // one take: the phone moves along a film strip with the three things Google wants to see
  "google-business-profile-video-verification":{ground:"tan",art:`${box(16,140,1700,320,K,16)}${Array.from({length:42},(_,i)=>box(36+i*40,156,18,18,O,4)+box(36+i*40,426,18,18,O,4)).join("")}
