@@ -95,7 +95,7 @@ module.exports=({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS})=>{
  const january=phone("5:44","Lee Park","5:41 AM",[[1,"Sorry we missed your call. No heat? If you smell gas or a CO alarm is going off, get out and call 911 first."],[0,"No smell, no alarm. Furnace clicks but will not light"],[1,"Thanks. Leave it off. We can be there between 8 and 10 this morning."],[0,"Great, thank you"]],"Booked: today, 8 to 10 AM");
  const ANSWERS=[
   ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra. <a href="index.html#pricing">Every plan and its full list</a> is on our home page.`],
-  ["Which HVAC companies have you done this for?","We have not published an HVAC result, so you will not find one here. The names and messages on our example screens are made up. Ask us on the call who we have worked with."],
+  ["Which HVAC companies have you done this for?","None yet. You would be our first HVAC client. The names and messages on our example screens are made up. On the call, we will show you what we would fix first for your company, and why."],
   ["Will you guarantee first place on Google?",`Nobody can, and Google says to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","find someone else")} if an agency promises it. Our Dominate plan has a results guarantee: top 3 on Google Maps in 90 days, or the next month is free. That is a promise about your bill, not about what Google will do.`],
   ["Do you also work for the company across town?","City exclusivity comes with Dominate only. On Starter and Growth we do not promise it, so ask us before you sign."],
   ["What will you do for me in April?","Listen for tune-ups and plan members, not just more traffic. Our answer: push AC checkups, bring people into your maintenance plan, and have the AC repair pages live before June."]];
@@ -106,7 +106,7 @@ module.exports=({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS})=>{
     <div class="duo__in">
       <div class="duo__copy">
         <h1>HVAC SEO that works one season ahead.</h1>
-        <p>We help heating and cooling companies get found on Google when the AC quits in July or the heat goes out in January. That work starts months before the phone rings.</p>
+        <p>MarcoSEO offers HVAC SEO to heating and cooling companies across the United States. We work on your Google profile and service pages, so homeowners can find you when the AC quits in July or the heat goes out in January. That work starts months before the phone rings.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="hv-from">Plans from $${low} a month. <a href="#hv-cost">See if it pays for you</a></p>
       </div>
@@ -118,7 +118,7 @@ module.exports=({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS})=>{
     <div class="wrap hv-split">
       <h2 id="hv-what-h" class="rise"><span>What is HVAC SEO?</span></h2>
       <div>
-        <p class="hv-big">It is the work that puts your company in front of homeowners nearby when they search for AC repair, furnace repair, a tune-up or a new system. For a company that drives to homes, most of it is local SEO: your Google profile, your reviews, and a page for each job you do. You do not pay Google for these spots.</p>
+        <p class="hv-big">HVAC SEO is the work that puts your company in front of homeowners nearby when they search for AC repair, furnace repair, a tune-up or a new system. For a company that drives to homes, most of it is local SEO: your Google profile, your reviews, and a page for each job you do. You do not pay Google for these spots.</p>
         <p><b>It fits you if</b> you have room for more calls and can plan a season ahead.</p>
         <p><b>Hold off if</b> you need calls this week, or if calls already go unanswered in July. Fix the phone first. More calls you cannot answer will not help.</p>
       </div>
@@ -196,7 +196,7 @@ module.exports=({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS})=>{
   <section class="hv-cost ruled" id="hv-cost" aria-labelledby="hv-cost-h">
     <div class="wrap">
       <h2 id="hv-cost-h" class="rise"><span>What our HVAC SEO services cost, and what they have to earn</span></h2>
-      <p class="lead">Use your profit, not your sales. A big install at a thin margin leaves you less than the invoice suggests.</p>
+      <p class="lead">Our HVAC SEO plans run from $${low} to $${high} a month, plus setup. To see what that has to earn, use your profit, not your sales. A big install at a thin margin leaves you less than the invoice suggests.</p>
       <div class="hv-cost__in">
         <form id="hv-sum" class="hv-sum" novalidate>
           <h3>Would it pay for you?</h3>

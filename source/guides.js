@@ -2,8 +2,12 @@
 // To add a guide, add an entry to the list. build.js makes the page. Add it to sitemap.xml and llms.txt by hand.
 // Sources for each guide are kept in keywords/owner-questions/sources.md in the main folder.
 const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}<span class="vh"> (opens in a new tab)</span></a>`;
+const CS=words=>out("https://help.openai.com/en/articles/9237897-chatgpt-search",words);
+const CH=words=>out("https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt",words);
+const CB=words=>out("https://openai.com/business/businesses-in-chatgpt/",words);
+const GA=words=>out("https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=en",words);
 const G=(id,words)=>out("https://support.google.com/business/answer/"+id+"?hl=en",words);
-const AH=words=>out("https://ahrefs.com/blog/seo-pricing/",words),SE=words=>out("https://seranking.com/blog/seo-pricing/",words),GO=words=>out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo",words);
+const S=words=>out("https://support.google.com/business/gethelp?symptom=review_missing",words),RP=words=>out("https://support.google.com/contributionpolicy/answer/7400114?hl=en",words),AH=words=>out("https://ahrefs.com/blog/seo-pricing/",words),SE=words=>out("https://seranking.com/blog/seo-pricing/",words),GO=words=>out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo",words);
 // Prices always come from the plans in build.js, so a guide changes when they do. keep: the made-up profit per job in the cost example
 const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.map(p=>p.price-sale),lowN=Math.min(...all),low=usd(lowN),high=usd(Math.max(...all)),keep=300;return [{
  // Main search: "why is my business not showing up on google". Also: "why is my business not on google maps"
@@ -48,7 +52,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Should I make a new profile if the old one won't show up?","No. A second profile for the same business can be treated as a duplicate and hidden. Find the old login, or ask Google for access to the profile."]]
 },{
  // Main search: "how much does seo cost for a small business". Also: "seo services cost", "local seo cost", "seo cost per month"
- file:"seo-cost-small-business",spot:4,card:"What SEO companies charge, what we charge, and how many jobs it has to bring in.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Surveys and prices checked on",
+ file:"seo-cost-small-business",spot:7,card:"What SEO companies charge, what we charge, and how many jobs it has to bring in.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Surveys and prices checked on",
  title:"How Much Does SEO Cost for a Small Business? | MarcoSEO",
  desc:"What SEO companies say they charge, what our own plans cost and include, and how many extra jobs a monthly price has to bring in to pay for itself.",
  h1:"How much does SEO cost for a small business?",
@@ -138,7 +142,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
 <p>Once it is back, help can make sense if you want more calls from it. Every MarcoSEO plan includes work on your Google profile, and <a href="index.html#pricing">our prices are on our home page</a>. If your profile is missing but not suspended, see <a href="not-on-google-maps.html">why a business does not show up on Google Maps</a>.</p>`],
  faq:[
   ["Why was my profile suspended when I did nothing wrong?","The appeals tool should show the reason. It may not be something you did this week. Google also uses reports from other people, and a problem with your Google Account can suspend the profile too."],
-  ["Will I lose my reviews?","Google's help pages on suspension do not say, so we will not guess. They do say that if your appeal works, Google brings back both the profile and its owner. Check your reviews when it returns, and contact Google if any are missing."],
+  ["Will I lose my reviews?",`You might lose some. Google says reviews are ${G("10313341","sometimes removed after a profile comes back")}, and to contact its support team if that happens. Check them when the profile returns. Our guide covers <a href="google-reviews-not-showing.html">what to do about missing reviews</a>.`],
   ["Can I still show up on Google while I am suspended?","Your profile will not show, but your website is separate and can still come up in the regular results."]]
 },{
  // Main search: "google business profile video verification"
@@ -199,11 +203,168 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Do I have to show my home address?",`Not on your profile. If customers do not come to you, Google says to leave the address off. In the video, you can film ${G("14271705","signs and landmarks near your home")}.`],
   ["Can I delete the video afterward?",`Yes. Google lets you ${G("14271705","delete it at any time")} in your profile's advanced settings. If you do not, Google says it will delete it later.`],
   ["How soon will I show up after I am verified?",`It can take ${G("2911778","up to 30 days")} to show up steadily. If you are still missing after that, see <a href="not-on-google-maps.html">why a business does not show up on Google Maps</a>.`]]
+},{
+ // Main search: "how to remove bad reviews from google my business". Also: "how to delete negative google reviews"
+ file:"remove-google-review",spot:4,card:"Which reviews Google will take down, how to report one, and what to do about the ones that stay.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Checked against Google's help pages and US rules on",
+ title:"Can I Remove a Bad or Fake Google Review? | MarcoSEO",
+ desc:"Google removes reviews that break its rules, not reviews that are only negative. See which ones qualify, how to report and appeal, and how to answer the rest.",
+ h1:"Can I remove a bad or fake Google review?",
+ answer:"You cannot delete a Google review yourself, but you can report it. Google removes reviews that break its rules, such as fake ones, paid ones or ones from a competitor. It does not remove a review because it is negative or you disagree with it. For those, a calm public reply is your best move.",
+ table:{h:"Will Google remove it?",lead:`Compare the review with ${RP("Google's review rules")}. Breaking a rule makes it eligible. Google still decides.`,
+  heads:["The review","Can it be removed?"],
+  rows:[["A real customer was unhappy",'No, if it is respectful. <a href="#reply">Reply to it</a>'],
+   ["You disagree with what happened",'Not for that reason. Google stays out of disputes. <a href="#reply">Reply to it</a>'],
+   ["The person was never a customer",'Yes. A review has to come from a real experience. <a href="#report">Report it</a>'],
+   ["It is from a competitor, or someone who works or worked for you",'Yes. Google calls this a conflict of interest. <a href="#report">Report it</a>'],
+   ["It has threats, hate, swearing used to attack you, or private information",'Yes. <a href="#report">Report it</a>'],
+   ["It accuses you of a crime with no proof",'It can be. <a href="#report">Report it</a>'],
+   ["Someone wants money to take it down",'<a href="#extortion">Do not pay. Report the scam</a>']]},
+ steps:[
+  ["report","How to report a review",`<ol>
+<li>Open Google's ${out("https://support.google.com/business/workflow/9945796","Reviews Management Tool")} and sign in with the account that manages your profile.</li>
+<li>Pick your business, then choose to report a new review.</li>
+<li>Find the review and press Report.</li>
+<li>Pick the reason that fits the rule it breaks. Do not pick one because it sounds worse.</li>
+</ol>
+<p>Google says this ${G("4596773","typically takes several days")}. Use the same tool to see if a decision is pending.</p>
+<p>Before you report a review as fake, check your records for the name, the date and the job. A real customer may be using a different name.</p>`],
+  ["appeal","If Google says no",`<p>You can ${G("4596773","appeal once")} for each review. Open the same tool, check the status of the review and choose the appeal. You can include up to 10 reviews in one appeal. Google sends the answer by email.</p>
+<p>Name the rule the review breaks and give the facts that show it. For example: "We have no customer with this name and no job at this address. The same account reviewed three of our competitors that day." Only write what you can show.</p>`],
+  ["extortion","If someone asks for money",`<p>In this scam, a business gets a sudden run of 1-star and 2-star reviews. Then someone asks for money to remove them. Google says ${G("16404809","do not pay and do not reply")}. Paying does not mean the reviews will go.</p>
+<p>Save these first, then use the report form linked on that page:</p>
+<ul>
+<li>screenshots of every message, with the date, the time and who sent it</li>
+<li>a link to each review</li>
+<li>when the reviews started and when you were first asked for money</li>
+</ul>`],
+  ["reply","How to answer a review that stays",`<p>Your reply is public, and the reviewer ${G("3474050","is told about it")}. They can still change their review after they read it. Write for the next customer who reads it.</p>
+<p>Keep it short. Say what you are sorry about, say what you will do, and give a way to reach you. Leave out their address, what they paid and anything else private. Here is a made-up example:</p>
+<blockquote class="gd-note"><p>Hi Dana, I am sorry we arrived late on Tuesday and did not call first. That is not how we want to work. Please call me at the shop and I will make this right. Chris, owner</p></blockquote>
+<p>If you do not think they were a customer, say so politely: "We cannot find a job under your name. Please call us so we can look into it."</p>`],
+  ["avoid","What not to do",`<ul>
+<li><b>Do not offer anything for a change.</b> Google bans ${RP("payment, discounts and free work")} in return for changing or removing a review.</li>
+<li><b>Do not threaten the customer.</b> A US rule bans ${out("https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465/section-465.7","groundless legal threats and intimidation")} to get a review taken down. If you think a review is against the law, talk to a lawyer first.</li>
+<li><b>Do not post good reviews yourself</b> or ask staff or family to. Those break the same rules, and Google can hide your other reviews for a time. See <a href="google-reviews-not-showing.html">why Google reviews go missing</a>.</li>
+<li><b>Do not ask only your happy customers.</b> Google bans that too. Ask everyone.</li>
+</ul>`]],
+ stop:["You do not need to pay for this",`<p>Reporting and appealing are free, and you can do both yourself. Be careful with anyone who promises to remove bad reviews for a fee. They cannot make Google take down a review that follows the rules.</p>
+<p>What does help is honest reviews from the rest of your customers, so one bad one is not all people see. Growth, one of our plans, asks for them after each job. <a href="index.html#pricing">See what each plan costs</a>.</p>`],
+ faq:[
+  ["Can I turn off reviews on my Google profile?","We found no setting for it in Google's help pages on reviews. You can report reviews, appeal and reply."],
+  ["What if the review has stars but no words?",`You can report any review. It still has to break a rule, and with no words that is harder to show. If you are sure it is not a customer, ${RP("Google's rule on real experience")} covers ratings too.`],
+  ["Can the customer take it down?",`Yes. The person who wrote a review can ${out("https://support.google.com/maps/answer/6230175?hl=en","change it or delete it")}. Fix the problem first. You can then tell them it is fixed, but do not offer anything in return.`]]
+},{
+ // Main search: "google reviews not showing up"
+ file:"google-reviews-not-showing",spot:5,card:"Find out if a review is late, removed or never posted, and which ones you can get back.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",
+ title:"Google Reviews Not Showing Up or Missing? What to Do | MarcoSEO",
+ desc:"A new review can take a few days. Others are removed for breaking a rule, or after a merge or suspension. Find your case and see which reviews can come back.",
+ h1:"Why are my Google reviews missing or not showing up?",
+ answer:"A new Google review may still be waiting for a check, which can take a few days. If a review was showing and is now gone, Google usually removed it for breaking a rule, and those do not come back. Reviews can also go missing after you merge profiles or get a suspended profile back.",
+ table:{h:"Find your case",lead:"Start with what changed. One late review and twenty lost reviews are different problems.",
+  heads:["What you see","What to do first"],
+  rows:[["A customer left a review and you cannot see it",'<a href="#new">Wait a few days, then check with them</a>'],
+   ["Reviews you had are gone",'<a href="#gone">Check if they broke a rule</a>'],
+   ["Many went at once, or nobody can leave one",'<a href="#limits">Look for an email from Google</a>'],
+   ["They went after you merged two profiles",'<a href="#merge">Give it a few days</a>'],
+   ["They went after a suspension",'<a href="#merge">Contact Google</a>'],
+   ["The review shows but your stars did not change",'<a href="#stars">Wait up to 2 weeks</a>']]},
+ steps:[
+  ["new","If a new review is not showing",`<p>Google checks reviews before they show, and this can ${G("10313341","take a few days")}. If it has been longer, ask the customer to look at three things:</p>
+<ul>
+<li><b>Did it post?</b> They need to be ${G("3474122","signed in to a Google Account")} to leave a review.</li>
+<li><b>Is their app up to date?</b> Google says older phones and software can cause trouble. Updating Google Maps may fix it.</li>
+<li><b>Is it on the right profile?</b> If you have two profiles for one business, it may be on the other one.</li>
+</ul>
+<p>Check your side too. If your profile is not verified, reviews ${G("13597551","might not show")}. Here is <a href="google-business-profile-video-verification.html">how verification works</a>.</p>`],
+  ["gone","If reviews you had are gone",`<p>Google says missing reviews were ${G("10313341","usually removed for breaking a rule")}, such as spam. It does not put those back. These are the kinds to look for:</p>
+<ul>
+<li>reviews you gave a discount, a gift or money for</li>
+<li>reviews from staff, family or anyone with a stake in the business</li>
+<li>reviews from people who were never customers</li>
+</ul>
+<p>Google's spam check also ${G("4596773","removes real reviews by mistake")} at times. If you are sure a review was real and followed the rules, ${S("contact Google")}. Send the customer's name, the date and what they had done.</p>
+<p>The customer may also have ${out("https://support.google.com/maps/answer/6230175?hl=en","deleted it")}. You can ask them.</p>`],
+  ["limits","If many went at once, or nobody can post",`<p>Look for an email from Google. When it decides a business broke its rule on fake reviews, it can ${G("14114287","limit the profile")}. For a set time, you may get no new reviews, or the ones you have may be hidden. Google may also show customers a warning. The email comes to the owner, and you can appeal from that page.</p>
+<p>It is not always about you. Google sometimes ${G("10313341","turns reviews off for a time")} to protect a business or a type of business. Schools for ages 6 to 18 cannot have reviews at all. If your category says you are a school and you are not, change the category.</p>`],
+  ["merge","If it happened after a merge or a suspension",`<p><b>After a merge:</b> reviews from both profiles can take ${G("10313341","a few days")} to show. They are combined, but ${G("12756178","your replies may be lost")}.</p>
+<p><b>After a suspension:</b> Google says reviews are sometimes removed when a profile comes back. If that happens, ${S("contact Google's support team")}. If you are still suspended, start with <a href="google-business-profile-suspended.html">how to get the profile back</a>.</p>`],
+  ["stars","If your stars did not change",`<p>Your star score is the average of all your ratings on Google. After a new review, it can take ${G("4801187","up to 2 weeks")} to update. If you have many reviews, one new one may not move it at all.</p>`],
+  ["keep","How to keep the reviews you get",`<ul>
+<li>Ask every customer, not only the happy ones.</li>
+<li>Do not give anything in return.</li>
+<li>Send the link after the job. Do not press them to write it in front of you.</li>
+<li>Do not tell them what to write.</li>
+</ul>
+<p>All four come from ${RP("Google's review rules")}. It also helps to save a copy of each review when it comes in. If one goes missing, you will have the name, the date and the words.</p>`]],
+ stop:["You do not need to pay to get reviews back",`<p>Contacting Google is free. Nobody can bring back a review that Google removed for breaking a rule, so be careful with anyone who says they can. Do not buy reviews to fill the gap. That is what gets profiles limited.</p>
+<p>If you want steady, honest reviews without having to remember to ask, that is part of our Growth plan. <a href="index.html#pricing">See what each plan costs</a>.</p>`],
+ faq:[
+  ["Can the customer post the review again?","If it never posted, yes. They can try again after they update the app. If Google removed it for breaking a rule, posting the same words again does not fix the problem."],
+  ["Can a competitor get my reviews removed?",`Anyone can report a review, but Google only removes the ones that ${G("4596773","break its rules")}. A report alone is not enough.`],
+  ["Can I hide a bad review the same way?",'No. You can report it if it breaks a rule. See <a href="remove-google-review.html">which reviews Google will remove</a>.']]
+},{
+ // Main searches: "how to rank in chatgpt", "how to show up in chatgpt"
+ file:"rank-in-chatgpt",spot:6,card:"Claim your business in ChatGPT, let it read your website, and test what it says about you.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Checked against OpenAI's and Google's help pages on",
+ title:"How to Show Up in ChatGPT as a Local Business | MarcoSEO",
+ desc:"Claim your business in ChatGPT, let its search tool read your website, and say clearly what you do and where. What helps, what does not, and how to test it.",
+ h1:"How do I get my business to show up in ChatGPT and other AI answers?",
+ answer:"Claim your business in ChatGPT, make sure its search tool can read your website, and say clearly on your site what you do and where. For Google's AI answers, your pages need to be on Google and your Business Profile filled in. None of this guarantees a mention. OpenAI and Google both decide what they show.",
+ table:{h:"Find what to fix first",lead:"Ask ChatGPT who to call for your service in your town. Then ask about your business by name. Start with the row that matches.",
+  heads:["What you see","What to do first"],
+  rows:[["It knows nothing about you",'<a href="#read">Check it can read your website</a>'],
+   ["Your hours, phone or website are wrong",'<a href="#claim">Claim your business in ChatGPT</a>'],
+   ["It knows you, but suggests others",'<a href="#clear">Make your services and towns clear</a>'],
+   ["You are missing from Google's AI answers",'<a href="#google">Check your pages are on Google</a>'],
+   ["You are not sure what it says",'<a href="#test">Run the same test each month</a>']]},
+ steps:[
+  ["claim","Claim your business in ChatGPT",`<p>In November 2026, OpenAI ${out("https://openai.com/index/introducing-businesses-chatgpt/","opened business profiles in ChatGPT")}. They are still in beta. You do not need to buy ads to claim yours.</p>
+<ol>
+<li>Sign in to ChatGPT on a computer and open <b>Business Hub</b> in the sidebar.</li>
+<li>Search for your business by the name customers use. Check that the address and website match.</li>
+<li>Pick one of the ${CH("ways to verify it offers you")}. It may be your business phone, email or website.</li>
+<li>Once you are approved, correct your details.</li>
+</ol>
+<p>Do this yourself, and never share the code it sends you. Not every business can claim one yet. OpenAI says it is starting with ${CB("eligible businesses that have a website")}.</p>
+<p>Claiming helps ChatGPT get your details right. OpenAI says it ${CB("does not guarantee higher placement or sales")}.</p>`],
+  ["read","Let ChatGPT read your website",`<p>ChatGPT's search uses a tool called OAI-SearchBot to find websites. If your site blocks it, your site ${out("https://developers.openai.com/api/docs/bots","will not be shown in its search answers")}, though a plain link to it can still appear.</p>
+<p>To check, type your web address followed by <b>/robots.txt</b> into your browser. Look for <b>OAI-SearchBot</b>, or a star, which means every tool. If <b>Disallow: /</b> is under either one, ask whoever runs your site about it. Ask if your web host or security service blocks it too. ${CS("OpenAI lists both checks")}.</p>
+<p>You may also see GPTBot. That one collects pages to train AI. Blocking it does not take you out of ChatGPT search.</p>`],
+  ["clear","Say what you do and where",`<p>When ChatGPT searches, it looks at ${CS("how closely a page matches the question and how recent it is")}. A page that says "quality service you can trust" does not match much. Put these in plain words on your site:</p>
+<ul>
+<li>each service you sell, with its own section or page</li>
+<li>the towns you work in</li>
+<li>your prices, or what changes the price</li>
+<li>your hours, phone number and how to book</li>
+</ul>
+<p>Here is a made-up example. "We fix leaking roofs in Fremont and Hayward. Most repairs take one day" answers a real question. "Your trusted roofing experts" does not.</p>
+<p>Keep your name, phone number and hours the same everywhere you are listed. We cannot tell you which lists ChatGPT uses for local businesses. OpenAI says it ${CS("sometimes uses other search companies")}, and the marketing reports we found do not agree on the rest.</p>`],
+  ["google","Show up in Google's AI answers",`<p>Google's AI answers use the same systems as normal Google search, so ${GA("Google says SEO still matters")}. Your page must be on Google before it can be used. Two more things to check:</p>
+<ul>
+<li><b>Your Business Profile.</b> Google says it can help you show in AI answers. If yours is missing, see <a href="not-on-google-maps.html">why you are not on Google Maps</a>.</li>
+<li><b>Search Console.</b> This is Google's free tool for website owners. Your site has to be included in its setting for AI features.</li>
+</ul>`],
+  ["test","Test it the same way each month",`<p>One answer does not tell you much. ChatGPT can use ${CS("your location and what it remembers about you")}, so your answer may not match your customer's.</p>
+<ol>
+<li>Write down five questions a customer would ask, with your service and town in each one. Leave out your business name.</li>
+<li>Sign out of ChatGPT, or turn its memory off.</li>
+<li>Ask each question in a new chat.</li>
+<li>Write down the date, who it named and which websites it linked to.</li>
+<li>Do it again next month with the same questions.</li>
+</ol>
+<p>The websites it links to are your best clue. If it keeps using a list that you are not on, see if you can join it. If you claimed your business, Business Hub can also show ${CH("mentions and website clicks")}.</p>`]],
+ stop:["You do not need to pay for tricks",`<p>Claiming your business, checking your site and testing are free. Be careful with anyone who promises you a spot in ChatGPT. OpenAI says ${CS("placement is not guaranteed")}.</p>
+<p>Google also says you can ${GA("skip a few things people sell")}. It ignores llms.txt files, needs no special code for AI, and says chasing fake mentions is less helpful than it seems. We have an llms.txt file on our own site, because other AI tools may read it. We do not count on it.</p>
+<p>You may hear this work called AEO. Google calls it SEO, and most of it is the same work. It is part of our Growth plan. <a href="index.html#pricing">See what each plan costs</a>. If your website does not say what you do and where, fix that before you pay anyone for AEO.</p>`],
+ faq:[
+  ["Can I pay to be in ChatGPT's answers?",`Not in the answers themselves. OpenAI sells ads, but says they are ${out("https://openai.com/index/introducing-businesses-chatgpt/","labeled and kept apart from its answers")}.`],
+  ["Does ChatGPT use Google?",`OpenAI says ChatGPT ${CS("sometimes uses other search companies")}. That page links to the privacy policies of Microsoft, which runs Bing, and Shopify. It does not name Google. So do not count on a good Google spot carrying over, and check that your website is on Bing too.`],
+  ["How long does it take?","Nobody can give you an honest date. Fixing wrong details can be quick once your business is claimed. Being suggested for a service is up to ChatGPT, so test it each month instead of guessing."],
+  ["What if ChatGPT says something wrong about my business?",`Look at the websites it linked to and correct the wrong one. Then claim your business so you can ${CB("update your details")} in ChatGPT.`]]
 }];};
 // guides.html: every guide in one list. spot is its place in the list, card is its one line there
 const hub=(all,{head,nav,foot,end,END_FONTS})=>{
  for(const g of all)if(!g.card||!g.spot)throw Error(g.file+" needs a spot and a card for the Guides page");
- const url="https://marcoseo.com/guides.html",desc="Plain answers for local business owners: showing up on Google Maps, verification, suspended profiles and what SEO costs.",sorted=[...all].sort((a,b)=>a.spot-b.spot);
+ const url="https://marcoseo.com/guides.html",desc="Plain answers for local business owners: showing up on Google Maps, verification, suspended profiles, bad reviews, ChatGPT and what SEO costs.",sorted=[...all].sort((a,b)=>a.spot-b.spot);
  const ld=JSON.stringify({"@context":"https://schema.org","@type":"CollectionPage",name:"Guides for local business owners",description:desc,url,mainEntity:{"@type":"ItemList",itemListElement:sorted.map((g,i)=>({"@type":"ListItem",position:i+1,name:g.h1,url:"https://marcoseo.com/"+g.file+".html"}))}});
  return {file:"guides",html:head("Guides for Local Business Owners | MarcoSEO",desc,"Guides for local business owners",`<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("guides")+`
 <main id="main" class="guide">

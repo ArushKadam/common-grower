@@ -90,11 +90,11 @@ const QA=[
   ["What is SEO?","SEO (Search Engine Optimization) is how your business shows up higher on Google when people nearby search for your services, turning local searches into calls and booked jobs."]]],
  ["AI search",[
   ["What is AEO?","Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it."],
-  ["How do I show up in ChatGPT?","Be clear and consistent online about what you do and where. Good reviews and a simple website help too."],
+  ["How do I show up in ChatGPT?","Claim your business in ChatGPT, let its search tool read your website, and be clear about what you do and where. Our guide shows <a href=\"rank-in-chatgpt.html\">how to do each step, and how to test it</a>."],
   ["Do I still need SEO if people use AI?","Yes. AI tools often search the web for answers, so a clear website helps you in both places."]]],
  ["Reviews",[
   ["How do I get more Google reviews?","Ask every customer soon after the job and send a direct link. Never buy reviews or write your own."],
-  ["Should I reply to bad reviews?","Yes, calmly and briefly. Future customers read your reply as closely as the review."]]],
+  ["Should I reply to bad reviews?","Yes, calmly and briefly. Future customers read your reply as closely as the review. Our guide shows <a href=\"remove-google-review.html\">which reviews Google will remove, and how to report one</a>."]]],
  ["Working with us",[
   ["What happens on the free consultation?","You tell us about your business. We talk through how people find you and suggest a first step."],
   ["Who do you work with?","Small, local service businesses that want steady, clear help getting found and booked. We have a guide to <a href=\"auto-detailing-seo.html\">SEO for auto detailing, PPF and ceramic coating shops</a>, and one to <a href=\"hvac-seo.html\">SEO for HVAC companies</a>."]]]];
