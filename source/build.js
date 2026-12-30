@@ -84,7 +84,7 @@ dash:`<div class="shot shot--dash"><div class="l-top r"><p><b>Overview</b> &midd
 
 const QA=[
  ["Google",[
-  ["Why isn't my business on Google Maps?","You may not have a Google Business Profile, or it may not be verified yet. Claim it, verify it, then fill in every detail."],
+  ["Why isn't my business on Google Maps?","You may not have a Google Business Profile, or it may not be verified yet. Claim it, verify it, then fill in every detail. Our guide shows <a href=\"not-on-google-maps.html\">how to find out which problem you have</a>."],
   ["How long does SEO take?","Often months. Fixes to your Google profile can show sooner than new pages, and a new website in a busy city takes longest."],
   ["What is SEO?","SEO (Search Engine Optimization) is how your business shows up higher on Google when people nearby search for your services, turning local searches into calls and booked jobs."]]],
  ["AI search",[
@@ -625,6 +625,9 @@ const film=require("./ppf-and-coating.js")({head,nav,foot,end,ask,CTA,I,plans,SA
 // ---------- HVAC SEO ----------
 const hvac=require("./hvac-seo.js")({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS});
 
+// ---------- guides (one question each) ----------
+const guides=require("./guides.js")({head,nav,foot,end,ask,END_FONTS});
+
 // ---------- terms ----------
 // Rules for the website, the free check and the free call only. Paid work is covered by the signed client agreement, so no refund,
 // cancellation or payment rules are set here. Keep it in step with `plans` (setup fees, ad spend, the Dominate guarantee).
@@ -667,14 +670,15 @@ ${TERMS.map(([t,b])=>`  <h2>${t}</h2>\n${b}`).join("\n")}
 
 const tidy=s=>s.replace(/(\d\.\d)00\b/g,"$1");
 fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);fs.writeFileSync(out+"book.html",book);fs.writeFileSync(out+"auto-detailing-seo.html",detail);fs.writeFileSync(out+"privacy.html",priv);fs.writeFileSync(out+"terms.html",terms);fs.writeFileSync(out+"hvac-seo.html",hvac);fs.writeFileSync(out+"ppf-marketing.html",film.ppf);fs.writeFileSync(out+"ceramic-coating-marketing.html",film.coating);
-for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"],["ppf-marketing","ppf-marketing.html"],["ceramic-coating-marketing","ceramic-coating-marketing.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
+for(const g of guides)fs.writeFileSync(out+g.file+".html",g.html);
+for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"],["ppf-marketing","ppf-marketing.html"],["ceramic-coating-marketing","ceramic-coating-marketing.html"],...guides.map(g=>[g.file,g.file+".html"])]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
-fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css"));
+fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-guides.css"));
 const m=read("menu-and-forms.js"),from=m.indexOf("// Example screens on the Services"),to=m.indexOf("// Booking form:");
 if(from<0||to<0)throw Error("menu-and-forms.js has lost its markers");
 fs.writeFileSync(out+"main.js",m.slice(0,from)+read("motion.js")+m.slice(to));
 // Each new version of these two files gets its own address, so a browser never runs a new page with an old saved copy
 for(const f of["style.css","main.js"]){const v=require("crypto").createHash("sha256").update(fs.readFileSync(out+f)).digest("hex").slice(0,8);
-for(const p of["index","answers","book","auto-detailing-seo","privacy","terms","hvac-seo","ppf-marketing","ceramic-coating-marketing"]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
+for(const p of["index","answers","book","auto-detailing-seo","privacy","terms","hvac-seo","ppf-marketing","ceramic-coating-marketing",...guides.map(g=>g.file)]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
 console.log("Website rebuilt");
