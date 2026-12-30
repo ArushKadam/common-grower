@@ -3,7 +3,7 @@
 // Sources for each guide are kept in keywords/owner-questions/sources.md in the main folder.
 const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}<span class="vh"> (opens in a new tab)</span></a>`;
 const G=(id,words)=>out("https://support.google.com/business/answer/"+id+"?hl=en",words);
-const AH=words=>out("https://ahrefs.com/blog/seo-pricing/",words),SE=words=>out("https://seranking.com/blog/seo-pricing/",words),GO=words=>out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo",words);
+const RP=words=>out("https://support.google.com/contributionpolicy/answer/7400114?hl=en",words),AH=words=>out("https://ahrefs.com/blog/seo-pricing/",words),SE=words=>out("https://seranking.com/blog/seo-pricing/",words),GO=words=>out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo",words);
 // Prices always come from the plans in build.js, so a guide changes when they do. keep: the made-up profit per job in the cost example
 const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.map(p=>p.price-sale),lowN=Math.min(...all),low=usd(lowN),high=usd(Math.max(...all)),keep=300;return [{
  // Main search: "why is my business not showing up on google". Also: "why is my business not on google maps"
@@ -48,7 +48,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Should I make a new profile if the old one won't show up?","No. A second profile for the same business can be treated as a duplicate and hidden. Find the old login, or ask Google for access to the profile."]]
 },{
  // Main search: "how much does seo cost for a small business". Also: "seo services cost", "local seo cost", "seo cost per month"
- file:"seo-cost-small-business",spot:4,card:"What SEO companies charge, what we charge, and how many jobs it has to bring in.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Surveys and prices checked on",
+ file:"seo-cost-small-business",spot:5,card:"What SEO companies charge, what we charge, and how many jobs it has to bring in.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Surveys and prices checked on",
  title:"How Much Does SEO Cost for a Small Business? | MarcoSEO",
  desc:"What SEO companies say they charge, what our own plans cost and include, and how many extra jobs a monthly price has to bring in to pay for itself.",
  h1:"How much does SEO cost for a small business?",
@@ -199,11 +199,61 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Do I have to show my home address?",`Not on your profile. If customers do not come to you, Google says to leave the address off. In the video, you can film ${G("14271705","signs and landmarks near your home")}.`],
   ["Can I delete the video afterward?",`Yes. Google lets you ${G("14271705","delete it at any time")} in your profile's advanced settings. If you do not, Google says it will delete it later.`],
   ["How soon will I show up after I am verified?",`It can take ${G("2911778","up to 30 days")} to show up steadily. If you are still missing after that, see <a href="not-on-google-maps.html">why a business does not show up on Google Maps</a>.`]]
+},{
+ // Main search: "how to remove bad reviews from google my business". Also: "how to delete negative google reviews"
+ file:"remove-google-review",spot:4,card:"Which reviews Google will take down, how to report one, and what to do about the ones that stay.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Checked against Google's help pages and US rules on",
+ title:"Can I Remove a Bad or Fake Google Review? | MarcoSEO",
+ desc:"Google removes reviews that break its rules, not reviews that are only negative. See which ones qualify, how to report and appeal, and how to answer the rest.",
+ h1:"Can I remove a bad or fake Google review?",
+ answer:"You cannot delete a Google review yourself, but you can report it. Google removes reviews that break its rules, such as fake ones, paid ones or ones from a competitor. It does not remove a review because it is negative or you disagree with it. For those, a calm public reply is your best move.",
+ table:{h:"Will Google remove it?",lead:`Compare the review with ${RP("Google's review rules")}. Breaking a rule makes it eligible. Google still decides.`,
+  heads:["The review","Can it be removed?"],
+  rows:[["A real customer was unhappy",'No, if it is respectful. <a href="#reply">Reply to it</a>'],
+   ["You disagree with what happened",'Not for that reason. Google stays out of disputes. <a href="#reply">Reply to it</a>'],
+   ["The person was never a customer",'Yes. A review has to come from a real experience. <a href="#report">Report it</a>'],
+   ["It is from a competitor, or someone who works or worked for you",'Yes. Google calls this a conflict of interest. <a href="#report">Report it</a>'],
+   ["It has threats, hate, swearing used to attack you, or private information",'Yes. <a href="#report">Report it</a>'],
+   ["It accuses you of a crime with no proof",'It can be. <a href="#report">Report it</a>'],
+   ["Someone wants money to take it down",'<a href="#extortion">Do not pay. Report the scam</a>']]},
+ steps:[
+  ["report","How to report a review",`<ol>
+<li>Open Google's ${out("https://support.google.com/business/workflow/9945796","Reviews Management Tool")} and sign in with the account that manages your profile.</li>
+<li>Pick your business, then choose to report a new review.</li>
+<li>Find the review and press Report.</li>
+<li>Pick the reason that fits the rule it breaks. Do not pick one because it sounds worse.</li>
+</ol>
+<p>Google says this ${G("4596773","typically takes several days")}. Use the same tool to see if a decision is pending.</p>
+<p>Before you report a review as fake, check your records for the name, the date and the job. A real customer may be using a different name.</p>`],
+  ["appeal","If Google says no",`<p>You can ${G("4596773","appeal once")} for each review. Open the same tool, check the status of the review and choose the appeal. You can include up to 10 reviews in one appeal. Google sends the answer by email.</p>
+<p>Name the rule the review breaks and give the facts that show it. For example: "We have no customer with this name and no job at this address. The same account reviewed three of our competitors that day." Only write what you can show.</p>`],
+  ["extortion","If someone asks for money",`<p>In this scam, a business gets a sudden run of 1-star and 2-star reviews. Then someone asks for money to remove them. Google says ${G("16404809","do not pay and do not reply")}. Paying does not mean the reviews will go.</p>
+<p>Save these first, then use the report form linked on that page:</p>
+<ul>
+<li>screenshots of every message, with the date, the time and who sent it</li>
+<li>a link to each review</li>
+<li>when the reviews started and when you were first asked for money</li>
+</ul>`],
+  ["reply","How to answer a review that stays",`<p>Your reply is public, and the reviewer ${G("3474050","is told about it")}. They can still change their review after they read it. Write for the next customer who reads it.</p>
+<p>Keep it short. Say what you are sorry about, say what you will do, and give a way to reach you. Leave out their address, what they paid and anything else private. Here is a made-up example:</p>
+<blockquote class="gd-note"><p>Hi Dana, I am sorry we arrived late on Tuesday and did not call first. That is not how we want to work. Please call me at the shop and I will make this right. Chris, owner</p></blockquote>
+<p>If you do not think they were a customer, say so politely: "We cannot find a job under your name. Please call us so we can look into it."</p>`],
+  ["avoid","What not to do",`<ul>
+<li><b>Do not offer anything for a change.</b> Google bans ${RP("payment, discounts and free work")} in return for changing or removing a review.</li>
+<li><b>Do not threaten the customer.</b> A US rule bans ${out("https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465/section-465.7","groundless legal threats and intimidation")} to get a review taken down. If you think a review is against the law, talk to a lawyer first.</li>
+<li><b>Do not post good reviews yourself</b> or ask staff or family to. Those break the same rules.</li>
+<li><b>Do not ask only your happy customers.</b> Google bans that too. Ask everyone.</li>
+</ul>`]],
+ stop:["You do not need to pay for this",`<p>Reporting and appealing are free, and you can do both yourself. Be careful with anyone who promises to remove bad reviews for a fee. They cannot make Google take down a review that follows the rules.</p>
+<p>What does help is honest reviews from the rest of your customers, so one bad one is not all people see. Growth, one of our plans, asks for them after each job. <a href="index.html#pricing">See what each plan costs</a>.</p>`],
+ faq:[
+  ["Can I turn off reviews on my Google profile?","We found no setting for it in Google's help pages on reviews. You can report reviews, appeal and reply."],
+  ["What if the review has stars but no words?",`You can report any review. It still has to break a rule, and with no words that is harder to show. If you are sure it is not a customer, ${RP("Google's rule on real experience")} covers ratings too.`],
+  ["Can the customer take it down?",`Yes. The person who wrote a review can ${out("https://support.google.com/maps/answer/6230175?hl=en","change it or delete it")}. Fix the problem first. You can then tell them it is fixed, but do not offer anything in return.`]]
 }];};
 // guides.html: every guide in one list. spot is its place in the list, card is its one line there
 const hub=(all,{head,nav,foot,end,END_FONTS})=>{
  for(const g of all)if(!g.card||!g.spot)throw Error(g.file+" needs a spot and a card for the Guides page");
- const url="https://marcoseo.com/guides.html",desc="Plain answers for local business owners: showing up on Google Maps, verification, suspended profiles and what SEO costs.",sorted=[...all].sort((a,b)=>a.spot-b.spot);
+ const url="https://marcoseo.com/guides.html",desc="Plain answers for local business owners: showing up on Google Maps, verification, suspended profiles, bad reviews and what SEO costs.",sorted=[...all].sort((a,b)=>a.spot-b.spot);
  const ld=JSON.stringify({"@context":"https://schema.org","@type":"CollectionPage",name:"Guides for local business owners",description:desc,url,mainEntity:{"@type":"ItemList",itemListElement:sorted.map((g,i)=>({"@type":"ListItem",position:i+1,name:g.h1,url:"https://marcoseo.com/"+g.file+".html"}))}});
  return {file:"guides",html:head("Guides for Local Business Owners | MarcoSEO",desc,"Guides for local business owners",`<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("guides")+`
 <main id="main" class="guide">
