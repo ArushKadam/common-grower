@@ -26,7 +26,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
 <p>Write down the date you verified or edited it. If you are still inside that time, wait. Do not make a second profile.</p>`],
   ["suspended","Look for a suspension notice",`<p>If Google suspends your profile, ${G("145585","other people cannot see it")}. The notice goes to the Google Account that manages the profile, so check that inbox. If an old employee or agency set it up, the notice may have gone to them.</p>
 <p>Fix the cause before you appeal. Compare your name, address and type of business with ${G("3038177","Google's rules")}. Extra words in the name, such as a service or a town that is not part of it, break them.</p>
-<p>Then gather papers that show the same name and address, such as a license or a utility bill. ${G("4569145","You can only send an appeal once")}, so attach everything first. If Google says no, you may be able to ask for one more review. Do not make a new profile while you wait.</p>`],
+<p>Then gather papers that show the same name and address, such as a license or a utility bill. ${G("4569145","You can only send an appeal once")}, so attach everything first. If Google says no, you may be able to ask for one more review. Do not make a new profile while you wait. Our guide covers <a href="google-business-profile-suspended.html">how to get a suspended profile back</a>, step by step.</p>`],
   ["duplicate","Find out if there are two of you",`<p>Google allows one profile for each business. If it decides yours is a duplicate, ${G("12756178","it will not show on Search or Maps")}. This can happen after a move, or when someone makes a new profile because they lost the old login.</p>
 <p>If someone else owns the verified one, ask for access through Google. They have 3 days to answer. After that you may be able to claim it, but Google does not always offer that.</p>
 <p>If both are yours, find out which one has your reviews before you touch either. You can ask Google to merge two profiles for the same business.</p>`],
@@ -90,6 +90,56 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Do I have to pay Google for SEO?",`No. ${GO("It costs nothing")} to appear in the regular results, and Google does not take money to rank a site there. You pay for the work, not the spot. Ads are separate.`],
   ["Can I pay once instead of every month?",`Sometimes. In ${SE("SE Ranking's survey")}, one-time projects most commonly cost $500 to $2,000. That can suit a clear job, such as fixing five pages. Writing new pages and asking for reviews is work that goes on.`],
   ["Does a higher price mean better results?","Not by itself, and neither survey shows that it does. Look at what gets done each month and whether calls go up."]]
+},{
+ // Main search: "google business profile suspended"
+ file:"google-business-profile-suspended",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",
+ title:"Google Business Profile Suspended? How to Get It Back | MarcoSEO",
+ desc:"Find the reason in Google's appeals tool, fix it, gather proof and send one appeal. What to check first, what to write and what not to do while you wait.",
+ h1:"My Google Business Profile was suspended. How do I get it back?",
+ answer:"To get a suspended Google Business Profile back, find the reason in Google's appeals tool, fix what broke the rules, then send one appeal with proof that your business is real. Google says a decision can take up to 5 business days. Do not delete the profile or make a new one.",
+ table:{h:"Look in the appeals tool first",lead:`Open Google's ${out("https://support.google.com/business/?p=manage_appeals","appeals tool")} and sign in with the Google Account that manages the profile. It shows ${G("4569145","the reason, the rule and whether you can appeal")}.`,
+  heads:["What you find","What to do first"],
+  rows:[["One profile is suspended, with a reason",'<a href="#cause">Fix the cause</a>, then <a href="#proof">gather proof</a> and <a href="#send">send the appeal</a>'],
+   ["Your whole account is restricted",'<a href="#account">Appeal the account first</a>'],
+   ["The profile is not there",'You may be signed in to the wrong account. Try the one that set the profile up. That may belong to an old employee or agency'],
+   ["You appealed and Google said no",'<a href="#denied">Ask for one more review</a>']]},
+ steps:[
+  ["cause","Fix the cause before you appeal",`<p>Compare your profile with ${G("3038177","Google's rules")}. These are the ones to check first.</p>
+<table class="gd-table"><thead><tr><th scope="col">What to check</th><th scope="col">What Google allows</th></tr></thead><tbody>
+<tr><th scope="row">Your name</th><td>The real name on your sign, website and invoices. No added services, towns, slogans or phone numbers</td></tr>
+<tr><th scope="row">Your address, if customers come to you</th><td>A real place with a permanent sign, staffed during your hours</td></tr>
+<tr><th scope="row">Your address, if you go to them</th><td>Hide it, even if it is your home, and list the area you serve</td></tr>
+<tr><th scope="row">A mailbox or virtual office</th><td>Not allowed. Google says a P.O. box address ${G("13762416","will be suspended")}</td></tr>
+<tr><th scope="row">More than one profile</th><td>One for each business. Do not make one for each service</td></tr>
+<tr><th scope="row">The kind of business</th><td>You must meet customers in person. Online-only businesses and companies that sell leads do not qualify</td></tr>
+</tbody></table>
+<p>If Google still lets you edit the profile, change only what is wrong. If it does not, say in your appeal what is wrong and what you will change it to.</p>`],
+  ["proof","Gather proof that matches the profile",`<p>Proof is optional, but Google says it ${G("4569145","can help your appeal")}. It lists these:</p>
+<ul>
+<li>your business registration</li>
+<li>your business license</li>
+<li>a tax certificate</li>
+<li>a utility bill for the business: power, phone, water or internet</li>
+</ul>
+<p>The name and address on each paper must match the profile. Check this before you send anything. If your license says "Rivera Plumbing" and your profile says "Rivera Plumbing Fresno", fix the profile, not the license.</p>`],
+  ["send","Send one appeal, then wait",`<p>You can only ${G("4569145","send an appeal once")}, so attach every paper before you press Submit. Keep the note short and plain. Here is a made-up example:</p>
+<blockquote class="gd-note"><p>We are a plumbing company in Fresno. We go to customers and do not serve them at our address. Our profile showed our home address and had "Fresno" added to the name. We have removed both. Our license and phone bill are attached, with the same name and address.</p></blockquote>
+<p>Google says a decision can take ${G("13597551","up to 5 business days")}, and asks you not to send more than one appeal for the same problem. The answer comes by email. You can also check the appeals tool.</p>`],
+  ["account","If your account is restricted, start there",`<p>When Google restricts an account, it ${G("13762416","suspends every profile in it")}. You have to ${G("4569145","appeal the account first")}, on the ${out("https://myaccount.google.com/restrictions","restrictions page of your Google Account")}. Once that is lifted, appeal the profile.</p>
+<p>A problem with another Google product on the same account can also suspend your profile. Fix that first too.</p>`],
+  ["denied","If Google says no, ask for one more review",`<p>After a denial, you may be able to ${out("https://support.google.com/business/contact/local_appeals","ask for an additional review")}. Use it to send proof you did not send before. Read the reason again first. If something still breaks a rule, fix that before you send it.</p>`],
+  ["wait","What not to do while you wait",`<ul>
+<li><b>Do not make a new profile.</b> Google ${G("4569145","tells you not to")}. Get the old one back instead.</li>
+<li><b>Do not delete the old one.</b> Google ${G("13762416","may reject an appeal")} if anyone with access deletes the profile first. Tell your managers.</li>
+<li><b>Do not send papers that do not match.</b> Get the right ones, even if it takes a few more days.</li>
+</ul>
+<p>Customers cannot see a suspended profile, so make sure they can still reach you. Check that your phone number is right on your website and Yelp, and call past customers who may need you.</p>`]],
+ stop:["You do not need to pay for this",`<p>The appeal is free and you can send it yourself. You also have the papers Google wants, and we do not. Be careful with anyone who promises to get your profile back. Google makes that decision.</p>
+<p>Once it is back, help can make sense if you want more calls from it. Every MarcoSEO plan includes work on your Google profile, and <a href="index.html#pricing">our prices are on our home page</a>. If your profile is missing but not suspended, see <a href="not-on-google-maps.html">why a business does not show up on Google Maps</a>.</p>`],
+ faq:[
+  ["Why was my profile suspended when I did nothing wrong?","The appeals tool should show the reason. It may not be something you did this week. Google also uses reports from other people, and a problem with your Google Account can suspend the profile too."],
+  ["Will I lose my reviews?","Google's help pages on suspension do not say, so we will not guess. They do say that if your appeal works, Google brings back both the profile and its owner. Check your reviews when it returns, and contact Google if any are missing."],
+  ["Can I still show up on Google while I am suspended?","Your profile will not show, but your website is separate and can still come up in the regular results."]]
 }];};
 module.exports=({head,nav,foot,end,ask,plans,SALE,usd,END_FONTS})=>list({plans,SALE,usd}).map(g=>{
  const url="https://marcoseo.com/"+g.file+".html",plain=t=>t.replace(/<[^>]+>/g,"");
