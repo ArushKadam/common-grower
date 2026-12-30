@@ -99,6 +99,13 @@ const QA=[
   ["What happens on the free consultation?","You tell us about your business. We talk through how people find you and suggest a first step."],
   ["Who do you work with?","Small, local service businesses that want steady, clear help getting found and booked. We have a guide to <a href=\"auto-detailing-seo.html\">SEO for auto detailing, PPF and ceramic coating shops</a>, and one to <a href=\"hvac-seo.html\">SEO for HVAC companies</a>."]]]];
 // ---------- shared ----------
+// Microsoft Clarity (visit recordings and heatmaps). The ID is in Clarity under Settings, Setup. "" turns it off.
+// It runs only on marcoseo.com, so previews are not counted. It never runs on a booking's change page, or on the page
+// opened right after one, because that address holds the private code that can move or cancel the call.
+// data-clarity-mask="true" hides an element's words in recordings; it is on every place that repeats what a visitor typed.
+// The privacy policy and the footer describe it: change them too if it goes.
+const CLARITY="";
+const clarity=CLARITY&&`<script>if(location.hostname==="marcoseo.com"&&!/[?&]booking=/.test(location.search+document.referrer))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY}");</script>\n`;
 const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -121,7 +128,7 @@ const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="style.css">
-${extra}</head>
+${clarity}${extra}</head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 `;
@@ -146,7 +153,7 @@ const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
   <div class="wrap">
     <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html"${page=="guides"?' aria-current="page"':""}>Guides</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
-  </div>
+${CLARITY&&`    <p class="foot__legal">We use Microsoft Clarity to see how visitors use this site. It sets cookies and records visits. Our <a href="privacy.html#cookies">privacy policy</a> explains how.</p>\n`}  </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
 </footer>
 
@@ -207,7 +214,7 @@ const QUESTIONS=[
        fld("biz","Business name",`<input id="f-biz" name="business" autocomplete="organization" enterkeyhint="next" required aria-describedby="e-biz">`,"Add your business name.")},
  {id:"email",q:"Where should we send the call link?",sub:"Your confirmation comes here, with links to move or cancel.",role:"group",
   body:fld("email","Email address",`<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" required aria-describedby="e-email">`,"Add your email, like name@example.com.")+
-  `<p class="hint" id="call-hint" role="status"></p>
+  `<p class="hint" id="call-hint" role="status" data-clarity-mask="true"></p>
               <details class="more" id="call-extra"><summary>Optional note, website or guest</summary>
                 ${fld("msg","Anything we should know?",`<textarea id="f-msg" name="message" rows="3"></textarea>`,"")}
                 ${fld("site","Your website",`<input id="f-site" name="website" inputmode="url" autocomplete="url" autocapitalize="off" placeholder="yourdomain.com">`,"")}
@@ -249,7 +256,7 @@ ${QUESTIONS.map((x,i)=>`            <div class="bq__step" data-q="${x.id}" role=
             <p class="bq__legal">By booking, you agree to our <a href="terms.html" target="_blank" rel="noopener">terms<span class="vh"> (opens in a new tab)</span></a>. We use these details to set up your call, as our <a href="privacy.html" target="_blank" rel="noopener">privacy policy<span class="vh"> (opens in a new tab)</span></a> explains.</p>
           </form>
           <div class="bk__move" id="call-move" aria-live="polite"></div>
-          <div class="bk__done" id="call-done" tabindex="-1" hidden></div>
+          <div class="bk__done" id="call-done" tabindex="-1" data-clarity-mask="true" hidden></div>
         </div>
       </div>
     </div>
@@ -412,7 +419,7 @@ const heroSearch=`<div class="hs">
                 <ol>${[["Google","roofing in your area"],["Yelp","roofing near you"],["ChatGPT","Who should I call for roofing in your area?"]].map(([n,q],i)=>`<li><p><span class="hs__n">${i+1}</span><span><b>${n}:</b> <span class="hs__q">${q}</span></span></p></li>`).join("")}</ol>
                 <p class="hs__next">Don&rsquo;t see your business? <span class="hs__book">${CTA}</span></p>
               </div>
-              <div class="hs__pop" id="hs-pop" hidden>
+              <div class="hs__pop" id="hs-pop" data-clarity-mask="true" hidden>
                 <p class="hs__h" id="hs-h">Open each one and look for your name</p>
                 <ol aria-labelledby="hs-h">${[["google","Google","https://www.google.com/"],["yelp","Yelp","https://www.yelp.com/"],["chatgpt","ChatGPT","https://chatgpt.com/"]].map(([k,n,u],i)=>`<li><a data-go="${k}" href="${u}" target="_blank" rel="noopener noreferrer"><span class="hs__n" aria-hidden="true">${i+1}</span><span><b>${n}:</b> <span class="hs__q"></span></span><span class="vh"> (opens in a new tab)</span></a></li>`).join("")}</ol>
                 <p class="hs__next">Don&rsquo;t see your business? <a class="hs__book" href="book.html">${CTA}</a></p>
@@ -420,7 +427,7 @@ const heroSearch=`<div class="hs">
             </div>
             <p class="hs__hint" id="hs-hint">Free. No sign-up. The results open right here.</p>
             <p class="hs__err" id="hs-err" hidden>Add your service and your town to see the searches.</p>
-            <p class="vh" id="hs-live" aria-live="polite"></p>
+            <p class="vh" id="hs-live" aria-live="polite" data-clarity-mask="true"></p>
           </div>`;
 // Home's first screen: a made-up local area with your business in the middle and new customers coming in from the
 // homes around it. Drawn on a 1200 by 500 grid; laptops show the band y 50 to 450, phones the middle x 300 to 900.
@@ -602,25 +609,31 @@ const PRIVACY=[
 <li>the email addresses of any guests you add</li>
 </ul>
 <p>If you email or call us, we also have your email address or phone number and whatever you tell us.</p>
-<p>Like most websites, ours sends basic technical details to the companies that run it when a page loads, such as your IP address and the type of browser you use.</p>`],
+<p>Like most websites, ours sends basic technical details to the companies that run it when a page loads, such as your IP address and the type of browser you use.</p>
+<p>We also record how visitors use the site, such as the pages they open and where they click and scroll. <a href="#cookies">Cookies and tracking</a> explains this.</p>`],
  ["How we use it",`<p>We use your details to book your call, send your confirmation and any changes, prepare for the call, and reply to you. Guests you add get a copy of the confirmation email, with the answers you gave us, and of the email if the call is moved or cancelled. Please only add people who expect it.</p>
 <p>We also limit how many upcoming calls one email address can hold, to stop spam.</p>`],
- ["Who handles it",`<p>We do not sell your details or share them with advertisers. These companies handle them so the site can work:</p>
+ ["Who handles it",`<p>We do not sell the details you send us or share them with advertisers. These companies handle them so the site can work:</p>
 <ul>
 <li><b>Google</b> runs our booking system, calendar, email and video calls. It also supplies the fonts on this site, so it receives your IP address when a page loads.</li>
 <li><b>Web3Forms</b> passes your booking to us by email if the booking system cannot be reached.</li>
 <li><b>Vercel</b> and <b>GitHub</b> host this website and may keep technical logs of visits.</li>
+<li><b>Microsoft</b> runs Clarity, the tool that records how visitors use this site. It does not get the details you type into the booking form.</li>
 </ul>
 <p>Each has its own privacy policy. We may also share details if the law requires it.</p>`],
- ["The free check",`<p>The service and town you type into the free check stay in your browser. If you then choose to book a call, they are copied into the booking form, and we only get them if you press Book my call.</p>
+ ["The free check",`<p>The free check builds its searches in your browser and does not send them to us. The words are hidden in our visit recordings, but Clarity may record the address of a search link, which contains them. If you then choose to book a call, the service and town are copied into the booking form, and we only get them there if you press Book my call.</p>
 <p>While you answer the booking questions, your answers are kept in your browser tab so a reload does not lose them. They are removed once you book, or when you close the tab.</p>
-<p>The free check links open Google, Yelp or ChatGPT with your search filled in. From there, those companies' own policies apply. Numbers you type into the calculator on our HVAC page stay in your browser too.</p>`],
+<p>The free check links open Google, Yelp or ChatGPT with your search filled in. From there, those companies' own policies apply. Numbers you type into the calculator on our HVAC page are not sent to us.</p>`],
  ["Fieldwork SEO Studio and Google data",`<p>Fieldwork SEO Studio, a MarcoSEO research tool, helps businesses plan website content using search demand and performance data. Connecting Google is optional; demonstration mode does not access your Google account.</p>
 <p>When you authorize the Google Ads connection, Fieldwork uses an OAuth access token and, where configured, a refresh token and your selected Ads customer ID. It sends keyword candidates, geographic targets and language settings to Google to request keyword ideas and historical metrics such as estimated search volume, advertiser competition and bid ranges. Fieldwork uses these results to prioritize search opportunities, organize page plans and prepare SEO reports. Its Ads integration performs planning reads; it does not create campaigns, change budgets or buy advertising.</p>
 <p>Optional Google Search Console and Google Analytics connections, when separately authorized, read search query and page performance and aggregate organic conversion statistics to identify improvement opportunities.</p>
 <p>Fieldwork runs locally in its current version. Connection credentials are configured on the host rather than included in public pages or project exports. Research results, cached metrics, page plans and performance reports are stored in a local SQLite database; cached keyword metrics are eligible for reuse for 30 days, and saved research remains until removed. Authorized operators may export reports for the relevant client. We do not sell Google user data or use it for targeted advertising. Google data is used only to deliver the requested SEO research and reporting features, subject to the Google API Services User Data Policy, including its Limited Use requirements. Optional third-party search and AI integrations require separate configuration and approval; Google user data must not be transferred to them unless permitted by Google's policies and necessary for the requested feature.</p>
 <p>You can revoke Fieldwork's Google access through <a href="https://myaccount.google.com/connections">your Google Account connections</a>. Revocation stops future authorized API access but does not automatically erase locally saved research or exports. Contact <a href="mailto:arush@marcoseo.com">arush@marcoseo.com</a> for help accessing or deleting stored data and disconnecting the integration.</p>`],
- ["Cookies and tracking",`<p>We do not set cookies, show ads or use visitor tracking tools on this site. We do not follow you across other websites, and we do not allow other companies to do that here. Because of that, the site works the same way if your browser sends a Do Not Track signal.</p>`],
+ ["Cookies and tracking",`<p>We use Microsoft Clarity to see how people use this site, so we can fix what is confusing and make it better. It records the pages you open, your clicks, scrolling and mouse movement, and details such as your device, browser and rough location. We can watch these visits as recordings, and see them added together as heatmaps.</p>
+<p>What you type into boxes on this site is hidden in the recordings. Recording stops when a booking is confirmed, and it is off on the page where you move or cancel a call.</p>
+<p>Clarity sets cookies from our site and from Microsoft. They let it recognize your browser and join the pages of a visit together. Microsoft also uses this data for its own purposes, including security and advertising, and its cookies can recognize your browser on other websites. The <a href="https://www.microsoft.com/privacy/privacystatement">Microsoft Privacy Statement</a> explains how it uses the data.</p>
+<p>Clarity keeps most recordings for 30 days, and heatmaps and click data for 9 months.</p>
+<p>You can block or delete cookies in your browser settings, and the site will still work. A browser extension that blocks trackers can stop Clarity completely. We do not show ads on this site, and it does not respond to Do Not Track signals.</p>`],
  ["How long we keep it",`<p>We keep booking details and messages for as long as we need them to talk with you, work with you or meet legal duties. You can ask us to delete them sooner.</p>`],
  ["See, change or delete your details",`<p>Email ${MAIL} and tell us what you would like to see, correct or delete. We may ask you to write from the address you booked with, so we know it is you.</p>
 <p>To move or cancel a call, use the links in your confirmation email. Anyone who has those links can see your first name, business and call time, and can change the booking, so keep them private.</p>`],
@@ -631,7 +644,7 @@ const priv=head("Privacy policy | MarcoSEO","How MarcoSEO handles website, booki
 <main id="main" class="policy">
   <h1>Privacy policy</h1>
   <p class="lead">This policy covers marcoseo.com and Fieldwork SEO Studio, run by MarcoSEO. In short: we collect what you send us, use it to talk with you about your business, and do not sell it.</p>
-${PRIVACY.map(([t,b])=>`  <h2${t==="Fieldwork SEO Studio and Google data"?' id="fieldwork"':""}>${t}</h2>\n${b}`).join("\n")}
+${PRIVACY.map(([t,b])=>`  <h2${t==="Fieldwork SEO Studio and Google data"?' id="fieldwork"':t==="Cookies and tracking"?' id="cookies"':""}>${t}</h2>\n${b}`).join("\n")}
   <p class="policy__date">Effective December 30, 2026</p>
 </main>
 `+foot("privacy");

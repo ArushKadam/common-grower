@@ -20,6 +20,12 @@ These are the owner's real details. To change one, change it everywhere listed:
 (search for `PRIVACY`). Update them and the date at the end of the page whenever the form, the booking script or the
 hosting changes, or if you add visitor tracking or ads.
 
+## Microsoft Clarity
+
+Clarity records visits and makes heatmaps, at https://clarity.microsoft.com. The project ID is `CLARITY` in
+`source/build.js`. It runs only on marcoseo.com. It is off on the page that moves or cancels a call, and stops when a
+booking is confirmed. Each confirmed booking is sent to Clarity as an event named `booked`.
+
 ## Terms and conditions
 
 `terms.html`, linked in the footer and on the booking form. The words are in `source/build.js`

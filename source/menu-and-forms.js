@@ -625,6 +625,9 @@ if (form) {
     const page = code ? `https://marcoseo.com/book.html?booking=${code}` : "";
     const change = ours(ids.rescheduleUrl) ? ids.rescheduleUrl : page || ask("Reschedule");
     const stop = ours(ids.cancelUrl) ? ids.cancelUrl : page ? page + "&cancel=1" : ask("Cancel");
+    // Clarity counts the booking, then stops recording: this card holds the visitor's name, email and private change links
+    window.clarity?.("event", "booked");
+    window.clarity?.("stop");
     done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
       <h3>You're booked, ${esc(a.Name.split(" ")[0])}</h3>
       <p>${invite ? `We have your answers, and a confirmation email is on its way to ${esc(a.Email)}.` : sent ? "We have your details. Here is your call."
