@@ -107,33 +107,30 @@ module.exports=({head,nav,foot,end,ask,CTA,I,plans,SALE,usd,END_FONTS})=>{
   </section>
 `;
 
- // The car at the top. It starts as a picture, then source/ppf-car/car.js (built into assets/car/car.js) takes over once
- // the page has loaded. Without 3D, or with reduced motion or data saving on, the buttons swap between the three pictures.
+ // The car at the top. It starts as a picture, then website/assets/car/film.js lays the film on once the page has loaded.
+ // Without WebGL, or with reduced motion or data saving on, the buttons swap between the three pictures. The pictures come from source/ppf-photo.
  const start=0,PIC=["partial","front","full"];
  const picker=`<figure class="pf-car">
         <div class="pf-stage">
-          <picture><source media="(max-width: 680px)" srcset="assets/car/${PIC[start]}-800.webp"><img src="assets/car/${PIC[start]}.webp" alt="A dark grey sports car with film on the front, shown in orange" width="1600" height="900" fetchpriority="high"></picture>
+          <picture><source media="(max-width: 680px)" srcset="assets/car/${PIC[start]}-1080.webp"><img src="assets/car/${PIC[start]}.webp" alt="A dark grey car with film on the front, shown in orange" width="1600" height="900" fetchpriority="high"></picture>
         </div>
         <div class="pf-tabs" role="group" aria-label="Pick a film package">${COVER.map(([n],i)=>`<button type="button" aria-pressed="${i==start}">${n}</button>`).join("")}</div>
         <figcaption>
           <dl aria-live="polite"><div><dt><i class="pf-on"></i>Film</dt><dd>${COVER[start][1]}</dd></div><div><dt><i></i>Bare</dt><dd>${COVER[start][2]}</dd></div><div><dt>On your page</dt><dd>${COVER[start][3]}</dd></div></dl>
-          <p class="ds-src">An example. Packages differ from shop to shop. Real film is clear. It is orange here so you can see it. <a href="assets/car/credits.txt">Car model credit</a></p>
+          <p class="ds-src">An example. Packages differ from shop to shop. Real film is clear. It is orange here so you can see it.</p>
         </figcaption>
       </figure>`;
  const pickerJs=`<script>(()=>{const C=${JSON.stringify(COVER)},PIC=${JSON.stringify(PIC)},f=document.querySelector(".pf-car"),s=f.querySelector(".pf-stage"),b=[...f.querySelectorAll("button")],d=f.querySelectorAll("dd"),dl=f.querySelector("dl"),img=s.querySelector("img"),src=s.querySelector("source");
 let car,at=${start},touched=false;
 const pick=i=>{at=i;b.forEach((y,j)=>y.setAttribute("aria-pressed",i==j));d.forEach((y,j)=>y.textContent=C[i][j+1]);
-if(car){car.set(i);tell()}else{src.srcset="assets/car/"+PIC[i]+"-800.webp";img.src="assets/car/"+PIC[i]+".webp";img.alt="A dark grey sports car. Film, shown in orange: "+C[i][1]}};
+img.alt="A dark grey car. Film, shown in orange: "+C[i][1];
+if(car)car.set(i);else{src.srcset="assets/car/"+PIC[i]+"-1080.webp";img.src="assets/car/"+PIC[i]+".webp"}};
 b.forEach((x,i)=>x.addEventListener("click",()=>{touched=true;pick(i)}));
-const tell=()=>{const t=((Math.round(car.turned())%360)+360)%360;s.setAttribute("aria-valuenow",t);s.setAttribute("aria-valuetext","Turned "+t+" degrees")};
-if(matchMedia("(prefers-reduced-motion: reduce)").matches||(navigator.connection&&navigator.connection.saveData)||!document.createElement("canvas").getContext("webgl2"))return;
-const load=async()=>{try{const m=await import("./assets/car/car.js"),c=await m.mount(s,{cover:at});c.set(at,true);car=c;s.append(c.canvas);
-s.tabIndex=0;s.setAttribute("role","slider");s.setAttribute("aria-label","Turn the car");s.setAttribute("aria-valuemin",0);s.setAttribute("aria-valuemax",359);tell();
-s.addEventListener("keydown",e=>{const k={ArrowLeft:-15,ArrowDown:-15,ArrowRight:15,ArrowUp:15}[e.key];if(k){e.preventDefault();touched=true;c.nudge(k);tell()}});
-s.addEventListener("pointerdown",()=>touched=true);s.addEventListener("pointerup",tell);
-c.canvas.addEventListener("webglcontextlost",()=>{car=null;s.classList.remove("is-3d");c.canvas.remove();["role","tabindex","aria-label","aria-valuemin","aria-valuemax","aria-valuenow","aria-valuetext"].forEach(a=>s.removeAttribute(a));pick(at)});
-requestAnimationFrame(()=>s.classList.add("is-3d"));
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>{if(!touched&&car){dl.removeAttribute("aria-live");pick(1);setTimeout(()=>dl.setAttribute("aria-live","polite"),50)}},1100)}},{threshold:.6}).observe(s)}catch(e){console.info("The 3D car could not start, so the picture stays.",e.message)}};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches||(navigator.connection&&navigator.connection.saveData))return;
+const load=async()=>{try{const m=await import("./assets/car/film.js"),c=await m.mount(matchMedia("(max-width: 680px)").matches,at);c.set(at,true);car=c;s.append(c.canvas);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+c.canvas.addEventListener("webglcontextlost",()=>{car=null;s.classList.remove("is-live");c.canvas.remove();pick(at)});
+requestAnimationFrame(()=>s.classList.add("is-live"));
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>{if(!touched&&car){dl.removeAttribute("aria-live");pick(1);setTimeout(()=>dl.setAttribute("aria-live","polite"),50)}},1100)}},{threshold:.6}).observe(s)}catch(e){console.info("The film effect could not start, so the picture stays.",e.message)}};
 const soon=()=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();(window.requestIdleCallback||setTimeout)(load)}},{rootMargin:"200px"}).observe(s);
 document.readyState=="complete"?soon():addEventListener("load",soon)})()</script>`;
 

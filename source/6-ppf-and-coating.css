@@ -10,18 +10,11 @@
 .pf-hero { padding-top: clamp(5.4rem, 10vh, 7.5rem); padding-bottom: clamp(3rem, 6vh, 5rem); }
 .pf-hero .duo__in { grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); }
 .pf-hero .duo__copy { position: relative; z-index: 1; padding-right: 1rem; }
-.pf-stage { position: relative; aspect-ratio: 16 / 9; width: 113%; margin-left: -9%; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-.pf-stage.is-held { cursor: grabbing; }
-.pf-stage:not(.is-3d) { cursor: auto; }
-.pf-stage img, .pf-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%;   /* the floor shadow fades out before the edges */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(0deg, transparent, #000 9%); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(0deg, transparent, #000 9%); mask-composite: intersect; }
-.pf-stage canvas { opacity: 0; transition: opacity .35s ease; }
-.pf-stage picture { transition: opacity .3s .3s ease; }
-.pf-stage.is-3d canvas { opacity: 1; }
-.pf-stage.is-3d picture { opacity: 0; }
-.pf-stage:focus-visible { outline: 0; }
-.pf-stage:focus-visible::after { content: ""; position: absolute; inset: 4px 4% 4px 10%; border: 2px solid var(--text); border-radius: var(--round); }
+.pf-stage { position: relative; aspect-ratio: 16 / 9; width: 113%; margin-left: -9%; }
+.pf-stage img, .pf-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pf-stage canvas { opacity: 0; }
+.pf-stage.is-live canvas { opacity: 1; }
+.pf-stage.is-live img { opacity: 0; }
 .pf-tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 32rem; margin: .2rem auto 0; padding: 4px; border-radius: 14px; background: var(--stage); }
 .pf-tabs button { min-height: 46px; padding: .3rem .4rem; border: 0; border-radius: 10px; background: none; color: var(--muted); font: 500 1rem/1.2 var(--font); cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .12s ease; }
 .pf-tabs button:hover { color: var(--text); }
