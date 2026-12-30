@@ -7,7 +7,7 @@ const AH=words=>out("https://ahrefs.com/blog/seo-pricing/",words),SE=words=>out(
 // Prices always come from the plans in build.js, so a guide changes when they do. keep: the made-up profit per job in the cost example
 const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.map(p=>p.price-sale),lowN=Math.min(...all),low=usd(lowN),high=usd(Math.max(...all)),keep=300;return [{
  // Main search: "why is my business not showing up on google". Also: "why is my business not on google maps"
- file:"not-on-google-maps",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",
+ file:"not-on-google-maps",spot:1,card:"Search your business name, see what comes up, and find out which problem you have.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",
  title:"Why Your Business Is Not Showing Up on Google Maps | MarcoSEO",
  desc:"Search your business name first. What you see tells you if the problem is verification, a suspension, a duplicate, your ranking or your website.",
  h1:"Why isn't my business showing up on Google Maps or Search?",
@@ -48,7 +48,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Should I make a new profile if the old one won't show up?","No. A second profile for the same business can be treated as a duplicate and hidden. Find the old login, or ask Google for access to the profile."]]
 },{
  // Main search: "how much does seo cost for a small business". Also: "seo services cost", "local seo cost", "seo cost per month"
- file:"seo-cost-small-business",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Surveys and prices checked on",
+ file:"seo-cost-small-business",spot:4,card:"What SEO companies charge, what we charge, and how many jobs it has to bring in.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Surveys and prices checked on",
  title:"How Much Does SEO Cost for a Small Business? | MarcoSEO",
  desc:"What SEO companies say they charge, what our own plans cost and include, and how many extra jobs a monthly price has to bring in to pay for itself.",
  h1:"How much does SEO cost for a small business?",
@@ -92,7 +92,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Does a higher price mean better results?","Not by itself, and neither survey shows that it does. Look at what gets done each month and whether calls go up."]]
 },{
  // Main search: "google business profile suspended"
- file:"google-business-profile-suspended",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",
+ file:"google-business-profile-suspended",spot:3,card:"Find the reason, fix it, gather proof and send one appeal.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",
  title:"Google Business Profile Suspended? How to Get It Back | MarcoSEO",
  desc:"Find the reason in Google's appeals tool, fix it, gather proof and send one appeal. What to check first, what to write and what not to do while you wait.",
  h1:"My Google Business Profile was suspended. How do I get it back?",
@@ -142,7 +142,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Can I still show up on Google while I am suspended?","Your profile will not show, but your website is separate and can still come up in the regular results."]]
 },{
  // Main search: "google business profile video verification"
- file:"google-business-profile-video-verification",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",
+ file:"google-business-profile-video-verification",spot:2,card:"What to film, with a shot list for businesses that go to customers, and what to do if Google says no.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",
  title:"Google Won't Verify My Business: Video Verification Help | MarcoSEO",
  desc:"What to film for Google's verification video, with a shot list for businesses that go to customers, and what to do when Google says no.",
  h1:"Why won't Google verify my business, and how does video verification work?",
@@ -200,7 +200,30 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Can I delete the video afterward?",`Yes. Google lets you ${G("14271705","delete it at any time")} in your profile's advanced settings. If you do not, Google says it will delete it later.`],
   ["How soon will I show up after I am verified?",`It can take ${G("2911778","up to 30 days")} to show up steadily. If you are still missing after that, see <a href="not-on-google-maps.html">why a business does not show up on Google Maps</a>.`]]
 }];};
-module.exports=({head,nav,foot,end,ask,plans,SALE,usd,END_FONTS})=>list({plans,SALE,usd}).map(g=>{
+// guides.html: every guide in one list. spot is its place in the list, card is its one line there
+const hub=(all,{head,nav,foot,end,END_FONTS})=>{
+ for(const g of all)if(!g.card||!g.spot)throw Error(g.file+" needs a spot and a card for the Guides page");
+ const url="https://marcoseo.com/guides.html",desc="Plain answers for local business owners: showing up on Google Maps, verification, suspended profiles and what SEO costs.",sorted=[...all].sort((a,b)=>a.spot-b.spot);
+ const ld=JSON.stringify({"@context":"https://schema.org","@type":"CollectionPage",name:"Guides for local business owners",description:desc,url,mainEntity:{"@type":"ItemList",itemListElement:sorted.map((g,i)=>({"@type":"ListItem",position:i+1,name:g.h1,url:"https://marcoseo.com/"+g.file+".html"}))}});
+ return {file:"guides",html:head("Guides for Local Business Owners | MarcoSEO",desc,"Guides for local business owners",`<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("guides")+`
+<main id="main" class="guide">
+  <article>
+    <header class="gd-top">
+      <h1>Guides for local business owners</h1>
+      <p class="gd-answer">Each guide answers one question, with steps you can do yourself. We link to our sources and show the date we checked them.</p>
+    </header>
+    <ul class="gd-list">
+${sorted.map(g=>`      <li>
+        <h2><a href="${g.file}.html">${g.h1}</a></h2>
+        <p>${g.card}</p>
+        <p class="gd-by">Checked <time datetime="${g.checked}">${g.checkedWords}</time></p>
+      </li>`).join("\n")}
+    </ul>
+    <p class="gd-more">Looking for a quick answer? See our <a href="answers.html">short answers about Google, AI search and reviews</a>.</p>
+  </article>
+`+end()+foot("guides")}};
+module.exports=kit=>{const all=list(kit);return [...all.map(g=>page(g,kit)),hub(all,kit)]};
+const page=(g,{head,nav,foot,end,ask,END_FONTS})=>{
  const url="https://marcoseo.com/"+g.file+".html",plain=t=>t.replace(/<[^>]+>/g,"");
  const org={"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"};
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
@@ -211,6 +234,7 @@ module.exports=({head,nav,foot,end,ask,plans,SALE,usd,END_FONTS})=>list({plans,S
 <main id="main" class="guide">
   <article>
     <header class="gd-top">
+      <p class="gd-up"><a href="guides.html">All guides</a></p>
       <h1>${g.h1}</h1>
       <p class="gd-answer" data-answer>${g.answer}</p>
       <p class="gd-by">By MarcoSEO. ${g.by||"Checked against Google's help pages on"} <time datetime="${g.checked}">${g.checkedWords}</time>.</p>
@@ -238,4 +262,4 @@ ${g.faq.map(x=>"        "+ask(x)).join("\n")}
       </div>
     </section>
   </article>
-`+end()+foot("guide")}});
+`+end()+foot("guide")}};

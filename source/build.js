@@ -134,6 +134,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
       <a href="${h}#pricing">Pricing</a>
       <a href="${h}#free-check">Free check</a>
       <a href="answers.html"${cur("answers")}>FAQ</a>
+      <a href="guides.html"${page=="guide"?' aria-current="true"':cur("guides")}>Guides</a>
       <a href="${h}#about">About</a>
       <a class="btn btn--primary${home?" btn--line":""}" href="${page=="book"?"#contact":"book.html"}">${CTA}</a>
     </nav>
@@ -143,7 +144,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
 const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
+    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html"${page=="guides"?' aria-current="page"':""}>Guides</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>

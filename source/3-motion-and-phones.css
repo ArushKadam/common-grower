@@ -137,6 +137,13 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* Small laptop: six links and the button stay on one line */
+@media (min-width: 901px) and (max-width: 1040px) {
+  .menu { gap: 0; }
+  .menu a { padding-inline: .6rem; font-size: .9375rem; white-space: nowrap; }
+  .menu .btn { margin-left: .4rem; padding-inline: .9rem; }
+}
+
 /* Tablet and phone */
 @media (max-width: 900px) {
   .bar__in { justify-content: space-between; padding-block: 8px; }

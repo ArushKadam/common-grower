@@ -16,6 +16,13 @@
 .gd-table th small { display: block; font-size: .9375rem; font-weight: 400; color: var(--muted); }
 .guide section h3 { margin-top: 1.8rem; font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
 .gd-note { margin-top: 1.2rem; padding: 1.2rem 1.4rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.gd-up { margin-bottom: 1rem; }
+.gd-list { margin-top: clamp(2.4rem, 4vw, 3.4rem); padding: 0; list-style: none; border-top: 1px solid var(--hair); }
+.guide .gd-list li { margin: 0; padding-block: 1.7rem; border-bottom: 1px solid var(--hair); }
+.guide .gd-list h2 { font-size: clamp(1.3rem, 2vw, 1.55rem); }
+.gd-list p { margin-top: .6rem; }
+.gd-list .gd-by { margin-top: .5rem; }
+.gd-more { margin-top: 2rem; }
 .guide .asks { margin-top: 1rem; }
 @media (max-width: 680px) {
   .gd-table thead { display: none; }
