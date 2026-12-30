@@ -8,5 +8,8 @@ https://sketchfab.com/3d-models/free-concept-car-004-public-domain-cc0-4cba12463
 
 Changed by MarcoSEO: logos, textures and hidden parts removed, parts joined and simplified, colors and lighting replaced, shadows and film added.
 
+Studio light: "Studio Small 09" from Poly Haven, public domain (CC0)
+https://polyhaven.com/a/studio_small_09
+
 Drawn in the browser with three.js, MIT license
 https://github.com/mrdoob/three.js

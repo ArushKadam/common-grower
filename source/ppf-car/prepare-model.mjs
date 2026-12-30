@@ -14,7 +14,7 @@ await Promise.all([MeshoptEncoder.ready,MeshoptDecoder.ready,MeshoptSimplifier.r
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({"meshopt.encoder":MeshoptEncoder,"meshopt.decoder":MeshoptDecoder});
 const doc=await io.read(src);
 
-const SKIP=/License|Floormats|Pedal|SteeringEmblem|InteriorDoor.0[2-6]|WipersBase|HoodUnder|InteriorMid|InteriorDashSides/;
+const SKIP=/License|Floormats|Pedal|SteeringEmblem|InteriorDoor.0[2-6]|WipersBase|HoodUnder|HoodInterior|InteriorMid|InteriorDashSides/;
 const groups={};                                // name -> {pos,nor,s,idx}
 const add=(g,pos,nor,s,idx)=>{const G=groups[g]??={pos:[],nor:[],s:[],idx:[]},o=G.pos.length/3;for(const v of pos)G.pos.push(v);for(const v of nor)G.nor.push(v);for(const v of s)G.s.push(v);for(const v of idx)G.idx.push(v+o)};
 
@@ -34,11 +34,16 @@ const groupOf=(name,mat)=>{
   if(/^Interior 3/.test(mat)||/Seats/.test(name))return "seat";
   return "dark";
 };
-const KEEP={rim:.42,metal:.5,caliper:.1,seat:.25,dark:.25,glass:.3};
+const KEEP={rim:.42,metal:.5,caliper:.1,seat:.25,dark:.25};
+// the original has its front wheels turned 30 degrees, far enough to poke out of the fenders
+const straighten=new THREE.Matrix4().makeRotationY(25*Math.PI/180);
 
 for(const n of doc.getRoot().listNodes()){
   const m=n.getMesh();if(!m||SKIP.test(n.getName()))continue;
-  const W=new THREE.Matrix4().fromArray(n.getWorldMatrix()),NM=new THREE.Matrix3().getNormalMatrix(W),flip=W.determinant()<0,name=n.getName();
+  let wheel=n;while(wheel&&!/^WheelFront[LR]$/.test(wheel.getName()))wheel=wheel.getParentNode();
+  const W=new THREE.Matrix4().fromArray(n.getWorldMatrix());
+  if(wheel){const c=new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().fromArray(wheel.getWorldMatrix()));W.premultiply(new THREE.Matrix4().makeTranslation(-c.x,-c.y,-c.z)).premultiply(straighten).premultiply(new THREE.Matrix4().makeTranslation(c.x,c.y,c.z))}
+  const NM=new THREE.Matrix3().getNormalMatrix(W),flip=W.determinant()<0,name=n.getName();
   for(const p of m.listPrimitives()){
     const g=groupOf(name,p.getMaterial()?.getName()||""),P=p.getAttribute("POSITION"),Q=p.getAttribute("NORMAL"),N=P.getCount(),v=new THREE.Vector3,pos=new Float32Array(N*3),nor=new Float32Array(N*3);
     for(let i=0;i<N;i++){v.fromArray(P.getElement(i,[])).applyMatrix4(W).toArray(pos,i*3);v.fromArray(Q.getElement(i,[])).applyMatrix3(NM).normalize().toArray(nor,i*3)}
