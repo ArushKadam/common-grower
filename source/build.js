@@ -84,8 +84,9 @@ dash:`<div class="shot shot--dash"><div class="l-top r"><p><b>Overview</b> &midd
 
 const QA=[
  ["Google",[
-  ["Why isn't my business on Google Maps?","You may not have a Google Business Profile, or it may not be verified yet. Claim it, verify it, then fill in every detail. Our guide shows <a href=\"not-on-google-maps.html\">how to find out which problem you have</a>."],
+  ["Why isn't my business on Google Maps?","You may not have a Google Business Profile, or it may not be verified yet. Claim it, verify it, then fill in every detail. Our guide shows <a href=\"not-on-google-maps.html\">how to find out which problem you have</a>. If Google suspended your profile, here is <a href=\"google-business-profile-suspended.html\">how to get it back</a>."],
   ["How long does SEO take?","Often months. Fixes to your Google profile can show sooner than new pages, and a new website in a busy city takes longest."],
+  ["How much does SEO cost?","Most often $500 to $1,000 a month, in two surveys of SEO companies. Our plans start at $__LOWEST__ a month plus setup, and cover more than SEO. Our guide shows <a href=\"seo-cost-small-business.html\">what to ask before you pay anyone</a>."],
   ["What is SEO?","SEO (Search Engine Optimization) is how your business shows up higher on Google when people nearby search for your services, turning local searches into calls and booked jobs."]]],
  ["AI search",[
   ["What is AEO?","Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it."],
@@ -97,7 +98,6 @@ const QA=[
  ["Working with us",[
   ["What happens on the free consultation?","You tell us about your business. We talk through how people find you and suggest a first step."],
   ["Who do you work with?","Small, local service businesses that want steady, clear help getting found and booked. We have a guide to <a href=\"auto-detailing-seo.html\">SEO for auto detailing, PPF and ceramic coating shops</a>, and one to <a href=\"hvac-seo.html\">SEO for HVAC companies</a>."]]]];
-const ld=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:QA.flatMap(([,q])=>q.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:a.replace(/<[^>]+>/g,"")}})))});
 // ---------- shared ----------
 const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <html lang="en">
@@ -341,6 +341,9 @@ const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 // The cards show only what a plan costs today, with no crossed-out regular price.
 const SALE=500;
 const usd=n=>n.toLocaleString("en-US");
+// the FAQ names the lowest plan price, so it follows the plan list and the sale
+QA.forEach(([,q])=>q.forEach(x=>{x[1]=x[1].replace("__LOWEST__",()=>usd(Math.min(...plans.map(p=>p.price-SALE))))}));
+const ld=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:QA.flatMap(([,q])=>q.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:a.replace(/<[^>]+>/g,"")}})))});
 const r1=n=>Math.round(n*10)/10;
 // string lights hanging along the top of Pricing: a wire in n swags, k bulbs on each
 const lights=(cls,w,h,n,k)=>{const c=["#FF9254","#FFC15E","#E06A24"];let wire="",bulbs="",b=0;
