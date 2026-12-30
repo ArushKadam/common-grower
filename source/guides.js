@@ -3,7 +3,7 @@
 // Sources for each guide are kept in keywords/owner-questions/sources.md in the main folder.
 const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}<span class="vh"> (opens in a new tab)</span></a>`;
 const G=(id,words)=>out("https://support.google.com/business/answer/"+id+"?hl=en",words);
-const RP=words=>out("https://support.google.com/contributionpolicy/answer/7400114?hl=en",words),AH=words=>out("https://ahrefs.com/blog/seo-pricing/",words),SE=words=>out("https://seranking.com/blog/seo-pricing/",words),GO=words=>out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo",words);
+const S=words=>out("https://support.google.com/business/gethelp?symptom=review_missing",words),RP=words=>out("https://support.google.com/contributionpolicy/answer/7400114?hl=en",words),AH=words=>out("https://ahrefs.com/blog/seo-pricing/",words),SE=words=>out("https://seranking.com/blog/seo-pricing/",words),GO=words=>out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo",words);
 // Prices always come from the plans in build.js, so a guide changes when they do. keep: the made-up profit per job in the cost example
 const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.map(p=>p.price-sale),lowN=Math.min(...all),low=usd(lowN),high=usd(Math.max(...all)),keep=300;return [{
  // Main search: "why is my business not showing up on google". Also: "why is my business not on google maps"
@@ -48,7 +48,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Should I make a new profile if the old one won't show up?","No. A second profile for the same business can be treated as a duplicate and hidden. Find the old login, or ask Google for access to the profile."]]
 },{
  // Main search: "how much does seo cost for a small business". Also: "seo services cost", "local seo cost", "seo cost per month"
- file:"seo-cost-small-business",spot:5,card:"What SEO companies charge, what we charge, and how many jobs it has to bring in.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Surveys and prices checked on",
+ file:"seo-cost-small-business",spot:6,card:"What SEO companies charge, what we charge, and how many jobs it has to bring in.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",by:"Surveys and prices checked on",
  title:"How Much Does SEO Cost for a Small Business? | MarcoSEO",
  desc:"What SEO companies say they charge, what our own plans cost and include, and how many extra jobs a monthly price has to bring in to pay for itself.",
  h1:"How much does SEO cost for a small business?",
@@ -138,7 +138,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
 <p>Once it is back, help can make sense if you want more calls from it. Every MarcoSEO plan includes work on your Google profile, and <a href="index.html#pricing">our prices are on our home page</a>. If your profile is missing but not suspended, see <a href="not-on-google-maps.html">why a business does not show up on Google Maps</a>.</p>`],
  faq:[
   ["Why was my profile suspended when I did nothing wrong?","The appeals tool should show the reason. It may not be something you did this week. Google also uses reports from other people, and a problem with your Google Account can suspend the profile too."],
-  ["Will I lose my reviews?","Google's help pages on suspension do not say, so we will not guess. They do say that if your appeal works, Google brings back both the profile and its owner. Check your reviews when it returns, and contact Google if any are missing."],
+  ["Will I lose my reviews?",`You might lose some. Google says reviews are ${G("10313341","sometimes removed after a profile comes back")}, and to contact its support team if that happens. Check them when the profile returns. Our guide covers <a href="google-reviews-not-showing.html">what to do about missing reviews</a>.`],
   ["Can I still show up on Google while I am suspended?","Your profile will not show, but your website is separate and can still come up in the regular results."]]
 },{
  // Main search: "google business profile video verification"
@@ -240,7 +240,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["avoid","What not to do",`<ul>
 <li><b>Do not offer anything for a change.</b> Google bans ${RP("payment, discounts and free work")} in return for changing or removing a review.</li>
 <li><b>Do not threaten the customer.</b> A US rule bans ${out("https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465/section-465.7","groundless legal threats and intimidation")} to get a review taken down. If you think a review is against the law, talk to a lawyer first.</li>
-<li><b>Do not post good reviews yourself</b> or ask staff or family to. Those break the same rules.</li>
+<li><b>Do not post good reviews yourself</b> or ask staff or family to. Those break the same rules, and Google can hide your other reviews for a time. See <a href="google-reviews-not-showing.html">why Google reviews go missing</a>.</li>
 <li><b>Do not ask only your happy customers.</b> Google bans that too. Ask everyone.</li>
 </ul>`]],
  stop:["You do not need to pay for this",`<p>Reporting and appealing are free, and you can do both yourself. Be careful with anyone who promises to remove bad reviews for a fee. They cannot make Google take down a review that follows the rules.</p>
@@ -249,6 +249,55 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Can I turn off reviews on my Google profile?","We found no setting for it in Google's help pages on reviews. You can report reviews, appeal and reply."],
   ["What if the review has stars but no words?",`You can report any review. It still has to break a rule, and with no words that is harder to show. If you are sure it is not a customer, ${RP("Google's rule on real experience")} covers ratings too.`],
   ["Can the customer take it down?",`Yes. The person who wrote a review can ${out("https://support.google.com/maps/answer/6230175?hl=en","change it or delete it")}. Fix the problem first. You can then tell them it is fixed, but do not offer anything in return.`]]
+},{
+ // Main search: "google reviews not showing up"
+ file:"google-reviews-not-showing",spot:5,card:"Find out if a review is late, removed or never posted, and which ones you can get back.",published:"2026-12-30",checked:"2026-12-30",checkedWords:"December 30, 2026",
+ title:"Google Reviews Not Showing Up or Missing? What to Do | MarcoSEO",
+ desc:"A new review can take a few days. Others are removed for breaking a rule, or after a merge or suspension. Find your case and see which reviews can come back.",
+ h1:"Why are my Google reviews missing or not showing up?",
+ answer:"A new Google review may still be waiting for a check, which can take a few days. If a review was showing and is now gone, Google usually removed it for breaking a rule, and those do not come back. Reviews can also go missing after you merge profiles or get a suspended profile back.",
+ table:{h:"Find your case",lead:"Start with what changed. One late review and twenty lost reviews are different problems.",
+  heads:["What you see","What to do first"],
+  rows:[["A customer left a review and you cannot see it",'<a href="#new">Wait a few days, then check with them</a>'],
+   ["Reviews you had are gone",'<a href="#gone">Check if they broke a rule</a>'],
+   ["Many went at once, or nobody can leave one",'<a href="#limits">Look for an email from Google</a>'],
+   ["They went after you merged two profiles",'<a href="#merge">Give it a few days</a>'],
+   ["They went after a suspension",'<a href="#merge">Contact Google</a>'],
+   ["The review shows but your stars did not change",'<a href="#stars">Wait up to 2 weeks</a>']]},
+ steps:[
+  ["new","If a new review is not showing",`<p>Google checks reviews before they show, and this can ${G("10313341","take a few days")}. If it has been longer, ask the customer to look at three things:</p>
+<ul>
+<li><b>Did it post?</b> They need to be ${G("3474122","signed in to a Google Account")} to leave a review.</li>
+<li><b>Is their app up to date?</b> Google says older phones and software can cause trouble. Updating Google Maps may fix it.</li>
+<li><b>Is it on the right profile?</b> If you have two profiles for one business, it may be on the other one.</li>
+</ul>
+<p>Check your side too. If your profile is not verified, reviews ${G("13597551","might not show")}. Here is <a href="google-business-profile-video-verification.html">how verification works</a>.</p>`],
+  ["gone","If reviews you had are gone",`<p>Google says missing reviews were ${G("10313341","usually removed for breaking a rule")}, such as spam. It does not put those back. These are the kinds to look for:</p>
+<ul>
+<li>reviews you gave a discount, a gift or money for</li>
+<li>reviews from staff, family or anyone with a stake in the business</li>
+<li>reviews from people who were never customers</li>
+</ul>
+<p>Google's spam check also ${G("4596773","removes real reviews by mistake")} at times. If you are sure a review was real and followed the rules, ${S("contact Google")}. Send the customer's name, the date and what they had done.</p>
+<p>The customer may also have ${out("https://support.google.com/maps/answer/6230175?hl=en","deleted it")}. You can ask them.</p>`],
+  ["limits","If many went at once, or nobody can post",`<p>Look for an email from Google. When it decides a business broke its rule on fake reviews, it can ${G("14114287","limit the profile")}. For a set time, you may get no new reviews, or the ones you have may be hidden. Google may also show customers a warning. The email comes to the owner, and you can appeal from that page.</p>
+<p>It is not always about you. Google sometimes ${G("10313341","turns reviews off for a time")} to protect a business or a type of business. Schools for ages 6 to 18 cannot have reviews at all. If your category says you are a school and you are not, change the category.</p>`],
+  ["merge","If it happened after a merge or a suspension",`<p><b>After a merge:</b> reviews from both profiles can take ${G("10313341","a few days")} to show. They are combined, but ${G("12756178","your replies may be lost")}.</p>
+<p><b>After a suspension:</b> Google says reviews are sometimes removed when a profile comes back. If that happens, ${S("contact Google's support team")}. If you are still suspended, start with <a href="google-business-profile-suspended.html">how to get the profile back</a>.</p>`],
+  ["stars","If your stars did not change",`<p>Your star score is the average of all your ratings on Google. After a new review, it can take ${G("4801187","up to 2 weeks")} to update. If you have many reviews, one new one may not move it at all.</p>`],
+  ["keep","How to keep the reviews you get",`<ul>
+<li>Ask every customer, not only the happy ones.</li>
+<li>Do not give anything in return.</li>
+<li>Send the link after the job. Do not press them to write it in front of you.</li>
+<li>Do not tell them what to write.</li>
+</ul>
+<p>All four come from ${RP("Google's review rules")}. It also helps to save a copy of each review when it comes in. If one goes missing, you will have the name, the date and the words.</p>`]],
+ stop:["You do not need to pay to get reviews back",`<p>Contacting Google is free. Nobody can bring back a review that Google removed for breaking a rule, so be careful with anyone who says they can. Do not buy reviews to fill the gap. That is what gets profiles limited.</p>
+<p>If you want steady, honest reviews without having to remember to ask, that is part of our Growth plan. <a href="index.html#pricing">See what each plan costs</a>.</p>`],
+ faq:[
+  ["Can the customer post the review again?","If it never posted, yes. They can try again after they update the app. If Google removed it for breaking a rule, posting the same words again does not fix the problem."],
+  ["Can a competitor get my reviews removed?",`Anyone can report a review, but Google only removes the ones that ${G("4596773","break its rules")}. A report alone is not enough.`],
+  ["Can I hide a bad review the same way?",'No. You can report it if it breaks a rule. See <a href="remove-google-review.html">which reviews Google will remove</a>.']]
 }];};
 // guides.html: every guide in one list. spot is its place in the list, card is its one line there
 const hub=(all,{head,nav,foot,end,END_FONTS})=>{
