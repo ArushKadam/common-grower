@@ -160,31 +160,69 @@ const ARRIVE=`<script>if(/^#(services|free-check|about|pricing)$/.test(location.
 const END_FONTS=`<link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
 `;
-// Bookings. Confirm sends them to the MarcoSEO inbox from the page, through Web3Forms (free).
-// FORM_KEY: the access key Web3Forms gives for team.strideup@gmail.com. If it is ever emptied, Confirm opens Gmail in a new tab with the email written instead, so no booking is lost.
+// Bookings. Book my call sends them to the MarcoSEO inbox from the page, through Web3Forms (free).
+// FORM_KEY: the access key Web3Forms gives for team.strideup@gmail.com. If it is ever emptied, Book my call opens Gmail in a new tab with the email written instead, so no booking is lost.
 // MEET_LINK: the Google Meet link for these calls, shown on "You're booked". Empty: the confirmation says the link will come by email.
-// BOOK_URL: the web app address of source/google-calendar-booking.gs (steps in source/README.md). When set, Confirm books the
+// BOOK_URL: the web app address of source/google-calendar-booking.gs (steps in source/README.md). When set, Book my call books the
 // call into the MarcoSEO Google Calendar with its own Meet link, the visitor gets a "You're booked" email and a calendar invite,
 // and busy times are hidden. If it cannot be reached, the booking still goes through Web3Forms.
 // The days and times visitors can pick are at the top of menu-and-forms.js (and in the .gs file)
 const BOOK_URL="https://script.google.com/macros/s/AKfycbxq1Ad5UMOn_zVOargEn_76okIrqM7ngMboEnP6KU_kcgF04_6FeCGkr48kO_5hv4p18Q/exec";
 const FORM_KEY="28d92adf-9a5a-4b65-a4b4-00bbc0c6e49d", MEET_LINK="https://meet.google.com/atu-adjq-zvm";
-const SERVICE_CHOICES=["SEO","AEO","Google and Yelp profiles","AI-powered content","Review systems","24/7 lead follow-up","Live dashboard","Not sure yet"];
+// How the booking card looks: the name of a file in source/booking-looks
+const BOOKING_LOOK="card";
 const bkIco={
   clock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
-  video:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>`,
-  globe:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>`,
-  guest:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>`};
-const reqStar=`<span class="req" aria-hidden="true">*</span>`;
-const fld=(id,label,input,err,req=true)=>`<div class="field"><label for="f-${id}">${label}${req?reqStar:""}</label>${input}${err?`<p class="err" id="e-${id}" hidden>${err}</p>`:""}</div>`;
+  video:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>`};
+const fld=(id,label,input,err)=>`<div class="field"><label for="f-${id}">${label}</label>${input}${err?`<p class="err" id="e-${id}" hidden>${err}</p>`:""}</div>`;
+// The booking questions, one at a time. Each answer is sent to MarcoSEO in the words shown on its button.
+const qi=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const HELP=[
+ ["Show up on Google",'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/>'],
+ ["Google Maps and Yelp",'<path d="M12 21c-4.5-5-7-8.3-7-11.500a7 7 0 0 1 14 0C19 12.7 16.5 16 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'],
+ ["Show up in ChatGPT",'<path d="M4 5h16v11h-8.500L7 20v-4H4z"/><path d="M8.5 10.500h7"/>'],
+ ["Get more reviews",'<path d="M12 3.500l2.6 5.4 5.9.8-4.3 4.1 1.1 5.900L12 16.800l-5.3 2.9 1.1-5.900L3.5 9.700l5.9-.8z"/>'],
+ ["Answer missed calls",'<path d="M6 3h3l2 5-2.5 1.500a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A14 14 0 0 1 3 6a3 3 0 0 1 3-3z"/><path d="M15 4l5 5M20 4v5h-5"/>'],
+ ["New website pages",'<path d="M6 3h8l4 4v14H6zM14 3v4h4"/><path d="M9.5 12h5M9.5 16h5"/>'],
+ ["Not sure yet",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.500a2.5 2.5 0 1 1 3.6 2.300c-.8.4-1.1.9-1.1 1.700M12 16.800v.1"/>']];
+const GOAL=[
+ ["Book more jobs",'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15.200l2.2 2.2 4-4.2"/>'],
+ ["Win bigger jobs",'<path d="M4 17l5.5-5.5 3.5 3.500L20 8M14.5 8H20v5.5"/>'],
+ ["Show up above competitors",'<path d="M4 20v-5h5v5M9.5 20V9h5v11M15 20v-8h5v8M3 20h18"/>'],
+ ["Stop losing missed calls",'<path d="M12 3.500a6 6 0 0 1 6 6c0 5 2 6.5 2 6.500H4s2-1.5 2-6.500a6 6 0 0 1 6-6zM10 19.500a2.2 2.2 0 0 0 4 0"/>'],
+ ["Look more professional",'<path d="M12 3l7.5 3v5.500c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.500V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.4"/>']];
+const TICK='<svg class="pill__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const pills=(type,name,list)=>`<div class="pills">${list.map(([t,d])=>`<label class="pill"><input type="${type}" name="${name}" value="${t}"><span><i>${qi(d)}${TICK}</i>${t}</span></label>`).join("")}</div>`;
+const QUESTIONS=[
+ {id:"help",slip:"Help with",q:"What do you need help with?",sub:"Select all that apply",err:"Pick at least one. Not sure yet is fine.",role:"group",
+  body:pills("checkbox","services",HELP)},
+ {id:"goal",slip:"Main goal",q:"What&rsquo;s your main goal?",sub:"Pick the one that matters most",err:"Pick the closest one.",role:"radiogroup",
+  body:pills("radio","main_goal",GOAL)},
+ {id:"time",slip:"When",q:"When should we talk?",sub:"All times are Pacific.",err:"Pick a time that works for you.",role:"group",
+  body:`<!-- drawn by main.js -->
+              <div class="pick" id="call-pick"><p class="err pick__gone" id="call-gone" role="alert" hidden></p><div class="days"></div><div class="cal" hidden></div>
+                <div class="pick__times"><p class="pick__day" id="call-day" aria-live="polite"></p><div class="pick__list" role="group" aria-labelledby="call-day"></div></div>
+                <button class="textbtn" type="button" id="call-more">See more dates</button></div>`},
+ {id:"you",slip:"Who",q:"Who is the call for?",sub:"",role:"group",
+  body:fld("name","Your name",`<input id="f-name" name="name" autocomplete="name" enterkeyhint="next" required aria-describedby="e-name">`,"Add your name so we know who to ask for.")+
+       fld("biz","Business name",`<input id="f-biz" name="business" autocomplete="organization" enterkeyhint="next" required aria-describedby="e-biz">`,"Add your business name.")},
+ {id:"email",slip:"Email",q:"Where should we send the call link?",sub:"Your confirmation comes here, with links to move or cancel.",role:"group",
+  body:fld("email","Email address",`<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" required aria-describedby="e-email">`,"Add your email, like name@example.com.")+
+  `<p class="hint" id="call-hint" role="status"></p>
+              <details class="more" id="call-extra"><summary>Optional note, website or guest</summary>
+                ${fld("msg","Anything we should know?",`<textarea id="f-msg" name="message" rows="3"></textarea>`,"")}
+                ${fld("site","Your website",`<input id="f-site" name="website" inputmode="url" autocomplete="url" autocapitalize="off" placeholder="yourdomain.com">`,"")}
+                ${fld("guests","Guest emails",`<input id="f-guests" name="guests" autocomplete="off" autocapitalize="off" placeholder="name@example.com, another@example.com">`,"")}
+              </details>
+              <p class="bq__when" id="call-when" hidden><span>Your call: <b></b></span><button class="textbtn" type="button" id="call-change">Change</button></p>`}];
 // The booking card: at the bottom of Home, and on its own page (book.html).
-// Left: the call, and the day and time once picked. Right: pick a time, then the questions, then "You're booked"
+// One question at a time, then "You're booked". The slip beside it fills in with the answers
 const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby="contact-h" data-key="${FORM_KEY}" data-meet="${MEET_LINK}" data-book="${BOOK_URL}">
     <div class="wrap">
       <div class="contact__top">
         <div class="contact__side">
           ${title}
-          <p class="lead">Pick a time and tell us about your business.</p>
+          <p class="lead">Five quick questions and you are booked.</p>
         </div>
         <dl class="details">
           <div><dt>Email</dt><dd><a href="mailto:arush@marcoseo.com">arush@marcoseo.com</a></dd></div>
@@ -192,45 +230,32 @@ const contact=(title)=>`  <section class="contact" id="contact" aria-labelledby=
         </dl>
       </div>
       <div class="bk" id="call-card">
-        <aside class="bk__side" aria-label="Your call">
-          <p class="bk__host"><span class="bk__mark"><svg viewBox="${MARK_VB}" aria-hidden="true">${mark("#FFFFFF")}</svg></span>MarcoSEO</p>
-          <h3>Free consultation</h3>
-          <p class="bk__about">A 30-minute call about how your business shows up on Google, Yelp and AI search, and what to fix first.</p>
-          <div class="bk__date" id="call-date" aria-live="polite" hidden>
-            <p class="bk__page"><small id="call-mon"></small><b id="call-num"></b></p>
-            <p><b id="call-wday"></b><span class="bk__time" id="call-when"></span></p>
-            <button class="bk__change" type="button" id="call-change">Change</button>
-          </div>
-          <ul class="bk__facts"><li>${bkIco.clock}30 min</li><li>${bkIco.video}Google Meet</li><li>${bkIco.globe}Pacific time</li></ul>
+        <aside class="slip" aria-label="Your call so far">
+          <p class="slip__host"><span class="bk__mark"><svg viewBox="${MARK_VB}" aria-hidden="true">${mark("#FFFFFF")}</svg></span>MarcoSEO</p>
+          <p class="slip__title">Free consultation</p>
+          <ul class="slip__facts"><li>${bkIco.clock}30 min</li><li>${bkIco.video}Google Meet</li></ul>
+          <dl class="slip__rows">
+            ${QUESTIONS.map(x=>`<div class="slip__row" data-row="${x.id}"><dt><span class="slip__short">${x.slip}</span><span class="slip__q">${x.q}</span></dt><dd></dd></div>`).join("\n            ")}
+          </dl>
         </aside>
         <div class="bk__main">
-          <!-- drawn by main.js. Without JavaScript only the form shows -->
-          <div class="pick" id="call-pick" role="group" aria-labelledby="call-pick-h">
-            <p class="pick__h" id="call-pick-h">Pick a day and time</p>
-            <div class="pick__grid">
-              <div class="cal"></div>
-              <div class="pick__times"><p class="pick__day" id="call-day" aria-live="polite"></p><div class="pick__list" role="group" aria-labelledby="call-day"></div></div>
-            </div>
-          </div>
-          <form id="call-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <!-- main.js shows one question at a time. Without JavaScript they all show, and Book my call sends them by email -->
+          <form class="bq" id="call-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
             <input type="hidden" name="access_key" value="${FORM_KEY}">
             <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="pair">
-              ${fld("name","Your name",`<input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">`,"Add your name so we know who to ask for.")}
-              ${fld("email","Email address",`<input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">`,"Add your email so we can send the call details.")}
-              ${fld("biz","Business name",`<input id="f-biz" name="business" autocomplete="organization" required aria-describedby="e-biz">`,"Add your business name.")}
-              ${fld("where","Where are you based?",`<input id="f-where" name="where" autocomplete="address-level2" placeholder="Your city" required aria-describedby="e-where">`,"Add your city or area.")}
-            </div>
-            ${fld("site","Company website",`<input id="f-site" name="website" inputmode="url" autocomplete="url" placeholder="yourdomain.com">`,"",false)}
-            <div class="field"><fieldset aria-describedby="e-services"><legend>Which services interest you? Pick any${reqStar}</legend><div class="chips" id="f-services">${SERVICE_CHOICES.map(s=>`<label class="chip"><input type="checkbox" name="services" value="${s}"><span>${s}</span></label>`).join("")}</div></fieldset><p class="err" id="e-services" hidden>Pick at least one, or Not sure yet.</p></div>
-            ${fld("msg","What would you like help with?",`<textarea id="f-msg" name="message" rows="3" placeholder="Share anything that will help us prepare." required aria-describedby="e-msg"></textarea>`,"Tell us a little, even one line.")}
-            <button class="bk__guests" type="button" id="call-add-guests">${bkIco.guest}Add guests</button>
-            <div class="field" id="call-guests" hidden><label for="f-guests">Guest emails</label><input id="f-guests" name="guests" autocomplete="off" placeholder="name@example.com, another@example.com"></div>
-            <div class="bk__foot">
-              <p>By pressing Confirm, you agree to our <a href="terms.html" target="_blank" rel="noopener">terms<span class="vh"> (opens in a new tab)</span></a>. We use these details to set up your call, as our <a href="privacy.html" target="_blank" rel="noopener">privacy policy<span class="vh"> (opens in a new tab)</span></a> explains.</p>
-              <div class="bk__acts"><button class="btn btn--plain" type="button" id="call-back">Back</button><button class="btn btn--primary" type="submit">Confirm</button></div>
-            </div>
+            <div class="bq__top"><p class="bq__host"><span class="bk__mark"><svg viewBox="${MARK_VB}" aria-hidden="true">${mark("#FFFFFF")}</svg></span>30 min on Google Meet</p><div class="bq__dashes" aria-hidden="true"><i></i><i></i><i></i></div></div>
+${QUESTIONS.map((x,i)=>`            <div class="bq__step" data-q="${x.id}" role="${x.role}" aria-labelledby="q-${x.id}"${x.err?` aria-describedby="e-${x.id}"`:""}>
+              <${title.startsWith("<h1")?"h2":"h3"} class="bq__h" id="q-${x.id}" tabindex="-1"><span class="vh">Question ${i+1} of ${QUESTIONS.length}. </span>${x.q}</${title.startsWith("<h1")?"h2":"h3"}>
+              ${x.sub?`<p class="bq__sub">${x.sub}</p>`:""}
+              ${x.err?`<p class="err" id="e-${x.id}" role="alert" hidden>${x.err}</p>`:""}
+              <div class="bq__body">${x.body}</div>
+            </div>`).join("\n")}
             <p class="err bk__fail" id="call-fail" role="alert" hidden></p>
+            <div class="bq__foot">
+              <button class="btn btn--plain" type="button" id="call-back">${I("back")}Back</button>
+              <button class="btn btn--primary btn--big" type="submit" id="call-next">Book my call</button>
+            </div>
+            <p class="bq__legal">By booking, you agree to our <a href="terms.html" target="_blank" rel="noopener">terms<span class="vh"> (opens in a new tab)</span></a>. We use these details to set up your call, as our <a href="privacy.html" target="_blank" rel="noopener">privacy policy<span class="vh"> (opens in a new tab)</span></a> explains.</p>
           </form>
           <div class="bk__move" id="call-move" aria-live="polite"></div>
           <div class="bk__done" id="call-done" tabindex="-1" hidden></div>
@@ -564,7 +589,7 @@ ${q.map((x,i)=>"        "+ask(x)).join("\n")}
 `+end()+foot("answers");
 
 // ---------- booking ----------
-const book=head("Book a free consultation | MarcoSEO","Pick a time for a free 30-minute consultation with MarcoSEO and tell us about your business.","Book a free consultation | MarcoSEO")+nav("book")+`
+const book=head("Book a free consultation | MarcoSEO","Book a free 30-minute consultation with MarcoSEO. Five quick questions, one at a time, then pick a time that works for you.","Book a free consultation | MarcoSEO")+nav("book")+`
 <main id="main" class="booking">
 ${contact(`<h1 id="contact-h">${CTA}</h1>`)}
 </main>
@@ -577,8 +602,8 @@ const PRIVACY=[
  ["What we collect",`<p>When you book a call, the form asks for:</p>
 <ul>
 <li>your name and email address</li>
-<li>your business name, your city or area, and your website if you add it</li>
-<li>the services you are interested in and what you would like help with</li>
+<li>your business name, and your website if you add it</li>
+<li>what you need help with, your main goal, and a note if you add one</li>
 <li>the day and time you pick</li>
 <li>the email addresses of any guests you add</li>
 </ul>
@@ -593,7 +618,8 @@ const PRIVACY=[
 <li><b>Vercel</b> and <b>GitHub</b> host this website and may keep technical logs of visits.</li>
 </ul>
 <p>Each has its own privacy policy. We may also share details if the law requires it.</p>`],
- ["The free check",`<p>The service and town you type into the free check stay in your browser. If you then choose to book a call, they are copied into the booking form, and we only get them if you press Confirm.</p>
+ ["The free check",`<p>The service and town you type into the free check stay in your browser. If you then choose to book a call, they are copied into the booking form, and we only get them if you press Book my call.</p>
+<p>While you answer the booking questions, your answers are kept in your browser tab so a reload does not lose them. They are removed once you book, or when you close the tab.</p>
 <p>The free check links open Google, Yelp or ChatGPT with your search filled in. From there, those companies' own policies apply. Numbers you type into the calculator on our HVAC page stay in your browser too.</p>`],
  ["Fieldwork SEO Studio and Google data",`<p>Fieldwork SEO Studio, a MarcoSEO research tool, helps businesses plan website content using search demand and performance data. Connecting Google is optional; demonstration mode does not access your Google account.</p>
 <p>When you authorize the Google Ads connection, Fieldwork uses an OAuth access token and, where configured, a refresh token and your selected Ads customer ID. It sends keyword candidates, geographic targets and language settings to Google to request keyword ideas and historical metrics such as estimated search volume, advertiser competition and bid ranges. Fieldwork uses these results to prioritize search opportunities, organize page plans and prepare SEO reports. Its Ads integration performs planning reads; it does not create campaigns, change budgets or buy advertising.</p>
@@ -612,7 +638,7 @@ const priv=head("Privacy policy | MarcoSEO","How MarcoSEO handles website, booki
   <h1>Privacy policy</h1>
   <p class="lead">This policy covers marcoseo.com and Fieldwork SEO Studio, run by MarcoSEO. In short: we collect what you send us, use it to talk with you about your business, and do not sell it.</p>
 ${PRIVACY.map(([t,b])=>`  <h2${t==="Fieldwork SEO Studio and Google data"?' id="fieldwork"':""}>${t}</h2>\n${b}`).join("\n")}
-  <p class="policy__date">Effective December 29, 2026</p>
+  <p class="policy__date">Effective December 30, 2026</p>
 </main>
 `+foot("privacy");
 
@@ -670,7 +696,7 @@ fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.htm
 for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"],["ppf-marketing","ppf-marketing.html"],["ceramic-coating-marketing","ceramic-coating-marketing.html"]]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
-fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css"));
+fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-booking.css")+"/* booking look */\n"+read("booking-looks/"+BOOKING_LOOK+".css"));
 const m=read("menu-and-forms.js"),from=m.indexOf("// Example screens on the Services"),to=m.indexOf("// Booking form:");
 if(from<0||to<0)throw Error("menu-and-forms.js has lost its markers");
 fs.writeFileSync(out+"main.js",m.slice(0,from)+read("motion.js")+m.slice(to));

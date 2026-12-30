@@ -98,39 +98,29 @@ if (shots.length) {
   });
 }
 
-// Booking form: pick a day and time, answer the questions, then Confirm sends everything to the MarcoSEO inbox from the
-// page and shows "You're booked". With BOOK_URL (build.js) the call goes into the MarcoSEO Google Calendar and the visitor gets
-// an email and an invite; otherwise, or if that fails, it goes through Web3Forms (FORM_KEY). Without either, Gmail opens in a new tab.
+// Booking form: five questions, one at a time, then "You're booked". Everything is sent from the page to the MarcoSEO inbox.
+// With BOOK_URL (build.js) the call goes into the MarcoSEO Google Calendar and the visitor gets an email; otherwise, or if
+// that fails, it goes through Web3Forms (FORM_KEY). Without either, Gmail opens in a new tab.
 // The Reschedule and Cancel links in that email open book.html?booking=CODE, which turns the card into "change your call"
 const form = document.getElementById("call-form");
 if (form) {
-  // words from the free check on Home. The page may be made ready before it is opened, so wait for that
-  const fill = () => {
-    try {
-      const asked = sessionStorage.getItem("asked"), msg = form.elements.message;
-      if (asked && !msg.value.trim()) msg.value = asked;
-      sessionStorage.removeItem("asked");
-    } catch {}
-  };
-  if (document.querySelector(".booking")) {
-    if (document.prerendering) document.addEventListener("prerenderingchange", fill, { once: true });
-    else fill();
-  }
   const section = form.closest(".contact"), card = document.getElementById("call-card");
   const KEY = section.dataset.key, MEET = section.dataset.meet, BOOK = section.dataset.book;
   let taken = new Set();                    // "2026-12-18 10:00am" for times already busy
   const query = new URLSearchParams(location.search), CODE = BOOK ? query.get("booking") : null;
   let changing = null;                      // the booked call being moved or cancelled: { day, time, first, business, meet }
-  const pick = document.getElementById("call-pick"), cal = pick.querySelector(".cal"), list = pick.querySelector(".pick__list");
-  const dayLine = document.getElementById("call-day"), dateBox = document.getElementById("call-date");
-  const done = document.getElementById("call-done"), fail = document.getElementById("call-fail"), send = form.querySelector('[type="submit"]');
+  const get = (id) => document.getElementById(id);
+  const pick = get("call-pick"), cal = pick.querySelector(".cal"), list = pick.querySelector(".pick__list"), days = pick.querySelector(".days");
+  const dayLine = get("call-day"), more = get("call-more"), gone = get("call-gone");
+  const done = get("call-done"), fail = get("call-fail"), send = get("call-next"), backBtn = get("call-back"), hint = get("call-hint"), extra = get("call-extra");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const last = new Date(today); last.setDate(last.getDate() + BOOKING.weeksAhead * 7);
   const ymd = (d) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
   const free = (d) => BOOKING.times.filter((t) => !taken.has(ymd(d) + " " + t));
   const isOpen = (d) => d > today && d <= last && BOOKING.days.includes(d.getDay()) && !BOOKING.closed.includes(ymd(d)) && free(d).length > 0;
   const say = (d, how) => d.toLocaleDateString("en-US", how);
-  const LONG = { weekday: "long", month: "long", day: "numeric", year: "numeric" };
+  const LONG = { weekday: "long", month: "long", day: "numeric", year: "numeric" }, SHORT = { weekday: "short", month: "short", day: "numeric" };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const svg = (d, w = 2.2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const CAM = svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>', 2);
@@ -141,6 +131,26 @@ if (form) {
   let day = new Date(today), time = null;
   do day.setDate(day.getDate() + 1); while (!isOpen(day) && day <= last);
   let view = new Date(day.getFullYear(), day.getMonth(), 1);
+
+  // the next open days as buttons. "See more dates" swaps them for the month
+  function drawDays(focus) {
+    const next = [];
+    for (const d = new Date(today); d <= last && next.length < 6; d.setDate(d.getDate() + 1)) if (isOpen(d)) next.push(new Date(d));
+    days.innerHTML = next.map((d) => `<button class="day" type="button" data-day="${ymd(d)}" aria-pressed="${+d === +day}" aria-label="${say(d, { weekday: "long", month: "long", day: "numeric" })}"><small>${say(d, { weekday: "short" })}</small><b>${say(d, { month: "short", day: "numeric" })}</b></button>`).join("");
+    if (focus) days.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+  }
+  days.addEventListener("click", (e) => {
+    const b = e.target.closest(".day");
+    if (b) pickDay(new Date(b.dataset.day + "T00:00"), () => drawDays(true));
+  });
+  const pickDay = (d, draw) => { if (+d !== +day) time = null; day = d; draw(); drawTimes(); };
+  const wide = (on) => {
+    cal.hidden = !on; days.hidden = on;
+    more.textContent = on ? "Back to the next few days" : "See more dates";
+    // open on the month that holds the last of the days already shown: near the end of a month the rest of it is mostly gone
+    if (on) { view = new Date((days.lastElementChild?.dataset.day || ymd(day)) + "T00:00"); view.setDate(1); drawMonth(); } else drawDays();
+  };
+  more.addEventListener("click", () => { wide(cal.hidden); inView(); });
 
   // the month of open days
   function drawMonth(focus) {
@@ -160,21 +170,18 @@ if (form) {
     // one stop for the Tab key; the arrow keys move between days
     const stop = cal.querySelector("button.cal__day.on") || cal.querySelector("button.cal__day");
     if (stop) stop.tabIndex = 0;
-    if (focus) (cal.querySelector(focus + ":not(:disabled)") || cal.querySelector(".cal__go:not(:disabled)"))?.focus();
+    if (focus) (cal.querySelector(focus + ":not(:disabled)") || cal.querySelector(".cal__go:not(:disabled)"))?.focus({ preventScroll: true });
   }
   function drawTimes() {
-    dayLine.textContent = say(day, { weekday: "long", month: "short", day: "numeric" });
-    list.innerHTML = free(day).map((t) => `<button class="pick__time${t === time ? " on" : ""}" type="button" aria-pressed="${t === time}">${t}</button>`).join("");
+    dayLine.textContent = say(day, { weekday: "long", month: "long", day: "numeric" });
+    list.innerHTML = free(day).map((t) => `<button class="pick__time" type="button" aria-pressed="${t === time}">${t}</button>`).join("");
+    slip();
   }
   cal.addEventListener("click", (e) => {
     const go = e.target.closest(".cal__go");
     if (go) { view.setMonth(view.getMonth() + +go.dataset.go); drawMonth(`[data-go="${go.dataset.go}"]`); return; }
     const b = e.target.closest("button.cal__day");
-    if (!b) return;
-    day = new Date(view.getFullYear(), view.getMonth(), +b.dataset.n);
-    time = null;
-    drawMonth("button.cal__day.on");
-    drawTimes();
+    if (b) pickDay(new Date(view.getFullYear(), view.getMonth(), +b.dataset.n), () => drawMonth("button.cal__day.on"));
   });
   cal.addEventListener("keydown", (e) => {
     const b = e.target.closest("button.cal__day");
@@ -186,91 +193,273 @@ if (form) {
     e.preventDefault();
     if (to[e.key]) { b.tabIndex = -1; to[e.key].tabIndex = 0; to[e.key].focus(); }
   });
-  // picking a time fills in the left side and moves on to the questions
   list.addEventListener("click", (e) => {
     const b = e.target.closest(".pick__time");
     if (!b) return;
     time = b.textContent;
-    list.querySelectorAll(".pick__time").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
-    document.getElementById("call-mon").textContent = say(day, { month: "short" });
-    document.getElementById("call-num").textContent = day.getDate();
-    document.getElementById("call-wday").textContent = say(day, { weekday: "long" });
-    document.getElementById("call-when").textContent = `${time} – ${clock(at(day, time, BOOKING.length))}`;
-    dateBox.hidden = false;
+    list.querySelectorAll(".pick__time").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     gone.hidden = true;
-    if (changing) { askMove(); return; }
-    show(2);
-    form.elements.name.focus({ preventScroll: true });
+    problem("time", false);
+    save(); slip();
+    if (changing) askMove(); else advance(e);
   });
-  // which part shows: 1 the calendar, 2 the questions, 3 "You're booked"
+
+  // ---- the questions ----
+  const steps = [...form.querySelectorAll(".bq__step")], ids = steps.map((s) => s.dataset.q), dashes = [...form.querySelectorAll(".bq__dashes i")];
+  const PART = { help: [0, .5], goal: [0, 1], time: [1, 1], you: [2, .5], email: [2, 1] };   // which of the three dashes a question fills, and how far
+  const el = form.elements, picked = (name) => [...form.querySelectorAll(`[name="${name}"]:checked`)].map((i) => i.value);
+  const callText = (d, t) => `${say(d, SHORT)} at ${t}`;
+  const mailOk = (s) => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(s.trim());                    // the same test as the Google script
+  // each answer in words; empty while it is not answered
+  const answer = {
+    help: () => picked("services").join(", "),
+    goal: () => picked("main_goal")[0] || "",
+    time: () => time ? callText(day, time) : "",
+    you: () => el.name.value.trim() && el.business.value.trim() ? `${el.name.value.trim()}, ${el.business.value.trim()}` : "",
+    email: () => mailOk(el.email.value) ? el.email.value.trim() : "",
+  };
+  let now = 0, depth = 0, returnTo = null, finished = false, nudge = 0, sending = false, drawn = 0;
+
+  // the slip beside the questions: what has been answered so far. Each answer is a button that goes back to its question
+  function slip() {
+    if (!steps.length) return;
+    for (const row of card.querySelectorAll(".slip__row")) {
+      const id = row.dataset.row, text = answer[id](), on = !!text && (ids.indexOf(id) !== now || id === "time");
+      row.classList.toggle("is-full", on);
+      row.classList.toggle("is-now", ids.indexOf(id) === now);
+      row.classList.toggle("is-past", !!text && ids.indexOf(id) < now);
+      const dd = row.querySelector("dd");
+      if (dd.textContent !== (on ? text : "")) {
+        dd.innerHTML = on ? `<button type="button">${esc(text)}</button>` : "";
+        if (on) dd.firstChild.setAttribute("aria-label", `${row.querySelector(".slip__short").textContent}: ${text}. Change`);
+      }
+    }
+    const line = get("call-when");
+    line.hidden = !time;
+    line.querySelector("b").textContent = time ? `${callText(day, time)}, Pacific time` : "";
+  }
+  card.querySelector(".slip__rows").addEventListener("click", (e) => { if (e.target.closest("button")) change(e.target.closest(".slip__row").dataset.row); });
+  get("call-change").addEventListener("click", () => change("time"));
+  // change an earlier answer, then come straight back to the question they left
+  function change(id) { const to = ids.indexOf(id); if (to === now) return; if (to < now) returnTo = returnTo ?? now; go(to); }
+
+  // keep the question on screen: below the menu, and with its buttons showing when they fit. A card too tall for the
+  // screen (the text thread) lines up on the question instead. It moves no more than it has to
+  function inView() {
+    const foot = form.querySelector(".bq__foot").getBoundingClientRect().bottom;
+    const box = (foot - card.getBoundingClientRect().top < innerHeight - 90 ? card : steps[now]).getBoundingClientRect();
+    const top = box.top - document.querySelector(".bar").offsetHeight - 10, low = foot + 14 - innerHeight;
+    const by = top < 0 ? top : low > 0 ? Math.min(low, top) : 0;
+    if (Math.abs(by) > 4) scrollBy({ top: by, behavior: calm.matches ? "auto" : "smooth" });
+  }
+  function draw(to, focus = true) {
+    const dir = to < now ? "back" : "next";
+    now = to;
+    clearTimeout(nudge);
+    steps.forEach((s, i) => { s.hidden = i !== now; });
+    const step = steps[now], id = ids[now], [d, part] = PART[id];
+    if (focus) { step.classList.remove("in"); step.dataset.dir = dir; void step.offsetWidth; step.classList.add("in"); }
+    dashes.forEach((x, i) => x.style.setProperty("--full", i < d ? 1 : i === d ? part : 0));
+    form.dataset.at = id;
+    backBtn.hidden = now === 0;
+    send.textContent = now === steps.length - 1 ? "Book my call" : "Next";
+    fail.hidden = true;
+    slip();
+    if (!focus) return;
+    drawn = performance.now();
+    // typing questions open ready to type; the others start at the question, so it is read out
+    const box = [...step.querySelectorAll(".field input[required]")].find((i) => !i.value.trim());
+    (box || step.querySelector(".bq__h")).focus({ preventScroll: true });
+    requestAnimationFrame(inView);
+  }
+  // every question gets its own step in the browser's history, so the phone's back button goes back one question
+  function go(to) {
+    depth++;
+    history.pushState({ q: to, d: depth }, "");
+    draw(to);
+  }
+  function next() {
+    if (!valid(ids[now], true)) return;
+    const to = returnTo !== null && returnTo > now ? returnTo : now + 1;
+    if (to === returnTo) returnTo = null;
+    go(to);
+  }
+  // a tap on a single answer moves on by itself, after a beat to see it selected. From the keyboard, Next or Enter does
+  function advance(e) {
+    clearTimeout(nudge);
+    if (e.detail) nudge = setTimeout(next, calm.matches ? 0 : 220);
+    else inView();
+  }
+  backBtn.addEventListener("click", () => {
+    clearTimeout(nudge);
+    if (depth) history.back(); else { returnTo = null; history.replaceState({ q: now - 1, d: 0 }, ""); draw(now - 1); }
+  });
+  addEventListener("popstate", (e) => {
+    if (typeof e.state?.q !== "number" || changing || CODE) return;            // another link on the page, not a question
+    depth = e.state.d;
+    if (finished) { requestAnimationFrame(() => card.scrollIntoView({ block: card.offsetHeight < innerHeight - 100 ? "center" : "start", behavior: "instant" })); return; }
+    if (returnTo !== null && e.state.q >= returnTo) returnTo = null;
+    if (e.state.q !== now) draw(Math.min(e.state.q, reach()));
+  });
+  // the furthest question they can be on: the first one without an answer
+  const reach = () => { const i = ids.findIndex((id) => !answer[id]()); return i < 0 ? ids.length - 1 : i; };
+
+  // one line under the question when an answer is missing
+  function problem(id, on) {
+    const line = get("e-" + id);
+    if (!line || !steps[ids.indexOf(id)].contains(line)) return;
+    line.hidden = !on;
+    steps[ids.indexOf(id)].classList.toggle("is-bad", on);
+  }
+  function check(input) {
+    const ok = input.type === "email" ? mailOk(input.value) : input.value.trim() !== "";
+    input.setAttribute("aria-invalid", String(!ok));
+    get(input.getAttribute("aria-describedby")).hidden = ok;
+    return ok;
+  }
+  function valid(id, focus) {
+    const step = steps[ids.indexOf(id)], boxes = [...step.querySelectorAll("input[required]")];
+    if (boxes.length) {
+      const bad = boxes.filter((i) => !check(i));
+      if (bad.length && focus) bad[0].focus();
+      return !bad.length;
+    }
+    const ok = !!answer[id]();
+    problem(id, !ok);
+    if (!ok && focus) step.querySelector("input, button:not([hidden])")?.focus({ preventScroll: true });
+    return ok;
+  }
+  form.addEventListener("change", (e) => {
+    const i = e.target;
+    if (i.name === "services" && i.checked) {
+      // "Not sure yet" stands alone
+      const unsure = form.querySelector('[name="services"][value="Not sure yet"]');
+      if (i === unsure) form.querySelectorAll('[name="services"]').forEach((x) => { if (x !== unsure) x.checked = false; });
+      else unsure.checked = false;
+    }
+    if (i.name === "services") problem("help", false);
+    if (i.name === "main_goal") problem("goal", false);
+    save(); slip();
+  });
+  // a tap on a goal, even the one already chosen, moves on
+  form.querySelector('[data-q="goal"]').addEventListener("click", (e) => { if (e.target.closest(".pill") && e.target.tagName !== "INPUT" && e.detail) advance(e); });
+  form.addEventListener("input", (e) => {
+    if (e.target.getAttribute("aria-invalid") === "true") check(e.target);
+    if (e.target === el.email) hint.textContent = "";
+    if (e.target.matches(".field input, .field textarea")) { save(); slip(); }
+  });
+  // a slip in a common address: the confirmation would never arrive
+  const TYPO = [[/@(gmial|gmal|gamil|gmai|gnail|gmaill|gmil)\.com$/i, "@gmail.com"], [/@gmail\.(con|co|cm|om)$/i, "@gmail.com"], [/@(yaho|yahooo|yhoo)\.com$/i, "@yahoo.com"],
+    [/@yahoo\.(con|cm|om)$/i, "@yahoo.com"], [/@(hotmial|hotmal|hotnail)\.com$/i, "@hotmail.com"], [/@(outlok|outloook)\.com$/i, "@outlook.com"], [/@(iclod|icloud)\.(con|cm|co)$/i, "@icloud.com"], [/@iclod\.com$/i, "@icloud.com"]];
+  el.email.addEventListener("change", () => {
+    const typed = el.email.value.trim(), hit = TYPO.find(([wrong]) => wrong.test(typed));
+    if (!hit) { hint.textContent = ""; return; }
+    const fixed = typed.replace(hit[0], hit[1]);
+    hint.innerHTML = `Did you mean <button class="textbtn" type="button">${esc(fixed)}</button>?`;
+    hint.querySelector("button").addEventListener("click", () => { el.email.value = fixed; hint.textContent = ""; check(el.email); save(); slip(); el.email.focus(); });
+  });
+
+  // answers stay in this browser tab until the call is booked, so a reload or a trip to another app loses nothing
+  const BOXES = ["name", "business", "email", "message", "website", "guests"];
+  function save() {
+    if (finished || CODE) return;
+    try { sessionStorage.setItem("booking", JSON.stringify({ services: picked("services"), goal: picked("main_goal"), day: ymd(day), time, text: BOXES.map((n) => el[n].value) })); } catch {}
+  }
+  function restore() {
+    try {
+      const o = JSON.parse(sessionStorage.getItem("booking"));
+      if (o) {
+        form.querySelectorAll('[name="services"], [name="main_goal"]').forEach((i) => { i.checked = (i.name === "services" ? o.services : o.goal).includes(i.value); });
+        BOXES.forEach((n, i) => { if (!el[n].value) el[n].value = o.text[i] || ""; });
+        const d = new Date(o.day + "T00:00");
+        if (o.time && isOpen(d) && free(d).includes(o.time)) { day = d; time = o.time; }
+      }
+    } catch {}
+    // words from the free check on Home
+    try {
+      const asked = sessionStorage.getItem("asked");
+      if (asked && document.querySelector(".booking")) {
+        if (!el.message.value.trim()) el.message.value = asked;
+        sessionStorage.removeItem("asked");
+      }
+    } catch {}
+    drawDays(); drawTimes();
+    // a note that came with them (the free check, or "Ask about Growth" under Pricing) is shown open, never sent unseen
+    setTimeout(() => { if (el.message.value.trim()) extra.open = true; });
+    if (CODE) return;
+    const was = history.state?.q;
+    depth = typeof was === "number" ? history.state.d : 0;
+    const start = typeof was === "number" ? Math.min(was, reach()) : 0;
+    history.replaceState({ ...history.state, q: start, d: depth }, "");
+    draw(start, false);
+  }
+  // the page may be made ready before it is opened: read the answers when it is
+  if (document.prerendering) { draw(0, false); document.addEventListener("prerenderingchange", restore, { once: true }); }
+  else restore();
+
+  // which part of the card shows: 1 the questions, 2 "move or cancel", 3 "You're booked"
   function show(n) {
     if (n === 1) card.removeAttribute("data-step"); else card.dataset.step = n;
     done.hidden = n !== 3;
-    const pane = [pick, form, done][n - 1];
+    const pane = [form, get("call-move"), done][n - 1];
     pane.classList.remove("slide"); void pane.offsetWidth; pane.classList.add("slide");
     if (card.getBoundingClientRect().top < 70) card.scrollIntoView({ block: "start" });
   }
-  const back = () => { show(1); (list.querySelector(".pick__time.on") || cal.querySelector("button.cal__day.on"))?.focus({ preventScroll: true }); };
-  document.getElementById("call-change").addEventListener("click", back);
-  document.getElementById("call-back").addEventListener("click", back);
-  const guestBtn = document.getElementById("call-add-guests"), guests = document.getElementById("call-guests");
-  guestBtn.addEventListener("click", () => { guestBtn.hidden = true; guests.hidden = false; guests.querySelector("input").focus(); });
-  drawMonth();
-  drawTimes();
-  // a note above the calendar when a time was taken while the visitor was filling in the form
-  const gone = document.createElement("p");
-  gone.className = "err"; gone.setAttribute("role", "alert"); gone.hidden = true;
-  cal.before(gone);
+  // back to the calendar
+  const back = () => { show(1); (list.querySelector('[aria-pressed="true"]') || pick.querySelector('.days:not([hidden]) [aria-pressed="true"], .cal:not([hidden]) .on'))?.focus({ preventScroll: true }); };
   // hide the times already busy in the calendar
   const firstFree = () => { if (!isOpen(day)) { day = new Date(today); do day.setDate(day.getDate() + 1); while (!isOpen(day) && day <= last); view = new Date(day.getFullYear(), day.getMonth(), 1); } };
+  const redraw = () => { firstFree(); if (cal.hidden) drawDays(); else drawMonth(); drawTimes(); };
   const loadTaken = () => BOOK ? fetch(BOOK + "?taken=1&t=" + Date.now()).then((r) => r.json()).then((o) => {
     taken = new Set(o.taken || []);
-    if (time && taken.has(ymd(day) + " " + time)) time = null;
-    firstFree(); drawMonth(); drawTimes();
+    if (time && !finished && taken.has(ymd(day) + " " + time)) time = null;
+    if (pick.contains(document.activeElement)) { const had = document.activeElement; redraw(); if (!had.isConnected) pick.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true }); }
+    else redraw();
   }).catch(() => {}) : Promise.resolve();
   loadTaken();
 
   // "Change your call": opened from the Reschedule or Cancel link in the booking email
-  const move = document.getElementById("call-move"), SHORT = { weekday: "short", month: "short", day: "numeric" };
-  const callText = (d, t) => `${say(d, SHORT)} at ${t}`;
-  // The Cancel link opens the page fresh, and the booking takes a moment to come back from the Google script.
-  // Until it does, the card waits on "Finding your booking", so the calendar never shows on the way to "Cancel your call?"
-  const side = card.querySelector(".bk__side h3"), sideText = side.textContent;
-  const waiting = !!(CODE && query.get("cancel"));
+  const move = document.getElementById("call-move");
+  // The Reschedule and Cancel links open the page fresh, and the booking takes a moment to come back from the Google script.
+  // Until it does, the card waits on "Finding your booking", so the questions never flash by first
+  const title = get("q-time"), sub = title.nextElementSibling;
+  if (CODE) { steps.forEach((s) => { s.hidden = s.dataset.q !== "time"; }); now = ids.indexOf("time"); }
+  const waiting = !!CODE;
   if (waiting) {
     card.classList.add("bk--change");
     card.dataset.step = 2;
-    side.textContent = "Change your call";
     move.innerHTML = '<p class="bk__wait" role="status"><span class="bk__spin" aria-hidden="true"></span>Finding your booking…</p>';
   }
-  // no booking after all: back to the calendar, with a note above it
+  // no booking after all: a new one from the first question, with a note above it
+  const lost = document.createElement("p");
+  lost.className = "bk__note"; lost.setAttribute("role", "alert"); lost.hidden = true;
+  form.querySelector(".bq__top").after(lost);
   const noBooking = (text) => {
-    gone.textContent = text;
-    gone.hidden = false;
-    if (!waiting) return;
     card.classList.remove("bk--change");
-    side.textContent = sideText;
     move.innerHTML = "";
+    history.replaceState(null, "", location.pathname);
     show(1);
+    draw(0, false);
+    lost.textContent = text;
+    lost.hidden = false;
   };
   if (CODE) fetch(BOOK + "?booking=" + encodeURIComponent(CODE)).then((r) => r.json()).then((o) => {
     if (!o.found) {
-      noBooking("We could not find that booking. It may have been cancelled or already happened. You can book a new time below.");
+      noBooking("We could not find that booking. It may have been cancelled or already happened. You can book a new call below.");
       return;
     }
     const [y, m, n] = o.slot.split(" ")[0].split("-").map(Number);
     changing = { day: new Date(y, m - 1, n), time: o.slot.split(" ")[1], first: o.first, business: o.business, meet: o.meet };
     card.classList.add("bk--change");
-    side.textContent = "Change your call";
-    card.querySelector(".bk__about").textContent = `Hi ${o.first}. Pick a new time for your free consultation, or cancel it.`;
-    pick.querySelector(".pick__h").textContent = "Pick a new time";
-    const now = document.createElement("div");
-    now.className = "bk__now";
-    now.innerHTML = `<p>Booked now: <b>${callText(changing.day, changing.time)}</b></p><button type="button">Cancel my call</button>`;
-    now.querySelector("button").addEventListener("click", askCancel);
-    gone.after(now);
-    if (query.get("cancel")) askCancel();
-  }).catch(() => noBooking("We could not load your booking just now. Try the link in your email again, or book a new time below."));
+    title.textContent = "Pick a new time";
+    sub.textContent = `Hi ${o.first}. Choose a new time for your free consultation, or cancel it. Times are Pacific.`;
+    const booked = document.createElement("div");
+    booked.className = "bk__now";
+    booked.innerHTML = `<p>Booked now: <b>${callText(changing.day, changing.time)}</b></p><button type="button">Cancel my call</button>`;
+    booked.querySelector("button").addEventListener("click", askCancel);
+    gone.after(booked);
+    if (query.get("cancel")) askCancel(); else show(1);
+  }).catch(() => noBooking("We could not load your booking just now. Try the link in your email again, or book a new call below."));
   function askMove() {
     move.innerHTML = `<h3>Move your call?</h3><p>We will move it on our calendar and email you the new time.</p>
       <dl><dt>From</dt><dd>${callText(changing.day, changing.time)}</dd><dt>To</dt><dd>${callText(day, time)}, Pacific time</dd></dl>
@@ -280,7 +469,6 @@ if (form) {
     move.querySelector('[data-act="move"]').focus({ preventScroll: true });
   }
   function askCancel() {
-    dateBox.hidden = true;
     move.innerHTML = `<h3>Cancel your call?</h3><p>We will take it off the calendar and email you.</p>
       <dl><dt>When</dt><dd>${say(changing.day, LONG)}<br>${changing.time}, Pacific time</dd></dl>
       <p class="err" role="alert" hidden></p>
@@ -343,40 +531,25 @@ if (form) {
     done.focus({ preventScroll: true });
   }
 
-  // checks one answer and shows or hides its message
-  function check(input) {
-    const ok = input.value.trim() !== "" && (input.type !== "email" || /\S+@\S+\.\S+/.test(input.value));
-    input.setAttribute("aria-invalid", String(!ok));
-    document.getElementById(input.getAttribute("aria-describedby")).hidden = ok;
-    return ok;
-  }
-  const chips = document.getElementById("f-services");
-  const checkChips = () => {
-    const ok = !!chips.querySelector("input:checked");
-    chips.setAttribute("aria-invalid", String(!ok));
-    document.getElementById("e-services").hidden = ok;
-    return ok;
-  };
-  form.addEventListener("input", (e) => {
-    if (e.target.getAttribute("aria-invalid") === "true") check(e.target);
-    if (chips.contains(e.target) && chips.getAttribute("aria-invalid") === "true") checkChips();
-  });
   const busy = (on) => {
+    sending = on;
     form.classList.toggle("bk__busy", on);
-    send.innerHTML = on ? '<span class="bk__spin" aria-hidden="true"></span>Confirming…' : "Confirm";
+    send.innerHTML = on ? '<span class="bk__spin" aria-hidden="true"></span>Booking…' : "Book my call";
   };
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    // a double tap books once, and does not answer the next question by accident
+    if (sending || finished || performance.now() - drawn < 350) return;
     fail.hidden = true;
-    if (!time) { back(); return; }
-    const bad = [...form.querySelectorAll("input[required], textarea[required]")].filter((i) => !check(i));
-    if (!checkChips() && !bad.length) { chips.querySelector("input").focus(); return; }
-    if (bad.length) { bad[0].focus(); return; }
+    clearTimeout(nudge);
+    if (now < steps.length - 1) { next(); return; }
+    if (!valid(ids[now], true)) return;
+    const missing = ids.findIndex((id) => !answer[id]());
+    if (missing >= 0) { returnTo = now; go(missing); valid(ids[missing], true); return; }
     const v = new FormData(form), start = at(day, time), end = at(day, time, BOOKING.length);
     const when = `${say(day, LONG)}, ${time} – ${clock(end)} Pacific time`;
     const answers = { "Time": when, "Name": v.get("name").trim(), "Email": v.get("email").trim(), "Business": v.get("business").trim(),
-      "Where": v.get("where").trim(), "Website": v.get("website").trim(), "Services": v.getAll("services").join(", "),
-      "Help with": v.get("message").trim(), "Guests": (v.get("guests") || "").trim() };
+      "Services": v.getAll("services").join(", "), "Main goal": v.get("main_goal"), "Website": v.get("website").trim(), "Notes": v.get("message").trim(), "Guests": (v.get("guests") || "").trim() };
     if (!KEY) {
       // no Web3Forms key: Gmail opens in a new tab with the email written, for the visitor to send
       const subject = `Free consultation request: ${answers.Name}, ${say(day, { weekday: "short", month: "short", day: "numeric" })} at ${time}`;
@@ -392,16 +565,19 @@ if (form) {
       const slot = ymd(day) + " " + time;
       try {
         const res = await fetch(BOOK, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ slot, name: answers.Name, email: answers.Email, business: answers.Business, where: answers.Where, website: answers.Website,
-            services: answers.Services, message: answers["Help with"], guests: answers.Guests, botcheck: form.elements.botcheck.checked ? "on" : "" }) });
+          body: JSON.stringify({ slot, name: answers.Name, email: answers.Email, business: answers.Business, website: answers.Website,
+            services: answers.Services, main_goal: answers["Main goal"], message: answers.Notes, guests: answers.Guests, botcheck: form.elements.botcheck.checked ? "on" : "" }) });
         const out = await res.json();
         if (out.success) { busy(false); booked(answers, start, end, "invite", null, out.meet, out); return; }
         if (out.taken) {
           busy(false);
-          taken.add(slot); time = null; dateBox.hidden = true;
+          taken.add(slot); time = null;
+          await loadTaken();
+          taken.add(slot); redraw(); save();
+          returnTo = now;                            // the new time brings them straight back here
+          go(ids.indexOf("time"));
           gone.textContent = "Sorry, that time was just booked. Please pick another.";
           gone.hidden = false;
-          await loadTaken(); firstFree(); drawMonth(); drawTimes(); back();
           return;
         }
         // the booking limit (against spam) said no: say so, instead of quietly sending it to the backup form,
@@ -442,7 +618,9 @@ if (form) {
   // cancelUrl the Google script sends back, or links made from its booking code. With neither (the backup form) they email MarcoSEO
   function booked(a, start, end, sent, gmail, link, ids = {}) {
     const MEET_ = link || MEET, invite = sent === "invite";
-    gone.hidden = true;
+    finished = true;
+    try { sessionStorage.removeItem("booking"); } catch {}
+    if (depth) history.go(-depth);                  // the back button now leaves the page, not back through the questions
     const p = (n) => String(n).padStart(2, "0");
     const stamp = (x) => `${x.getFullYear()}${p(x.getMonth() + 1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`;
     const title = "Free consultation with MarcoSEO", note = MEET_ ? "Call link: " + MEET_ : "MarcoSEO will email you the call link.";
@@ -461,7 +639,7 @@ if (form) {
     const stop = ours(ids.cancelUrl) ? ids.cancelUrl : page ? page + "&cancel=1" : ask("Cancel");
     done.innerHTML = `<div class="bk__tick">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.6)}</div>
       <h3>You're booked, ${esc(a.Name.split(" ")[0])}</h3>
-      <p>${invite ? `A confirmation email is on its way to ${esc(a.Email)}.` : sent ? "We have your details. Here is your call."
+      <p>${invite ? `We have your answers, and a confirmation email is on its way to ${esc(a.Email)}.` : sent ? "We have your details. Here is your call."
         : `One last step: send the pre-filled email in the Gmail tab that opened so we get your details.</p><p class="bk__small">No Gmail tab? <a href="${esc(gmail)}" target="_blank" rel="noopener noreferrer">Open Gmail</a>`}</p>
       <dl><dt>When</dt><dd>${say(start, LONG)}<br>${time} – ${clock(end)}, Pacific time</dd>
         <dt>Where</dt><dd>${MEET_ ? `Google Meet: <a href="${esc(MEET_)}" target="_blank" rel="noopener">${esc(MEET_.replace(/^https?:\/\//, ""))}</a>` : "Google Meet. We will email you the link."}</dd>

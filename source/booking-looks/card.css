@@ -1,0 +1,14 @@
+/* One card: nothing but the question */
+.bk .slip { display: none; }
+/* email and phone go under the card */
+.contact:has(.bk) > .wrap { display: flex; flex-direction: column; }
+.contact:has(.bk) .contact__top { display: contents; }
+.contact:has(.bk) :is(.contact__side, .details, .bk:not([data-step="3"])) { width: 100%; max-width: 860px; margin-inline: auto; }
+.contact:has(.bk) .contact__side { margin-bottom: 1.6rem; }
+.contact:has(.bk) .details { order: 3; margin-top: 1.8rem; }
+.bq__top { padding-bottom: 1.2rem; border-bottom: 1px solid var(--b-line); }
+.bq__step { padding-top: clamp(1.6rem, 3.4vw, 2.6rem); }
+@media (min-width: 641px) {
+  .bk:not(.bk--change) .bq { min-height: 32rem; }
+  .bq__step:not([hidden]) { flex: 1; }
+}

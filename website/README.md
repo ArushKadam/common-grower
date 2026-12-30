@@ -40,7 +40,8 @@ Cancel links in booking emails still point there, set by `SITE` in
 
 ## Where a booking request goes
 
-Confirm sends the booking to the Google script (`source/google-calendar-booking.gs`). It goes into
+The form asks one question at a time: what they need, their goal, a time, their name and business, then their email.
+"Book my call" sends the booking to the Google script (`source/google-calendar-booking.gs`). It goes into
 the MarcoSEO Google Calendar, and the visitor, any guests and arush@marcoseo.com get an email. If the
 script cannot be reached, Web3Forms emails the booking to MarcoSEO instead. The privacy policy
 describes this, so update it if this changes.

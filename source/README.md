@@ -6,6 +6,10 @@ The pages in `website/` are made from the files in this folder.
 - `auto-detailing-seo.js`, `4-auto-detailing-seo.css`: the auto detailing SEO page
 - `hvac-seo.js`, `5-hvac-seo.css`: the HVAC SEO page, with its month dial and calculator
 - `1-base.css`, `2-screens.css`, `3-motion-and-phones.css`: joined into `website/style.css`
+- `7-booking.css`: the booking card, shared by every design of it
+- `booking-looks/`: the designs of the booking card, one small file each (`card`, `ticket`, `night`, `texts`). `BOOKING_LOOK`
+  at the top of `build.js` names the one the site uses. The questions and answers are `QUESTIONS`, `HELP` and `GOAL` in the same file.
+  To compare the designs without making real bookings, run `node .claude/booking-preview.js` and open http://localhost:4197/book.html
 - `menu-and-forms.js`, `motion.js`: joined into `website/main.js`
 
 Edit here, not in `website/`, then run `node source/build.js` from the project folder. It
