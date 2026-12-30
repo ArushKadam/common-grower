@@ -5,6 +5,7 @@ The pages in `website/` are made from the files in this folder.
 - `build.js`: all the words, pages and example screens
 - `auto-detailing-seo.js`, `4-auto-detailing-seo.css`: the auto detailing SEO page
 - `hvac-seo.js`, `5-hvac-seo.css`: the HVAC SEO page, with its month dial and calculator
+- `ppf-and-coating.js`, `6-ppf-and-coating.css`: the PPF and ceramic coating pages. The 3D car has its own folder, `ppf-car`
 - `guides.js`, `7-guides.css`: the guides, one question each
 - `1-base.css`, `2-screens.css`, `3-motion-and-phones.css`: joined into `website/style.css`
 - `8-booking.css`: the booking card. Its questions and answers are `QUESTIONS`, `HELP` and `GOAL` in `build.js`.
