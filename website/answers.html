@@ -19,43 +19,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=b706b11e">
-<script>
-// Visit recording: off until the visitor says yes. sync() makes this page match the saved answer
-window.recording={
-  page:!/[?&]booking=/.test(location.search+document.referrer),
-  answer(){try{return localStorage.getItem("recording")}catch(e){return this.said}},
-  save(a){this.said=a;try{localStorage.setItem("recording",a)}catch(e){}this.sync()},
-  sync(){
-    if(this.answer()==="yes"){
-      if(this.on||!this.page||location.hostname!=="marcoseo.com")return;
-      this.on=true;
-      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","101bhiogcx2");
-      clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"});
-    }else{
-      // "stop" and not a "denied" signal: after "denied" Clarity carries on recording without cookies
-      if(this.on&&window.clarity)clarity("stop");
-      for(const n of["_clck","_clsk"])for(const d of["","; domain=marcoseo.com"])document.cookie=n+"=; path=/; max-age=0"+d;
-      try{sessionStorage.removeItem("_cltk")}catch(e){}
-    }
-  }
-};
-// A page fetched early waits until it is opened. Pages brought back, and other open tabs, follow the newest answer
-document.prerendering?document.addEventListener("prerenderingchange",()=>recording.sync(),{once:true}):recording.sync();
-addEventListener("pageshow",e=>{if(e.persisted)recording.sync()});
-addEventListener("storage",e=>{if(e.key==="recording"||e.key===null)recording.sync()});
-</script>
+<link rel="stylesheet" href="style.css?v=077bc772">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why isn't my business on Google Maps?","acceptedAnswer":{"@type":"Answer","text":"You may not have a Google Business Profile, or it may not be verified yet. Claim it, verify it, then fill in every detail. Our guide shows how to find out which problem you have. If Google suspended your profile, here is how to get it back."}},{"@type":"Question","name":"How long does SEO take?","acceptedAnswer":{"@type":"Answer","text":"Often months. Fixes to your Google profile can show sooner than new pages, and a new website in a busy city takes longest."}},{"@type":"Question","name":"How much does SEO cost?","acceptedAnswer":{"@type":"Answer","text":"Most often $500 to $1,000 a month, in two surveys of SEO companies. Our plans start at $1,500 a month plus setup, and cover more than SEO. Our guide shows what to ask before you pay anyone."}},{"@type":"Question","name":"What is SEO?","acceptedAnswer":{"@type":"Answer","text":"SEO (Search Engine Optimization) is how your business shows up higher on Google when people nearby search for your services, turning local searches into calls and booked jobs."}},{"@type":"Question","name":"What is AEO?","acceptedAnswer":{"@type":"Answer","text":"Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it."}},{"@type":"Question","name":"How do I show up in ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Claim your business in ChatGPT, let its search tool read your website, and be clear about what you do and where. Our guide shows how to do each step, and how to test it."}},{"@type":"Question","name":"Do I still need SEO if people use AI?","acceptedAnswer":{"@type":"Answer","text":"Yes. AI tools often search the web for answers, so a clear website helps you in both places."}},{"@type":"Question","name":"How do I get more Google reviews?","acceptedAnswer":{"@type":"Answer","text":"Ask every customer soon after the job and send a direct link. Never buy reviews or write your own."}},{"@type":"Question","name":"Should I reply to bad reviews?","acceptedAnswer":{"@type":"Answer","text":"Yes, calmly and briefly. Future customers read your reply as closely as the review. Our guide shows which reviews Google will remove, and how to report one."}},{"@type":"Question","name":"What happens on the free consultation?","acceptedAnswer":{"@type":"Answer","text":"You tell us about your business. We talk through how people find you and suggest a first step."}},{"@type":"Question","name":"Who do you work with?","acceptedAnswer":{"@type":"Answer","text":"Small, local service businesses that want steady, clear help getting found and booked. We have a guide to SEO for auto detailing, PPF and ceramic coating shops, and one to SEO for HVAC companies."}}]}</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<section class="rec" id="rec" aria-labelledby="rec-title" tabindex="-1" hidden>
-  <h2 id="rec-title">Can we record how you use this site?</h2>
-  <p>We use Microsoft Clarity to find and fix confusing pages. It sets cookies and records your clicks and scrolling, and Microsoft may also use the data for advertising. <a href="privacy.html#cookies">Privacy policy</a></p>
-  <div class="rec__acts"><button class="btn btn--quiet" type="button" data-say="no">No thanks</button><button class="btn btn--quiet" type="button" data-say="yes">Yes, that's OK</button></div>
-</section>
 <header class="bar">
   <div class="bar__in">
     <a class="wordmark" href="index.html"><svg viewBox="4 2 44 42" aria-hidden="true"><path d="M4 44V14H12L22 30L32 16V14H43V44H35V28L25 42H19L12 30V44z" fill="currentColor"/><path d="M27 14L38 2L48 14z" fill="#FF6829"/></svg>MarcoSEO</a>
@@ -149,12 +119,11 @@ addEventListener("storage",e=>{if(e.key==="recording"||e.key===null)recording.sy
   <div class="wrap">
     <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="index.html#pricing">Pricing</a><a href="index.html#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html">Guides</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="index.html#about">About</a><a href="book.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
-    <p class="foot__legal">With your OK, we use Microsoft Clarity to see how visitors use this site. It sets cookies and records visits. Our <a href="privacy.html#cookies">privacy policy</a> explains how. <span class="foot__choice"><button type="button" id="rec-open">Cookie choices</button> <span id="rec-now" role="status"></span></span></p>
   </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
 </footer>
 
-<script src="main.js?v=1688da5e"></script>
+<script src="main.js?v=03a586ac"></script>
 <i id="page-ready" hidden></i>
 </body>
 </html>
