@@ -1,5 +1,6 @@
 // The words and layout of the guides: pages that answer one question. build.js passes in the shared parts of the site.
 // To add a guide, add an entry to the list. build.js makes the page. Add it to sitemap.xml and llms.txt by hand.
+// Pictures are in guide-art.js. A new guide gets a plain map cover until you draw one there.
 // Sources for each guide are kept in keywords/owner-questions/sources.md in the main folder.
 const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}<span class="vh"> (opens in a new tab)</span></a>`;
 const CS=words=>out("https://help.openai.com/en/articles/9237897-chatgpt-search",words);
@@ -362,29 +363,35 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["What if ChatGPT says something wrong about my business?",`Look at the websites it linked to and correct the wrong one. Then claim your business so you can ${CB("update your details")} in ChatGPT.`]]
 }];};
 // guides.html: every guide in one list. spot is its place in the list, card is its one line there
-const hub=(all,{head,nav,foot,end,END_FONTS})=>{
+const hub=(all,{head,nav,foot,end,END_FONTS},art)=>{
  for(const g of all)if(!g.card||!g.spot)throw Error(g.file+" needs a spot and a card for the Guides page");
  const url="https://marcoseo.com/guides.html",desc="Plain answers for local business owners: showing up on Google Maps, verification, suspended profiles, bad reviews, ChatGPT and what SEO costs.",sorted=[...all].sort((a,b)=>a.spot-b.spot);
  const ld=JSON.stringify({"@context":"https://schema.org","@type":"CollectionPage",name:"Guides for local business owners",description:desc,url,mainEntity:{"@type":"ItemList",itemListElement:sorted.map((g,i)=>({"@type":"ListItem",position:i+1,name:g.h1,url:"https://marcoseo.com/"+g.file+".html"}))}});
  return {file:"guides",html:head("Guides for Local Business Owners | MarcoSEO",desc,"Guides for local business owners",`<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("guides")+`
-<main id="main" class="guide">
+<main id="main" class="guides">
   <article>
     <header class="gd-top">
       <h1>Guides for local business owners</h1>
       <p class="gd-answer">Each guide answers one question, with steps you can do yourself. We link to our sources and show the date we checked them.</p>
     </header>
     <ul class="gd-list">
-${sorted.map(g=>`      <li>
-        <h2><a href="${g.file}.html">${g.h1}</a></h2>
-        <p>${g.card}</p>
-        <p class="gd-by">Checked <time datetime="${g.checked}">${g.checkedWords}</time></p>
+${sorted.map(g=>`      <li class="on-${art.ground(g.file)}">
+        ${art.cover(g.file)}
+        <div class="gd-words">
+          <h2><a href="${g.file}.html">${g.h1}</a></h2>
+          <p>${g.card}</p>
+          <p class="gd-by">Checked <time datetime="${g.checked}">${g.checkedWords}</time></p>
+        </div>
       </li>`).join("\n")}
     </ul>
     <p class="gd-more">Looking for a quick answer? See our <a href="answers.html">short answers about Google, AI search and reviews</a>.</p>
   </article>
 `+end()+foot("guides")}};
-module.exports=kit=>{const all=list(kit);return [...all.map(g=>page(g,kit)),hub(all,kit)]};
-const page=(g,{head,nav,foot,end,ask,END_FONTS})=>{
+module.exports=kit=>{const all=list(kit),art=require("./guide-art.js")(kit);art.check(all);const order=[...all].sort((a,b)=>a.spot-b.spot);
+ return [...all.map(g=>page(g,kit,art,order[(order.indexOf(g)+1)%order.length])),hub(all,kit,art)]};
+// follows your place in the side list, plays the cover once, and runs the two small calculators
+const SCRIPT="<script>"+require("fs").readFileSync(require("path").join(__dirname,"guide-page.js"),"utf8").replace(/\r\n/g,"\n")+"</script>\n";
+const page=(g,{head,nav,foot,end,ask,END_FONTS},art,next)=>{
  const url="https://marcoseo.com/"+g.file+".html",plain=t=>t.replace(/<[^>]+>/g,"");
  const org={"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"};
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
@@ -394,33 +401,51 @@ const page=(g,{head,nav,foot,end,ask,END_FONTS})=>{
  return {file:g.file,html:head(g.title,g.desc,g.h1,`<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("guide")+`
 <main id="main" class="guide">
   <article>
-    <header class="gd-top">
-      <p class="gd-up"><a href="guides.html">All guides</a></p>
-      <h1>${g.h1}</h1>
-      <p class="gd-answer" data-answer>${g.answer}</p>
-      <p class="gd-by">By MarcoSEO. ${g.by||"Checked against Google's help pages on"} <time datetime="${g.checked}">${g.checkedWords}</time>.</p>
+    <header class="gd-plate on-${art.ground(g.file)}">
+      <div class="gd-words">
+        <p class="gd-up"><a href="guides.html">All guides</a></p>
+        <h1>${g.h1}</h1>
+        <p class="gd-by">By MarcoSEO. ${g.by||"Checked against Google's help pages on"} <time datetime="${g.checked}">${g.checkedWords}</time>.</p>
+      </div>
+      ${art.cover(g.file)}
     </header>
-    <section aria-labelledby="gd-start">
-      <h2 id="gd-start">${t.h}</h2>
+    <p class="gd-answer" data-answer>${g.answer}</p>
+    <div class="gd-body">
+    <nav class="gd-toc" aria-label="In this guide">
+      <ol>${[["gd-start",t.h],...g.steps,["gd-stop",g.stop[0]],["gd-faq","Questions people ask next"]].map(([id,h])=>`<li><a href="#${id}">${h}</a></li>`).join("")}</ol>
+    </nav>
+    <div class="gd-main">
+    <section id="gd-start" aria-labelledby="gd-start-h">
+      <h2 id="gd-start-h">${t.h}</h2>
       <p>${t.lead}</p>
-      <table class="gd-table">
+      <table class="gd-table gd-first">
         <thead><tr>${t.heads.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead>
         <tbody>${t.rows.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("")}</tbody>
       </table>
     </section>
 ${g.steps.map(([id,h,b])=>`    <section id="${id}" aria-labelledby="${id}-h">
       <h2 id="${id}-h">${h}</h2>
-${b}
+${art.draw(g.file,id,b)}
     </section>`).join("\n")}
-    <section aria-labelledby="gd-stop">
-      <h2 id="gd-stop">${g.stop[0]}</h2>
+    <section id="gd-stop" class="gd-stop" aria-labelledby="gd-stop-h">
+      <h2 id="gd-stop-h">${g.stop[0]}</h2>
 ${g.stop[1]}
     </section>
-    <section aria-labelledby="gd-faq">
-      <h2 id="gd-faq">Questions people ask next</h2>
+    <section id="gd-faq" aria-labelledby="gd-faq-h">
+      <h2 id="gd-faq-h">Questions people ask next</h2>
       <div class="asks">
 ${g.faq.map(x=>"        "+ask(x)).join("\n")}
       </div>
     </section>
+    </div>
+    </div>
   </article>
-`+end()+foot("guide")}};
+  <aside class="gd-next on-${art.ground(next.file)}" aria-label="Next guide">
+    <div class="gd-words">
+      <p class="gd-by">Next guide</p>
+      <p class="gd-title"><a href="${next.file}.html">${next.h1}</a></p>
+      <p>${next.card}</p>
+    </div>
+    ${art.cover(next.file)}
+  </aside>
+`+end()+foot("guide").replace('<i id="page-ready"',SCRIPT+'<i id="page-ready"')}};
