@@ -90,7 +90,7 @@ const QA=[
   ["What is SEO?","SEO (Search Engine Optimization) is how your business shows up higher on Google when people nearby search for your services, turning local searches into calls and booked jobs."]]],
  ["AI search",[
   ["What is AEO?","Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it."],
-  ["How do I show up in ChatGPT?","Be clear and consistent online about what you do and where. Good reviews and a simple website help too."],
+  ["How do I show up in ChatGPT?","Claim your business in ChatGPT, let its search tool read your website, and be clear about what you do and where. Our guide shows <a href=\"rank-in-chatgpt.html\">how to do each step, and how to test it</a>."],
   ["Do I still need SEO if people use AI?","Yes. AI tools often search the web for answers, so a clear website helps you in both places."]]],
  ["Reviews",[
   ["How do I get more Google reviews?","Ask every customer soon after the job and send a direct link. Never buy reviews or write your own."],
