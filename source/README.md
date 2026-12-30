@@ -6,6 +6,7 @@ The pages in `website/` are made from the files in this folder.
 - `auto-detailing-seo.js`, `4-auto-detailing-seo.css`: the auto detailing SEO page
 - `hvac-seo.js`, `5-hvac-seo.css`: the HVAC SEO page, with its month dial and calculator
 - `coating-hood.js`, `9-coating-hood.css`: the half coated hood at the top of the ceramic coating page. Where its photos came from: `coating-photo/README.md`
+- `ppf-and-coating.js`, `6-ppf-and-coating.css`: the PPF and ceramic coating pages. The wrapped car at the top is a real photo; how it is made is in its own folder, `ppf-photo`
 - `guides.js`, `7-guides.css`: the guides, one question each
 - `1-base.css`, `2-screens.css`, `3-motion-and-phones.css`: joined into `website/style.css`
 - `8-booking.css`: the booking card. Its questions and answers are `QUESTIONS`, `HELP` and `GOAL` in `build.js`.

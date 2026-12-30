@@ -6,23 +6,26 @@
 .pf-two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.2rem clamp(2rem, 6vw, 6rem); align-items: center; }
 .pf-more { padding-block: 0 calc(var(--gap) * .8); text-align: center; color: var(--muted); }
 
-/* the car seen from above */
-.pf-car { padding: clamp(1.1rem, 2.4vw, 2rem); border-radius: var(--round); background: var(--stage); }
-.pf-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: var(--raised); }
-.pf-tabs button { min-height: 44px; padding: .3rem .4rem; border: 0; border-radius: 10px; background: none; color: var(--muted); font: 500 1rem/1.2 var(--font); cursor: pointer; }
+/* the car at the top, and the film packages */
+.pf-hero { padding-top: clamp(5.4rem, 10vh, 7.5rem); padding-bottom: clamp(3rem, 6vh, 5rem); }
+.pf-hero .duo__in { grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); }
+.pf-hero .duo__copy { position: relative; z-index: 1; padding-right: 1rem; }
+.pf-stage { position: relative; aspect-ratio: 16 / 9; width: 113%; margin-left: -9%; }
+.pf-stage img, .pf-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pf-stage canvas { opacity: 0; }
+.pf-stage.is-live canvas { opacity: 1; }
+.pf-stage.is-live img { opacity: 0; }
+.pf-tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 32rem; margin: .2rem auto 0; padding: 4px; border-radius: 14px; background: var(--stage); }
+.pf-tabs button { min-height: 46px; padding: .3rem .4rem; border: 0; border-radius: 10px; background: none; color: var(--muted); font: 500 1rem/1.2 var(--font); cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .12s ease; }
 .pf-tabs button:hover { color: var(--text); }
+.pf-tabs button:active { transform: scale(.98); }
 .pf-tabs button[aria-pressed="true"] { background: #FFFFFF; color: var(--text); font-weight: 600; }
-.pf-car > svg { display: block; width: min(100%, 600px); margin: clamp(1.2rem, 2.6vw, 2rem) auto; }
-.pf-car svg path, .pf-car svg ellipse { fill: #FFFFFF; stroke: #AEB5BB; stroke-width: 1.5; transition: fill .3s ease; }
-.pf-car svg .gl { fill: #51575E; stroke: none; }
-.pf-car .p1, .pf-car[data-cover="2"] .p2, .pf-car[data-cover="3"] .p2, .pf-car[data-cover="3"] .p3 { fill: var(--next) !important; stroke: var(--leaf) !important; }
-.pf-car dl { display: grid; gap: .55rem; }
-.pf-car dl div { display: grid; grid-template-columns: 7.2rem 1fr; gap: .8rem; line-height: 1.45; }
+.pf-car dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem clamp(1rem, 2vw, 2rem); margin-top: 1.5rem; font-size: 1rem; line-height: 1.45; }
 .pf-car dt { font-weight: 600; }
-.pf-car dt i { display: inline-block; width: 12px; height: 12px; margin-right: .5rem; border: 1px solid #AEB5BB; border-radius: 3px; background: #FFFFFF; }
-.pf-car dt .pf-on { border-color: var(--leaf); background: var(--next); }
-.pf-car dd { min-height: 2.9em; margin: 0; color: var(--muted); }
-.pf-car .ds-src { margin-top: .8rem; }
+.pf-car dt i { display: inline-block; width: 12px; height: 12px; margin-right: .5rem; border-radius: 3px; background: #2C3138; }
+.pf-car dt .pf-on { background: var(--next); }
+.pf-car dd { min-height: 4.4em; margin: .2rem 0 0; color: var(--muted); }
+.pf-car .ds-src { max-width: none; margin-top: .6rem; font-size: .875rem; }
 
 .pf-rows { margin-top: clamp(1.8rem, 3vw, 2.6rem); border-bottom: 1px solid var(--hair); }
 .pf-rows div { display: grid; grid-template-columns: 1fr 1.3fr; gap: .4rem clamp(1.5rem, 5vw, 5rem); padding-block: 1.4rem; border-top: 1px solid var(--hair); }
@@ -78,6 +81,13 @@
 }
 @media (max-width: 680px) {
   .pf-rows div, .cc-claims article { grid-template-columns: minmax(0, 1fr); }
-  .pf-car dl div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
-  .pf-car dd { min-height: 0; }
+  .pf-car dl { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .pf-car dl div { display: grid; grid-template-columns: 6.6rem 1fr; gap: .6rem; }
+  .pf-car dd { min-height: 2.9em; margin: 0; }
+  .pf-tabs { margin-top: -.2rem; }
+}
+@media (max-width: 1000px) {
+  .pf-hero .duo__in { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .pf-hero .duo__copy { padding-right: 0; }
+  .pf-stage { width: 100vw; margin-left: calc(50% - 50vw); }
 }

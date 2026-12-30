@@ -108,26 +108,38 @@ module.exports=({head,nav,foot,end,ask,CTA,I,plans,SALE,usd,END_FONTS})=>{
   </section>
 `;
 
- // A car from above, nose to the left. Each half is drawn once and mirrored.
- const side=`<path class="p1" d="M76 50L110 40V57L82 60z"/><path class="p2" d="M114 39L188 34V52L114 57z"/><path class="p3" d="M194 34L292 32V50L194 52zM296 32L392 34V52L296 50zM396 34L486 42L482 58L396 52z"/><path class="gl" d="M204 57L240 70H372L408 57z"/><ellipse class="p1" cx="214" cy="20" rx="13" ry="7"/>`;
- const car=`<svg viewBox="8 6 538 248" aria-hidden="true"><path class="p1" d="M58 48Q22 60 20 130Q22 200 58 212L72 206Q48 190 47 130Q48 70 72 54z"/><path class="p1" d="M78 66Q58 92 58 130Q58 168 78 194L110 197V63z"/><path class="p2" d="M114 63L186 58Q176 130 186 202L114 197z"/><path class="gl" d="M196 62Q184 130 196 198L236 182Q228 130 236 78zM378 78L414 64Q424 130 414 196L378 182Q386 130 378 78z"/><path class="p3" d="M244 76H372Q380 130 372 184H244Q236 130 244 76zM424 62L484 64Q494 130 484 196L424 198Q434 130 424 62zM490 44Q532 60 534 130Q532 200 490 216V198Q502 130 490 62z"/>${side}<g transform="matrix(1 0 0 -1 0 260)">${side}</g></svg>`;
- const start=1;
- const picker=`<figure class="pf-car" data-cover="${start+1}">
+ // The car at the top. It starts as a picture, then website/assets/car/film.js lays the film on once the page has loaded.
+ // Without WebGL, or with reduced motion or data saving on, the buttons swap between the three pictures. The pictures come from source/ppf-photo.
+ const start=0,PIC=["partial","front","full"];
+ const picker=`<figure class="pf-car">
+        <div class="pf-stage">
+          <picture><source media="(max-width: 680px)" srcset="assets/car/${PIC[start]}-1080.webp"><img src="assets/car/${PIC[start]}.webp" alt="A dark grey car with film on the front, shown in orange" width="1600" height="900" fetchpriority="high"></picture>
+        </div>
         <div class="pf-tabs" role="group" aria-label="Pick a film package">${COVER.map(([n],i)=>`<button type="button" aria-pressed="${i==start}">${n}</button>`).join("")}</div>
-        ${car}
         <figcaption>
           <dl aria-live="polite"><div><dt><i class="pf-on"></i>Film</dt><dd>${COVER[start][1]}</dd></div><div><dt><i></i>Bare</dt><dd>${COVER[start][2]}</dd></div><div><dt>On your page</dt><dd>${COVER[start][3]}</dd></div></dl>
-          <p class="ds-src">An example. Packages differ from shop to shop.</p>
+          <p class="ds-src">An example. Packages differ from shop to shop. Real film is clear. It is orange here so you can see it.</p>
         </figcaption>
       </figure>`;
- const pickerJs=`<script>(()=>{const C=${JSON.stringify(COVER)},f=document.querySelector(".pf-car"),b=[...f.querySelectorAll("button")],d=f.querySelectorAll("dd");
-b.forEach((x,i)=>x.addEventListener("click",()=>{f.dataset.cover=i+1;b.forEach((y,j)=>y.setAttribute("aria-pressed",i==j));d.forEach((y,j)=>y.textContent=C[i][j+1])}))})()</script>`;
+ const pickerJs=`<script>(()=>{const C=${JSON.stringify(COVER)},PIC=${JSON.stringify(PIC)},f=document.querySelector(".pf-car"),s=f.querySelector(".pf-stage"),b=[...f.querySelectorAll("button")],d=f.querySelectorAll("dd"),dl=f.querySelector("dl"),img=s.querySelector("img"),src=s.querySelector("source");
+let car,at=${start},touched=false;
+const pick=i=>{at=i;b.forEach((y,j)=>y.setAttribute("aria-pressed",i==j));d.forEach((y,j)=>y.textContent=C[i][j+1]);
+img.alt="A dark grey car. Film, shown in orange: "+C[i][1];
+if(car)car.set(i);else{src.srcset="assets/car/"+PIC[i]+"-1080.webp";img.src="assets/car/"+PIC[i]+".webp"}};
+b.forEach((x,i)=>x.addEventListener("click",()=>{touched=true;pick(i)}));
+if(matchMedia("(prefers-reduced-motion: reduce)").matches||(navigator.connection&&navigator.connection.saveData))return;
+const load=async()=>{try{const m=await import("./assets/car/film.js"),c=await m.mount(matchMedia("(max-width: 680px)").matches,at);c.set(at,true);car=c;s.append(c.canvas);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+c.canvas.addEventListener("webglcontextlost",()=>{car=null;s.classList.remove("is-live");c.canvas.remove();pick(at)});
+requestAnimationFrame(()=>s.classList.add("is-live"));
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>{if(!touched&&car){dl.removeAttribute("aria-live");pick(1);setTimeout(()=>dl.setAttribute("aria-live","polite"),50)}},1100)}},{threshold:.6}).observe(s)}catch(e){console.info("The film effect could not start, so the picture stays.",e.message)}};
+const soon=()=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();(window.requestIdleCallback||setTimeout)(load)}},{rootMargin:"200px"}).observe(s);
+document.readyState=="complete"?soon():addEventListener("load",soon)})()</script>`;
 
  const pf=make(PPF_FAQ);
  const ppf=head("PPF Marketing for Paint Protection Film Shops | MarcoSEO","PPF marketing in plain words: what film buyers need to see before they ask for a quote, where the jobs come from, what it costs and what to do free this week.","PPF marketing for paint protection film shops",
   ld("PPF marketing","Marketing for paint protection film shops","ppf-marketing.html",pf)+END_FONTS)+nav("ppf")+`
 <main id="main" class="detailing film">
-  <section class="duo">
+  <section class="duo pf-hero">
     <div class="duo__in">
       <div class="duo__copy">
         <h1>PPF marketing for shops that want more film jobs.</h1>
