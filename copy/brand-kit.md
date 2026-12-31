@@ -54,7 +54,7 @@ picked it from 20 style tiles. Solid colors only: no gradients, no glows, no hea
 - Tried and turned down: an all-dark green, Dark Sunset, Earthy Green and Fresh Greens
   palettes, and Sansita for headlines
 - **Versions before this one:** dark blue (Git tag `dark-v2`), and cream and amber with Geist Serif
-  (tag `cream-v1`, also in assets/light-version/)
+  (tag `cream-v1`, also in archive/old-websites/light-cream-version/)
 - **Example screens** keep their own fonts: Arial and Roboto for Google, SF Pro Text or
   Inter for iMessage
 
@@ -162,19 +162,19 @@ there are real client reviews. Never invent reviews.
   it comes into view (about 2.4 seconds): his question, three typing dots, the graphite reply,
   Delivered, his yes, then the tangerine Booked pill.
 - **Not in use:** the six dandelion pictures from the earlier design, kept in
-  assets/images/.
-- **Not in use:** the marigold video, kept in assets/videos/. The owner did not
+  archive/unused-media/dandelion-design/.
+- **Not in use:** the marigold video, kept in archive/unused-media/marigold-video/. The owner did not
   like it.
 - **Logo:** Arrow M (picked by the owner, 2026-12-18): a near-black M (`#1B1E22`) whose right leg rises into a
   tangerine arrowhead (`#FF6829`), then "MarcoSEO" in Inter Semibold. Drawn from grid shapes, not traced; files,
   app icons and the trademark search sheet are in assets/logo/marcoseo/, the six directions in
-  assets/logo/marcoseo-directions/. The StrideUp step-and-arrow logo is kept in assets/logo/legacy-strideup/;
-  the C with a leaf before it is in assets/logo/.
-- **Not in use:** an all-dark green version of the site, kept in assets/dark-version/.
+  archive/old-logos/marcoseo-logo-options/. The StrideUp step-and-arrow logo is kept in archive/old-logos/strideup/;
+  the C with a leaf before it is in archive/old-logos/common-grower/.
+- **Not in use:** an all-dark green version of the site, kept in archive/old-websites/dark-green-version/.
   The owner tried it and went back to light.
 - **Later:** the owner will add their own photos to media/.
-- **Not in use:** four AI-generated photos, kept in assets/images/ (originals)
-  and assets/web-photos/ (web sizes). Never present those people as clients or
+- **Not in use:** four AI-generated photos, kept in archive/unused-media/ai-photos/originals/
+  and web-sizes/ beside it. Never present those people as clients or
   staff.
 
 ## 9. Design notes

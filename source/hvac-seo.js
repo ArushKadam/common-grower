@@ -1,6 +1,6 @@
 // The words and layout of hvac-seo.html. build.js passes in the shared parts of the site.
 // Main search: "hvac seo". Also answers: "seo for hvac", "local seo for hvac", "hvac seo company", "hvac seo agency", "hvac seo services".
-// The plan behind it, with every source, is keywords/hvac-plan.md in the main folder.
+// The plan behind it, with every source, is keywords/page-plans/hvac-plan.md in the main folder.
 
 // Google Trends, United States, "ac repair" and "furnace repair", weekly numbers for 2022 to 2024, read 2026-12-28.
 // Each month is a share of that year's busiest month, averaged over the three years, with the top month set to 100.

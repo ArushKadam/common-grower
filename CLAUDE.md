@@ -1,5 +1,7 @@
 # Website Builder — project instructions
 
+Where files live and where new work goes: @AGENTS.md
+
 This file is the complete build process for this project. It runs from a
 single sentence: when the user says anything like **"I'm looking to build a
 website"**, "build me a website", or "make a site for my business", start

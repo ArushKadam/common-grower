@@ -1,5 +1,5 @@
 // The words and layout of ppf-marketing.html and ceramic-coating-marketing.html. build.js passes in the shared parts of the site.
-// Main searches: "ppf marketing" and "ceramic coating marketing". Sources and who ranks: keywords/ppf-coating-plan.md in the main folder.
+// Main searches: "ppf marketing" and "ceramic coating marketing". Sources and who ranks: keywords/page-plans/ppf-coating-plan.md in the main folder.
 // Voice: copy/business-voice.md
 const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}<span class="vh"> (opens in a new tab)</span></a>`;
 const XPEL="https://www.xpel.com/warranty-information",FUSION="https://assets.contentstack.io/v3/assets/blt4d9a5b94323eb907/blt59f2e787fb7f3988/6811070eb5716cfc62365890/Fusion_Plus_Prem_V2_Warranty_Help_Center_V3.pdf",CPRO="https://ceramicpro.com/what-does-a-9h-ceramic-coating-not-do/",SCRS="https://www.repairerdrivennews.com/2025/07/23/scrs-corrects-common-industry-misconceptions-on-ceramic-coatings/",
