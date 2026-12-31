@@ -369,7 +369,7 @@ ${SALE?`    <canvas class="snowfall" aria-hidden="true"></canvas>
       <div class="pricing__head">
 ${SALE?`        <p class="sale-pill"><span aria-hidden="true">🎄</span> Christmas Sale — $${SALE} Off</p>
         <h2 id="pricing-h" class="rise"><span>Christmas Pricing — $${SALE} Off Every Plan</span></h2>
-        <p class="lead">Start with a free audit of where you rank. Limited-time holiday pricing applied.</p>`:`        <h2 id="pricing-h" class="rise"><span>Simple plans. Start free.</span></h2>
+        <p class="lead">Start with a free audit of where you rank. The sale ends January 10.</p>`:`        <h2 id="pricing-h" class="rise"><span>Simple plans. Start free.</span></h2>
         <p class="lead">Start with a free audit of where you rank. Plans from $${usd(Math.min(...plans.map(p=>p.price)))} a month.</p>`}
       </div>
       <div class="tabs-plans" role="tablist" aria-label="Plans" hidden>${plans.map(p=>`<button type="button" role="tab" id="tab-${p.id}" aria-controls="plan-${p.id}" aria-selected="${p.pop?"true":"false"}"${p.pop?"":' tabindex="-1"'}>${p.name}${p.pop?'<i aria-hidden="true"></i>':""}</button>`).join("")}</div>
