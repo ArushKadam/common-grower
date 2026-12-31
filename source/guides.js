@@ -395,10 +395,10 @@ const page=(g,{head,nav,foot,end,ask,END_FONTS},art,next)=>{
  const url="https://marcoseo.com/"+g.file+".html",plain=t=>t.replace(/<[^>]+>/g,"");
  const org={"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"};
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
-  {"@type":"BlogPosting",headline:g.h1,description:g.desc,url,mainEntityOfPage:url,image:"https://marcoseo.com/assets/img/og.jpg",datePublished:g.published,dateModified:g.checked,author:org,publisher:org},
+  {"@type":"BlogPosting",headline:g.h1,description:g.desc,url,mainEntityOfPage:url,image:"https://marcoseo.com/assets/guides/"+g.file+"-share.jpg",datePublished:g.published,dateModified:g.checked,author:org,publisher:org},
   {"@type":"FAQPage",mainEntity:g.faq.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
  const t=g.table;
- return {file:g.file,html:head(g.title,g.desc,g.h1,`<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("guide")+`
+ return {file:g.file,html:head(g.title,g.desc,g.h1,`<script type="application/ld+json">${ld}</script>\n`+END_FONTS,`guides/${g.file}-share.jpg`)+nav("guide")+`
 <main id="main" class="guide">
   <article>
     <header class="gd-plate on-${art.ground(g.file)}">

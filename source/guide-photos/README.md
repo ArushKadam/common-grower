@@ -36,4 +36,5 @@ The seats are at a ballpark, and the single odd seat is a known one there. We us
 3. Put `sharp` in any folder outside the project (`npm install sharp`), then run
    `node source/guide-photos/make-pictures.mjs <that folder>`. It prints each picture's size.
 4. Add the guide to `COVERS` in `source/guide-art.js` with the height it printed, the plate color and the alt text.
-5. Add a row above, then run `node source/build.js`.
+5. Add the guide to `covers` in `share-pictures.mjs` and run it the same way. It makes the picture people see when the link is posted.
+6. Add a row above, then run `node source/build.js`.

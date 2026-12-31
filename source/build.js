@@ -99,7 +99,7 @@ const QA=[
   ["What happens on the free consultation?","You tell us about your business. We talk through how people find you and suggest a first step."],
   ["Who do you work with?","Small, local service businesses that want steady, clear help getting found and booked. We have a guide to <a href=\"auto-detailing-seo.html\">SEO for auto detailing, PPF and ceramic coating shops</a>, and one to <a href=\"hvac-seo.html\">SEO for HVAC companies</a>."]]]];
 // ---------- shared ----------
-const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
+const head=(title,desc,ogt,extra="",share="img/og.jpg")=>`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -111,7 +111,7 @@ const head=(title,desc,ogt,extra="")=>`<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="${ogt}">
 <meta property="og:description" content="${desc}">
-<meta property="og:image" content="https://marcoseo.com/assets/img/og.jpg">
+<meta property="og:image" content="https://marcoseo.com/assets/${share}">
 <link rel="canonical" href="https://marcoseo.com/__HERE__">
 <meta property="og:url" content="https://marcoseo.com/__HERE__">
 <link rel="icon" href="${icon}">
