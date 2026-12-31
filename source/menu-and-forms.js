@@ -391,7 +391,7 @@ if (form) {
     done.hidden = n !== 3;
     const pane = [form, get("call-move"), done][n - 1];
     pane.classList.remove("slide"); void pane.offsetWidth; pane.classList.add("slide");
-    if (card.getBoundingClientRect().top < 70) card.scrollIntoView({ block: "start" });
+    if (card.getBoundingClientRect().top < 70) card.scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
   }
   // back to the calendar
   const back = () => { show(1); (list.querySelector('[aria-pressed="true"]') || pick.querySelector('.days:not([hidden]) [aria-pressed="true"], .cal:not([hidden]) .on'))?.focus({ preventScroll: true }); };

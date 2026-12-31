@@ -19,7 +19,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; background: var(--bg); color-scheme: light; }
+html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; background: var(--bg); color-scheme: light; }
 html, body { overflow-x: hidden; overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 img, svg { display: block; max-width: 100%; }
@@ -975,7 +975,6 @@ input:focus, textarea:focus { outline: 3px solid var(--next); outline-offset: 0;
 @keyframes twinkle { 0%, 100% { opacity: .16; } 50% { opacity: .5; } }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 

@@ -133,7 +133,6 @@
 @keyframes twinkle { 0%, 100% { opacity: .16; } 50% { opacity: .5; } }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 

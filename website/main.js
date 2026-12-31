@@ -550,8 +550,6 @@ if (PLAN && planBox && !planBox.value) planBox.value = PLAN + " ";
 // The logo and the footer's "Home" (#top) fade back to the top the same way, and leave a clean address
 const FADES = ["#services", "#pricing", "#free-check", "#about"];
 const openAt = (hash) => {
-  const root = document.documentElement;
-  root.style.scrollBehavior = "auto";
   if (hash === "#top") {
     if (location.hash) history.pushState(null, "", location.pathname + location.search);
     scrollTo({ top: 0, behavior: "instant" });
@@ -559,7 +557,6 @@ const openAt = (hash) => {
     if (location.hash !== hash) location.hash = hash;
     document.querySelector(hash).scrollIntoView();
   }
-  root.style.scrollBehavior = "";
   // the headings and line on screen are already in place, so nothing arrives a second time after the fade
   for (const el of document.querySelectorAll(".rise, .ruled")) {
     const { top, bottom } = el.getBoundingClientRect();
@@ -881,7 +878,7 @@ if (form) {
     done.hidden = n !== 3;
     const pane = [form, get("call-move"), done][n - 1];
     pane.classList.remove("slide"); void pane.offsetWidth; pane.classList.add("slide");
-    if (card.getBoundingClientRect().top < 70) card.scrollIntoView({ block: "start" });
+    if (card.getBoundingClientRect().top < 70) card.scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
   }
   // back to the calendar
   const back = () => { show(1); (list.querySelector('[aria-pressed="true"]') || pick.querySelector('.days:not([hidden]) [aria-pressed="true"], .cal:not([hidden]) .on'))?.focus({ preventScroll: true }); };
