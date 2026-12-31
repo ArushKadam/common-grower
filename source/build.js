@@ -519,7 +519,7 @@ const index=head("Local SEO for Service Businesses | MarcoSEO","MarcoSEO helps l
   <section class="about ruled" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
       <h2 id="about-h" class="rise"><span>A calm guide for your next step</span></h2>
-      <p>We help small, local businesses grow online, one clear step at a time. See how it works for <a href="auto-detailing-seo.html">detailing, PPF and coating shops</a> or <a href="hvac-seo.html">HVAC companies</a>.</p>
+      <p>We help small, local businesses across the United States grow online, one clear step at a time. See how it works for <a href="auto-detailing-seo.html">detailing, PPF and coating shops</a> or <a href="hvac-seo.html">HVAC companies</a>.</p>
       <p>Fieldwork SEO Studio is MarcoSEO's keyword research and website planning tool. It helps research search demand, group related keywords, plan landing pages and review search performance using authorized Google data. <a href="privacy.html#fieldwork">Learn how Fieldwork handles Google data.</a></p>
     </div>
   </section>
