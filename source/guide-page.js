@@ -1,11 +1,5 @@
 // Runs on every guide page. Without it the page still says everything.
 (() => {
-  // the cover shows the problem, then solves it once
-  const cover = document.querySelector(".gd-plate .cv");
-  setTimeout(() => cover.classList.add("on"), 900);
-  const next = document.querySelector(".gd-next .cv");
-  new IntersectionObserver((list, watch) => { if (list.some((s) => s.isIntersecting)) { next.classList.add("on"); watch.disconnect(); } }, { threshold: 0.6 }).observe(next);
-
   // the side list marks the section you are reading
   const links = [...document.querySelectorAll(".gd-toc a")], parts = links.map((a) => document.getElementById(a.hash.slice(1)));
   let now = -1, asked = false;

@@ -1,49 +1,22 @@
-// The pictures in the guides: one cover for each guide, and the small diagrams inside them. guides.js puts them on the pages.
-// Every picture is flat shapes in the site's own colors. A cover shows the problem first, then solves it: class "a" is what
-// moves, and 7-guides.css says how. A cover is drawn on 800 by 600 and shapes may run past the edges, so any crop looks full.
-const K="#1B1E22",K2="#2C3138",K3="#454C54",O="#FF9254",W="#FAFBFB",G="#DADEE2",G2="#B7BEC5",G3="#8A929A";
+// The pictures in the guides: one cover photo for each guide, and the diagrams inside them. guides.js puts them on the pages.
+// The covers are real photos. guide-photos/README.md says where each one is from and how to add one.
+const K="#1B1E22",K3="#454C54",O="#FF9254",W="#FAFBFB",G="#DADEE2";
 const PIN="M0 0C-36-44-62-74-62-112a62 62 0 0 1 124 0C62-74 36-44 0 0z";
 const pin=(x,y,s,f,hole,x2="")=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="${PIN}" fill="${f}" ${x2}/>${hole?`<circle cy="-112" r="23" fill="${hole}"/>`:""}</g>`;
-const starD=(x,y,r)=>{let p="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.47:r;p+=(i?"L":"M")+(x+q*Math.cos(a)).toFixed(1)+" "+(y+q*Math.sin(a)).toFixed(1)}return p+"z"};
-const star=(x,y,r,f)=>`<path d="${starD(x,y,r)}" fill="${f}" stroke="${f}" stroke-width="${(r*.14).toFixed(1)}" stroke-linejoin="round"/>`;
-const box=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
-const streets=(c)=>`<g fill="none" stroke="${c}"><path stroke-width="46" d="M-900 470L1700 190M103-1800L617 2400"/><path stroke-width="20" d="M-900 250L1700-30M-900 690L1700 410M-900 30L1700-250M-900 910L1700 630M-157-1800L357 2400M363-1800L877 2400M623-1800L1137 2400M883-1800L1397 2400M-417-1800L97 2400M-677-1800L-163 2400"/></g>`;
-
-// a review card: a face, stars and two lines of words
-const review=(x,y,n,f,ink,soft)=>`<g transform="translate(${x} ${y})">${box(0,0,560,132,f,18)}<circle cx="62" cy="66" r="30" fill="${soft}"/>${[0,1,2,3,4].map(i=>star(134+i*38,44,14,i<n?ink:soft)).join("")}${box(120,76,380,11,soft,5.5)}${box(120,98,260,11,soft,5.5)}</g>`;
-// a receipt that hangs from above the picture, y is where it ends
-const slip=(x,y,w,rows,f)=>{const z=20,n=w/z;let e="";for(let i=0;i<n;i++)e+=`l${-z/2} 16l${-z/2}-16`;return `<path d="M${x}-900H${x+w}V${y}${e}z" fill="${f}"/>${Array.from({length:rows},(_,i)=>{const q=y-120-i*46;return box(x+28,q,[110,122,80,96][i%4],12,G2,6)+box(x+w-28-44,q,44,12,G2,6)}).join("")}${box(x+28,y-74,w-56,46,O,8)}${box(x+44,y-57,56,12,K,6)}${box(x+w-44-60,y-57,60,12,K,6)}`};
-const frame=(x,d)=>`<g transform="translate(${x} 0)">${box(0,196,230,208,W,8)}${d}</g>`;
-
 const COVERS={
- // the pin that is not on the map drops into its place
- "not-on-google-maps":{ground:"ink",art:`${streets(K2)}${pin(150,250,.62,K3,K)}${pin(690,205,.62,K3,K)}${pin(620,560,.62,K3,K)}${pin(110,590,.62,K3,K)}${pin(980,420,.62,K3,K)}
-  <ellipse cx="400" cy="482" rx="58" ry="15" fill="${K2}"/><g class="gap" transform="translate(400 480) scale(2.05)"><path d="${PIN}" fill="${K}" stroke="${O}" stroke-width="4" stroke-dasharray="11 9" stroke-linecap="round"/></g><g class="a">${pin(400,480,2.05,O,K)}</g>`},
- // one take: the phone moves along a film strip with the three things Google wants to see
- "google-business-profile-video-verification":{ground:"tan",art:`${box(16,140,1700,320,K,16)}${Array.from({length:42},(_,i)=>box(36+i*40,156,18,18,O,4)+box(36+i*40,426,18,18,O,4)).join("")}
-  ${frame(35,`<path d="M115 236V404" stroke="${K}" stroke-width="12"/><path d="M52 232h108l22 21-22 21H52z" fill="${K}"/><path d="M178 288H86l-20 19 20 19h92z" fill="${G3}"/>`)}
-  ${frame(285,`<path d="M84 282v-22a14 14 0 0 1 14-14h34a14 14 0 0 1 14 14v22" fill="none" stroke="${K}" stroke-width="12"/>${box(40,278,150,88,K,10)}${box(40,312,150,8,W)}${box(103,302,24,28,O,5)}`)}
-  ${frame(535,`<circle cx="70" cy="300" r="30" fill="none" stroke="${K}" stroke-width="16"/><path d="M100 300h88M152 300v28M180 300v34" fill="none" stroke="${K}" stroke-width="16"/>`)}${frame(785,"")}${frame(1035,"")}
-  <g class="a"><rect x="14" y="112" width="272" height="376" rx="34" fill="none" stroke="${W}" stroke-width="18"/><circle cx="150" cy="466" r="8" fill="${W}"/></g>`},
- // a pin shut like a padlock. The bar lifts
- "google-business-profile-suspended":{ground:"grey",art:`${[-310,-130,50,750,930,1110].map(x=>pin(x,486,.95,G2,G)).join("")}
-  <g class="a"><path d="M314 250V150a86 86 0 0 1 172 0v100" fill="none" stroke="${O}" stroke-width="40"/></g>${pin(400,540,2.3,K)}<circle cx="400" cy="270" r="29" fill="${G}"/><path d="M388 280h24l12 66h-48z" fill="${G}"/>`},
- // the review that breaks the rules slides out of the list
- "remove-google-review":{ground:"white",art:`${review(120,-190,5,G,K,G2)}${review(120,-40,5,G,K,G2)}${review(120,110,4,G,K,G2)}<rect x="124" y="264" width="552" height="124" rx="16" fill="none" stroke="${G2}" stroke-width="4" stroke-dasharray="12 11"/>${review(120,410,5,G,K,G2)}${review(120,560,4,G,K,G2)}${review(120,710,5,G,K,G2)}<g class="a">${review(120,260,1,O,K,"#D9742F")}</g>`},
- // a wall of stars with one missing
- "google-reviews-not-showing":{ground:"ink",art:`${[[-40,K2],[130,K2],[470,K2],[640,K2]].map(([y,f])=>Array.from({length:13},(_,i)=>star(-500+i*150,y,56,f)).join("")).join("")}${[-500,-350,-200,-50].map(x=>star(x,300,56,K2)).join("")}${[850,1000,1150,1300].map(x=>star(x,300,56,K2)).join("")}
-  ${[100,250,400,700].map(x=>star(x,300,64,W)).join("")}<path class="gap" d="${starD(550,300,64)}" fill="${K}" stroke="${O}" stroke-width="5" stroke-dasharray="13 10" stroke-linecap="round" stroke-linejoin="round"/><g class="a">${star(550,300,64,O)}</g>`},
- // someone asks, and the answer is you
- "rank-in-chatgpt":{ground:"tan",art:`<path d="M390 40h330a34 34 0 0 1 34 34v74a34 34 0 0 1-34 34H390a34 34 0 0 1-34-34V74a34 34 0 0 1 34-34z" fill="${K}"/><path d="M700 160l52 58-96-40z" fill="${K}"/>${box(396,84,250,16,W,8)}${box(396,116,170,16,G3,8)}
-  <path d="M90 236h530a40 40 0 0 1 40 40v220a40 40 0 0 1-40 40H90a40 40 0 0 1-40-40V276a40 40 0 0 1 40-40z" fill="${W}"/><path d="M76 510l-32 82 116-60z" fill="${W}"/>
-  <g class="dots" fill="${K}"><circle cx="290" cy="386" r="17"/><circle cx="355" cy="386" r="17"/><circle cx="420" cy="386" r="17"/></g>
-  <g class="a">${pin(166,486,1.12,K,O)}${box(276,308,310,22,K,11)}${box(276,356,330,16,G2,8)}${box(276,392,280,16,G2,8)}${box(276,428,190,16,G2,8)}</g>`},
- // two quotes, one much longer than the other
- "seo-cost-small-business":{ground:"grey",art:`${slip(130,330,240,4,W)}<g class="a">${slip(430,520,240,12,W)}</g>`},
+ // ground is the plate's color beside the photo, at is the part of the photo that stays in view when the frame crops it
+ "not-on-google-maps":{ground:"ink",h:1070,at:"54% 60%",alt:"One small shop lit up on a dark street"},
+ "google-business-profile-video-verification":{ground:"tan",h:988,at:"72% 100%",alt:"Someone filming a street with a phone while a white van drives past"},
+ "google-business-profile-suspended":{ground:"grey",h:933,at:"30% 40%",alt:"A brass padlock hanging on a metal shutter"},
+ "remove-google-review":{ground:"white",h:894,at:"40% 50%",alt:"A worn board eraser with the word eraser on its side"},
+ "google-reviews-not-showing":{ground:"ink",h:931,at:"62% 55%",alt:"Rows of empty grey seats with one orange seat"},
+ "rank-in-chatgpt":{ground:"tan",h:933,at:"60% 50%",alt:"Two hands typing on a phone in the dark"},
+ "seo-cost-small-business":{ground:"grey",h:924,at:"36% 45%",alt:"A card machine with a long curl of blank receipt paper"},
 };
-const PLAIN={ground:"ink",art:`${streets(K2)}<ellipse cx="400" cy="482" rx="58" ry="15" fill="${K2}"/>${pin(400,480,2.05,O,K)}`};
-const ground=file=>(COVERS[file]||PLAIN).ground;
-const cover=(file)=>`<div class="cv cv--${ground(file)} cv-${file}" style="view-transition-name:cv-${file}" aria-hidden="true"><svg viewBox="0 0 800 600">${(COVERS[file]||PLAIN).art}</svg></div>`;
+const photo=(name,w,h,alt,extra="")=>`<img src="assets/guides/${name}-${w}.webp" width="${w}" height="${h}" alt="${alt}"${extra}>`;
+const ground=file=>{if(!COVERS[file])throw Error("guide-art.js: "+file+" has no cover photo yet. guide-photos/README.md says how to add one");return COVERS[file].ground};
+// first: the photo at the top of a page loads at once, the others when you scroll near them
+const cover=(file,first,named=true)=>{const c=COVERS[file],p="assets/guides/"+file;return `<div class="cv"${named?` style="view-transition-name:cv-${file}"`:""}>${photo(file,1400,c.h,c.alt,` srcset="${p}-720.webp 720w, ${p}-1400.webp 1400w" sizes="(max-width: 680px) 94vw, 55vw" style="object-position:${c.at}"${first?' fetchpriority="high" decoding="sync"':' loading="lazy" decoding="async"'}`)}</div>`};
 
 // ---------- diagrams inside the guides ----------
 const fig=(cls,body,cap)=>`<figure class="gd-fig ${cls}">${body}<figcaption>${cap}</figcaption></figure>`;
@@ -52,8 +25,7 @@ const days=(rows,total,cap)=>fig("gd-days",rows.map(([a,b,n])=>`<div><p><b>${a}<
 const flow=(list,cap)=>fig("gd-flow",`<ol>${list.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join("")}</ol>`,cap);
 const home=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="24" fill="${W}" stroke="${K}" stroke-width="3"/><path d="M-11 9V-3L0-12 11-3V9z" fill="${K}"/></g>`;
 const mini=(x,y,f,s=.42)=>pin(x,y,s,f,W);
-const shot=(d,t)=>`<li><svg viewBox="0 0 240 180" aria-hidden="true">${box(0,0,240,180,G)}${d}</svg><span>${t}</span></li>`;
-const van=`<path d="M34 58h118v78H34z" fill="${W}"/><path d="M152 74h30l24 32v30h-54z" fill="${W}"/><path d="M162 84h16l16 22h-32z" fill="${G3}"/><circle cx="66" cy="138" r="15" fill="${K}"/><circle cx="174" cy="138" r="15" fill="${K}"/><circle cx="66" cy="138" r="5" fill="${G}"/><circle cx="174" cy="138" r="5" fill="${G}"/>`;
+const shot=(name,h,alt,t)=>`<li>${photo("film-"+name,480,h,alt,' loading="lazy" decoding="async"')}<span>${t}</span></li>`;
 const usd=n=>n.toLocaleString("en-US");
 
 // where each diagram goes: guide, then section, then [words it comes after, diagram]
@@ -63,10 +35,10 @@ const figures=({plans,SALE})=>{
  "not-on-google-maps":{
   new:["up to 3 days",days([["A change to your profile","up to 3 days",3],["A new or newly verified profile","up to 30 days",30]],30,"Each square is one day.")],
   duplicate:["it will not show on Search or Maps",fig("gd-papers gd-twins",`<div><p>First profile</p><b>Rivera Plumbing</b><i></i><i></i><span>On Google</span></div><div><p>Second profile</p><b>Rivera Plumbing</b><i></i><i></i><span>Hidden as a duplicate</span></div>`,"A made-up example. Two profiles for one business, and only one can show.")],
-  low:["reply to the ones you get",fig("gd-near",`<svg viewBox="0 0 1000 300" role="img" aria-label="A map. One customer is close to your business. The other is across town, near three other businesses." preserveAspectRatio="xMidYMid slice"><rect width="1000" height="300" fill="${G}"/><g fill="none" stroke="${W}"><path stroke-width="20" d="M-20 210L1020 110M380-20L440 320"/><path stroke-width="9" d="M-20 90L1020-10M-20 320L1020 220M130-20L190 320M640-20L700 320M860-20L920 320"/></g><path d="M196 178L282 152M806 150L300 142" stroke="${K}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>${mini(290,164,O,.62)}${mini(560,250,K3)}${mini(735,96,K3)}${mini(886,116,K3)}${mini(760,250,K3)}${home(180,184)}${home(824,154)}</svg>
+  low:["reply to the ones you get",fig("gd-near",`<svg viewBox="0 0 1000 300" role="img" aria-label="A map. One customer is close to your business. The other is across town, near three other businesses." preserveAspectRatio="xMidYMid slice"><rect width="1000" height="300" fill="${G}"/><g fill="none" stroke="${W}"><path stroke-width="20" d="M-20 210L1020 110M380-20L440 320"/><path stroke-width="9" d="M-20 90L1020-10M-20 320L1020 220M130-20L190 320M640-20L700 320M860-20L920 320"/></g><path d="M302 184L362 158M708 156L384 148" stroke="${K}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>${mini(372,166,O,.62)}${mini(520,262,K3)}${mini(628,100,K3)}${mini(738,92,K3)}${mini(672,250,K3)}${home(286,190)}${home(724,158)}</svg>
    <div class="gd-lists"><div><p>Customer on your street</p><ol><li class="you">You</li><li>Another plumber</li><li>Another plumber</li></ol></div><div><p>Customer across town</p><ol><li>Another plumber</li><li>Another plumber</li><li>Another plumber</li><li class="you">You</li></ol></div></div>`,"A made-up example. Two people type the same words and see a different order.")]},
  "google-business-profile-video-verification":{
-  film:["Finish on an invoice",fig("gd-take",`<ol>${shot(`<path d="M120 50V180" stroke="${K}" stroke-width="9"/><path d="M58 44h108l20 19-20 19H58z" fill="${K}"/><path d="M182 92H88L70 109l18 17h94z" fill="${G3}"/>`,"The street sign")}${shot(`${van}${box(48,78,88,12,O,6)}${box(48,98,56,8,G2,4)}`,"The name on the van")}${shot(`<path d="M94 72V58a10 10 0 0 1 10-10h32a10 10 0 0 1 10 10v14" fill="none" stroke="${K}" stroke-width="9"/>${box(52,70,136,72,K,8)}${box(52,98,136,6,G)}${box(110,90,20,22,O,4)}`,"The tools inside")}${shot(`${box(72,22,96,140,W,4)}${box(84,36,52,12,O,6)}${box(84,62,72,16,K,3)}${box(84,92,72,7,G2,3.5)}${box(84,108,60,7,G2,3.5)}${box(84,124,66,7,G2,3.5)}`,"An invoice, with the customer covered")}</ol><p class="gd-rec">One take, at least 30 seconds</p>`,"The made-up plumber's video, start to finish.")],
+  film:["Finish on an invoice",fig("gd-take",`<ol>${shot("sign",360,"A street name sign","The street sign")}${shot("van",278,"A white work van parked at the curb","The name on the van")}${shot("tools",360,"A tool pouch full of screwdrivers","The tools inside")}${shot("invoice",359,"A paper job slip with empty lines","An invoice, with the customer covered")}</ol><p class="gd-rec">One take, at least 30 seconds</p>`,"The made-up plumber's video, start to finish.")],
   code:["Either one cancels the first",days([["Most codes arrive by mail","within 14 days",14],["The code stops working","after 30 days",30]],30,"Each square is one day.")]},
  "google-business-profile-suspended":{
   proof:["fix the profile, not the license",fig("gd-papers",`<div><p>Business license</p><b>Rivera Plumbing</b><i></i><i></i></div><div><p>Google profile</p><b>Rivera Plumbing <s>Fresno</s></b><i></i><i></i></div>`,"The made-up example above. Take the extra word off the profile, and the two match.")],

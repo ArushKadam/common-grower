@@ -644,14 +644,17 @@ if (form) {
 }
 
 // The change of page fades on the way to and from the booking page, back to Home (the logo), and to Services,
-// Free check, About and Pricing on Home
+// Free check, About and Pricing on Home. Between the Guides page and a guide, the cover photo grows into its place
 addEventListener("pageswap", (e) => {
   if (!e.viewTransition) return;
   e.viewTransition.ready.catch(() => {}); // a fade that is skipped is not an error
   const to = new URL(e.activation?.entry?.url || location.href);
   const booking = [location.pathname, to.pathname].some((path) => path.endsWith("/book.html"));
   const home = /\/(index(\.html)?)?$/.test(to.pathname) && !to.hash;
-  if (!booking && !home && !["#services", "#free-check", "#about", "#pricing"].includes(to.hash)) e.viewTransition.skipTransition();
+  const guide = [...document.querySelectorAll(".gd-list a, .gd-next a, .gd-up a")].some((a) => a.href === to.href);
+  const next = document.querySelector(".gd-next");
+  if (next?.querySelector("a").href === to.href) next.querySelector(".cv").style.viewTransitionName = "cv-" + to.pathname.split("/").pop().replace(".html", "");
+  if (!booking && !home && !guide && !["#services", "#free-check", "#about", "#pricing"].includes(to.hash)) e.viewTransition.skipTransition();
 });
 // on the page that opens: a fade the browser drops because the page is already showing is not an error either
 addEventListener("pagereveal", (e) => {

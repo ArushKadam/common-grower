@@ -1420,36 +1420,18 @@ input:focus, textarea:focus { outline: 3px solid var(--next); outline-offset: 0;
   .pf-stage { width: 100vw; margin-left: calc(50% - 50vw); }
 }
 /* ---------- guides: the Guides page and the pages that answer one question (guides.js, guide-art.js) ---------- */
-/* the covers. The ground is the plate's color, and the drawing may run past its own edges */
-.cv { position: relative; overflow: hidden; display: grid; place-items: center; }
-.cv svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-/* on a plate the streets run on behind the words */
-:is(.gd-plate, .gd-next, li:first-child) > .cv-not-on-google-maps { overflow: visible; }
-:is(.gd-plate, .gd-next, .gd-list li:first-child) .gd-words { position: relative; z-index: 1; }
-.cv--ink, .on-ink { --ground: #1B1E22; --ink: #FFFFFF; --soft-ink: #C3C9CF; }
-.cv--tan, .on-tan { --ground: var(--next); --ink: var(--text); --soft-ink: #33271F; }
-.cv--grey, .on-grey { --ground: #DADEE2; --ink: var(--text); --soft-ink: #454C54; }
-.cv--white, .on-white { --ground: var(--card); --ink: var(--text); --soft-ink: var(--muted); }
-.cv { background: var(--ground); }
-/* what moves in each cover: from the problem to the answer */
-.cv .a, .cv .dots, .cv .gap { transition: transform .8s var(--soft), opacity .25s; }
-.cv-not-on-google-maps .a { opacity: 0; transform: translateY(-150px); }
-.cv-google-business-profile-video-verification .a { transition-duration: 1.6s; }
-.cv-google-reviews-not-showing .a { opacity: 0; transform: scale(.3); transform-origin: 550px 300px; }
-.cv-rank-in-chatgpt .a { opacity: 0; transform: translateY(24px); }
-.cv-remove-google-review .a { transform: rotate(-4deg); transform-origin: 400px 326px; }
-.cv-seo-cost-small-business .a { transform: translateY(-190px); transition-duration: 1.2s; }
-:is(.cv.on, li:hover > .cv, .gd-next:hover > .cv, li:focus-within > .cv).cv-not-on-google-maps .a { opacity: 1; transform: none; }
-:is(.cv.on, li:hover > .cv, .gd-next:hover > .cv, li:focus-within > .cv).cv-google-business-profile-video-verification .a { transform: translateX(500px); }
-:is(.cv.on, li:hover > .cv, .gd-next:hover > .cv, li:focus-within > .cv).cv-google-business-profile-suspended .a { transform: translateY(-62px); }
-:is(.cv.on, li:hover > .cv, .gd-next:hover > .cv, li:focus-within > .cv).cv-remove-google-review .a { transform: translate(330px, 34px) rotate(9deg); }
-:is(.cv.on, li:hover > .cv, .gd-next:hover > .cv, li:focus-within > .cv).cv-google-reviews-not-showing .a { opacity: 1; transform: none; }
-:is(.cv.on, li:hover > .cv, .gd-next:hover > .cv, li:focus-within > .cv).cv-rank-in-chatgpt .a { opacity: 1; transform: none; }
-:is(.cv.on, li:hover > .cv, .gd-next:hover > .cv, li:focus-within > .cv) :is(.dots, .gap) { opacity: 0; }
-:is(.cv.on, li:hover > .cv, .gd-next:hover > .cv, li:focus-within > .cv).cv-seo-cost-small-business .a { transform: none; }
+/* the cover photos. The plate beside each one has its own ground color */
+.cv { view-transition-class: cv; position: relative; overflow: hidden; background: #C6CCD1; }
+.cv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--soft); }
+.on-ink { --ground: #1B1E22; --ink: #FFFFFF; --soft-ink: #C3C9CF; }
+.on-tan { --ground: var(--next); --ink: var(--text); --soft-ink: #33271F; }
+.on-grey { --ground: #DADEE2; --ink: var(--text); --soft-ink: #454C54; }
+.on-white { --ground: var(--card); --ink: var(--text); --soft-ink: var(--muted); }
+@media (hover: hover) { :is(.gd-list li, .gd-next):hover > .cv img { transform: scale(1.035); } }
 /* from the Guides page to a guide, the cover grows into its place. The menu bar stays above it */
 ::view-transition-group(bar) { z-index: 5; }
-::view-transition-group(*) { animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(.cv), ::view-transition-new(.cv) { height: 100%; object-fit: cover; }
+::view-transition-group(.cv) { border-radius: var(--round); overflow: clip; animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 
 .gd-by { font-size: .9375rem; line-height: 1.5; color: var(--soft-ink, var(--muted)); }
 .guides article, .guide article { width: var(--wide); margin-inline: auto; padding-top: calc(70px + clamp(1rem, 2vw, 1.6rem)); }
@@ -1562,7 +1544,7 @@ input:focus, textarea:focus { outline: 3px solid var(--next); outline-offset: 0;
 .gd-site dt { font-weight: 600; }
 .gd-take { overflow: hidden; padding-bottom: 0; }
 .gd-take ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px; border-radius: var(--round) var(--round) 0 0; background: var(--text); }
-.gd-take li svg { width: 100%; border-radius: 6px; }
+.gd-take li img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
 .gd-take li span { display: block; padding: .7rem .2rem .3rem; font-size: 1rem; line-height: 1.35; color: #FFFFFF; }
 .gd-rec { padding: .55rem 1.1rem; border-radius: 0 0 var(--round) var(--round); background: var(--next); font-weight: 600; }
 .gd-papers { max-width: 46rem; }
@@ -1589,9 +1571,8 @@ input:focus, textarea:focus { outline: 3px solid var(--next); outline-offset: 0;
 .gd-merge { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 1rem clamp(1rem, 3vw, 2.4rem); align-items: end; max-width: 46rem; }
 .gd-merge figcaption { grid-column: 1 / -1; margin-top: 0; }
 .gd-merge p { margin-bottom: .5rem; font-weight: 600; }
-.gd-merge i { display: block; height: 26px; margin-top: 5px; border-radius: 5px; background: #B7BEC5; }
+.gd-merge i { display: block; height: 26px; margin-top: 5px; border-radius: 5px; background: #FFFFFF; }
 .gd-merge div:nth-child(2) i { background: var(--text); }
-.gd-merge .one i:nth-of-type(-n+3) { background: #B7BEC5; }
 .gd-merge .one i:nth-of-type(n+4) { background: var(--text); }
 .gd-merge .one { padding: 1.1rem; border-radius: 12px; background: var(--next); }
 .gd-code { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -1602,7 +1583,7 @@ input:focus, textarea:focus { outline: 3px solid var(--next); outline-offset: 0;
 .gd-code pre { margin: .8rem 0 0; font: 400 .9375rem/1.8 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; white-space: pre-wrap; }
 .gd-code code { font: inherit; }
 .gd-code mark { padding: .15em .4em; margin-left: -.4em; border-radius: 4px; background: var(--next); color: var(--text); }
-.gd-words p.no { font-size: clamp(1.4rem, 2.8vw, 2.2rem); line-height: 1.2; letter-spacing: -.03em; color: #767E86; text-decoration: line-through; text-decoration-thickness: 2px; }
+.gd-words p.no { font-size: clamp(1.4rem, 2.8vw, 2.2rem); line-height: 1.2; letter-spacing: -.03em; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
 .gd-words p.yes { margin: .4rem 0 1.6rem; font-size: clamp(1.6rem, 3.6vw, 3rem); font-weight: 500; line-height: 2.05; letter-spacing: -.035em; }
 .gd-words p.yes mark { position: relative; padding: .02em .18em .06em; border-radius: 8px; background: var(--next); color: inherit; white-space: nowrap; }
 .gd-words p.yes small { position: absolute; left: .3em; top: 100%; font-size: .9375rem; font-weight: 400; line-height: 1.3; letter-spacing: 0; color: var(--muted); }

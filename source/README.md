@@ -8,7 +8,7 @@ The pages in `website/` are made from the files in this folder.
 - `coating-hood.js`, `9-coating-hood.css`: the half coated hood at the top of the ceramic coating page. Where its photos came from: `coating-photo/README.md`
 - `ppf-and-coating.js`, `6-ppf-and-coating.css`: the PPF and ceramic coating pages. The wrapped car at the top is a real photo; how it is made is in its own folder, `ppf-photo`
 - `guides.js`, `7-guides.css`: the guides, one question each
-- `guide-art.js`: the guides' covers and the diagrams inside them. `guide-page.js`: the side list, the cover's movement and the two calculators
+- `guide-art.js`: the guides' cover photos and the diagrams inside them. `guide-photos/`: where each photo is from and how to add one. `guide-page.js`: the side list and the two calculators
 - `1-base.css`, `2-screens.css`, `3-motion-and-phones.css`: joined into `website/style.css`
 - `8-booking.css`: the booking card. Its questions and answers are `QUESTIONS`, `HELP` and `GOAL` in `build.js`.
   To try it without making real bookings, run `node .claude/booking-preview.js` and open http://localhost:4197/book.html

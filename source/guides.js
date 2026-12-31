@@ -1,6 +1,6 @@
 // The words and layout of the guides: pages that answer one question. build.js passes in the shared parts of the site.
 // To add a guide, add an entry to the list. build.js makes the page. Add it to sitemap.xml and llms.txt by hand.
-// Pictures are in guide-art.js. A new guide gets a plain map cover until you draw one there.
+// Diagrams and cover photos are in guide-art.js. A new guide needs a cover photo: guide-photos/README.md says how to add one.
 // Sources for each guide are kept in keywords/owner-questions/sources.md in the main folder.
 const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}<span class="vh"> (opens in a new tab)</span></a>`;
 const CS=words=>out("https://help.openai.com/en/articles/9237897-chatgpt-search",words);
@@ -375,8 +375,8 @@ const hub=(all,{head,nav,foot,end,END_FONTS},art)=>{
       <p class="gd-answer">Each guide answers one question, with steps you can do yourself. We link to our sources and show the date we checked them.</p>
     </header>
     <ul class="gd-list">
-${sorted.map(g=>`      <li class="on-${art.ground(g.file)}">
-        ${art.cover(g.file)}
+${sorted.map((g,i)=>`      <li class="on-${art.ground(g.file)}">
+        ${art.cover(g.file,!i)}
         <div class="gd-words">
           <h2><a href="${g.file}.html">${g.h1}</a></h2>
           <p>${g.card}</p>
@@ -407,7 +407,7 @@ const page=(g,{head,nav,foot,end,ask,END_FONTS},art,next)=>{
         <h1>${g.h1}</h1>
         <p class="gd-by">By MarcoSEO. ${g.by||"Checked against Google's help pages on"} <time datetime="${g.checked}">${g.checkedWords}</time>.</p>
       </div>
-      ${art.cover(g.file)}
+      ${art.cover(g.file,true)}
     </header>
     <p class="gd-answer" data-answer>${g.answer}</p>
     <div class="gd-body">
@@ -446,6 +446,6 @@ ${g.faq.map(x=>"        "+ask(x)).join("\n")}
       <p class="gd-title"><a href="${next.file}.html">${next.h1}</a></p>
       <p>${next.card}</p>
     </div>
-    ${art.cover(next.file)}
+    ${art.cover(next.file,false,false)}
   </aside>
 `+end()+foot("guide").replace('<i id="page-ready"',SCRIPT+'<i id="page-ready"')}};
