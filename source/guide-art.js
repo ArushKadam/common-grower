@@ -12,6 +12,8 @@ const COVERS={
  "google-reviews-not-showing":{ground:"ink",h:931,at:"62% 55%",alt:"Rows of empty grey seats with one orange seat"},
  "rank-in-chatgpt":{ground:"tan",h:933,at:"60% 50%",alt:"Two hands typing on a phone in the dark"},
  "seo-cost-small-business":{ground:"grey",h:924,at:"36% 45%",alt:"A card machine with a long curl of blank receipt paper"},
+ // PLACEHOLDER: reuses the Not on Google Maps photo until a new Unsplash photo is chosen
+ "rank-on-google-maps":{ground:"ink",h:1070,at:"54% 60%",alt:"One small shop lit up on a dark street"},
 };
 const photo=(name,w,h,alt,extra="")=>`<img src="assets/guides/${name}-${w}.webp" width="${w}" height="${h}" alt="${alt}"${extra}>`;
 const ground=file=>{if(!COVERS[file])throw Error("guide-art.js: "+file+" has no cover photo yet. guide-photos/README.md says how to add one");return COVERS[file].ground};
