@@ -41,7 +41,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
 <li><b>Distance:</b> a customer across town can see a different list than you do. You cannot change where they are standing.</li>
 <li><b>Well known:</b> ask every customer for an honest review, and reply to the ones you get.</li>
 </ul>
-<p>If customers do not come to your address, ${G("9157481","Google says to remove it")} and list the places you serve instead. You can list up to 20. Our guide on <a href="rank-on-google-maps.html">how to rank higher on Google Maps</a> takes each of the three in turn, with a four-week test.</p>`],
+<p>If customers do not come to your address, ${G("9157481","Google says to remove it")} and list the places you serve instead. You can list up to 20.</p>`],
   ["website","If only your website is missing, check it on its own",`<p>Your profile and your website are two separate things. One can show up without the other.</p>
 <p>Search Google for <b>site:</b> followed by your web address, with no space, such as site:example.com. If pages come up, Google has your site, so the problem is more likely how it ranks. If nothing comes up, ${out("https://support.google.com/webmasters/answer/7474347?hl=en","Google may not have it yet")}. For a new page that can take from a day or two to a few weeks.</p>
 <p>If the site is older than that, ask whoever built it one question: "Is the site set to noindex, or blocked in robots.txt?" Either one can keep a site off Google.</p>`]],
@@ -361,53 +361,6 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Does ChatGPT use Google?",`OpenAI says ChatGPT ${CS("sometimes uses other search companies")}. That page links to the privacy policies of Microsoft, which runs Bing, and Shopify. It does not name Google. So do not count on a good Google spot carrying over, and check that your website is on Bing too.`],
   ["How long does it take?","Nobody can give you an honest date. Fixing wrong details can be quick once your business is claimed. Being suggested for a service is up to ChatGPT, so test it each month instead of guessing."],
   ["What if ChatGPT says something wrong about my business?",`Look at the websites it linked to and correct the wrong one. Then claim your business so you can ${CB("update your details")} in ChatGPT.`]]
-},{
- // Main search: "how to rank higher on google maps". Also: "how to rank on google maps", "google maps ranking", "google maps seo"
- file:"rank-on-google-maps",spot:8,card:"The three things Google weighs, which one you can change, and a four-week test to see if it worked.",published:"2027-01-01",checked:"2026-12-30",checkedWords:"December 30, 2026",
- title:"How to Rank Higher on Google Maps, Step by Step | MarcoSEO",
- desc:"Google picks local results by how well you match, how close you are and how well known you are. Here is what you can change, in order, and how to test it.",
- h1:"How do I rank higher on Google Maps?",
- answer:`Google decides who shows on Maps using ${G("7091","relevance, distance and prominence")}. You cannot change distance, and nobody can pay for a better spot. You can change how well your profile matches the search, and how well known you are. Fix your category, your address setting and your reviews, then check your place again in four weeks.`,
- table:{h:"Which of the three is holding you back?",lead:"Open Google Maps in a private window and search what a customer would type, such as \"mobile detailing\". Note where you are. Then find the row that sounds like you.",
-  heads:["What you see","Where to work"],
-  rows:[["You do not come up at all",'Fix the listing first. See <a href="not-on-google-maps.html">why your business is not on Google Maps</a>'],
-   ["You come up for your name, but not for what you do",'<a href="#match">Match: category and details</a>'],
-   ["Customers never come to your address, and you show the address anyway",'<a href="#address">Address and service areas</a>'],
-   ["Rivals with more reviews are above you",'<a href="#known">Well known: reviews and mentions</a>'],
-   ["You are high near your shop and missing across town",'<a href="#distance">Distance: the part you cannot change</a>']]},
- steps:[
-  ["match","Match: pick the right main category and fill in the details",`<p>Google says ${G("7091","relevance")} is how well your profile fits what someone searched for. A complete profile with your real details helps Google see that fit.</p>
-<ul>
-<li>Choose the one main category that fits most of your work. You can ${G("3039617","add up to 9 more")}, but only for work you really do. Do not add categories just to hold keywords.</li>
-<li>Fill in your hours, phone number, website and what you offer, exactly as they are.</li>
-<li>Use your real business name. Extra words, such as a service or a town that is not part of the name, break ${G("3038177","Google's rules")}.</li>
-</ul>
-<p>Changes to a profile can take ${G("145585","up to 3 days")} to show. Write down the date you made them.</p>`],
-  ["address","Fix your address if customers do not come to you",`<p>If your customers do not visit you, such as a mobile business, ${G("9157481","Google says to remove your address")} and list the places you serve instead. You can list up to 20. Edits to service areas can take up to 48 hours.</p>
-<p>Listing more areas is not a way to rank in more towns, and Google gives no sign that it is. List the places you really go to.</p>`],
-  ["distance","Distance: know what you cannot change",`<p>Google ${G("7091","measures how far you are from the person searching")}. Two people in two places can see two different lists. A rival a block from the searcher can beat you for that person even with a worse profile.</p>
-<p>So a single check from your own shop tells you little. Search from a few places your customers live or work, or ask a customer to send a screenshot of what they see. Do not make a second profile or a fake address to move closer. Google can suspend a profile that breaks its rules.</p>`],
-  ["known","Well known: reviews and mentions",`<p>Google says ${G("7091","prominence")} is how well known you are, and that reviews, and links and mentions from across the web, count toward it. This is the slowest part, and the one you can work on every week.</p>
-<ul>
-<li>Ask every customer for an honest review, not only the happy ones. Google's ${RP("review rules")} ban paying or rewarding people for a review or its rating.</li>
-<li>Reply to the reviews you get. A reply shows the next customer that someone is there.</li>
-<li>Make sure your name, address and phone number match on your website and your other listings.</li>
-</ul>
-<p>A customer must be ${G("3474122","signed in to a Google Account")} to leave a review, so send them the link from your profile.</p>`],
-  ["test","Test it: a four-week check",`<p>Nobody can promise a position, and Google keeps the exact method private. So test your own changes instead of guessing.</p>
-<ol>
-<li>Today, search three phrases a customer would use. Do it in a private window, and write down your place and the date.</li>
-<li>Make one round of changes from the steps above.</li>
-<li>Four weeks later, search the same phrases from the same spot and compare.</li>
-</ol>
-<p>If you change ten things at once you will not know which one worked. If nothing moved, check that your changes saved before you change more.</p>`]],
- stop:["When you do not need to pay anyone",`<p>Every step on this page is free, and you can do it yourself. Be careful with anyone who promises you a spot. Google says ${G("7091","nobody can pay it")} for a better place in the local results.</p>
-<p>Help makes sense when your profile is right and you still lose to rivals, because reviews, mentions and checking take steady work. Every MarcoSEO plan includes work on your Google profile, and <a href="index.html#pricing">our prices are on our home page</a>.</p>`],
- faq:[
-  ["Can I pay Google to rank higher on Maps?","Not in the regular results. You can buy ads, which are marked as ads and stop when you stop paying."],
-  ["Does the number of reviews or the star rating matter more?","Google says review count and score both feed prominence, and does not say how much each counts. Aim for steady, honest reviews instead of chasing a number."],
-  ["Will adding more service areas get me into more towns?","Do not count on it. Google asks you to list the places you really serve, up to 20. It does not say that a longer list raises your place in each one."],
-  ["How long until I move up?","Nobody can give an honest date. Profile changes can show in up to 3 days, but reviews and mentions build over months. Use the four-week test to see if you are moving."]]
 }];};
 // guides.html: every guide in one list. spot is its place in the list, card is its one line there
 const hub=(all,{head,nav,foot,end,END_FONTS},art)=>{
