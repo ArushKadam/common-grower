@@ -14,6 +14,7 @@ commercial use and changes, and does not ask for credit.
 | ChatGPT | Gilles Lambert | https://unsplash.com/photos/pb_lF8VWaPU |
 | SEO cost | Towfiqu barbhuiya | https://unsplash.com/photos/xkArbdUcUeE |
 | Choose an SEO company | Amari Shutters | https://unsplash.com/photos/9h8Nhj8fy_E |
+| How long SEO takes | Will Goodman | https://unsplash.com/photos/8Az4VGvI_rY |
 | Do I need llms.txt | Unsplash archive | https://images.unsplash.com/photo-1568667256549-094345857637 |
 | Schema markup | Unsplash archive | https://images.unsplash.com/photo-1450101499163-c8848c66ca85 |
 | AI crawlers & robots.txt | Unsplash archive | https://images.unsplash.com/photo-1519973759984-cf5a6c557cd8 |

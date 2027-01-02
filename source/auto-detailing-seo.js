@@ -2,7 +2,7 @@
 // Main search: "auto detailing seo". Also answers: "seo for detailers", "auto detailing seo company", "seo for ppf shops", "ceramic coating seo".
 const FAQ=[
  ["How much does auto detailing SEO cost?",p=>`Our Starter plan is $${p.now} a month plus ${p.fee}. It covers your Google and Yelp profiles, SEO for five service pages, two articles a month and missed-call text-back.`],
- ["How long does it take?","Often months. Google says some changes show within hours and others can take several months. Fixes to your Google profile can show sooner than new pages, and a new website in a busy city takes longest."],
+ ["How long does it take?","Often months. Google says some changes show within hours and others can take several months. Fixes to your Google profile can show sooner than new pages, and a new website in a busy city takes longest. See <a href=\"how-long-does-seo-take.html\">what to do in the first three months</a>."],
  ["Do PPF and ceramic coating need separate pages?","Yes, if you sell both. One protects against rock chips and the other makes the car easier to clean, so buyers ask different things. A shared page tends to answer neither one well."],
  ["I am a mobile detailer. Does this work without a shop?","Yes. If customers never come to you, Google asks you to hide your address and set the area you serve instead. Your reviews and photos count the same way."],
  ["Can I do some of this myself?","Yes, a lot of it. Your Google profile, your photos and your reviews cost nothing but time. Many owners start there and get help with the website pages later."],

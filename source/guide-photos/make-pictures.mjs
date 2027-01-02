@@ -21,6 +21,7 @@ const covers = {
   "rank-in-chatgpt": { photo: "pb_lF8VWaPU", crop: [0.2, 0.28, 0.66, 0.66], light: 1.6, warm: 1.25, quality: 84 },
   "seo-cost-small-business": { photo: "xkArbdUcUeE", crop: [0, 0.02, 0.97, 0.96], lean: 0.85 },
   "how-to-choose-an-seo-company": { photo: "9h8Nhj8fy_E", crop: [0.05, 0.2, 0.92, 0.5] },
+  "how-long-does-seo-take": { photo: "8Az4VGvI_rY", crop: [0.04, 0.25, 0.94, 0.44], light: 1.04 },
 };
 const frames = {
   "film-sign": { photo: "rNg1TyoCWsA", crop: [0.02, 0.22, 0.96, 0.72] },

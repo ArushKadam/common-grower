@@ -13,6 +13,7 @@ const COVERS={
  "rank-in-chatgpt":{ground:"tan",h:933,at:"60% 50%",alt:"Two hands typing on a phone in the dark"},
  "seo-cost-small-business":{ground:"grey",h:924,at:"36% 45%",alt:"A card machine with a long curl of blank receipt paper"},
  "how-to-choose-an-seo-company":{ground:"white",h:951,at:"50% 50%",alt:"Two business people shaking hands across an office desk"},
+ "how-long-does-seo-take":{ground:"ink",h:983,at:"65% 50%",alt:"A silver alarm clock resting on a wooden shelf"},
  "do-i-need-llms-txt":{ground:"ink",h:1019,at:"50% 42%",alt:"Curved wooden library bookshelves filled with rows of reference books"},
  "schema-markup-small-business":{ground:"grey",h:895,at:"50% 45%",alt:"A fountain pen signing a tidy business document on a desk"},
  "robots-txt-ai-crawlers":{ground:"tan",h:860,at:"50% 45%",alt:"A closed metal scissor gate locked with a small brass padlock"},
