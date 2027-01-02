@@ -142,10 +142,93 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
   </div>
 </header>
 `};
-const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
+const foot=(page)=>{
+  const home=page=="home",h=home?"":"index.html";
+  const slug=href=>href.replace(/\.html$/,"");
+  const flink=(href,label)=>`<a href="${href}"${page===slug(href)?' aria-current="page"':""}>${label}</a>`;
+  const fgrp=(title,items)=>`<div class="foot__group"><h3>${title}</h3><div class="foot__list">${items.map(([u,l])=>flink(u,l)).join("")}</div></div>`;
+  const SVC_COLS=[
+    [["Get found online",[
+      ["local-seo.html","Local SEO"],
+      ["aeo-services.html","Answer Engine Optimization (AEO)"],
+      ["google-business-profile.html","Google &amp; Yelp Profiles"],
+      ["seo-content-writing.html","Blog &amp; Content Writing"],
+      ["review-management.html","Google Review Management"]]]],
+    [["Leads &amp; booking",[
+      ["missed-call-text-back.html","Missed Call Text Back"],
+      ["booking-scheduling.html","Online Booking &amp; Scheduling"],
+      ["seo-dashboard.html","Live Lead &amp; Revenue Dashboard"],
+      ["landing-page-design.html","Landing Page Design"]]]],
+    [["Websites &amp; performance",[
+      ["web-design.html","Web Design &amp; Development"],
+      ["website-redesign.html","Website Redesign"],
+      ["shopify-development.html","Shopify Development"],
+      ["website-maintenance.html","Website Maintenance &amp; Hosting"],
+      ["website-speed-optimization.html","Website Speed Optimization"],
+      ["ada-accessibility.html","ADA Website Accessibility"]]]],
+    [["Brand, print &amp; apps",[
+      ["brand-identity-design.html","Brand Identity &amp; Logo Design"],
+      ["print-signage-design.html","Print &amp; Signage Design"],
+      ["saas-app-development.html","SaaS &amp; App Development"]]]]
+  ];
+  const IND_COLS=[
+    [["Home &amp; trades",[
+      ["home-service-seo.html","Home Service SEO Hub"],
+      ["hvac-seo.html","HVAC SEO"],
+      ["roofing-seo.html","Roofing SEO"],
+      ["plumber-seo.html","Plumber SEO"],
+      ["electrician-seo.html","Electrician SEO"],
+      ["solar-seo.html","Solar &amp; Battery SEO"],
+      ["cleaning-seo.html","Cleaning &amp; Janitorial SEO"],
+      ["restoration-seo.html","Water Damage &amp; Restoration SEO"],
+      ["landscaping-seo.html","Landscaping &amp; Lawn Care SEO"],
+      ["pest-control-seo.html","Pest Control SEO"],
+      ["remodeling-seo.html","Kitchen, Bath &amp; Remodeling SEO"]]]],
+    [["Healthcare &amp; wellness",[
+      ["dental-seo.html","Dental SEO"],
+      ["med-spa-seo.html","Med Spa &amp; Beauty SEO"],
+      ["chiropractor-pt-seo.html","Chiropractor &amp; PT SEO"],
+      ["senior-care-seo.html","Senior Care SEO"]]],
+     ["Legal, CPA &amp; B2B",[
+      ["law-firm-seo.html","Law Firm SEO"],
+      ["accountant-cpa-seo.html","CPA &amp; Accountant SEO"],
+      ["real-estate-seo.html","Real Estate &amp; Property SEO"],
+      ["it-msp-seo.html","IT Services &amp; MSP SEO"]]]],
+    [["Auto &amp; towing",[
+      ["auto-detailing-seo.html","Auto Detailing SEO"],
+      ["ppf-marketing.html","PPF Marketing"],
+      ["ceramic-coating-marketing.html","Ceramic Coating Marketing"],
+      ["auto-repair-seo.html","Auto Repair SEO"],
+      ["towing-seo.html","Towing &amp; Roadside SEO"]]],
+     ["Food, fitness &amp; community",[
+      ["restaurant-seo.html","Restaurant, Cafe &amp; Bakery SEO"],
+      ["fitness-studio-seo.html","Fitness, Martial Arts &amp; Yoga SEO"],
+      ["daycare-preschool-seo.html","Daycare &amp; Preschool SEO"],
+      ["veterinary-seo.html","Veterinary &amp; Pet Care SEO"]]]],
+    [["Directory &amp; guides",[
+      ["industries.html","All Industries Directory"],
+      ["guides.html","Owner Guides"],
+      ["answers.html","Straight Answers (FAQ)"],
+      ["seo-cost-small-business.html","What SEO Costs"],
+      ["how-to-choose-an-seo-company.html","How to Choose an SEO Company"],
+      ["rank-in-chatgpt.html","Show Up in ChatGPT"]]],
+     ["MarcoSEO",[
+      [home?"#top":"index.html","Home"],
+      [h+"#pricing","Pricing"],
+      [h+"#free-check","Free Search Check"],
+      [h+"#about","About"],
+      [page=="book"?"#contact":"book.html","Book a Free Consultation"],
+      ["privacy.html","Privacy"],
+      ["terms.html","Terms"]]]]
+  ];
+  const band=(heading,cols)=>`<div class="foot__band"><p class="foot__eyebrow">${heading}</p><div class="foot__cols">${cols.map(c=>`<div class="foot__col">${c.map(([t,items])=>fgrp(t,items)).join("")}</div>`).join("")}</div></div>`;
+  return `
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="local-seo.html"${page=="local-seo"?' aria-current="page"':""}>Local SEO</a><a href="aeo-services.html"${page=="aeo-services"?' aria-current="page"':""}>AEO</a><a href="google-business-profile.html"${page=="google-business-profile"?' aria-current="page"':""}>Google &amp; Yelp profiles</a><a href="seo-content-writing.html"${page=="seo-content-writing"?' aria-current="page"':""}>Blog &amp; content</a><a href="review-management.html"${page=="review-management"?' aria-current="page"':""}>Review management</a><a href="missed-call-text-back.html"${page=="missed-call-text-back"?' aria-current="page"':""}>Missed-call text-back</a><a href="booking-scheduling.html"${page=="booking-scheduling"?' aria-current="page"':""}>Booking &amp; scheduling</a><a href="seo-dashboard.html"${page=="seo-dashboard"?' aria-current="page"':""}>Live dashboard</a><a href="web-design.html"${page=="web-design"?' aria-current="page"':""}>Web design</a><a href="website-redesign.html"${page=="website-redesign"?' aria-current="page"':""}>Website redesign</a><a href="landing-page-design.html"${page=="landing-page-design"?' aria-current="page"':""}>Landing pages</a><a href="shopify-development.html"${page=="shopify-development"?' aria-current="page"':""}>Shopify</a><a href="website-maintenance.html"${page=="website-maintenance"?' aria-current="page"':""}>Maintenance &amp; hosting</a><a href="website-speed-optimization.html"${page=="website-speed-optimization"?' aria-current="page"':""}>Speed optimization</a><a href="ada-accessibility.html"${page=="ada-accessibility"?' aria-current="page"':""}>ADA accessibility</a><a href="brand-identity-design.html"${page=="brand-identity-design"?' aria-current="page"':""}>Brand &amp; logos</a><a href="print-signage-design.html"${page=="print-signage-design"?' aria-current="page"':""}>Print &amp; signage</a><a href="saas-app-development.html"${page=="saas-app-development"?' aria-current="page"':""}>SaaS &amp; apps</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html"${page=="guides"?' aria-current="page"':""}>Guides</a><a href="industries.html">All industries</a><a href="home-service-seo.html">Home services SEO</a><a href="dental-seo.html">Dental SEO</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="roofing-seo.html">Roofing SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
+    <nav aria-label="Footer">
+      ${band("Services",SVC_COLS)}
+      ${band("Industries",IND_COLS)}
+    </nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
