@@ -61,6 +61,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("daycare-preschool-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
+  ["Do parents find us or a directory?","Run the <a href=\"index.html#free-check\">free check</a> for infant daycare or preschool in your city and see what sits above you."],
   ["What does daycare and preschool SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five program pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
   ["Have you worked with a childcare center?","No. You would be our first. Oakridge Early Learning Center and Elena Wright are made up."],
   ["Our infant room has a waitlist. Why bother?",`Because children age up and preschool rooms may have seats. Point the work at the room you need to fill.`],

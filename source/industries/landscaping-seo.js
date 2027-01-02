@@ -69,6 +69,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("landscaping-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
+  ["Where do we show up today?","The <a href=\"index.html#free-check\">free check</a> will show you. Try lawn care and then hardscaping, because the results can differ."],
   ["What does landscaping SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}, with your profiles, five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra. <a href="index.html#pricing">Plans in full</a>.`],
   ["Any landscapers among your clients?","No. You would be our first. Oakridge Landscape and Irrigation and the text thread are made up."],
   ["Will it work before spring?",`Maybe not. Plan on months, so start before the season, not in it. Profile fixes can show sooner.`],

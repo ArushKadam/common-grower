@@ -103,6 +103,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("restoration-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
+  ["Can I see where we stand first?","Yes. Run the <a href=\"index.html#free-check\">free check</a> for water damage or fire cleanup in your town before you call anyone."],
   ["What does restoration SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: your profiles, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Full plan list</a>.`],
   ["Have you done this for a restoration company?","No. You would be our first. The timer, the texts and the job figures are made-up examples."],
   ["Can this get us off TPA work?",`Not quickly. Your own homeowner and property manager calls build over months. Keep the program work until they do.`],
