@@ -163,7 +163,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       </figure>
     </div>
 
-    <div class="wrap gbp-table-wrap">
+    <div class="wrap gbp-table-wrap" tabindex="0" role="region" aria-label="Google Business Profile compared with a Yelp profile">
       <table class="gbp-table">
         <thead>
           <tr><th>Detail</th><th>Google Business Profile</th><th>Yelp Profile</th></tr>

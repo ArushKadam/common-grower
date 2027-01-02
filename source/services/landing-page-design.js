@@ -109,7 +109,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   <section class="ruled" aria-labelledby="lp-cmp-h">
     <div class="wrap">
       <h2 id="lp-cmp-h" class="rise"><span>Ad landing page vs. organic service page</span></h2>
-      <div class="lp-table-wrap">
+      <div class="lp-table-wrap" tabindex="0" role="region" aria-label="Paid campaign landing page compared with an SEO service page">
         <table class="lp-table">
           <thead><tr><th>Trait</th><th>Paid campaign landing page</th><th>Organic SEO service page</th></tr></thead>
           <tbody>
