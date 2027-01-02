@@ -1,0 +1,52 @@
+/* ---------- aeo-services.html ---------- */
+.aeo section[class^="aeo-"] { padding-block: calc(var(--gap) * .78); }
+.aeo-hero { padding-top: clamp(6.4rem, 11vh, 8.6rem); padding-bottom: clamp(2.8rem, 5vw, 4rem); text-align: center; }
+.aeo-hero h1 { max-width: 14em; margin-inline: auto; font-size: clamp(2.7rem, 5vw, 4.7rem); }
+.aeo-hero__sub { max-width: 36em; margin: 1.1rem auto 0; font-size: clamp(1.08rem, 1.3vw, 1.22rem); color: var(--muted); }
+.aeo-hero__acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem 1.4rem; align-items: center; margin-top: 1.6rem; }
+.aeo-hero__acts a:not(.btn) { font-weight: 500; text-decoration-color: var(--leaf); }
+
+.aeo-dual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 2.6rem; text-align: left; }
+.aeo-win { padding: 1.5rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.aeo-win__top { display: flex; align-items: center; justify-content: space-between; padding-bottom: .9rem; border-bottom: 1px solid var(--hair); font-size: .875rem; font-weight: 600; }
+.aeo-win__badge { padding: .22rem .65rem; border-radius: 99px; background: var(--next); font-size: .78rem; color: var(--text); }
+.aeo-win__badge--muted { background: var(--raised); color: var(--muted); }
+.aeo-win__q { margin-top: 1rem; padding: .75rem 1rem; border-radius: 12px; background: var(--raised); font-weight: 500; font-size: .95rem; }
+.aeo-win__a { margin-top: .9rem; color: var(--text); font-size: .98rem; }
+.aeo-win__why { margin-top: .9rem; padding-top: .85rem; border-top: 1px solid var(--hair); font-size: .875rem; color: var(--muted); }
+.aeo-cap { margin-top: .9rem; font-size: .875rem; color: var(--muted); }
+
+.aeo-def { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+.aeo-def__img { overflow: hidden; border-radius: var(--round); border: 1px solid var(--hair); background: var(--stage); }
+.aeo-def__img img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.aeo-def h2 { font-size: clamp(2rem, 3.5vw, 3rem); }
+.aeo-def p { margin-top: 1rem; color: var(--muted); }
+.aeo-def__note { font-size: .875rem; }
+
+.aeo-fan { margin-top: 2rem; padding: clamp(1.4rem, 2.8vw, 2.2rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--stage); }
+.aeo-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.aeo-tabs button { min-height: 44px; padding: .45rem 1.05rem; border: 1px solid var(--hair); border-radius: 99px; background: var(--card); font: 500 .95rem/1.2 var(--font); color: var(--text); cursor: pointer; }
+.aeo-tabs button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
+.aeo-fan__panel { margin-top: 1.4rem; padding: 1.6rem; border-radius: var(--round); background: var(--card); border: 1px solid var(--hair); }
+.aeo-fan__prompt { font-size: 1.25rem; font-weight: 600; }
+.aeo-fan__sub { margin-top: .45rem; color: var(--muted); }
+.aeo-fan__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 1.2rem; }
+.aeo-fan__item { padding: 1rem; border-radius: 12px; background: var(--raised); }
+.aeo-fan__item b { display: block; font-size: .95rem; }
+.aeo-fan__item span { display: block; margin-top: .3rem; font-size: .9rem; color: var(--muted); }
+
+.aeo-layers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 2rem; }
+.aeo-layer { padding: 1.4rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.aeo-layer small { display: inline-block; padding: .2rem .65rem; border-radius: 99px; background: var(--next); font-weight: 600; font-size: .8125rem; }
+.aeo-layer h3 { margin-top: .85rem; font-size: 1.15rem; font-weight: 600; }
+.aeo-layer p { margin-top: .5rem; font-size: .95rem; color: var(--muted); }
+
+.aeo-limits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.aeo-limits ul { display: grid; gap: .9rem; }
+.aeo-limits li { padding: 1.2rem 1.4rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.aeo-limits li b { display: block; font-size: 1.05rem; }
+.aeo-limits li span { display: block; margin-top: .35rem; color: var(--muted); }
+
+@media (max-width: 960px) {
+  .aeo-dual, .aeo-def, .aeo-fan__grid, .aeo-layers, .aeo-limits { grid-template-columns: minmax(0, 1fr); }
+}

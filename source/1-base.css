@@ -440,6 +440,9 @@ a { color: inherit; text-underline-offset: .2em; }
 .card__text { padding: clamp(1.5rem, 2.6vw, 2.4rem) clamp(1.35rem, 2.6vw, 2.4rem) clamp(1.4rem, 2.1vw, 2rem); }
 .card h2, .card h3 { font-size: clamp(1.75rem, 2.5vw, 2.3rem); font-weight: 600; line-height: 1.1; }
 .card__text p { max-width: 27em; margin-top: .7rem; font-size: clamp(1.0625rem, 1.25vw, 1.15rem); line-height: 1.5; color: var(--muted); }
+.card__text .card__more { margin-top: .85rem; font-size: .95rem; font-weight: 500; color: var(--text); }
+.card__text .card__more a { text-decoration-color: var(--leaf); }
+.seen__say a { text-decoration-color: var(--leaf); }
 .card__shot { flex: 1; display: grid; place-items: center; min-width: 0; margin: 0 12px 12px; padding: clamp(18px, 2.4vw, 34px); border-radius: 10px; overflow: hidden; background: var(--stage); }
 .grid .card--wide { grid-column: 1 / -1; }
 .grid .shot--chat, .grid .shot--map { max-width: 500px; }

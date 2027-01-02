@@ -1,0 +1,47 @@
+/* ---------- seo-content-writing.html ---------- */
+.cw section[class^="cw-"] { padding-block: calc(var(--gap) * .78); }
+.cw-hero { padding-top: clamp(6.4rem, 11vh, 8.4rem); padding-bottom: clamp(2.8rem, 5vw, 4rem); }
+.cw-hero__top { max-width: 56em; }
+.cw-hero h1 { font-size: clamp(2.6rem, 4.9vw, 4.5rem); }
+.cw-hero__sub { margin-top: 1.1rem; max-width: 38em; font-size: clamp(1.08rem, 1.3vw, 1.22rem); color: var(--muted); }
+.cw-hero__acts { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; align-items: center; margin-top: 1.5rem; }
+.cw-hero__acts a:not(.btn) { font-weight: 500; text-decoration-color: var(--leaf); }
+
+.cw-strip { margin-top: 2.2rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; align-items: stretch; }
+.cw-editor { padding: 1.6rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
+.cw-editor__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: .9rem; border-bottom: 1px solid var(--hair); }
+.cw-editor__bar span { font-size: .875rem; font-weight: 600; color: var(--muted); }
+.cw-editor__btn { min-height: 40px; padding: .4rem 1rem; border: 0; border-radius: 99px; background: var(--next); color: var(--text); font: 600 .9rem/1 var(--font); cursor: pointer; }
+.cw-editor__btn[aria-pressed="true"] { background: var(--text); color: #fff; }
+.cw-editor__quote { font-size: clamp(1.08rem, 1.35vw, 1.25rem); line-height: 1.55; }
+.cw-editor__why { font-size: .9rem; color: var(--muted); padding-top: .8rem; border-top: 1px solid var(--hair); }
+
+.cw-photo { overflow: hidden; border-radius: var(--round); border: 1px solid var(--hair); background: var(--stage); display: flex; flex-direction: column; }
+.cw-photo img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.cw-photo figcaption { padding: .65rem 1rem; font-size: .85rem; color: var(--muted); background: var(--card); border-top: 1px solid var(--hair); }
+
+.cw-cadence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 2rem; }
+.cw-tier { text-align: left; padding: 1.4rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); cursor: pointer; font: inherit; color: inherit; transition: border-color .2s, background-color .2s; }
+.cw-tier[aria-pressed="true"] { border-color: var(--text); background: #fff; box-shadow: inset 0 0 0 1px var(--text); }
+.cw-tier small { display: inline-block; padding: .2rem .65rem; border-radius: 99px; background: var(--raised); font-size: .8rem; font-weight: 600; }
+.cw-tier[aria-pressed="true"] small { background: var(--next); }
+.cw-tier h3 { margin-top: .8rem; font-size: 1.3rem; }
+.cw-tier p { margin-top: .45rem; font-size: .95rem; color: var(--muted); }
+.cw-tier-out { margin-top: 14px; padding: 1.5rem; border-radius: var(--round); background: var(--raised); border: 1px solid var(--hair); }
+.cw-tier-out b { font-size: 1.15rem; }
+.cw-tier-out p { margin-top: .45rem; color: var(--muted); }
+
+.cw-pipe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 2rem; }
+.cw-step { padding: 1.35rem; border-left: 3px solid var(--next); background: var(--card); border-top: 1px solid var(--hair); border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); border-radius: 0 var(--round) var(--round) 0; }
+.cw-step small { font-weight: 600; font-size: .8125rem; color: #B0460C; }
+.cw-step h3 { margin-top: .4rem; font-size: 1.15rem; }
+.cw-step p { margin-top: .45rem; font-size: .94rem; color: var(--muted); }
+
+.cw-rules { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.cw-rules ul { display: grid; gap: .75rem; }
+.cw-rules li { padding: 1.1rem 1.3rem; border-radius: 12px; border: 1px solid var(--hair); background: var(--card); color: var(--muted); }
+.cw-rules li b { color: var(--text); }
+
+@media (max-width: 960px) {
+  .cw-strip, .cw-cadence, .cw-pipe, .cw-rules { grid-template-columns: minmax(0, 1fr); }
+}

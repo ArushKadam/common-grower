@@ -1,0 +1,50 @@
+/* ---------- google-business-profile.html ---------- */
+.gbp section[class^="gbp-"] { padding-block: calc(var(--gap) * .78); }
+.gbp-hero { padding-top: clamp(6.2rem, 11vh, 8.2rem); padding-bottom: clamp(3rem, 6vh, 4.5rem); }
+.gbp-hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+.gbp-hero h1 { font-size: clamp(2.5rem, 4.4vw, 4.2rem); }
+.gbp-hero p { margin-top: 1rem; color: var(--muted); max-width: 34em; }
+.gbp-hero__acts { display: flex; flex-wrap: wrap; gap: 1rem 1.3rem; align-items: center; margin-top: 1.5rem; }
+.gbp-hero__acts a:not(.btn) { font-weight: 500; text-decoration-color: var(--leaf); }
+
+.gbp-diff { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px; border-radius: var(--round); background: var(--stage); }
+.gbp-card { padding: 1.25rem; border-radius: 12px; background: var(--card); border: 1px solid var(--hair); }
+.gbp-card--after { border-color: var(--next); background: #fff; }
+.gbp-card small { display: inline-block; padding: .2rem .6rem; border-radius: 99px; font-size: .78rem; font-weight: 600; background: var(--raised); color: var(--muted); }
+.gbp-card--after small { background: var(--next); color: var(--text); }
+.gbp-card h2 { margin-top: .75rem; font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
+.gbp-card ul { margin-top: .8rem; display: grid; gap: .5rem; font-size: .9rem; color: var(--muted); }
+.gbp-card li { padding-left: 1rem; position: relative; }
+.gbp-card li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--hair); }
+.gbp-card--after li::before { background: var(--leaf); }
+
+.gbp-check-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; margin-top: 2rem; align-items: start; }
+.gbp-panel { padding: 1.6rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.gbp-panel label { display: block; margin-top: 1rem; font-weight: 500; }
+.gbp-panel label:first-child { margin-top: 0; }
+.gbp-panel select { width: 100%; min-height: 48px; margin-top: .35rem; padding: 0 .85rem; border: 1px solid #868E96; border-radius: 10px; background: #fff; font: 400 1rem/1.3 var(--font); color: var(--text); }
+.gbp-verdict { padding: 1.7rem; border-radius: var(--round); background: var(--next); }
+.gbp-verdict h3 { font-size: 1.45rem; font-weight: 600; }
+.gbp-verdict ul { margin-top: .9rem; display: grid; gap: .55rem; }
+.gbp-verdict li { padding: .6rem .85rem; border-radius: 10px; background: rgba(255,255,255,.8); font-size: .95rem; }
+
+.gbp-split { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+.gbp-photo { overflow: hidden; border-radius: var(--round); border: 1px solid var(--hair); background: var(--stage); }
+.gbp-photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.gbp-photo figcaption { padding: .7rem 1rem; font-size: .85rem; color: var(--muted); background: var(--card); border-top: 1px solid var(--hair); }
+
+.gbp-table-wrap { margin-top: 1.8rem; overflow-x: auto; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.gbp-table { width: 100%; border-collapse: collapse; text-align: left; }
+.gbp-table th, .gbp-table td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.gbp-table tr:last-child td { border-bottom: 0; }
+.gbp-table th { font-size: .9rem; font-weight: 600; background: var(--raised); }
+
+.gbp-rhythm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 2rem; }
+.gbp-step { padding: 1.45rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.gbp-step b { display: inline-block; padding: .2rem .65rem; border-radius: 99px; background: var(--raised); font-size: .82rem; }
+.gbp-step h3 { margin-top: .8rem; font-size: 1.2rem; }
+.gbp-step p { margin-top: .5rem; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .gbp-hero__grid, .gbp-diff, .gbp-check-grid, .gbp-split, .gbp-rhythm { grid-template-columns: minmax(0, 1fr); }
+}

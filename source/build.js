@@ -15,13 +15,13 @@ const mark=(body="#1B1E22",arrow="#FF6829")=>`<path d="M4 44V14H12L22 30L32 16V1
 
 const ic=(d)=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
 const services=[
- {id:"seo",name:"SEO",line:"Show up when people nearby search on Google.",long:"We tune your website so locals can find you on Google.",g:"seo",icon:ic(`<circle cx="22" cy="22" r="8"/><path d="M28 28l7 7"/>`)},
- {id:"aeo",name:"AEO",line:"Get noticed when people ask AI assistants who to call. We help AI tools understand and suggest you.",long:"We help AI tools like ChatGPT understand and suggest you.",g:"aeo",icon:ic(`<path d="M13 14h22v16H23l-6 6v-6h-4z"/><path d="M19 22h10"/>`)},
- {id:"profiles",name:"Google and Yelp profiles",line:"Look sharp and stay up to date on the map. We keep your hours, photos and details current.",long:"Your hours, photos and details, always up to date.",g:"profiles",icon:ic(`<path d="M24 36c-7-8-10-12-10-16a10 10 0 0 1 20 0c0 4-3 8-10 16z"/><circle cx="24" cy="20" r="3"/>`)},
- {id:"content",name:"AI-powered content",line:"Fresh pages and posts that sound like you.",long:"Pages and posts drafted with AI that still sound like you.",g:"content",icon:ic(`<path d="M15 12h18v24H15z"/><path d="M20 19h8M20 25h8M20 31h4"/>`)},
- {id:"reviews",name:"Review systems",line:"Ask every customer, without the awkward part.",long:"We ask for a review after each job and help you reply.",g:"reviews",icon:ic(`<path d="M24 12l3.700 7.600 8.300 1.200-6 5.900 1.400 8.300-7.400-3.900-7.400 3.900 1.400-8.300-6-5.900 8.300-1.200z"/>`)},
- {id:"follow-up",name:"24/7 lead follow-up",line:"New leads hear back, day or night. They can even book while you are on a job.",long:"New leads hear back, even while you are on a job.",g:"follow",icon:ic(`<path d="M34 28a12 12 0 1 1-13-16 10 10 0 0 0 13 16z"/>`)},
- {id:"dashboard",name:"Live dashboard",line:"See every lead and booked job in one place.",long:"Follow every lead from first search to booked job.",g:"dash",icon:ic(`<path d="M12 13h24v22H12zM20 13v22M28 13v22"/>`)}
+ {id:"seo",url:"local-seo.html",label:"Local SEO",name:"SEO",line:"Show up when people nearby search on Google.",long:"We tune your website so locals can find you on Google.",g:"seo",icon:ic(`<circle cx="22" cy="22" r="8"/><path d="M28 28l7 7"/>`)},
+ {id:"aeo",url:"aeo-services.html",label:"AEO",name:"AEO",line:"Get noticed when people ask AI assistants who to call. We help AI tools understand and suggest you.",long:"We help AI tools like ChatGPT understand and suggest you.",g:"aeo",icon:ic(`<path d="M13 14h22v16H23l-6 6v-6h-4z"/><path d="M19 22h10"/>`)},
+ {id:"profiles",url:"google-business-profile.html",label:"profile management",name:"Google and Yelp profiles",line:"Look sharp and stay up to date on the map. We keep your hours, photos and details current.",long:"Your hours, photos and details, always up to date.",g:"profiles",icon:ic(`<path d="M24 36c-7-8-10-12-10-16a10 10 0 0 1 20 0c0 4-3 8-10 16z"/><circle cx="24" cy="20" r="3"/>`)},
+ {id:"content",url:"seo-content-writing.html",label:"content writing",name:"AI-powered content",line:"Fresh pages and posts that sound like you.",long:"Pages and posts drafted with AI that still sound like you.",g:"content",icon:ic(`<path d="M15 12h18v24H15z"/><path d="M20 19h8M20 25h8M20 31h4"/>`)},
+ {id:"reviews",url:"review-management.html",label:"review systems",name:"Review systems",line:"Ask every customer, without the awkward part.",long:"We ask for a review after each job and help you reply.",g:"reviews",icon:ic(`<path d="M24 12l3.700 7.600 8.300 1.200-6 5.900 1.400 8.300-7.400-3.900-7.400 3.900 1.400-8.300-6-5.900 8.300-1.200z"/>`)},
+ {id:"follow-up",url:"missed-call-text-back.html",label:"missed-call text-back",name:"24/7 lead follow-up",line:"New leads hear back, day or night. They can even book while you are on a job.",long:"New leads hear back, even while you are on a job.",g:"follow",icon:ic(`<path d="M34 28a12 12 0 1 1-13-16 10 10 0 0 0 13 16z"/>`)},
+ {id:"dashboard",url:"seo-dashboard.html",label:"the live dashboard",name:"Live dashboard",line:"See every lead and booked job in one place.",long:"Follow every lead from first search to booked job.",g:"dash",icon:ic(`<path d="M12 13h24v22H12zM20 13v22M28 13v22"/>`)}
 ];
 
 const icon="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66"><rect width="66" height="66" rx="15" fill="#1B1E22"/><g transform="translate(8.300 11.150) scale(.95)">${mark("#FFFFFF")}</g></svg>`).replace(/'/g,"%27");
@@ -87,13 +87,13 @@ const QA=[
   ["Why isn't my business on Google Maps?","You may not have a Google Business Profile, or it may not be verified yet. Claim it, verify it, then fill in every detail. Our guide shows <a href=\"not-on-google-maps.html\">how to find out which problem you have</a>. If Google suspended your profile, here is <a href=\"google-business-profile-suspended.html\">how to get it back</a>."],
   ["How long does SEO take?","Often months. Fixes to your Google profile can show sooner than new pages, and a new website in a busy city takes longest."],
   ["How much does SEO cost?","Most often $500 to $1,000 a month, in two surveys of SEO companies. Our plans start at $__LOWEST__ a month plus setup, and cover more than SEO. Our guide shows <a href=\"seo-cost-small-business.html\">what to ask before you pay anyone</a>."],
-  ["What is SEO?","SEO (Search Engine Optimization) is how your business shows up higher on Google when people nearby search for your services, turning local searches into calls and booked jobs."]]],
+  ["What is SEO?","SEO (Search Engine Optimization) is how your business shows up higher on Google when people nearby search for your services, turning local searches into calls and booked jobs. See how <a href=\"local-seo.html\">MarcoSEO local SEO works</a>."]]],
  ["AI search",[
-  ["What is AEO?","Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it."],
+  ["What is AEO?","Answer engine optimization. It helps AI tools like ChatGPT understand your business well enough to mention it. See <a href=\"aeo-services.html\">what our AEO service includes</a>."],
   ["How do I show up in ChatGPT?","Claim your business in ChatGPT, let its search tool read your website, and be clear about what you do and where. Our guide shows <a href=\"rank-in-chatgpt.html\">how to do each step, and how to test it</a>."],
   ["Do I still need SEO if people use AI?","Yes. AI tools often search the web for answers, so a clear website helps you in both places."]]],
  ["Reviews",[
-  ["How do I get more Google reviews?","Ask every customer soon after the job and send a direct link. Never buy reviews or write your own."],
+  ["How do I get more Google reviews?","Ask every customer soon after the job and send a direct link. Never buy reviews or write your own. See how our <a href=\"review-management.html\">review management system works</a>."],
   ["Should I reply to bad reviews?","Yes, calmly and briefly. Future customers read your reply as closely as the review. Our guide shows <a href=\"remove-google-review.html\">which reviews Google will remove, and how to report one</a>."]]],
  ["Working with us",[
   ["What happens on the free consultation?","You tell us about your business. We talk through how people find you and suggest a first step."],
@@ -145,7 +145,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
 const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html"${page=="guides"?' aria-current="page"':""}>Guides</a><a href="industries.html">All industries</a><a href="home-service-seo.html">Home services SEO</a><a href="dental-seo.html">Dental SEO</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="roofing-seo.html">Roofing SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
+    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="local-seo.html"${page=="local-seo"?' aria-current="page"':""}>Local SEO</a><a href="aeo-services.html"${page=="aeo-services"?' aria-current="page"':""}>AEO</a><a href="google-business-profile.html"${page=="google-business-profile"?' aria-current="page"':""}>Google &amp; Yelp profiles</a><a href="seo-content-writing.html"${page=="seo-content-writing"?' aria-current="page"':""}>Content writing</a><a href="review-management.html"${page=="review-management"?' aria-current="page"':""}>Review management</a><a href="missed-call-text-back.html"${page=="missed-call-text-back"?' aria-current="page"':""}>Missed-call text-back</a><a href="seo-dashboard.html"${page=="seo-dashboard"?' aria-current="page"':""}>Live dashboard</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html"${page=="guides"?' aria-current="page"':""}>Guides</a><a href="industries.html">All industries</a><a href="home-service-seo.html">Home services SEO</a><a href="dental-seo.html">Dental SEO</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="roofing-seo.html">Roofing SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
@@ -319,7 +319,7 @@ const app=`<div class="app"><div class="app__in">
               ${[["Nathan M.","Leaking roof","$2,400","Booked"],["Alex T.","Storm repair","$4,500","Booked"],["Jo P.","Skylight","$2,100","Completed"]].map(([n,s,v,t],k)=>`<p class="book__r"><b>${n}</b><span>${s}</span><span>${v}</span><span>${k?"":'<em class="open">Replying</em>'}<em class="${k==2?"past":k?"":"late"}">${t}</em></span></p>`).join("")}</div></div></div>
         </div></div>`;
 const by=(id)=>services.find(s=>s.id==id);
-const card=(id,cls)=>{const s=by(id);return `<article class="card ${cls}"><div class="card__text"><h3>${s.name}</h3><p>${s.line}</p></div><div class="card__shot" aria-hidden="true">${shots[s.g]}</div></article>`};
+const card=(id,cls)=>{const s=by(id);return `<article class="card ${cls}"><div class="card__text"><h3>${s.name}</h3><p>${s.line}</p><p class="card__more"><a href="${s.url}">See how ${s.label} works</a></p></div><div class="card__shot" aria-hidden="true">${shots[s.g]}</div></article>`};
 const ask=(q,open)=>`<details${open?" open":""}><summary>${q[0]}<span aria-hidden="true"></span></summary><p>${q[1]}</p></details>`;
 const find=(t)=>QA.flatMap(([,q])=>q).find(([n])=>n.startsWith(t));
 
@@ -494,7 +494,7 @@ const index=head("Local SEO for Service Businesses | MarcoSEO","MarcoSEO helps l
       <div class="seen" id="search">
         <div class="seen__say">
           <h2><span>They search.</span> <span>You show up.</span></h2>
-          <p>SEO helps people nearby find you on Google.</p>
+          <p><a href="local-seo.html">Local SEO</a> helps people nearby find you on Google.</p>
         </div>
         ${serp}
       </div>
@@ -653,6 +653,10 @@ const roofing=require("./roofing-seo.js")({head,nav,foot,end,ask,serp,shots,CTA,
 const INDUSTRIES=["industries","home-service-seo","dental-seo","med-spa-seo","chiropractor-pt-seo","veterinary-seo","senior-care-seo","plumber-seo","electrician-seo","solar-seo","restoration-seo","landscaping-seo","cleaning-seo","pest-control-seo","remodeling-seo","auto-repair-seo","towing-seo","law-firm-seo","accountant-cpa-seo","real-estate-seo","it-msp-seo","restaurant-seo","fitness-studio-seo","daycare-preschool-seo"];
 const indPages=INDUSTRIES.map(f=>({file:f,html:require("./industries/"+f+".js")({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS})}));
 
+// ---------- All dedicated service pages ----------
+const SERVICES=["local-seo","aeo-services","google-business-profile","seo-content-writing","review-management","missed-call-text-back","seo-dashboard"];
+const svcPages=SERVICES.map(f=>({file:f,html:require("./services/"+f+".js")({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS})}));
+
 // ---------- guides (one question each) ----------
 const guides=require("./guides.js")({head,nav,foot,end,ask,plans,SALE,usd,END_FONTS});
 
@@ -700,14 +704,15 @@ const tidy=s=>s.replace(/(\d\.\d)00\b/g,"$1");
 fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);fs.writeFileSync(out+"book.html",book);fs.writeFileSync(out+"auto-detailing-seo.html",detail);fs.writeFileSync(out+"privacy.html",priv);fs.writeFileSync(out+"terms.html",terms);fs.writeFileSync(out+"hvac-seo.html",hvac);fs.writeFileSync(out+"roofing-seo.html",roofing);fs.writeFileSync(out+"ppf-marketing.html",film.ppf);fs.writeFileSync(out+"ceramic-coating-marketing.html",film.coating);
 for(const g of guides)fs.writeFileSync(out+g.file+".html",g.html);
 for(const i of indPages)fs.writeFileSync(out+i.file+".html",i.html);
-for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"],["roofing-seo","roofing-seo.html"],["ppf-marketing","ppf-marketing.html"],["ceramic-coating-marketing","ceramic-coating-marketing.html"],...guides.map(g=>[g.file,g.file+".html"]),...indPages.map(i=>[i.file,i.file+".html"])]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
+for(const s of svcPages)fs.writeFileSync(out+s.file+".html",s.html);
+for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"],["roofing-seo","roofing-seo.html"],["ppf-marketing","ppf-marketing.html"],["ceramic-coating-marketing","ceramic-coating-marketing.html"],...guides.map(g=>[g.file,g.file+".html"]),...indPages.map(i=>[i.file,i.file+".html"]),...svcPages.map(s=>[s.file,s.file+".html"])]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
-fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-guides.css")+read("8-booking.css")+read("9-coating-hood.css")+read("10-roofing-seo.css")+INDUSTRIES.map(f=>read("industries/"+f+".css")).join(""));
+fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-guides.css")+read("8-booking.css")+read("9-coating-hood.css")+read("10-roofing-seo.css")+INDUSTRIES.map(f=>read("industries/"+f+".css")).join("")+SERVICES.map(f=>read("services/"+f+".css")).join(""));
 const m=read("menu-and-forms.js"),from=m.indexOf("// Example screens on the Services"),to=m.indexOf("// Booking form:");
 if(from<0||to<0)throw Error("menu-and-forms.js has lost its markers");
 fs.writeFileSync(out+"main.js",m.slice(0,from)+read("motion.js")+m.slice(to));
 // Each new version of these two files gets its own address, so a browser never runs a new page with an old saved copy
 for(const f of["style.css","main.js"]){const v=require("crypto").createHash("sha256").update(fs.readFileSync(out+f)).digest("hex").slice(0,8);
-for(const p of["index","answers","book","auto-detailing-seo","privacy","terms","hvac-seo","roofing-seo","ppf-marketing","ceramic-coating-marketing",...guides.map(g=>g.file),...INDUSTRIES]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
+for(const p of["index","answers","book","auto-detailing-seo","privacy","terms","hvac-seo","roofing-seo","ppf-marketing","ceramic-coating-marketing",...guides.map(g=>g.file),...INDUSTRIES,...SERVICES]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
 console.log("Website rebuilt");

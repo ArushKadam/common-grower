@@ -6,13 +6,13 @@ MarcoSEO works with owners of local service businesses who want more calls and b
 
 ## Services
 
-- Local SEO: helps people nearby find the business on Google.
-- Answer engine optimization (AEO): helps AI assistants understand and suggest the business.
-- Google and Yelp profiles: keeps hours, photos and details current.
-- 24/7 lead follow-up: replies to new leads day or night, and lets them book.
-- AI-powered content: fresh pages and posts that sound like the business.
-- Review systems: asks every customer for a review.
-- Live dashboard: shows every lead and booked job in one place.
+- [Local SEO](https://marcoseo.com/local-seo.html): helps people nearby find the business on Google.
+- [Answer engine optimization (AEO)](https://marcoseo.com/aeo-services.html): helps AI assistants understand and suggest the business.
+- [Google and Yelp profiles](https://marcoseo.com/google-business-profile.html): keeps hours, photos and details current.
+- [24/7 lead follow-up & missed-call text-back](https://marcoseo.com/missed-call-text-back.html): replies to new leads day or night, and lets them book.
+- [AI-powered content](https://marcoseo.com/seo-content-writing.html): fresh pages and posts that sound like the business.
+- [Review systems](https://marcoseo.com/review-management.html): asks every customer for a review cleanly.
+- [Live dashboard](https://marcoseo.com/seo-dashboard.html): shows every lead and booked job in one place.
 
 ## Pages
 
