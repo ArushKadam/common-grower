@@ -1,5 +1,5 @@
-// AI-Powered Content Writing service page (seo-content-writing.html)
-// Main searches: "seo content writing for small business", "local seo content writing services"
+// Blog & Content Writing service page (seo-content-writing.html)
+// Main searches: "blog and content writing for small business", "local seo content writing services"
 
 const out = (url, words) => `<a href="${url}" target="_blank" rel="noopener">${words}<span class="vh"> (opens in a new tab)</span></a>`;
 
@@ -95,15 +95,15 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "SEO Content Writing", serviceType: "Local service pages, guides and AI-assisted owner-voice writing", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Blog & Content Writing", serviceType: "Local service pages, guides and blog writing", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
 
   return head(
-    "SEO Content Writing That Sounds Like You | MarcoSEO",
-    "Local service pages and buyer guides written in plain owner language, fact-checked against primary sources and scrubbed of generic AI filler.",
-    "AI-Powered Content Writing | MarcoSEO",
+    "Blog & Content Writing for Local Businesses | MarcoSEO",
+    "Local service pages, blog posts and buyer guides written in plain owner language, fact-checked against primary sources and scrubbed of generic filler.",
+    "Blog & Content Writing | MarcoSEO",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS,
     "services/seo-content-writing.jpg"
   ) + nav("seo-content-writing") + `
@@ -111,8 +111,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   <section class="cw-hero">
     <div class="wrap">
       <div class="cw-hero__top">
-        <h1>Pages and guides written in your voice, not generic AI fluff.</h1>
-        <p class="cw-hero__sub">MarcoSEO drafts local service pages and owner-question guides faster with AI, then edits every sentence around your trade's real tools, prices and rules.</p>
+        <h1>Blog posts and service pages written in your voice.</h1>
+        <p class="cw-hero__sub">MarcoSEO writes local service pages and helpful blog posts around your trade's real tools, prices and rules instead of generic filler.</p>
         <div class="cw-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=content">${CTA}</a>
           <a href="guides.html">Read our live owner guides</a>
@@ -165,8 +165,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   <section class="ruled" aria-labelledby="cw-rule-h">
     <div class="wrap cw-rules">
       <div>
-        <h2 id="cw-rule-h" class="rise"><span>Why Google skips mass AI pages</span></h2>
-        <p class="lead">Publishing fifty unedited AI posts in an afternoon backfires. Here is what Google's ${out("https://developers.google.com/search/docs/fundamentals/creating-helpful-content", "people-first content guide")} rewards instead.</p>
+        <h2 id="cw-rule-h" class="rise"><span>Why Google skips generic mass posts</span></h2>
+        <p class="lead">Publishing fifty thin template posts in an afternoon backfires. Here is what Google's ${out("https://developers.google.com/search/docs/fundamentals/creating-helpful-content", "people-first content guide")} rewards instead.</p>
       </div>
       <ul>
         <li><b>Real first-hand detail:</b> Explain what goes wrong on the job, what tools or permits apply and what a buyer should check before calling.</li>
