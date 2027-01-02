@@ -14,9 +14,9 @@ const ZONES = [
 const PLACES = [
   // Tri-Valley (6)
   { file: "san-ramon-seo.html", name: "San Ramon", zone: "trivalley", zlabel: "Tri-Valley", angle: "Bishop Ranch B2B vs residential corridor search intent and online permit workflows." },
-  { file: "pleasanton-seo.html", name: "Pleasanton", zone: "trivalley", zlabel: "Tri-Valley", angle: "Amador Valley estimate minimums, corporate park B2B, and Zone 7 storm readiness." },
+  { file: "pleasanton-seo.html", name: "Pleasanton", zone: "trivalley", zlabel: "Tri-Valley", angle: "Job minimums for Hacienda contracts and Amador Valley home visits." },
   { file: "dublin-seo.html", name: "Dublin", zone: "trivalley", zlabel: "Tri-Valley", angle: "I-580 and I-680 growth corridor pages for newer tracts and BART commuters." },
-  { file: "livermore-seo.html", name: "Livermore", zone: "trivalley", zlabel: "Tri-Valley", angle: "Lab, industrial park, and South Livermore hospitality search splits." },
+  { file: "livermore-seo.html", name: "Livermore", zone: "trivalley", zlabel: "Tri-Valley", angle: "Separate lab corridor inquiries from winery bookings." },
   { file: "danville-seo.html", name: "Danville", zone: "trivalley", zlabel: "Tri-Valley", angle: "Town limits vs unincorporated county licensing and Hartz Avenue Map Pack reach." },
   { file: "alamo-seo.html", name: "Alamo", zone: "trivalley", zlabel: "Tri-Valley", angle: "Unincorporated county permit clarity and estate-scope qualification." },
   // East Bay (8)
@@ -35,7 +35,7 @@ const PLACES = [
   { file: "central-valley-seo.html", name: "Central Valley", zone: "valley", zlabel: "Central Valley & Delta", angle: "Coverage planning from Sacramento to Fresno based on dispatch hubs." },
   { file: "sacramento-area-seo.html", name: "Sacramento area", zone: "valley", zlabel: "Central Valley & Delta", angle: "City tax paperwork, utility eligibility and metro dispatch." },
   // Regions (6)
-  { file: "bay-area-seo.html", name: "Bay Area", zone: "regions", zlabel: "Regions", angle: "Anti-doorway architecture across 101 cities, 9 counties, and BAAQMD programs." },
+  { file: "bay-area-seo.html", name: "Bay Area", zone: "regions", zlabel: "Regions", angle: "Plan a service area around the counties and bridges you cover." },
   { file: "silicon-valley-seo.html", name: "Silicon Valley", zone: "regions", zlabel: "Regions", angle: "Commercial service windows, residential quotes and San Jose tax paperwork." },
   { file: "east-bay-and-delta-seo.html", name: "East Bay and Delta", zone: "regions", zlabel: "Regions", angle: "Bayside port and I-880 hubs separated from inland valley and Delta routes." },
   { file: "peninsula-and-south-bay-seo.html", name: "Peninsula and South Bay", zone: "regions", zlabel: "Regions", angle: "Coastal fog vs bayside microclimates along Caltrain and US-101." },
@@ -115,7 +115,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
     <div class="wrap lx-hero__in">
       <div class="lx-hero__copy">
         <h1>California locations for local SEO</h1>
-        <p>MarcoSEO serves local service businesses across the United States. Below are 25 dedicated California playbooks spanning the Tri-Valley, East Bay, Central Valley, Delta, and neighboring coastal and metro regions, each grounded in primary city, county, and utility sources.</p>
+        <p>Pick one of 25 California locations. Each page shows what to put on a local service website and gives you a tool to try it.</p>
         <div class="lx-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
           <a class="btn btn--quiet" href="local-seo.html">How local SEO works</a>

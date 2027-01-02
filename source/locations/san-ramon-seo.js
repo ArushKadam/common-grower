@@ -48,7 +48,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
   const m0 = MODES.b2b;
   return head(
     "San Ramon SEO & Local Marketing | MarcoSEO",
-    "San Ramon SEO for Bishop Ranch B2B providers, medical practices, and home-service crews: local permit links, corridor targeting, and transparent pricing.",
+    "San Ramon SEO for home-service crews and Bishop Ranch contractors. Compare the two kinds of quote requests and see plan pricing.",
     "San Ramon SEO built for Bishop Ranch and residential neighborhoods",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("san-ramon-seo") + `
@@ -56,7 +56,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
   <section class="lc-hero">
     <div class="wrap lc-hero__split">
       <div class="lc-hero__copy">
-        <h1>San Ramon SEO for local trades, clinics, and B2B teams.</h1>
+        <h1>San Ramon SEO for home visits and Bishop Ranch contracts.</h1>
         <p>${out("https://www.sanramon.ca.gov/our_city/departments_and_divisions/community_development/building_and_safety_services", "San Ramon accepts building permit applications online")}. For a Gale Ranch remodel, explain who pulls the permit and books the inspection. For a Bishop Ranch maintenance contract, lead with access hours and the insurance documents a facilities manager can request.</p>
         <div class="lc-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
@@ -136,7 +136,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
         </div>
         <div>
           <dt>Water service &amp; shutoff clarity</dt>
-          <dd>EBMUD operates water and wastewater infrastructure across East Bay communities. Plumbing, remodeling, and landscaping pages convert better when they explain meter-side shutoff responsibilities plainly.</dd>
+          <dd>Link customers to the relevant water district for their address. On a plumbing quote page, say which side of the meter your crew can inspect.</dd>
         </div>
       </dl>
     </div>

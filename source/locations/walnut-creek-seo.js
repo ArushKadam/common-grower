@@ -52,7 +52,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
   const q0 = QUADS.dt;
   return head(
     "Walnut Creek SEO & Local Search Strategy | MarcoSEO",
-    "Walnut Creek SEO for I-680 and SR-24 corridors: Downtown, Rossmoor, Shadelands, BART transit proof, and transparent monthly plans.",
+    "Walnut Creek SEO for office visits and mobile crews. Try the district picker for downtown, Rossmoor or Shadelands.",
     "Walnut Creek SEO built for the I-680 and SR-24 hub",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("walnut-creek-seo") + `
@@ -85,7 +85,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="wc-cor-h">
     <div class="wrap">
-      <h2 id="wc-cor-h" class="rise"><span>Borders, transit, and civic programs around Walnut Creek</span></h2>
+      <h2 id="wc-cor-h" class="rise"><span>What Walnut Creek customers need before a visit</span></h2>
       <dl class="lc-dl">
         <div>
           <dt>Five bordering communities</dt>
@@ -107,7 +107,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
     <div class="wrap">
       <h2 id="wc-act-h" class="rise"><span>Three actions that lift Walnut Creek conversions</span></h2>
       <ol class="lc-steps">
-        <li><h3>Separate Rossmoor senior services from downtown retail</h3><p>Care providers, physical therapists, and home-repair crews serving Rossmoor should state appointment accessibility and gate-pass rules clearly rather than burying them under generic city copy.</p></li>
+        <li><h3>Separate Rossmoor senior services from downtown retail</h3><p>If you visit customers in Rossmoor, ask for gate instructions before you dispatch. Share entrance and accessibility details if a customer is coming to you.</p></li>
         <li><h3>Link neighboring pages selectively</h3><p>Connect <a href="lafayette-seo.html">Lafayette SEO</a> and <a href="pleasant-hill-seo.html">Pleasant Hill SEO</a> only where your dispatch rules, permits, or buyer expectations genuinely differ.</p></li>
         <li><h3>Respond to missed calls while on I-680</h3><p>Pair <a href="missed-call-text-back.html">missed-call text-back</a> with <a href="review-management.html">review management</a> so busy central Contra Costa callers book immediately.</p></li>
       </ol>
@@ -124,7 +124,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
         </details>
         <details>
           <summary>Can MarcoSEO help clinics and B2B firms show up in ChatGPT answers?</summary>
-          <p>Yes. Growth and Dominate include <a href="aeo-services.html">AEO services</a> with structured schema, answer-first copy, and clear neighborhood proof so AI tools cite accurate local facts.</p>
+          <p>Yes. Growth and Dominate include <a href="aeo-services.html">AEO services</a> with structured data and clear answers about your services.</p>
         </details>
       </div>
     </div>

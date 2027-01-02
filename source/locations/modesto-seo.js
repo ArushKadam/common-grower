@@ -60,7 +60,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
         </form>
       </aside>
       <div class="lc-hero__copy">
-        <h1>Modesto SEO for Valley trades, clinics, and commercial yards.</h1>
+        <h1>Modesto SEO for home visits and commercial yards.</h1>
         <p>${out("https://pubs.usgs.gov/publication/ofr20221116/full", "The USGS places the Modesto groundwater subbasin in the San Joaquin Valley")}. If you repair pumps, ask whether the site serves a home or irrigated land before routing the inquiry. A Highway 99 commercial buyer can send an equipment list to a separate estimator.</p>
         <div class="lc-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
@@ -80,7 +80,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
         </article>
         <article class="lc-card">
           <h3>Farm &amp; processing plant B2B</h3>
-          <p>Food processors, wineries, cold storage, and trucking yards need commercial electrical, refrigeration, and fleet service pages with clear SLA response times.</p>
+          <p>A food processor needs to know how long the refrigeration line will be down. A trucking yard wants a response window and room for a service vehicle. Give each buyer a quote page.</p>
         </article>
         <article class="lc-card">
           <h3>Local irrigation-district utilities</h3>
@@ -96,7 +96,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       <ol class="lc-steps">
         <li><h3>Separate emergency home calls from commercial RFQs</h3><p>Keep tap-to-call numbers at the top of repair pages while routing plant-maintenance inquiries to a dedicated specification form.</p></li>
         <li><h3>Keep municipal links accurate</h3><p>Whether hiring locally through the ${out("https://www.modestogov.com/", "City of Modesto")} or registering contractor permits, cite real local offices rather than generic state filler.</p></li>
-        <li><h3>Speed up mobile load and Spanish-friendly clarity</h3><p>Ensure phone buttons, hours, and service checklists open cleanly in under two seconds on mobile data along Highway 99.</p></li>
+        <li><h3>Speed up mobile load and Spanish-friendly clarity</h3><p>Test the page with a phone on mobile data near Highway 99. Put your hours near the call button.</p></li>
         <li><h3>Pair Maps work with steady review requests</h3><p>Use <a href="review-management.html">review systems</a> and <a href="missed-call-text-back.html">missed-call text-back</a> so Modesto callers do not wait for a callback.</p></li>
       </ol>
     </div>
@@ -111,7 +111,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
           <p>Starter is $${low} a month (plus ${fee}) for Google and Yelp profiles, five service pages, two articles a month, and missed-call text-back. Growth and Dominate scale up to $${high} a month with AEO, 24/7 AI reception, and top-3 Maps billing protection.</p>
         </details>
         <details>
-          <summary>Should a Modesto contractor also build a Turlock, Ceres, and Manteca clone?</summary>
+          <summary>Should a Modesto contractor also build a separate page for nearby towns?</summary>
           <p>Build distinct pages only where you have real job photos, utility distinctions, and drive coverage, or group smaller neighbors cleanly under <a href="central-valley-seo.html">Central Valley SEO</a>.</p>
         </details>
       </div>

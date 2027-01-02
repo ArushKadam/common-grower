@@ -43,7 +43,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
   const s0 = SPLITS.bay;
   return head(
     "Peninsula and South Bay SEO & Caltrain Corridor Marketing | MarcoSEO",
-    "Peninsula and South Bay SEO across San Mateo, Redwood City, Palo Alto, and the coast: storm response, Caltrain booking, and municipal electrification.",
+    "SEO for Peninsula and South Bay businesses. Write directions for Caltrain riders and set a separate booking window for coastal routes.",
     "Peninsula and South Bay SEO from San Mateo to Palo Alto",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("peninsula-and-south-bay-seo") + `
@@ -78,7 +78,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="pn-tbl-h">
     <div class="wrap">
-      <h2 id="pn-tbl-h" class="rise"><span>Storm recovery, electrification, and Caltrain access</span></h2>
+      <h2 id="pn-tbl-h" class="rise"><span>What to tell a customer before they book</span></h2>
       <div class="lc-table-wrap">
         <table class="lc-table">
           <thead><tr><th>Local Driver</th><th>Verified Context</th><th>Website &amp; Maps Action</th></tr></thead>
@@ -96,7 +96,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
     <div class="wrap">
       <h2 id="pn-stp-h" class="rise"><span>How Peninsula businesses avoid spreading too thin</span></h2>
       <ol class="lc-steps">
-        <li><h3>Pick two or three anchor corridors along US-101 or I-280</h3><p>San Mateo, Redwood City, and Palo Alto each carry distinct parking and permit contexts. Never clone dozens of Peninsula town pages with identical sentences.</p></li>
+        <li><h3>Pick two or three anchor corridors along US-101 or I-280</h3><p>Start with the routes you already drive from San Mateo or Palo Alto. Show a parking entrance for appointments and ask for the job address when a permit may be needed.</p></li>
         <li><h3>Combine Maps precision with AEO answers</h3><p>Commuters frequently check Google Maps on El Camino Real or ask ChatGPT for licensed specialists. Plans start at $${low} a month (plus ${fee}) up to $${high} a month on Dominate.</p></li>
       </ol>
       <blockquote class="lc-quote">

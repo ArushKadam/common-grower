@@ -32,7 +32,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   return head(
     "Orinda CA SEO & Local Marketing | MarcoSEO",
-    "Orinda CA SEO for oak-hillside contractors, clinics, and SR-24 commuter services: Caldecott Tunnel call recovery, municipal applications, and pricing.",
+    "Orinda CA SEO for hillside contractors and shops near Highway 24. Try the missed-call estimator and see local plan prices.",
     "Orinda CA SEO built for oak hills and SR-24 commuters",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("orinda-seo") + `
@@ -68,7 +68,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       <h2 id="or-hill-h" class="rise"><span>Oak-hillside hazards and commuter dispatch reality</span></h2>
       <div class="lc-cols2">
         <article class="lc-card">
-          <h3>Hillside roofs, trees, and fire clearance</h3>
+          <h3>What to ask before sending a crew to a hillside job</h3>
           <p>For an Orinda hillside job, ask where the truck can park and where rainwater leaves the property. Show how you handled access on a real job if you have a photo you can use.</p>
         </article>
         <article class="lc-card">
@@ -89,7 +89,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
         </details>
         <details>
           <summary>Should an Oakland contractor build a separate Orinda doorway page?</summary>
-          <p>Only if you have genuine Orinda project photos, reviews, and hillside specs. Otherwise, strengthen your core service pages through <a href="local-seo.html">Local SEO</a> and cover <a href="lafayette-seo.html">Lafayette</a> or Orinda transparently.</p>
+          <p>Only if you have Orinda project photos or examples that answer a question your general service page misses. Otherwise, strengthen your core service pages through <a href="local-seo.html">Local SEO</a> and cover <a href="lafayette-seo.html">Lafayette</a> or Orinda transparently.</p>
         </details>
         <details>
           <summary>What do MarcoSEO plans cost for Orinda teams?</summary>

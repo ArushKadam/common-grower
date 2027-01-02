@@ -118,7 +118,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       <div class="lc-cols2">
         <article class="lc-card">
           <h3>Transparent pricing</h3>
-          <p>MarcoSEO plans run from $${low} a month (plus ${fee}) up to $${high} a month with AEO, 24/7 AI lead response, and city exclusivity on Dominate.</p>
+          <p>Start at ${low} per month with ${fee}. At ${high} per month, Dominate adds city exclusivity. See <a href="index.html#pricing">the plan details</a> for scope and setup.</p>
         </article>
         <article class="lc-card">
           <h3>Neighboring Lamorinda coverage</h3>
