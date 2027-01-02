@@ -81,7 +81,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   <section class="wd-hero">
     <div class="wrap">
       <h1>Websites built to turn local searches into booked jobs.</h1>
-      <p class="wd-hero__sub">MarcoSEO handles web design for local service businesses and small business website development across the United States, built around plain answers, tap-to-call buttons and clean technical code that Google reads on the first crawl.</p>
+      <p class="wd-hero__sub">A visitor should know what you do and where you do it in five seconds. MarcoSEO builds your site around that, with plain answers, a tap-to-call button and clean code Google can read.</p>
       <div class="wd-hero__acts">
         <a class="btn btn--primary btn--big" href="book.html?service=web-design">${CTA}</a>
         <a href="website-speed-optimization.html">See how fast our builds run</a>

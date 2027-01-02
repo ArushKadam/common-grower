@@ -57,7 +57,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   <section class="bi-hero">
     <div class="wrap">
       <h1>Brand identity built to hold up on a favicon and a work truck.</h1>
-      <p class="bi-hero__sub">A good local logo does not rely on gradients or tiny slogans. MarcoSEO provides brand identity and logo design for small business owners and logo design for contractors across the United States, with vector marks that read cleanly on phones, shirts and trucks.</p>
+      <p class="bi-hero__sub">Your logo has to work as a tiny icon in search and as a big one on your truck. MarcoSEO draws a simple mark that stays clear on phones, shirts and doors. No gradients, no tiny slogans.</p>
       <div class="bi-hero__acts">
         <a class="btn btn--primary btn--big" href="book.html?service=brand">${CTA}</a>
         <a href="print-signage-design.html">See print and signage design</a>

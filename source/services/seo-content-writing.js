@@ -112,7 +112,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap">
       <div class="cw-hero__top">
         <h1>Blog posts and service pages written in your voice.</h1>
-        <p class="cw-hero__sub">MarcoSEO provides blog and content writing for small business owners across the United States, turning your trade's real tools, prices and rules into pages built around <a href="local-seo.html">local SEO</a> and <a href="aeo-services.html">AI search clarity</a> instead of generic filler.</p>
+        <p class="cw-hero__sub">MarcoSEO writes your blog posts and service pages from your own tools, prices and rules. They are built for <a href="local-seo.html">local search</a> and for <a href="aeo-services.html">AI answers</a>, and they should sound like your shop.</p>
         <div class="cw-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=content">${CTA}</a>
           <a href="guides.html">Read our live owner guides</a>

@@ -53,7 +53,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap">
       <div class="wm-top">
         <h1>Website maintenance and hosting that keeps forms and phones working.</h1>
-        <p>Nothing costs more than paying for SEO or ads while an expired certificate or broken contact form turns buyers away. MarcoSEO provides website maintenance and hosting for small business crews across the United States with managed small business website hosting, weekly backups and uptime checks.</p>
+        <p>An expired certificate or a broken contact form loses customers, and you may not notice for weeks. MarcoSEO hosts your site, backs it up every week and checks that it is online.</p>
         <div class="wm-acts">
           <a class="btn btn--primary btn--big" href="book.html?service=maintenance">${CTA}</a>
           <a href="website-speed-optimization.html">Check speed optimization</a>

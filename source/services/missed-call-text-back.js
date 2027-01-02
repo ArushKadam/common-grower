@@ -125,7 +125,7 @@ module.exports = ({ head, nav, foot, end, ask, shots, CTA, I, plans, SALE, usd, 
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Missed call text back and 24/7 lead follow-up.</h1>
-        <p>You are on a ladder or under a sink and the phone rings out. MarcoSEO sets up missed call text back for contractors across the United States with 24/7 lead follow up, keeping callers off your competitor's line.</p>
+        <p>You are on a ladder or under a sink and the phone rings out. MarcoSEO sets up a text that goes to the caller right away, day or night, so they have a reason to wait for you.</p>
         <a class="btn btn--primary btn--big" href="book.html?service=follow-up">${CTA}</a>
         <p class="mc-from">Or <a href="#mc-write">write your own text free</a></p>
       </div>

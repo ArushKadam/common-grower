@@ -80,7 +80,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
     <div class="wrap ls-hero__grid">
       <div>
         <h1>Local SEO that puts your crews on the map.</h1>
-        <p class="ls-hero__sub">As a local SEO agency, MarcoSEO provides local SEO services for small business teams across the United States so they rank on Google Maps and organic search without doorway spam or guesswork.</p>
+        <p class="ls-hero__sub">Someone nearby searches for the job you do. MarcoSEO works on your Google profile, reviews and service pages so you have a better chance to show on the map and in the results below it.</p>
         <div class="ls-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=local-seo">${CTA}</a>
           <a class="ls-hero__link" href="#ls-planner">Plan your pages free</a>

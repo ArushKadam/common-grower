@@ -59,7 +59,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap wr-hero__grid">
       <div>
         <h1>Redesign your website without losing the rankings you already earned.</h1>
-        <p class="wr-hero__sub">A small business website redesign should bring more phone calls, not erase five years of Google history. MarcoSEO runs website redesign SEO across the United States to protect earning pages, map every old link and rebuild around clear buyer steps.</p>
+        <p class="wr-hero__sub">A new website should bring more calls, not lose the Google traffic you already have. MarcoSEO keeps the pages that work, points every old address to its new one and rebuilds the rest.</p>
         <div class="wr-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=redesign">${CTA}</a>
           <a href="web-design.html">See how we build new sites</a>

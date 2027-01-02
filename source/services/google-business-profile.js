@@ -93,7 +93,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap gbp-hero__grid">
       <div>
         <h1>Google Business Profile and Yelp management that protects your listing.</h1>
-        <p>MarcoSEO provides Google Business Profile management services across the United States, handling Google Business Profile optimization and Yelp upkeep every month while keeping Primary Ownership in your name.</p>
+        <p>Your Google profile is often the first thing a customer sees. MarcoSEO looks after it and your Yelp page every month. You stay the primary owner of your Google profile.</p>
         <div class="gbp-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=gbp">${CTA}</a>
           <a href="not-on-google-maps.html">Why am I missing on Maps?</a>

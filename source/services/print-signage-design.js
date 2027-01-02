@@ -70,7 +70,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       </figure>
       <div>
         <h1>Print and signage designed to be read from across the street.</h1>
-        <p class="ps-hero__sub">Yard signs, truck doors and neighborhood postcards fail when they cram a brochure onto a small card. MarcoSEO handles print and signage design for local businesses across the United States, from truck wrap and yard sign design to mailers matched to your <a href="brand-identity-design.html">brand identity</a> and ${out("https://www.sba.gov/business-guide/manage-your-business/marketing-sales", "local marketing mix")}.</p>
+        <p class="ps-hero__sub">Nobody reads a brochure on a truck door. MarcoSEO designs yard signs, truck graphics and postcards with a few big words people can catch in passing, matched to your <a href="brand-identity-design.html">brand</a>. See the basics of ${out("https://www.sba.gov/business-guide/manage-your-business/marketing-sales", "planning local marketing")}.</p>
         <div class="ps-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=print">${CTA}</a>
           <a href="landing-page-design.html">Pair with a QR landing page</a>

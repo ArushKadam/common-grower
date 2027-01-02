@@ -69,7 +69,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap ws-hero__grid">
       <div>
         <h1>Website speed tuning built for impatient phone callers.</h1>
-        <p class="ws-hero__sub">When water is leaking or a car will not start, nobody waits six seconds for a heavy background video to load. MarcoSEO runs a focused website speed optimization service for local businesses across the United States so your pages pass Core Web Vitals on cellular connections.</p>
+        <p class="ws-hero__sub">A pipe is leaking and your site is still loading. That caller may not wait. MarcoSEO makes your pages faster on a phone and works to pass Google's Core Web Vitals, its speed checks.</p>
         <div class="ws-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=speed">${CTA}</a>
           <a href="website-maintenance.html">Pair with monthly care</a>

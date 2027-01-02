@@ -52,7 +52,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap sh-hero__grid">
       <div>
         <h1>Shopify storefronts built fast for shipping and local pickup.</h1>
-        <p class="sh-hero__sub">Whether you ship nationwide or offer in-store pickup across the United States, MarcoSEO delivers Shopify development for small business owners covering clean Shopify store setup and speed so product collections rank on Google.</p>
+        <p class="sh-hero__sub">You ship orders, hand them over at the counter, or both. MarcoSEO sets up your Shopify store so it loads fast and your product pages can be found on Google.</p>
         <div class="sh-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=shopify">${CTA}</a>
           <a href="website-speed-optimization.html">Check store speed rules</a>

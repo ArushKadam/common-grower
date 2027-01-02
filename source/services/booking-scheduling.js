@@ -69,7 +69,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap bk2-hero__grid">
       <div>
         <h1>Online booking and scheduling that keeps trucks and chairs full.</h1>
-        <p class="bk2-hero__sub">Stop playing phone tag for three days over a 30-minute estimate. MarcoSEO installs an online booking system for service businesses across the United States with appointment scheduling with deposits and automatic reminders.</p>
+        <p class="bk2-hero__sub">You should not need three days of phone tag to set a 30-minute estimate. MarcoSEO puts online booking on your site. Customers pick a time and get reminders, and you can ask for a deposit.</p>
         <div class="bk2-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=booking">${CTA}</a>
           <a href="missed-call-text-back.html">Pair with 24/7 text-back</a>

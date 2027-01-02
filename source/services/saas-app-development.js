@@ -67,7 +67,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap sa-hero__grid">
       <div>
         <h1>Custom web apps and quote tools built for real daily workflows.</h1>
-        <p class="sa-hero__sub">When spreadsheets break or off-the-shelf apps charge per seat for features you never open, MarcoSEO delivers custom app development for service businesses across the United States, including an instant quote calculator and SaaS build you own outright.</p>
+        <p class="sa-hero__sub">Your spreadsheet keeps breaking, or an app charges you per person for things you never open. MarcoSEO builds the tool you need, such as an instant quote calculator. You own it.</p>
         <div class="sa-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=saas">${CTA}</a>
           <a href="seo-dashboard.html">See our lead dashboard</a>

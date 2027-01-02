@@ -111,7 +111,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   <section class="aeo-hero">
     <div class="wrap">
       <h1>Answer engine optimization for local businesses.</h1>
-      <p class="aeo-hero__sub">When owners and homeowners across the United States ask ChatGPT or Google AI who to call, MarcoSEO delivers answer engine optimization services built by a hands-on AEO agency so AI tools can verify and recommend your business.</p>
+      <p class="aeo-hero__sub">People now ask ChatGPT and Google's AI who to call. MarcoSEO helps those tools check your facts, so they have a reason to name you. Nobody can promise they will.</p>
       <div class="aeo-hero__acts">
         <a class="btn btn--primary btn--big" href="book.html?service=aeo">${CTA}</a>
         <a href="rank-in-chatgpt.html">Read the free ChatGPT guide</a>
