@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=bf567106">
+<link rel="stylesheet" href="style.css?v=555bf5f9">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Why are my Google reviews missing or not showing up?","description":"A new review can take a few days. Others are removed for breaking a rule, or after a merge or suspension. Find your case and see which reviews can come back.","url":"https://marcoseo.com/google-reviews-not-showing.html","mainEntityOfPage":"https://marcoseo.com/google-reviews-not-showing.html","image":"https://marcoseo.com/assets/guides/google-reviews-not-showing-share.jpg","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"},"publisher":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can the customer post the review again?","acceptedAnswer":{"@type":"Answer","text":"If it never posted, yes. They can try again after they update the app. If Google removed it for breaking a rule, posting the same words again does not fix the problem."}},{"@type":"Question","name":"Can a competitor get my reviews removed?","acceptedAnswer":{"@type":"Answer","text":"Anyone can report a review, but Google only removes the ones that break its rules (opens in a new tab). A report alone is not enough."}},{"@type":"Question","name":"Can I hide a bad review the same way?","acceptedAnswer":{"@type":"Answer","text":"No. You can report it if it breaks a rule. See which reviews Google will remove."}}]}]}</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
@@ -348,6 +348,34 @@
     };
     robotsBox.addEventListener("input", updateRobots);
     updateRobots();
+  }
+
+  // DIY sample website audit scorecard
+  const auditBox = document.querySelector(".gd-audit-score");
+  if (auditBox) {
+    const boxes = [...auditBox.querySelectorAll("input[type=checkbox]")];
+    const bar = auditBox.querySelector("[data-audit-bar]");
+    const done = auditBox.querySelector("[data-audit-done]");
+    const msg = auditBox.querySelector("[data-audit-msg]");
+    const updateAudit = () => {
+      const count = boxes.filter((b) => b.checked).length;
+      const total = boxes.length;
+      bar.style.width = `${(count / total) * 100}%`;
+      done.textContent = `${count} / ${total}`;
+      msg.textContent = count === 0
+        ? "Check each item as you verify it on your site."
+        : count < 5
+          ? "Fix any missed crawl, speed or form checks first."
+          : count < total
+            ? "Solid core. Finish the remaining checks below."
+            : "Every sample check passed. Focus on photos and reviews.";
+    };
+    auditBox.addEventListener("change", updateAudit);
+    auditBox.querySelector(".gd-audit-reset")?.addEventListener("click", () => {
+      boxes.forEach((b) => { b.checked = false; });
+      updateAudit();
+    });
+    updateAudit();
   }
 })();
 </script>

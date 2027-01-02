@@ -18,6 +18,7 @@ commercial use and changes, and does not ask for credit.
 | Do I need llms.txt | Unsplash archive | https://images.unsplash.com/photo-1568667256549-094345857637 |
 | Schema markup | Unsplash archive | https://images.unsplash.com/photo-1450101499163-c8848c66ca85 |
 | AI crawlers & robots.txt | Unsplash archive | https://images.unsplash.com/photo-1519973759984-cf5a6c557cd8 |
+| Sample website SEO audit | Unsplash archive | https://images.unsplash.com/photo-1765867967050-30db3e7a3be8 |
 | Video steps: street sign | Grayson neill | https://unsplash.com/photos/rNg1TyoCWsA |
 | Video steps: van | Zhen Yao | https://unsplash.com/photos/e3X_0xDUE8E |
 | Video steps: tools | Kevin Grieve | https://unsplash.com/photos/3CKZS3-o3XU |

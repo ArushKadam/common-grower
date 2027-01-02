@@ -417,7 +417,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
 </ul>`],
     ["burned","If a company already took your money",`<p>First, make sure you can sign in to your Google profile, website and domain. Remove the company from each one. Save your contract, emails and receipts.</p>
 <p>Then report it if you were deceived. In the United States, ${GO("Google points owners to the FTC")}, the agency that handles complaints about dishonest business practices. You can file online or call 1-877-FTC-HELP.</p>`]],
-   stop:["When you do not need to hire anyone",`<p>Google says a small local business can ${GO("probably do much of the work")} itself. Your Google profile, your photos and your reviews cost nothing but time. Start with <a href="not-on-google-maps.html">the first checks for Google Maps</a>.</p>
+   stop:["When you do not need to hire anyone",`<p>Google says a small local business can ${GO("probably do much of the work")} itself. Your Google profile, your photos and your reviews cost nothing but time. Start with <a href="not-on-google-maps.html">the first checks for Google Maps</a> or run <a href="diy-website-seo-audit.html">our sample DIY website audit</a>.</p>
 <p>Pay someone when you have done those and still want more calls, or when you do not have the hours. If you want to put the seven questions to us, <a href="book.html">book a free call</a>.</p>`],
    faq:[
     ["Are all SEO companies a scam?",`No. ${GO("Google says")} many provide useful services, and that some have given the industry a bad name. The seven questions help you tell which kind you are talking to.`],
@@ -578,6 +578,37 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Does buying Google Ads make SEO faster?",`No. Google says ${GO("advertising has no effect")} on where you show up in the regular results.`],
   ["Can I ask Google to hurry?",`You can ask it to visit a page, using the ${RC("URL Inspection tool")} in Search Console. Google says that asking again and again will not speed it up.`],
   ["Does SEO stop working when I stop paying?","Your pages and reviews stay if you own them. Competitors keep working, though, so your place can slip over time. Check what you keep before you cancel."]]
+},{
+ // Main search: "how to run an seo audit on your own website". Also: "diy website seo audit", "sample website seo audit"
+ file:"diy-website-seo-audit",spot:13,card:"Run a free six-part website audit yourself: indexing, canonical tags, mobile speed, broken links and booking forms.",published:"2027-01-02",checked:"2027-01-02",checkedWords:"January 2, 2027",by:"Checked against Google Search docs and Core Web Vitals on",
+ title:"How to Run a Sample SEO Audit on Your Own Website | MarcoSEO",
+ desc:"Audit your own small business website without paid tools: check Google indexing, canonical links, Core Web Vitals speed, phone layout and quote forms.",
+ h1:"How do I run a sample SEO audit on my own website?",
+ answer:"Start a sample website SEO audit with six free checks anyone can run in a browser: verify pages show on Google, inspect robots.txt and noindex tags, confirm clean canonical URLs and XML sitemaps, measure Core Web Vitals speed, read your pages on a phone, and test every quote form and tap-to-call link.",
+ table:{h:"Start with the symptom your site shows today",lead:"Skip paid spreadsheets of tiny warnings. Pick the row that reflects what is broken today.",
+  heads:["What you see","Where to start"],
+  rows:[["Pages do not show when searching site:yourdomain.com",'<a href="#index">Check Search Console, robots.txt and noindex tags</a>'],
+   ["Both www and non-www or duplicate pages show on Google",'<a href="#canon">Check canonical tags and XML sitemap dates</a>'],
+   ["Pages feel slow or jump around on a phone screen",'<a href="#speed">Test Core Web Vitals speed targets</a>'],
+   ["Visitors land on the page yet almost nobody calls",'<a href="#cta">Inspect phone layout, headings and forms</a>'],
+   ["You want a step-by-step pass across your homepage",'<a href="#scorecard">Walk through the sample audit scorecard</a>']]},
+ steps:[
+  ["index","Confirm Google can crawl and index your main pages",`<p>Open a signed-out browser tab and search <b>site:yourdomain.com</b>. If key pages never show up, open Search Console or inspect your live page source for a stray <code>noindex</code> rule, following ${out("https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=en","Google's SEO Starter Guide")}.</p>
+<p>Next, visit <b>/robots.txt</b> on your domain. Make sure no rule blocks Googlebot or AI search bots by mistake. Look at <a href="robots-txt-ai-crawlers.html">our robots.txt crawler guide</a> if you are unsure what each line blocks.</p>`],
+  ["canon","Check canonical links and XML sitemap dates",`<p>Open View Source on your homepage and check for one <code>rel="canonical"</code> tag pointing to your exact preferred <code>https://</code> address. ${out("https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=en","Google's duplicate URL guide")} recommends absolute URLs so Search knows which version to index.</p>
+<p>Open <b>/sitemap.xml</b> next. According to ${out("https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=en","Google's sitemap guide")}, Google reads <code>&lt;lastmod&gt;</code> when dates accurately match real updates and ignores <code>&lt;priority&gt;</code> and <code>&lt;changefreq&gt;</code>. Remove dead error URLs from that list right away.</p>`],
+  ["speed","Measure real Core Web Vitals on phones",`<p>Run your homepage and biggest service page through PageSpeed Insights. Focus on the real user numbers listed in ${out("https://web.dev/articles/vitals","Core Web Vitals")}: Largest Contentful Paint at <b>2.5 seconds or less</b>, Interaction to Next Paint at <b>200 milliseconds or less</b>, and Cumulative Layout Shift at <b>0.1 or less</b>.</p>
+<p>Most small business sites miss those targets from uncompressed camera photos and late-loading cookie bars or popups.</p>`],
+  ["cta","Test every phone number, headline and form yourself",`<p>Read your site on a real phone over cellular data. Confirm your main heading and title match what you actually sell and where you drive, following ${out("https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=en","Google's title and link basics")}.</p>
+<p>Tap every phone link to make sure it opens your dialer cleanly. Submit a real test request through your quote or booking form so you know notifications still reach your inbox. Consistent <a href="website-maintenance.html">monthly form and uptime checks</a> catch dead leads early.</p>`],
+  ["scorecard","Walk through the 8-point sample audit scorecard",`<p>Use this hands-on checklist grounded in ${out("https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=en","Google's starter principles")} on your homepage and highest-value service page. Toggle each item as you work through each section.</p>`]],
+ stop:["When a self-audit finishes the job vs when to call",`<p>If all eight checks pass and Search Console shows clean indexing, skip buying an automated audit report. Put your hours into fresh job photos and customer reviews instead.</p>
+<p>Need help fixing deep template bloat, broken redirects or slow mobile builds across trades? See <a href="website-redesign.html">how an SEO-safe redesign keeps traffic</a> or <a href="book.html">book a free call</a> to review your site together.</p>`],
+ faq:[
+  ["Do third-party SEO health scores decide my Google rank?",`No. Automated tool grades track generic software checks picked by that tool company, not Google's ranking formula.`],
+  ["How regularly should I check my website myself?","Run a live phone number and booking form test monthly, and run this full check after any theme update, plugin install or domain change."],
+  ["What fix brings back lost calls quickest?","Repairing a broken contact form, wrong tap-to-call number or an accidental disallow rule in robots.txt can restore lost leads the same afternoon."],
+  ["Does MarcoSEO audit my site before I buy a plan?","Yes. On a free consultation we inspect your Google Business Profile, phone speed, indexing and main service pages together first."]]
 }];};
 // guides.html: every guide in one list. spot is its place in the list, card is its one line there
 const hub=(all,{head,nav,foot,end,END_FONTS},art)=>{

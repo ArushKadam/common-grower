@@ -47,6 +47,7 @@ MarcoSEO works with owners of local service businesses who want more calls and b
 - [Do I need an llms.txt file](https://marcoseo.com/do-i-need-llms-txt.html): when Google Search ignores llms.txt, which tools read it, and a simple v2.1 builder.
 - [Schema markup for small business](https://marcoseo.com/schema-markup-small-business.html): which JSON-LD types Google still supports, what changed with FAQ and review stars, and a generator.
 - [AI crawlers and robots.txt](https://marcoseo.com/robots-txt-ai-crawlers.html): separating search bots from model training bots across OpenAI, Anthropic, Perplexity, Google and Bing.
+- [Sample website SEO audit](https://marcoseo.com/diy-website-seo-audit.html): six free browser checks for indexing, canonical tags, Core Web Vitals, mobile layout and quote forms, with an interactive scorecard.
 - [Book a free consultation](https://marcoseo.com/book.html): pick a time to talk.
 
 ## Contact

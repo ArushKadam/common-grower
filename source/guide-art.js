@@ -17,6 +17,7 @@ const COVERS={
  "do-i-need-llms-txt":{ground:"ink",h:1019,at:"50% 42%",alt:"Curved wooden library bookshelves filled with rows of reference books"},
  "schema-markup-small-business":{ground:"grey",h:895,at:"50% 45%",alt:"A fountain pen signing a tidy business document on a desk"},
  "robots-txt-ai-crawlers":{ground:"tan",h:860,at:"50% 45%",alt:"A closed metal scissor gate locked with a small brass padlock"},
+ "diy-website-seo-audit":{ground:"white",h:975,at:"50% 45%",alt:"A hand marking checkboxes in an open notebook beside glasses and a laptop"},
 };
 const photo=(name,w,h,alt,extra="")=>`<img src="assets/guides/${name}-${w}.webp" width="${w}" height="${h}" alt="${alt}"${extra}>`;
 const ground=file=>{if(!COVERS[file])throw Error("guide-art.js: "+file+" has no cover photo yet. guide-photos/README.md says how to add one");return COVERS[file].ground};
@@ -112,6 +113,18 @@ User-agent: Google-Extended
 Disallow: /
 
 Sitemap: https://example.com/sitemap.xml</code></pre></div>`,"Pick one rule set and replace example.com with your real domain.")]},
+ "diy-website-seo-audit":{
+  speed:["late-loading cookie bars or popups",fig("gd-vitals",`<div class="gd-vm"><b>LCP</b><strong>2.5 seconds or less</strong><span>Main photo or headline loads fast</span><i aria-hidden="true"></i></div><div class="gd-vm"><b>INP</b><strong>200 milliseconds or less</strong><span>Menu and buttons respond cleanly</span><i aria-hidden="true"></i></div><div class="gd-vm"><b>CLS</b><strong>0.1 or less</strong><span>Layout stays steady without jumping</span><i aria-hidden="true"></i></div>`,"Google's good threshold targets for Core Web Vitals on phones and desktops.")],
+  scorecard:["as you work through each section",fig("gd-try gd-audit-score",`<div class="gd-ask gd-audit-list">
+   <label class="gd-chk"><input type="checkbox" value="1"><span>Pages show up when searching site:yourdomain.com</span></label>
+   <label class="gd-chk"><input type="checkbox" value="1"><span>robots.txt leaves your public service pages open</span></label>
+   <label class="gd-chk"><input type="checkbox" value="1"><span>Canonical tag on the homepage matches https:// address</span></label>
+   <label class="gd-chk"><input type="checkbox" value="1"><span>Sitemap loads cleanly without old 404 links</span></label>
+   <label class="gd-chk"><input type="checkbox" value="1"><span>Main headline states your trade and town clearly</span></label>
+   <label class="gd-chk"><input type="checkbox" value="1"><span>Phone layout has no sideways scrollbars or clipped buttons</span></label>
+   <label class="gd-chk"><input type="checkbox" value="1"><span>Tap-to-call button dials cleanly on mobile</span></label>
+   <label class="gd-chk"><input type="checkbox" value="1"><span>Test contact form lead arrives in your own inbox</span></label>
+  </div><div class="gd-ans gd-audit-out" aria-live="polite"><span class="gd-audit-bar"><i data-audit-bar style="width:0%"></i></span><strong data-audit-done>0 / 8</strong><p data-audit-msg>Check each item as you verify it on your site.</p><button type="button" class="gd-copy gd-audit-reset">Reset checks</button></div>`,"Interactive sample self-audit. Checks stay on your device.")]},
  };};
 // the website check in "not on Google Maps" is a search box with its two answers
 const site=fig("gd-site",`<p class="gd-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><span>site:example.com</span></p><dl><div><dt>Pages come up</dt><dd>Google has your site. Work on how it ranks.</dd></div><div><dt>Nothing comes up</dt><dd>Google may not have it yet.</dd></div></dl>`,"Put your own web address after the colon.");

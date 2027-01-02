@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=bf567106">
+<link rel="stylesheet" href="style.css?v=555bf5f9">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How do I choose an SEO company without getting scammed?","description":"Seven questions to ask before you hire an SEO company, the warning signs Google lists, and how MarcoSEO answers the same questions.","url":"https://marcoseo.com/how-to-choose-an-seo-company.html","mainEntityOfPage":"https://marcoseo.com/how-to-choose-an-seo-company.html","image":"https://marcoseo.com/assets/guides/how-to-choose-an-seo-company-share.jpg","datePublished":"2027-01-02","dateModified":"2027-01-01","author":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"},"publisher":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are all SEO companies a scam?","acceptedAnswer":{"@type":"Answer","text":"No. Google says (opens in a new tab) many provide useful services, and that some have given the industry a bad name. The seven questions help you tell which kind you are talking to."}},{"@type":"Question","name":"Should I sign a 6-month or year-long contract?","acceptedAnswer":{"@type":"Answer","text":"Only if you know what it costs to leave early. SEO often takes months, so some companies ask for time. Get the cancel terms in writing first."}},{"@type":"Question","name":"Can a company promise to get me into ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"No. OpenAI says placement is not guaranteed (opens in a new tab). A company can make your website easier for AI tools to read, but it cannot promise you a mention."}},{"@type":"Question","name":"Will I lose my spot on Google if I change companies?","acceptedAnswer":{"@type":"Answer","text":"Nobody can promise either way. You are in a much better place if the website, domain and Google profile are yours, because the pages and reviews stay with you."}}]}]}</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
@@ -177,7 +177,7 @@
     </section>
     <section id="gd-stop" class="gd-stop" aria-labelledby="gd-stop-h">
       <h2 id="gd-stop-h">When you do not need to hire anyone</h2>
-<p>Google says a small local business can <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo" target="_blank" rel="noopener">probably do much of the work<span class="vh"> (opens in a new tab)</span></a> itself. Your Google profile, your photos and your reviews cost nothing but time. Start with <a href="not-on-google-maps.html">the first checks for Google Maps</a>.</p>
+<p>Google says a small local business can <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo" target="_blank" rel="noopener">probably do much of the work<span class="vh"> (opens in a new tab)</span></a> itself. Your Google profile, your photos and your reviews cost nothing but time. Start with <a href="not-on-google-maps.html">the first checks for Google Maps</a> or run <a href="diy-website-seo-audit.html">our sample DIY website audit</a>.</p>
 <p>Pay someone when you have done those and still want more calls, or when you do not have the hours. If you want to put the seven questions to us, <a href="book.html">book a free call</a>.</p>
     </section>
     <section id="gd-faq" aria-labelledby="gd-faq-h">
@@ -354,6 +354,34 @@
     };
     robotsBox.addEventListener("input", updateRobots);
     updateRobots();
+  }
+
+  // DIY sample website audit scorecard
+  const auditBox = document.querySelector(".gd-audit-score");
+  if (auditBox) {
+    const boxes = [...auditBox.querySelectorAll("input[type=checkbox]")];
+    const bar = auditBox.querySelector("[data-audit-bar]");
+    const done = auditBox.querySelector("[data-audit-done]");
+    const msg = auditBox.querySelector("[data-audit-msg]");
+    const updateAudit = () => {
+      const count = boxes.filter((b) => b.checked).length;
+      const total = boxes.length;
+      bar.style.width = `${(count / total) * 100}%`;
+      done.textContent = `${count} / ${total}`;
+      msg.textContent = count === 0
+        ? "Check each item as you verify it on your site."
+        : count < 5
+          ? "Fix any missed crawl, speed or form checks first."
+          : count < total
+            ? "Solid core. Finish the remaining checks below."
+            : "Every sample check passed. Focus on photos and reviews.";
+    };
+    auditBox.addEventListener("change", updateAudit);
+    auditBox.querySelector(".gd-audit-reset")?.addEventListener("click", () => {
+      boxes.forEach((b) => { b.checked = false; });
+      updateAudit();
+    });
+    updateAudit();
   }
 })();
 </script>

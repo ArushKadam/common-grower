@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=bf567106">
+<link rel="stylesheet" href="style.css?v=555bf5f9">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Can I remove a bad or fake Google review?","description":"Google removes reviews that break its rules, not reviews that are only negative. See which ones qualify, how to report and appeal, and how to answer the rest.","url":"https://marcoseo.com/remove-google-review.html","mainEntityOfPage":"https://marcoseo.com/remove-google-review.html","image":"https://marcoseo.com/assets/guides/remove-google-review-share.jpg","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"},"publisher":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I turn off reviews on my Google profile?","acceptedAnswer":{"@type":"Answer","text":"We found no setting for it in Google's help pages on reviews. You can report reviews, appeal and reply."}},{"@type":"Question","name":"What if the review has stars but no words?","acceptedAnswer":{"@type":"Answer","text":"You can report any review. It still has to break a rule, and with no words that is harder to show. If you are sure it is not a customer, Google's rule on real experience (opens in a new tab) covers ratings too."}},{"@type":"Question","name":"Can the customer take it down?","acceptedAnswer":{"@type":"Answer","text":"Yes. The person who wrote a review can change it or delete it (opens in a new tab). Fix the problem first. You can then tell them it is fixed, but do not offer anything in return."}}]}]}</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
@@ -344,6 +344,34 @@
     };
     robotsBox.addEventListener("input", updateRobots);
     updateRobots();
+  }
+
+  // DIY sample website audit scorecard
+  const auditBox = document.querySelector(".gd-audit-score");
+  if (auditBox) {
+    const boxes = [...auditBox.querySelectorAll("input[type=checkbox]")];
+    const bar = auditBox.querySelector("[data-audit-bar]");
+    const done = auditBox.querySelector("[data-audit-done]");
+    const msg = auditBox.querySelector("[data-audit-msg]");
+    const updateAudit = () => {
+      const count = boxes.filter((b) => b.checked).length;
+      const total = boxes.length;
+      bar.style.width = `${(count / total) * 100}%`;
+      done.textContent = `${count} / ${total}`;
+      msg.textContent = count === 0
+        ? "Check each item as you verify it on your site."
+        : count < 5
+          ? "Fix any missed crawl, speed or form checks first."
+          : count < total
+            ? "Solid core. Finish the remaining checks below."
+            : "Every sample check passed. Focus on photos and reviews.";
+    };
+    auditBox.addEventListener("change", updateAudit);
+    auditBox.querySelector(".gd-audit-reset")?.addEventListener("click", () => {
+      boxes.forEach((b) => { b.checked = false; });
+      updateAudit();
+    });
+    updateAudit();
   }
 })();
 </script>

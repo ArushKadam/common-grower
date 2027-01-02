@@ -125,4 +125,32 @@
     robotsBox.addEventListener("input", updateRobots);
     updateRobots();
   }
+
+  // DIY sample website audit scorecard
+  const auditBox = document.querySelector(".gd-audit-score");
+  if (auditBox) {
+    const boxes = [...auditBox.querySelectorAll("input[type=checkbox]")];
+    const bar = auditBox.querySelector("[data-audit-bar]");
+    const done = auditBox.querySelector("[data-audit-done]");
+    const msg = auditBox.querySelector("[data-audit-msg]");
+    const updateAudit = () => {
+      const count = boxes.filter((b) => b.checked).length;
+      const total = boxes.length;
+      bar.style.width = `${(count / total) * 100}%`;
+      done.textContent = `${count} / ${total}`;
+      msg.textContent = count === 0
+        ? "Check each item as you verify it on your site."
+        : count < 5
+          ? "Fix any missed crawl, speed or form checks first."
+          : count < total
+            ? "Solid core. Finish the remaining checks below."
+            : "Every sample check passed. Focus on photos and reviews.";
+    };
+    auditBox.addEventListener("change", updateAudit);
+    auditBox.querySelector(".gd-audit-reset")?.addEventListener("click", () => {
+      boxes.forEach((b) => { b.checked = false; });
+      updateAudit();
+    });
+    updateAudit();
+  }
 })();

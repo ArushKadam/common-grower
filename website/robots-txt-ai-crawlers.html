@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=bf567106">
+<link rel="stylesheet" href="style.css?v=555bf5f9">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Which AI crawlers should my robots.txt allow or block?","description":"Allow AI search bots like OAI-SearchBot and Claude-SearchBot while choosing whether to block GPTBot, ClaudeBot and Google-Extended. Includes Bing 2027 rules.","url":"https://marcoseo.com/robots-txt-ai-crawlers.html","mainEntityOfPage":"https://marcoseo.com/robots-txt-ai-crawlers.html","image":"https://marcoseo.com/assets/guides/robots-txt-ai-crawlers-share.jpg","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"},"publisher":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does blocking GPTBot or ClaudeBot hurt my Google ranking?","acceptedAnswer":{"@type":"Answer","text":"No. Googlebot runs separately from OpenAI and Anthropic crawlers. Blocking GPTBot or ClaudeBot stops model training fetches from those companies without touching your Google Search visibility."}},{"@type":"Question","name":"What happens if a customer clicks or pastes my link into ChatGPT or Claude?","acceptedAnswer":{"@type":"Answer","text":"User-initiated fetches such as ChatGPT-User and Claude-User happen when a real person asks about your page. Both OpenAI (opens in a new tab) and Anthropic (opens in a new tab) note those user-triggered actions behave differently from background training crawlers."}},{"@type":"Question","name":"How long after updating robots.txt do crawlers re-check?","acceptedAnswer":{"@type":"Answer","text":"According to OpenAI's bot documentation (opens in a new tab), it takes approximately 24 hours for OpenAI systems to adjust to a robots.txt update once cached."}},{"@type":"Question","name":"Can I use Crawl-delay in robots.txt for Googlebot?","acceptedAnswer":{"@type":"Answer","text":"No. Google ignores Crawl-delay directives, though Anthropic (opens in a new tab) states its bots respect Crawl-delay settings if crawler traffic needs slowing down."}}]}]}</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
@@ -192,13 +192,13 @@ Sitemap: https://example.com/sitemap.xml</code></pre></div><figcaption>Pick one 
     </div>
     </div>
   </article>
-  <aside class="gd-next on-ink" aria-label="Next guide">
+  <aside class="gd-next on-white" aria-label="Next guide">
     <div class="gd-words">
       <p class="gd-by">Next guide</p>
-      <p class="gd-title"><a href="not-on-google-maps.html">Why isn't my business showing up on Google Maps or Search?</a></p>
-      <p>Search your business name, see what comes up, and find out which problem you have.</p>
+      <p class="gd-title"><a href="diy-website-seo-audit.html">How do I run a sample SEO audit on my own website?</a></p>
+      <p>Run a free six-part website audit yourself: indexing, canonical tags, mobile speed, broken links and booking forms.</p>
     </div>
-    <div class="cv"><img src="assets/guides/not-on-google-maps-1400.webp" width="1400" height="1070" alt="One small shop lit up on a dark street" srcset="assets/guides/not-on-google-maps-720.webp 720w, assets/guides/not-on-google-maps-1400.webp 1400w" sizes="(max-width: 680px) 94vw, 55vw" style="object-position:54% 60%" loading="lazy" decoding="async"></div>
+    <div class="cv"><img src="assets/guides/diy-website-seo-audit-1400.webp" width="1400" height="975" alt="A hand marking checkboxes in an open notebook beside glasses and a laptop" srcset="assets/guides/diy-website-seo-audit-720.webp 720w, assets/guides/diy-website-seo-audit-1400.webp 1400w" sizes="(max-width: 680px) 94vw, 55vw" style="object-position:50% 45%" loading="lazy" decoding="async"></div>
   </aside>
 
   <section class="end">
@@ -354,6 +354,34 @@ Sitemap: https://example.com/sitemap.xml</code></pre></div><figcaption>Pick one 
     };
     robotsBox.addEventListener("input", updateRobots);
     updateRobots();
+  }
+
+  // DIY sample website audit scorecard
+  const auditBox = document.querySelector(".gd-audit-score");
+  if (auditBox) {
+    const boxes = [...auditBox.querySelectorAll("input[type=checkbox]")];
+    const bar = auditBox.querySelector("[data-audit-bar]");
+    const done = auditBox.querySelector("[data-audit-done]");
+    const msg = auditBox.querySelector("[data-audit-msg]");
+    const updateAudit = () => {
+      const count = boxes.filter((b) => b.checked).length;
+      const total = boxes.length;
+      bar.style.width = `${(count / total) * 100}%`;
+      done.textContent = `${count} / ${total}`;
+      msg.textContent = count === 0
+        ? "Check each item as you verify it on your site."
+        : count < 5
+          ? "Fix any missed crawl, speed or form checks first."
+          : count < total
+            ? "Solid core. Finish the remaining checks below."
+            : "Every sample check passed. Focus on photos and reviews.";
+    };
+    auditBox.addEventListener("change", updateAudit);
+    auditBox.querySelector(".gd-audit-reset")?.addEventListener("click", () => {
+      boxes.forEach((b) => { b.checked = false; });
+      updateAudit();
+    });
+    updateAudit();
   }
 })();
 </script>
