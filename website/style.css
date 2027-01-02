@@ -1287,6 +1287,26 @@ input:focus, textarea:focus { outline: 3px solid var(--next); outline-offset: 0;
   .ds-fit, .ds-cards, .ds-first ol { grid-template-columns: minmax(0, 1fr); }
   .ds-call dl div, .ds-us dl div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* the photo at the top: four dots, one answer each, no script */
+.ds-car { min-width: 0; margin: 0; }
+.ds-car__shot { position: relative; overflow: hidden; border-radius: var(--round); background: #111214; }
+.ds-car__shot img { display: block; width: 100%; height: auto; }
+.ds-car label { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; cursor: pointer; }
+.ds-car label::after { content: ""; width: 18px; height: 18px; border: 3px solid #FFFFFF; border-radius: 50%; background: rgba(27, 30, 34, .55); box-shadow: 0 2px 10px rgba(0, 0, 0, .5); transition: transform .2s ease, background-color .2s ease; }
+.ds-car label:hover::after { transform: scale(1.15); }
+.ds-car label:has(input:checked)::after { background: #FF9254; transform: scale(1.35); }
+.ds-car label:has(input:focus-visible)::after { outline: 3px solid #FF9254; outline-offset: 3px; }
+.ds-car input { position: absolute; opacity: 0; pointer-events: none; }
+.ds-car__say { display: none; margin-top: 12px; padding: 1.1rem 1.3rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); text-align: left; }
+.detailing .ds-car__say h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
+.ds-car__say .ds-q { margin-block: .6rem; }
+.ds-car__say > p:last-child { color: var(--muted); }
+.ds-car figcaption { margin-top: .7rem; font-size: .875rem; color: var(--muted); }
+.ds-car:has(#ds-spot-coating:checked) [data-spot="coating"],
+.ds-car:has(#ds-spot-film:checked) [data-spot="film"],
+.ds-car:has(#ds-spot-correction:checked) [data-spot="correction"],
+.ds-car:has(#ds-spot-detail:checked) [data-spot="detail"] { display: block; }
 /* ---------- hvac-seo.html ---------- */
 .hvac { --cool: #2B6C8F; --warm: #E06A24; }
 .hvac section[class^="hv-"] { padding-block: calc(var(--gap) * .8); }

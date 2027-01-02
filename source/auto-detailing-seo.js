@@ -21,29 +21,20 @@ const FIRST=[
  ["Ask for the review at pickup","The customer is looking at the car right then. Send the direct link. Never offer a discount for a review, because Google does not allow it."],
  ["Say what changes the price","You do not need a full price list. List what moves the number: size of the car, condition of the paint, how much of it gets covered."],
  ["Set up a missed-call text","Many phones can send a quick reply when you cannot pick up. Ask what car it is and which service they want."]];
-module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS})=>{
+// The four dots on the photo at the top: where (% across, % down), the service, what a car owner types, what to show
+const SPOTS=[
+ ["coating",45,39,"Ceramic coating","is ceramic coating worth it","Show water beading on a car you coated, and say it will not stop rock chips."],
+ ["film",36,56,"Paint protection film","ppf full front cost","Bumpers take the stones. Show which panels each package covers."],
+ ["correction",88,60,"Paint correction","swirl marks on black paint","Post one panel before and after, under the same light."],
+ ["detail",65,72,"Full detail","car detailing near me","Say if wheels and tires are included, and what the starting price covers."]];
+module.exports=({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS})=>{
  const s=plans.find(p=>p.id=="starter"),price={now:usd(s.price-SALE),fee:s.fee.replace(/^Plus /,"")};
  const faq=FAQ.map(([q,a])=>[q,typeof a=="function"?a(price):a]);
  const url="https://marcoseo.com/auto-detailing-seo.html";
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
   {"@type":"Service",name:"Auto detailing SEO",serviceType:"Search engine optimization for auto detailing, paint protection film and ceramic coating shops",url,provider:{"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"}},
   {"@type":"FAQPage",mainEntity:faq.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:a}}))}]});
- // The example Google page, with a made-up detailing shop in place of the made-up roofer
  const swap=(t,list)=>list.reduce((x,[a,b])=>{if(!x.includes(a))throw Error("auto-detailing-seo.js: the shared screen no longer has: "+a);return x.split(a).join(b)},t);
- const fav='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1B1E22"/><path d="M16 7c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="#FF9254"/></svg>';
- const fav2='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1E3A5F"/><path d="M8 20l4-8h8l4 8z" fill="#fff"/></svg>';
- const favs=serp.match(/<svg class="fav"[\s\S]*?<\/svg>/g);
- const screen=swap(serp.replace(/<div class="slot">[\s\S]*?<\/div>\s*(?=<div class="kp">)/,""),[
-  [favs[0],fav],[favs.at(-1),fav2],
-  ["roofer near me","ceramic coating near me"],["roofer+near+me","ceramic+coating+near+me"],
-  ["Roof Repair Near You | Oakridge Roofing Co.","Ceramic Coating &amp; PPF | Oakridge Auto Studio"],
-  ["Leaks, storm damage and new roofs. Local crew, clear quotes. Book a <b>roofer near</b> you online.","Detailing, paint correction, film and <b>ceramic coating near</b> you. See finished cars and ask for a quote."],
-  ["Oakridge Roofing Co.","Oakridge Auto Studio"],["oakridgeroofing.com","oakridgeautostudio.com"],["Roofing contractor","Car detailing service"],
-  ["Fast, honest quote and fixed our leak the same afternoon.","They showed me the paint before and after, and told me how to wash it."],
-  ["How do I know if my roof needs a repair?","Is ceramic coating worth it?"],["Can a roof leak be fixed in the rain?","How long does ceramic coating last?"],["Who do I call for a leaking roof?","Should I get PPF or ceramic coating?"],["How long does a roof repair take?","Do I need paint correction first?"],
-  ["Summit Ridge Roofing","Summit Ridge Detailing"],["summitridgeroofing.com/emergency","summitridgedetailing.com/services"],
-  ["Emergency Roof Leak Repair &amp; Tarping","Mobile Detailing &amp; Coatings"],["Leaking ceiling after a storm? Our local roofing crew responds fast with clear estimates and full shingle or flashing repairs.","We come to your home or office. Interior, exterior and coating packages for cars, trucks and SUVs."],
-  ["Free Leak Estimate","Packages"],["Storm Repair","Gallery"]]);
  // The example text thread: a call missed in the middle of an install
  const phone=swap(shots.follow.replace("shot--night","ds-phone"),[
   ["9:48","2:16"],["9:47 PM","2:14 PM"],
@@ -60,7 +51,14 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
         <p>We help car owners nearby find your shop on Google, then text back the calls you miss with film in your hands.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
       </div>
-      ${screen}
+      <figure class="ds-car">
+        <div class="ds-car__shot">
+          <img src="assets/detailing/car-1600.webp" srcset="assets/detailing/car-900.webp 900w, assets/detailing/car-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 55vw" width="1600" height="1147" alt="A grey sedan on the floor of a detailing shop, with polish bottles and machines on the wall" fetchpriority="high">
+          ${SPOTS.map(([id,x,y,name],i)=>`<label style="left:${x}%;top:${y}%"><input type="radio" name="ds-spot" id="ds-spot-${id}"${i?"":" checked"}><span class="vh">${name}</span></label>`).join("")}
+        </div>
+        ${SPOTS.map(([id,,,name,q,show])=>`<div class="ds-car__say" data-spot="${id}"><h2>${name}</h2><p class="ds-q">${I("search")}<span>${q}</span></p><p>${show}</p></div>`).join("")}
+        <figcaption>Tap a dot. Example photo, not a MarcoSEO client.</figcaption>
+      </figure>
     </div>
   </section>
 
