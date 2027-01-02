@@ -85,7 +85,7 @@ dash:`<div class="shot shot--dash"><div class="l-top r"><p><b>Overview</b> &midd
 const QA=[
  ["Google",[
   ["Why isn't my business on Google Maps?","You may not have a Google Business Profile, or it may not be verified yet. Claim it, verify it, then fill in every detail. Our guide shows <a href=\"not-on-google-maps.html\">how to find out which problem you have</a>. If Google suspended your profile, here is <a href=\"google-business-profile-suspended.html\">how to get it back</a>."],
-  ["How long does SEO take?","Often months. Fixes to your Google profile can show sooner than new pages, and a new website in a busy city takes longest."],
+  ["How long does SEO take?","Often months. Fixes to your Google profile can show sooner than new pages, and a new website in a busy city takes longest. Our guide shows <a href=\"how-long-does-seo-take.html\">how to tell if it is working</a>."],
   ["How much does SEO cost?","Most often $500 to $1,000 a month, in two surveys of SEO companies. Our plans start at $__LOWEST__ a month plus setup, and cover more than SEO. Our guide shows <a href=\"seo-cost-small-business.html\">what to ask before you pay anyone</a>."],
   ["What is SEO?","SEO (Search Engine Optimization) is how your business shows up higher on Google when people nearby search for your services, turning local searches into calls and booked jobs. See how <a href=\"local-seo.html\">MarcoSEO local SEO works</a>."]]],
  ["AI search",[

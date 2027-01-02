@@ -9,6 +9,9 @@ const CB=words=>out("https://openai.com/business/businesses-in-chatgpt/",words);
 const GA=words=>out("https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=en",words);
 const G=(id,words)=>out("https://support.google.com/business/answer/"+id+"?hl=en",words);
 const S=words=>out("https://support.google.com/business/gethelp?symptom=review_missing",words),RP=words=>out("https://support.google.com/contributionpolicy/answer/7400114?hl=en",words),AH=words=>out("https://ahrefs.com/blog/seo-pricing/",words),SE=words=>out("https://seranking.com/blog/seo-pricing/",words),GO=words=>out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo",words);
+const GS=words=>out("https://developers.google.com/search/docs/fundamentals/seo-starter-guide",words);
+const RC=words=>out("https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",words);
+const AR=words=>out("https://ahrefs.com/blog/how-long-does-it-take-to-rank/",words);
 // Prices always come from the plans in build.js, so a guide changes when they do. keep: the made-up profit per job in the cost example
 const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.map(p=>p.price-sale),lowN=Math.min(...all),low=usd(lowN),high=usd(Math.max(...all)),keep=300;return [{
  // Main search: "why is my business not showing up on google". Also: "why is my business not on google maps"
@@ -421,6 +424,54 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
     ["Should I sign a 6-month or year-long contract?","Only if you know what it costs to leave early. SEO often takes months, so some companies ask for time. Get the cancel terms in writing first."],
     ["Can a company promise to get me into ChatGPT?",`No. OpenAI says ${CS("placement is not guaranteed")}. A company can make your website easier for AI tools to read, but it cannot promise you a mention.`],
     ["Will I lose my spot on Google if I change companies?","Nobody can promise either way. You are in a much better place if the website, domain and Google profile are yours, because the pages and reviews stay with you."]]
+},{
+ // Main search: "how long does seo take to work". Also: "how long does it take to rank on google", "how long does local seo take"
+ file:"how-long-does-seo-take",spot:9,card:"What can show in days, what takes months, and when to worry that it is not working.",
+ published:"2027-01-02",checked:"2027-01-02",checkedWords:"January 2, 2027",by:"Checked against Google's guides and an Ahrefs study on",
+ title:"How Long Does SEO Take to Work? | MarcoSEO",
+ desc:"What can change in days, why new pages often take months, what to do in months 1 to 3, and how to tell if the SEO you pay for is working.",
+ h1:"How long does SEO take to work?",
+ answer:"SEO often takes months. Google says some changes to a website show in a few hours and others take several months. Fixes to your Google Business Profile can show sooner, often within days. A new website in a busy city takes longest. Nobody can give you an exact date, because Google and your competitors both have a say.",
+ table:{h:"What did you change?",lead:"Each kind of work has its own wait.",
+  heads:["What you did","How long to wait"],
+  rows:[["Edited your Google profile",'<a href="#profile">Often days</a>'],
+   ["Made a new Google profile",'<a href="#profile">Up to 30 days</a>'],
+   ["Fixed a page you already had",'<a href="#pages">A few weeks before you judge it</a>'],
+   ["Added a page or a whole website",'<a href="#new">Often months, and some never reach the first page</a>'],
+   ["Started paying for SEO",'<a href="#months">What to do in months 1, 2 and 3</a>'],
+   ["Paid for months and seen nothing",'<a href="#worry">What to ask for now</a>']]},
+ steps:[
+  ["profile","Your Google profile can move in days",`<p>This is the listing with your hours, photos and reviews. Google says it reviews most edits ${G("3038311","within about 10 minutes, but some take up to 30 days")}. An approved change can take ${G("145585","up to 3 days")} to show.</p>
+<p>A new or newly verified profile can take ${G("2911778","up to 30 days")} to show up steadily. Start here, because it is free and it is the shortest wait. If you still cannot find yourself after that, see <a href="not-on-google-maps.html">why a business does not show up on Google Maps</a>.</p>`],
+  ["pages","Give a page you fixed a few weeks",`<p>Google has to visit the page again before your change counts. It says that visit can take ${RC("anywhere from a few days to a few weeks")}.</p>
+<p>Then wait. Google suggests ${GS("a few weeks")} before you decide if a change helped. It also says that some changes never make a difference you can see. Write down what you changed and the date, so you know what you are judging.</p>`],
+  ["new","New pages often take months",`<p>Ahrefs, a company that sells SEO tools, followed 2 million new English pages for a year. Only ${AR("about 6 in 100")} reached Google's top 10.</p>
+<p>That sounds worse than it is for a local shop. The study counted pages from all over the web, and it did not look at local businesses alone. But it shows two things worth knowing:</p>
+<ul>
+<li><b>Common searches take longer.</b> In the study, pages took longer to reach the top 10 for searches that many people make. So "ceramic coating" plus your town is a better first goal than "car detailing".</li>
+<li><b>Waiting alone is not a plan.</b> Ahrefs suggests updating a page that is not in the top 10 after about six months, because its chances are low after that if nothing changes.</li>
+</ul>`],
+  ["months","What to do in months 1, 2 and 3",`<p>This is a sensible order for a local business, whether you do it or pay someone. It is a plan for the work. It does not say when customers will call.</p>
+<ul>
+<li><b>Month 1:</b> fix your Google profile. Set up Search Console, Google's free tool that shows which searches you appear for. Start on the page for the job you most want more of.</li>
+<li><b>Month 2:</b> finish a page for each main service, and link them to each other. Ask every customer for an honest review.</li>
+<li><b>Month 3:</b> open Search Console and see which searches you now show up for. Improve the pages that are close to the first page before you write new ones.</li>
+</ul>
+<p>If your work is seasonal, count back from your busy months. An AC page that goes up in June may not show until the rush is over. Our <a href="hvac-seo.html">HVAC page</a> shows when people search for each repair.</p>`],
+  ["worry","How to tell if it is working",`<p>You can look for signs before the calls come. These are our own rules of thumb, not Google's:</p>
+<ul>
+<li><b>After one month,</b> you should be able to see finished work. Ask for a list of what changed.</li>
+<li><b>After three months,</b> Search Console should show you appearing for more searches, even if few people click yet.</li>
+<li><b>After six months,</b> if searches, clicks and calls are all flat, ask what will change next. If the answer is only "give it more time", think about leaving.</li>
+</ul>
+<p>If you never see a list of work, do not wait six months. Our guide has <a href="how-to-choose-an-seo-company.html">seven questions to ask an SEO company</a>.</p>`]],
+ stop:["When SEO is the wrong choice right now",`<p>If you need calls this week, SEO will not bring them in time. Ads can start sooner, and they stop when you stop paying.</p>
+<p>If you have a few spare hours a month, do month 1 yourself first. Google says a small local business can ${GO("probably do much of the work")}. If you would rather hand it over, <a href="index.html#pricing">see what each of our plans includes</a>. They start at $${low} a month plus setup.</p>`],
+ faq:[
+  ["Can SEO work in two weeks?",`A fix to your Google profile or a broken page can. A first-page spot for a busy search is a different thing, and ${GO("nobody can guarantee one")}. Be careful with anyone who sells it with a date.`],
+  ["Does buying Google Ads make SEO faster?",`No. Google says ${GO("advertising has no effect")} on where you show up in the regular results.`],
+  ["Can I ask Google to hurry?",`You can ask it to visit a page, using the ${RC("URL Inspection tool")} in Search Console. Google says that asking again and again will not speed it up.`],
+  ["Does SEO stop working when I stop paying?","Your pages and reviews stay if you own them. Competitors keep working, though, so your place can slip over time. Check what you keep before you cancel."]]
 }];};
 // guides.html: every guide in one list. spot is its place in the list, card is its one line there
 const hub=(all,{head,nav,foot,end,END_FONTS},art)=>{

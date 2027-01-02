@@ -16,6 +16,7 @@ const covers = {
   "rank-in-chatgpt": 0.5,
   "seo-cost-small-business": 0.45,
   "how-to-choose-an-seo-company": 0.45,
+  "how-long-does-seo-take": 0.5,
 };
 for (const [name, down] of Object.entries(covers)) {
   const cover = sharp(path.join(dir, `${name}-1400.webp`)), { width, height } = await cover.metadata();
