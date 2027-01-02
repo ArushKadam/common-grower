@@ -134,7 +134,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       <h2 id="wd-own-h" class="rise"><span>Included in every web build</span></h2>
       <div class="wd-own">
         <article><h3>Mobile-first 375px layout</h3><p>Tested on phone screens first with 44px tap targets, <a href="ada-accessibility.html">ADA accessibility</a>, <a href="booking-scheduling.html">online booking</a> and consistent <a href="brand-identity-design.html">brand identity</a>.</p></article>
-        <article><h3>Clean SEO plumbing</h3><p>Canonical tags, XML sitemap, Open Graph cards and matching structured data baked in alongside <a href="website-maintenance.html">weekly site maintenance</a>.</p></article>
+        <article><h3>Clean SEO plumbing</h3><p>Canonical tags, XML sitemap, Open Graph cards and <a href="schema-markup-small-business.html">matching JSON-LD schema</a> baked in alongside <a href="website-maintenance.html">weekly site maintenance</a>.</p></article>
         <article><h3>Zero lock-in code</h3><p>Plain files and clean exports so you are never trapped on one proprietary builder.</p></article>
       </div>
     </div>

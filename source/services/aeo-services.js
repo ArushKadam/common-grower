@@ -173,8 +173,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       <h2 id="aeo-work-h" class="rise"><span>Four layers we build into your site</span></h2>
       <div class="aeo-layers">
         <article class="aeo-layer"><small>Layer 1</small><h3>Answer-first prose</h3><p>Every heading opens with a two-sentence direct answer that makes sense even when lifted out alone.</p></article>
-        <article class="aeo-layer"><small>Layer 2</small><h3>Matching JSON-LD</h3><p>Service, Organization and FAQ schema that mirrors visible text without hidden or inflated claims.</p></article>
-        <article class="aeo-layer"><small>Layer 3</small><h3>Bot access &amp; llms.txt</h3><p>Verify <code>robots.txt</code> welcomes ${out("https://developers.openai.com/api/docs/bots", "OAI-SearchBot")} and search crawlers, plus add a clean <code>llms.txt</code> index.</p></article>
+        <article class="aeo-layer"><small>Layer 2</small><h3>Matching JSON-LD</h3><p><a href="schema-markup-small-business.html">Service, Organization and LocalBusiness schema</a> that mirrors visible text without hidden or inflated claims.</p></article>
+        <article class="aeo-layer"><small>Layer 3</small><h3>Bot access &amp; llms.txt</h3><p>Verify <a href="robots-txt-ai-crawlers.html">robots.txt welcomes search crawlers</a> like ${out("https://developers.openai.com/api/docs/bots", "OAI-SearchBot")}, plus check <a href="do-i-need-llms-txt.html">when an llms.txt index makes sense</a>.</p></article>
         <article class="aeo-layer"><small>Layer 4</small><h3>Primary-source proof</h3><p>Link claims about licenses, codes and warranties to official pages so your site reads as verifiable.</p></article>
       </div>
     </div>

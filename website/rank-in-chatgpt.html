@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=92c91c00">
+<link rel="stylesheet" href="style.css?v=c56bb4c7">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How do I get my business to show up in ChatGPT and other AI answers?","description":"Claim your business in ChatGPT, let its search tool read your website, and say clearly what you do and where. What helps, what does not, and how to test it.","url":"https://marcoseo.com/rank-in-chatgpt.html","mainEntityOfPage":"https://marcoseo.com/rank-in-chatgpt.html","image":"https://marcoseo.com/assets/guides/rank-in-chatgpt-share.jpg","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"},"publisher":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I pay to be in ChatGPT's answers?","acceptedAnswer":{"@type":"Answer","text":"Not in the answers themselves. OpenAI sells ads, but says they are labeled and kept apart from its answers (opens in a new tab)."}},{"@type":"Question","name":"Does ChatGPT use Google?","acceptedAnswer":{"@type":"Answer","text":"OpenAI says ChatGPT sometimes uses other search companies (opens in a new tab). That page links to the privacy policies of Microsoft, which runs Bing, and Shopify. It does not name Google. So do not count on a good Google spot carrying over, and check that your website is on Bing too."}},{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"Nobody can give you an honest date. Fixing wrong details can be quick once your business is claimed. Being suggested for a service is up to ChatGPT, so test it each month instead of guessing."}},{"@type":"Question","name":"What if ChatGPT says something wrong about my business?","acceptedAnswer":{"@type":"Answer","text":"Look at the websites it linked to and correct the wrong one. Then claim your business so you can update your details (opens in a new tab) in ChatGPT."}}]}]}</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
@@ -136,7 +136,7 @@
 <figure class="gd-fig gd-code"><div><p>This keeps it out</p><pre><code>User-agent: OAI-SearchBot
 <mark>Disallow: /</mark></code></pre></div><div><p>This lets it in</p><pre><code>User-agent: OAI-SearchBot
 Allow: /</code></pre></div><figcaption>What the two look like in a robots.txt file.</figcaption></figure>
-<p>You may also see GPTBot. That one collects pages to train AI. Blocking it does not take you out of ChatGPT search.</p>
+<p>You may also see GPTBot. That one collects pages to train AI. Blocking it does not take you out of ChatGPT search. See <a href="robots-txt-ai-crawlers.html">which AI crawlers to allow or block in robots.txt</a> for exact rules.</p>
     </section>
     <section id="clear" aria-labelledby="clear-h">
       <h2 id="clear-h">Say what you do and where</h2>
@@ -174,7 +174,7 @@ Allow: /</code></pre></div><figcaption>What the two look like in a robots.txt fi
     <section id="gd-stop" class="gd-stop" aria-labelledby="gd-stop-h">
       <h2 id="gd-stop-h">You do not need to pay for tricks</h2>
 <p>Claiming your business, checking your site and testing are free. Be careful with anyone who promises you a spot in ChatGPT. OpenAI says <a href="https://help.openai.com/en/articles/9237897-chatgpt-search" target="_blank" rel="noopener">placement is not guaranteed<span class="vh"> (opens in a new tab)</span></a>.</p>
-<p>Google also says you can <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=en" target="_blank" rel="noopener">skip a few things people sell<span class="vh"> (opens in a new tab)</span></a>. It ignores llms.txt files, needs no special code for AI, and says chasing fake mentions is less helpful than it seems. We have an llms.txt file on our own site, because other AI tools may read it. We do not count on it.</p>
+<p>Google also says you can <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=en" target="_blank" rel="noopener">skip a few things people sell<span class="vh"> (opens in a new tab)</span></a>. It ignores llms.txt files, needs no special code for AI, and says chasing fake mentions is less helpful than it seems. We explain <a href="do-i-need-llms-txt.html">when an llms.txt file helps and when to skip it</a>, and we keep one on our own site for tools that read it.</p>
 <p>You may hear this work called AEO. Google calls it SEO, and most of it is the same work. It is part of our Growth plan. <a href="index.html#pricing">See what each plan costs</a>. If your website does not say what you do and where, fix that before you pay anyone for AEO.</p>
     </section>
     <section id="gd-faq" aria-labelledby="gd-faq-h">
@@ -255,6 +255,98 @@ Allow: /</code></pre></div><figcaption>What the two look like in a robots.txt fi
     $("[data-out]").textContent = jobs;
     $("[data-unit]").textContent = `extra ${jobs === 1 ? "job" : "jobs"} a month to break even`;
   });
+
+  // copy buttons on guide code builders
+  document.querySelectorAll(".gd-copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = document.getElementById(btn.dataset.copy);
+      if (!code) return;
+      const old = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        btn.textContent = "Copied";
+      } catch {
+        const r = document.createRange();
+        r.selectNodeContents(code);
+        const s = getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        btn.textContent = "Selected text";
+      }
+      setTimeout(() => { btn.textContent = old; }, 1600);
+    });
+  });
+
+  // llms.txt v2.1 builder
+  const llms = document.querySelector(".gd-llms");
+  if (llms) {
+    const updateLlms = () => {
+      const mode = llms.querySelector("[name=llms-mode]:checked")?.value || "local";
+      const name = llms.querySelector("#llms-name").value.trim() || "Your Business";
+      const city = llms.querySelector("#llms-city").value.trim() || "Your City";
+      const note = llms.querySelector("#llms-note").value.trim() || "Plain summary of what your business sells.";
+      const raw = llms.querySelector("#llms-url").value.trim().replace(/\/+$/, "") || "https://example.com";
+      const list = mode === "saas"
+        ? `## Product & Docs\n- [Features](${raw}/features.html): core workflows, integrations and limits.\n- [Pricing](${raw}/pricing.html): current monthly and annual plans.\n- [Documentation](${raw}/docs/): setup guides and API reference.`
+        : `## Services\n- [Main services](${raw}/services.html): repairs, installs and standard service areas.\n- [Book a visit](${raw}/book.html): call or request an appointment online.`;
+      llms.querySelector("#llms-code").textContent = `# ${name}\n\n> ${note.replace(/\.$/, "")} serving ${city}.\n\n${list}`;
+    };
+    llms.addEventListener("input", (e) => {
+      if (e.target.name === "llms-mode") {
+        const isSaas = e.target.value === "saas";
+        llms.querySelector("#llms-name").value = isSaas ? "Pinecrest Software" : "Rivera Plumbing";
+        llms.querySelector("#llms-city").value = isSaas ? "United States" : "Fremont and Hayward, CA";
+        llms.querySelector("#llms-note").value = isSaas ? "Scheduling and job-tracking app for field crews." : "Licensed residential plumbing, water heaters and drain clearing.";
+      }
+      updateLlms();
+    });
+    updateLlms();
+  }
+
+  // LocalBusiness JSON-LD builder
+  const schemaBox = document.querySelector(".gd-schema");
+  if (schemaBox) {
+    const updateSchema = () => {
+      const kind = schemaBox.querySelector("[name=sc-kind]:checked")?.value || "shop";
+      const name = schemaBox.querySelector("#sc-name").value.trim() || "Your Business";
+      const phone = schemaBox.querySelector("#sc-phone").value.trim() || "+1-555-010-0000";
+      const cityRaw = schemaBox.querySelector("#sc-city").value.trim() || "Fremont, CA";
+      const url = schemaBox.querySelector("#sc-url").value.trim() || "https://example.com";
+      const [loc, reg] = cityRaw.split(",").map((x) => x.trim());
+      const obj = { "@context": "https://schema.org", "@type": "LocalBusiness", name, url, telephone: phone };
+      if (kind === "shop") {
+        obj.address = { "@type": "PostalAddress", addressLocality: loc || "Fremont", addressRegion: reg || "CA", addressCountry: "US" };
+      } else {
+        obj.areaServed = cityRaw;
+      }
+      schemaBox.querySelector("#sc-code").textContent = JSON.stringify(obj, null, 2);
+    };
+    schemaBox.addEventListener("input", updateSchema);
+    updateSchema();
+  }
+
+  // robots.txt policy builder
+  const robotsBox = document.querySelector(".gd-robots");
+  if (robotsBox) {
+    const updateRobots = () => {
+      const mode = robotsBox.querySelector("[name=rb-mode]:checked")?.value || "hybrid";
+      const hide = robotsBox.querySelector("#rb-hide").value.trim();
+      const map = robotsBox.querySelector("#rb-map").value.trim() || "https://example.com/sitemap.xml";
+      const lines = ["User-agent: *", "Allow: /"];
+      if (hide) lines.push(`Disallow: ${hide.startsWith("/") ? hide : "/" + hide}`);
+      if (mode === "open") {
+        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: GPTBot", "Allow: /", "", "User-agent: ClaudeBot", "Allow: /");
+      } else if (mode === "strict") {
+        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: Google-Extended", "Disallow: /", "", "User-agent: OAI-SearchBot", "Disallow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: Claude-SearchBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: PerplexityBot", "Disallow: /");
+      } else {
+        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: Claude-SearchBot", "Allow: /", "", "User-agent: PerplexityBot", "Allow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: Google-Extended", "Disallow: /");
+      }
+      lines.push("", `Sitemap: ${map}`);
+      robotsBox.querySelector("#rb-code").textContent = lines.join("\n");
+    };
+    robotsBox.addEventListener("input", updateRobots);
+    updateRobots();
+  }
 })();
 </script>
 <i id="page-ready" hidden></i>

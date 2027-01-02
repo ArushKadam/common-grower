@@ -329,7 +329,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
 <p>Claiming helps ChatGPT get your details right. OpenAI says it ${CB("does not guarantee higher placement or sales")}.</p>`],
   ["read","Let ChatGPT read your website",`<p>ChatGPT's search uses a tool called OAI-SearchBot to find websites. If your site blocks it, your site ${out("https://developers.openai.com/api/docs/bots","will not be shown in its search answers")}, though a plain link to it can still appear.</p>
 <p>To check, type your web address followed by <b>/robots.txt</b> into your browser. Look for <b>OAI-SearchBot</b>, or a star, which means every tool. If <b>Disallow: /</b> is under either one, ask whoever runs your site about it. Ask if your web host or security service blocks it too. ${CS("OpenAI lists both checks")}.</p>
-<p>You may also see GPTBot. That one collects pages to train AI. Blocking it does not take you out of ChatGPT search.</p>`],
+<p>You may also see GPTBot. That one collects pages to train AI. Blocking it does not take you out of ChatGPT search. See <a href="robots-txt-ai-crawlers.html">which AI crawlers to allow or block in robots.txt</a> for exact rules.</p>`],
   ["clear","Say what you do and where",`<p>When ChatGPT searches, it looks at ${CS("how closely a page matches the question and how recent it is")}. A page that says "quality service you can trust" does not match much. Put these in plain words on your site:</p>
 <ul>
 <li>each service you sell, with its own section or page</li>
@@ -354,7 +354,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
 </ol>
 <p>The websites it links to are your best clue. If it keeps using a list that you are not on, see if you can join it. If you claimed your business, Business Hub can also show ${CH("mentions and website clicks")}.</p>`]],
  stop:["You do not need to pay for tricks",`<p>Claiming your business, checking your site and testing are free. Be careful with anyone who promises you a spot in ChatGPT. OpenAI says ${CS("placement is not guaranteed")}.</p>
-<p>Google also says you can ${GA("skip a few things people sell")}. It ignores llms.txt files, needs no special code for AI, and says chasing fake mentions is less helpful than it seems. We have an llms.txt file on our own site, because other AI tools may read it. We do not count on it.</p>
+<p>Google also says you can ${GA("skip a few things people sell")}. It ignores llms.txt files, needs no special code for AI, and says chasing fake mentions is less helpful than it seems. We explain <a href="do-i-need-llms-txt.html">when an llms.txt file helps and when to skip it</a>, and we keep one on our own site for tools that read it.</p>
 <p>You may hear this work called AEO. Google calls it SEO, and most of it is the same work. It is part of our Growth plan. <a href="index.html#pricing">See what each plan costs</a>. If your website does not say what you do and where, fix that before you pay anyone for AEO.</p>`],
  faq:[
   ["Can I pay to be in ChatGPT's answers?",`Not in the answers themselves. OpenAI sells ads, but says they are ${out("https://openai.com/index/introducing-businesses-chatgpt/","labeled and kept apart from its answers")}.`],
@@ -421,6 +421,112 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
     ["Should I sign a 6-month or year-long contract?","Only if you know what it costs to leave early. SEO often takes months, so some companies ask for time. Get the cancel terms in writing first."],
     ["Can a company promise to get me into ChatGPT?",`No. OpenAI says ${CS("placement is not guaranteed")}. A company can make your website easier for AI tools to read, but it cannot promise you a mention.`],
     ["Will I lose my spot on Google if I change companies?","Nobody can promise either way. You are in a much better place if the website, domain and Google profile are yours, because the pages and reviews stay with you."]]
+},{
+ // Main search: "do i need llms.txt". Also: "llms.txt small business", "what is llms.txt"
+ file:"do-i-need-llms-txt",spot:9,card:"What llms.txt actually does, which tools read it, and when a plain copy-paste file makes sense.",published:"2027-01-02",checked:"2027-01-02",checkedWords:"January 2, 2027",by:"Checked against official docs on",
+ title:"Do I Need an llms.txt File for My Business? | MarcoSEO",
+ desc:"Google Search skips llms.txt, while documentation and coding tools read it. See when to skip it, when to add one, and build a file in one step.",
+ h1:"Do I need an llms.txt file on my small business website?",
+ answer:"Most local service businesses do not need an llms.txt file to show up in Google or ChatGPT. Google Search ignores it completely. An llms.txt file is only a plain Markdown directory saved at your domain root. Add one if software buyers or developer tools inspect your site, or fix your core service pages first.",
+ table:{h:"Decide whether to build one or skip it",lead:"Match your website to the row that fits before adding new files to your server.",
+  heads:["Your website today","What to do next"],
+  rows:[["Your site is new or has thin service pages",'<a href="#search">Fix your main pages before touching AI files</a>'],
+   ["You want ChatGPT and Claude to cite your prices",'<a href="#who">See which tools read llms.txt and which do not</a>'],
+   ["You sell software, B2B services, or API tools",'<a href="#how">See what goes inside a valid llms.txt file</a>'],
+   ["An agency quoted extra for AI files and chunking",'<a href="#pitch">Check what Google and OpenAI say about that pitch</a>'],
+   ["Your core site is solid and you want one ready",'<a href="#build">Build your llms.txt file in one step</a>']]},
+ steps:[
+  ["search","What Google and OpenAI actually look at first",`<p>Google Search ignores <b>llms.txt</b>. In ${GA("Google's AI optimization guide")}, Google says you do not need AI text files, Markdown copies, or special chunking. AI Overviews and AI Mode do not read them.</p>
+<p>Instead, Google's AI features read the same live HTML index as regular search. If your plumbing or roofing page hides prices in a PDF or uses vague slogans, a Markdown index on the side will not help.</p>
+<p>Clean headings, clear town names and plain answers on your main pages do the work first.</p>`],
+  ["who","Which crawlers read llms.txt vs normal web pages",`<p>Live consumer answer engines and developer tools read different parts of your website. The ${out("https://llmstxt.org/","llms.txt v2.1 proposal")} notes that thousands of sites publish the file, documentation hosts generate it automatically, and Chrome Lighthouse checks for one under agentic browsing checks.</p>
+<p>Consumer search bots work differently. OpenAI's ${out("https://developers.openai.com/api/docs/bots","OAI-SearchBot")} and Anthropic's ${out("https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler","Claude-SearchBot")} crawl your standard web pages and follow <a href="robots-txt-ai-crawlers.html">your robots.txt rules</a>. Publishing an llms.txt file never overrides a blocked website.</p>`],
+  ["how","What sits inside a valid llms.txt v2.1 file",`<p>Keep the file brief, honest and free of keyword stuffing. According to ${out("https://llmstxt.org/","the official specification")}, an llms.txt file uses clean Markdown in a strict top-to-bottom order:</p>
+<ul>
+<li><b>One H1 heading:</b> your exact business name at the top.</li>
+<li><b>One blockquote summary:</b> one or two plain sentences stating what you sell and where you work.</li>
+<li><b>Short context notes:</b> plain bullet facts with no sales fluff, if a tool needs extra context.</li>
+<li><b>Section headings and links:</b> standard H2 headings followed by clean Markdown links and a one-line note on each linked page.</li>
+</ul>
+<p>A local shop needs maybe five to ten links here, not a dump of every tag and archive URL on the site.</p>`],
+  ["pitch","How to spot an overpriced AI file pitch",`<p>Be careful with any proposal that charges ongoing monthly fees just to maintain an llms.txt file or break pages into artificial blocks. ${GA("Google confirms")} there is no requirement to split content into tiny pieces or add special AI markup to earn citations.</p>
+<p>OpenAI also confirms that ${CS("placement in ChatGPT answers is not guaranteed")}. An llms.txt file is a static text file that takes one short edit when you add major pages. It is not a substitute for real service copy or earned local reviews.</p>`],
+  ["build","Build your llms.txt file in one step",`<p>Your core pages come first. Once they read cleanly, follow ${out("https://llmstxt.org/","the llms.txt layout")} in the form below.</p>
+<p>Upload that plain text file as <b>/llms.txt</b> at the root folder of your site. Anyone opening <code>https://yourdomain.com/llms.txt</code> should see plain text with no login.</p>`]],
+ stop:["When to pay someone vs skip it altogether",`<p>Skip paying anyone just to write an llms.txt file. Adding one static file is quick maintenance work you can handle yourself once your website is solid.</p>
+<p>Spend your budget only when your main site fails to explain what you sell, loads slowly on phones, or lacks clean structure for buyers. Look at <a href="aeo-services.html">what real answer engine work covers</a> or <a href="book.html">book a free call</a> if you want a straight look at your pages.</p>`],
+ faq:[
+  ["Can having an llms.txt file hurt my Google rankings?",`No. Google states in its ${GA("AI optimization documentation")} that publishing an llms.txt file for other tools is completely fine and does not harm Google Search performance.`],
+  ["Should I also generate an llms-full.txt file?","For a small local website with fewer than thirty pages, no. One concise llms.txt index is easier to keep accurate when prices or hours change."],
+  ["Where do I upload the file on my website?","Save it in the top public web folder so it loads at yourdomain.com/llms.txt. On managed hosts, ask your developer or hosting support to place one plain UTF-8 text file in the root directory."],
+  ["Does MarcoSEO use an llms.txt file?","Yes. We publish our own at marcoseo.com/llms.txt as a clean directory for developer tools while focusing client work on real service pages, Google Business Profiles and structured HTML."]]
+},{
+ // Main search: "schema markup for small business". Also: "what schema does a local business need", "json-ld small business"
+ file:"schema-markup-small-business",spot:10,card:"Which JSON-LD blocks Google still supports, which rich results were dropped, and a generator you can copy.",published:"2027-01-02",checked:"2027-01-02",checkedWords:"January 2, 2027",by:"Checked against Google's structured data docs on",
+ title:"What Schema Markup Does a Small Business Need? | MarcoSEO",
+ desc:"Skip bloated plugin code. Learn which JSON-LD schema types Google still supports for local businesses, why FAQ rich results are gone, and generate valid markup.",
+ h1:"What schema markup does a small business website actually need?",
+ answer:"Small businesses need at most three clean JSON-LD blocks: LocalBusiness for your name, address and hours, Service for each main trade page, and BlogPosting on helpful guides. Google removed FAQ rich results in May 2026, filters out self-serving star ratings on your own site, and needs no special schema for AI answers.",
+ table:{h:"Match each page type to the right schema",lead:"Put markup only where it mirrors visible text on the screen. Leave unused blocks off.",
+  heads:["Page on your site","Recommended schema"],
+  rows:[["Homepage and Contact page",'<a href="#core">LocalBusiness JSON-LD matching visible details</a>'],
+   ["Individual service and pricing pages",'<a href="#service">Service markup paired with plain prices and towns</a>'],
+   ["Pages with an FAQ accordion",'<a href="#dropped">Check why FAQ rich results were dropped</a>'],
+   ["Customer testimonial blocks",'<a href="#reviews">See Google rules on review star snippets</a>'],
+   ["Site running duplicate SEO plugins",'<a href="#test">Generate clean JSON-LD and test the output</a>']]},
+ steps:[
+  ["what","What JSON-LD does, and what it never replaces",`<p>Structured data gives search engines a tidy summary of facts already on the page. In its ${out("https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data?hl=en","structured data introduction")}, Google recommends JSON-LD format. Google also cites Nestlé's measurement showing rich results earned an 82% higher click-through rate than plain results.</p>
+<p>Every property in your code must match what a visitor reads on that page. Google warns owners not to create blank pages for markup or describe hidden facts.</p>
+<p>Keep expectations grounded too. In its ${GA("AI optimization guide")}, Google states structured data is not required for AI Overviews and needs no special AI markup.</p>`],
+  ["core","The one LocalBusiness block every shop needs",`<p>Your homepage or contact page only needs one clean <b>LocalBusiness</b> block (or a more specific subtype such as <code>Plumber</code> or <code>Dentist</code> when it fits). ${out("https://developers.google.com/search/docs/appearance/structured-data/local-business?hl=en","Google's LocalBusiness documentation")} requires your business <code>name</code> and a valid <code>PostalAddress</code> <code>address</code>, alongside recommended fields like <code>telephone</code>, <code>url</code> and opening hours.</p>
+<p>If customers come to your storefront, include your street address and hours exactly as they appear on your footer and Google Business Profile. If you drive out to customers from home and keep your street private, list your city, state and service area rather than inventing a suite number.</p>`],
+  ["service","Pair Service schema with clear prices and towns",`<p>On pages that sell one trade job, a lightweight <b>Service</b> JSON-LD block reinforces the service name, your business as <code>provider</code>, and your <code>areaServed</code>. Keep every claim inside it anchored in real prose on the page, matching our <a href="web-design.html">clean HTML and schema setup</a>.</p>
+<p>Skip cramming fifty neighboring zip codes into JSON-LD unless those towns genuinely appear in helpful copy for the visitor. Repeating hidden town lists in script tags breaks ${out("https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data?hl=en","Google's visible-content rule")}.</p>`],
+  ["dropped","What changed: FAQ rich results and self-serving reviews",`<p>Many small business sites still run schema patterns that Google stopped rewarding. According to ${out("https://developers.google.com/search/docs/appearance/structured-data/faqpage?hl=en","Google's FAQPage changelog")}, the FAQ rich result feature is no longer shown in Google Search results as announced in May 2026.</p>
+<p>${out("https://developers.google.com/search/docs/appearance/structured-data/review-snippet?hl=en","Google's review snippet rules")} also exclude self-serving star ratings on your own LocalBusiness pages. Reviews copied onto your own homepage are filtered out.</p>`],
+  ["reviews","When customer review markup actually applies",`<p>Show quotes from Google, Yelp or directories visibly in plain HTML. Do not force aggregate star ratings into LocalBusiness schema.</p>
+<p>Google states in its ${out("https://developers.google.com/search/docs/appearance/structured-data/review-snippet?hl=en","review snippet guide")} that self-serving ratings are filtered out on your own company profile pages. Save review markup for independent product reviews or open review platforms.</p>`],
+  ["test","Generate clean LocalBusiness code and test it",`<p>Before editing your theme, turn off duplicate schema modules if two plugins print competing blocks for the same page. Build one clean snippet below, copy it into your homepage head section, and verify it through ${out("https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data?hl=en","Google's Rich Results Test and Search Console reports")} after publishing.</p>
+<p>Paste your code or page address into Google's tester right after you deploy so templating updates do not silently drop a brace or comma.</p>`]],
+ stop:["When clean HTML beats another schema plugin",`<p>Skip paying monthly plugin fees just to print static JSON-LD. Once LocalBusiness and Service blocks match your live copy, they stay accurate until your hours, address or services change.</p>
+<p>Does your WordPress theme clash with your SEO plugin, or are you rebuilding trade pages? See <a href="web-design.html">what sits inside a MarcoSEO web build</a> or <a href="book.html">book a quick site review</a>.</p>`],
+ faq:[
+  ["Is JSON-LD better than Microdata or RDFa?",`Yes. In its ${out("https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data?hl=en","structured data guide")}, Google specifically recommends JSON-LD because it sits cleanly in one script tag without wrapping visible HTML layout elements.`],
+  ["Does adding schema markup directly boost my Google ranking?",`No. Google states structured data enables rich features when eligible, while rankings depend on helpful content and search relevance. Do not buy schema services promised as guaranteed ranking boosts.`],
+  ["Can I put LocalBusiness schema on every single page?","Put full LocalBusiness details primarily on your homepage and contact page, and use Service or BlogPosting on interior pages with Organization as the provider so every page stays focused."],
+  ["What if I have multiple office locations?","Give each physical office its own location page and its own LocalBusiness block with that office's unique street address, phone and hours, matching Google's department and multi-location pattern."]]
+},{
+ // Main search: "robots.txt ai crawlers". Also: "should i block gptbot", "robots.txt for chatgpt"
+ file:"robots-txt-ai-crawlers",spot:11,card:"Separate AI search bots from training scrapers so ChatGPT and Google find you without giving away everything.",published:"2027-01-02",checked:"2027-01-02",checkedWords:"January 2, 2027",by:"Checked against official crawler docs on",
+ title:"Which AI Crawlers Should robots.txt Allow or Block? | MarcoSEO",
+ desc:"Allow AI search bots like OAI-SearchBot and Claude-SearchBot while choosing whether to block GPTBot, ClaudeBot and Google-Extended. Includes Bing 2027 rules.",
+ h1:"Which AI crawlers should my robots.txt allow or block?",
+ answer:"Allow AI search bots such as OAI-SearchBot, Claude-SearchBot and PerplexityBot in your robots.txt file if you want your pages cited when buyers ask ChatGPT, Claude or Perplexity. Block training bots such as GPTBot, ClaudeBot and Google-Extended if you want your writing kept out of future model training.",
+ table:{h:"Pick the crawler rule set that fits your goal",lead:"Search companies now split live answer retrieval from model training into separate crawler names.",
+  heads:["Your business goal","Rule to apply"],
+  rows:[["Stay visible in ChatGPT, Claude and Perplexity search",'<a href="#split">Allow search bots and decide separately on training</a>'],
+   ["Block AI training without hurting Google or Bing Search",'<a href="#google-bing">Check Google-Extended and Bing 2027 controls</a>'],
+   ["Keep private portals or drafts out of Google altogether",'<a href="#hide">Use noindex or a password, not robots.txt alone</a>'],
+   ["Confirm your host is not blocking search bots by mistake",'<a href="#check">Check your live robots.txt and firewall settings</a>'],
+   ["Generate a ready-to-paste robots.txt file",'<a href="#maker">Build your custom robots.txt policy</a>']]},
+ steps:[
+  ["split","The split between search bots and training bots",`<p>One blanket block can hide your shop from buyers asking AI for local quotes. OpenAI separates ${out("https://developers.openai.com/api/docs/bots","its published crawlers")}: <b>OAI-SearchBot</b> indexes for ChatGPT search links, <b>GPTBot</b> trains models, and <b>ChatGPT-User</b> runs user-initiated fetches.</p>
+<p>Anthropic documents the same split across ${out("https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler","its three web crawlers")}. <b>Claude-SearchBot</b> indexes for search, <b>ClaudeBot</b> collects training data, and <b>Claude-User</b> fetches on demand.</p>
+<p>Meanwhile, ${out("https://docs.perplexity.ai/docs/resources/perplexity-crawlers","Perplexity's crawler docs")} confirm <b>PerplexityBot</b> surfaces search links and is not used to train foundation models. A separate user-fetch bot handles live clicks.</p>`],
+  ["google-bing","Google and Bing's 2027 training preference changes",`<p>On Google, <b>Googlebot</b> powers standard Search and AI Overviews. ${out("https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers?hl=en","Google-Extended")} is a separate <code>robots.txt</code> token to control Gemini training without blocking Google Search. Google also plans to support <code>user-agent: __usage_ai-training</code> in early 2027.</p>
+<p>Microsoft announced an update in its ${out("https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding","October 2026 Bing crawler post")}. Starting February 1, 2027, Bing replaces <code>NoArchive</code> and <code>NoCache</code> training controls with dedicated AI Training and AI Grounding preferences. Sites have until March 1, 2027 to update older tags.</p>`],
+  ["hide","Why robots.txt never hides a private page by itself",`<p>Never rely on <code>robots.txt</code> to hide client invoices, draft offers or private portals. ${out("https://developers.google.com/search/docs/crawling-indexing/robots/intro?hl=en","Google's robots.txt guide")} warns that disallow rules block crawling, not indexing. If another page links to that URL, it can still show in search without a snippet.</p>
+<p>To keep a page off search completely, allow crawling with a <code>noindex</code> tag or protect the folder with a password.</p>`],
+  ["check","Check your live file and firewall before blaming SEO",`<p>Open your browser and add <b>/robots.txt</b> to your domain. Watch for <code>User-agent: *</code> with <code>Disallow: /</code>, or a direct block on <b>OAI-SearchBot</b>.</p>
+<p>Firewall rules at your host can block bots even when your text file allows them. ${out("https://developers.openai.com/api/docs/bots","OpenAI notes")} owners should verify security rules and allow roughly 24 hours for crawler updates to adjust. See <a href="rank-in-chatgpt.html">our guide to showing up in ChatGPT</a> for the next steps.</p>`],
+  ["maker","Build your robots.txt rules by goal",`<p>Pick the policy matching how you want search and AI tools to treat your site, following ${out("https://developers.google.com/search/docs/crawling-indexing/robots/intro?hl=en","Google's syntax rules")}. Copy the result and save it at the root of your site as <b>robots.txt</b>.</p>`]],
+ stop:["When one plain text file is enough",`<p>Most local service businesses want buyers on ChatGPT, Claude, Perplexity and Google to find their services, phone number and service area. Allowing the search crawlers while choosing your comfort level on training bots takes one plain text edit and costs nothing.</p>
+<p>If your hosting platform locks root files, or your firewall drops crawler traffic without warning, ask us to check it inside <a href="aeo-services.html">our AEO setup</a> or <a href="website-maintenance.html">monthly website maintenance</a>.</p>`],
+ faq:[
+  ["Does blocking GPTBot or ClaudeBot hurt my Google ranking?",`No. Googlebot runs separately from OpenAI and Anthropic crawlers. Blocking GPTBot or ClaudeBot stops model training fetches from those companies without touching your Google Search visibility.`],
+  ["What happens if a customer clicks or pastes my link into ChatGPT or Claude?",`User-initiated fetches such as ChatGPT-User and Claude-User happen when a real person asks about your page. Both ${out("https://developers.openai.com/api/docs/bots","OpenAI")} and ${out("https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler","Anthropic")} note those user-triggered actions behave differently from background training crawlers.`],
+  ["How long after updating robots.txt do crawlers re-check?",`According to ${out("https://developers.openai.com/api/docs/bots","OpenAI's bot documentation")}, it takes approximately 24 hours for OpenAI systems to adjust to a robots.txt update once cached.`],
+  ["Can I use Crawl-delay in robots.txt for Googlebot?",`No. Google ignores Crawl-delay directives, though ${out("https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler","Anthropic")} states its bots respect Crawl-delay settings if crawler traffic needs slowing down.`]]
 }];};
 // guides.html: every guide in one list. spot is its place in the list, card is its one line there
 const hub=(all,{head,nav,foot,end,END_FONTS},art)=>{

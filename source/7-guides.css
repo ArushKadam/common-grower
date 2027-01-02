@@ -199,6 +199,35 @@
 .gd-ans strong { font-size: clamp(4rem, 8vw, 6.5rem); font-weight: 500; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 html:not(.js) .gd-ask { display: none; }
 
+/* diagrams and builders for technical guides */
+.gd-route, .gd-keepdrop, .gd-bots { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.gd-route figcaption, .gd-keepdrop figcaption, .gd-bots figcaption { grid-column: 1 / -1; margin-top: 0; }
+.gd-rcol, .gd-kd, .gd-bgroup { min-width: 0; padding: 1.35rem 1.4rem 1.5rem; border-radius: 12px; background: var(--card); }
+.gd-rcol--main, .gd-kd--drop, .gd-bgroup--mute { background: var(--text); color: #FFFFFF; }
+.gd-rcol--side { background: var(--next); color: var(--text); }
+.gd-kd--keep { background: var(--next); color: var(--text); }
+.gd-bgroup { background: var(--card); border: 2px solid var(--text); }
+.gd-bgroup--mute { border-color: var(--text); }
+.gd-rlab, .gd-kd p, .gd-btog { font-weight: 600; font-size: 1rem; margin-bottom: .9rem; }
+.gd-route ul, .gd-keepdrop ul, .gd-bots ul { display: grid; gap: .75rem; }
+.gd-route li, .gd-keepdrop li, .gd-bots li { display: flex; flex-direction: column; gap: .18rem; padding: .75rem .9rem; border-radius: 8px; background: rgba(255, 255, 255, .12); line-height: 1.35; }
+.gd-rcol--side li, .gd-kd--keep li, .gd-bgroup:not(.gd-bgroup--mute) li { background: rgba(255, 255, 255, .72); }
+.gd-route li span, .gd-keepdrop li span, .gd-bots li span { font-size: .9375rem; opacity: .92; }
+.gd-bots code { font: 600 .9375rem/1.3 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; word-break: break-word; }
+
+.gd-builder { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.gd-build-in { display: flex; flex-direction: column; gap: .9rem; }
+.gd-field { display: flex; flex-direction: column; gap: .35rem; font-size: .9375rem; font-weight: 500; }
+.gd-field input { width: 100%; min-width: 0; min-height: 44px; padding: .55rem .8rem; border: 1.5px solid #B7BEC5; border-radius: 8px; background: #FFFFFF; color: var(--text); font: inherit; }
+.gd-field input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gd-build-out { justify-content: flex-start; gap: .8rem; background: var(--text); color: #FFFFFF; }
+.gd-out-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; font-size: .9375rem; color: #D3D8DC; }
+.gd-copy { min-height: 44px; padding: .45rem 1rem; border: 0; border-radius: 8px; background: var(--next); color: var(--text); font: 600 .9375rem/1 inherit; cursor: pointer; }
+.gd-copy:hover { filter: brightness(1.04); }
+.gd-copy:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+.gd-build-out pre { margin: 0; max-width: 100%; overflow-x: auto; font: 400 .875rem/1.55 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; white-space: pre-wrap; word-break: break-word; color: #FAFBFB; }
+.gd-build-out code { font: inherit; }
+
 /* the next guide, just before the closing section */
 .gd-next { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); width: var(--wide); min-height: 340px; margin: 0 auto var(--gap); overflow: hidden; border-radius: var(--round); background: var(--ground); color: var(--ink); }
 .gd-next .gd-words { display: flex; flex-direction: column; gap: .9rem; padding: clamp(1.4rem, 2.8vw, 2.6rem); }
@@ -232,7 +261,7 @@ html:not(.js) .gd-ask { display: none; }
   .gd-flow li + li { margin-top: -8px !important; }
   .gd-lists { grid-template-columns: 1fr; }
   .gd-take ol { grid-template-columns: 1fr 1fr; }
-  .gd-code, .gd-try { grid-template-columns: minmax(0, 1fr); }
+  .gd-code, .gd-try, .gd-route, .gd-keepdrop, .gd-bots { grid-template-columns: minmax(0, 1fr); }
   .gd-ask { border-radius: var(--round) var(--round) 0 0; }
   .gd-ans { border-radius: 0 0 var(--round) var(--round); }
   .gd-tree ul { gap: .5rem; }

@@ -33,4 +33,96 @@
     $("[data-out]").textContent = jobs;
     $("[data-unit]").textContent = `extra ${jobs === 1 ? "job" : "jobs"} a month to break even`;
   });
+
+  // copy buttons on guide code builders
+  document.querySelectorAll(".gd-copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = document.getElementById(btn.dataset.copy);
+      if (!code) return;
+      const old = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        btn.textContent = "Copied";
+      } catch {
+        const r = document.createRange();
+        r.selectNodeContents(code);
+        const s = getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        btn.textContent = "Selected text";
+      }
+      setTimeout(() => { btn.textContent = old; }, 1600);
+    });
+  });
+
+  // llms.txt v2.1 builder
+  const llms = document.querySelector(".gd-llms");
+  if (llms) {
+    const updateLlms = () => {
+      const mode = llms.querySelector("[name=llms-mode]:checked")?.value || "local";
+      const name = llms.querySelector("#llms-name").value.trim() || "Your Business";
+      const city = llms.querySelector("#llms-city").value.trim() || "Your City";
+      const note = llms.querySelector("#llms-note").value.trim() || "Plain summary of what your business sells.";
+      const raw = llms.querySelector("#llms-url").value.trim().replace(/\/+$/, "") || "https://example.com";
+      const list = mode === "saas"
+        ? `## Product & Docs\n- [Features](${raw}/features.html): core workflows, integrations and limits.\n- [Pricing](${raw}/pricing.html): current monthly and annual plans.\n- [Documentation](${raw}/docs/): setup guides and API reference.`
+        : `## Services\n- [Main services](${raw}/services.html): repairs, installs and standard service areas.\n- [Book a visit](${raw}/book.html): call or request an appointment online.`;
+      llms.querySelector("#llms-code").textContent = `# ${name}\n\n> ${note.replace(/\.$/, "")} serving ${city}.\n\n${list}`;
+    };
+    llms.addEventListener("input", (e) => {
+      if (e.target.name === "llms-mode") {
+        const isSaas = e.target.value === "saas";
+        llms.querySelector("#llms-name").value = isSaas ? "Pinecrest Software" : "Rivera Plumbing";
+        llms.querySelector("#llms-city").value = isSaas ? "United States" : "Fremont and Hayward, CA";
+        llms.querySelector("#llms-note").value = isSaas ? "Scheduling and job-tracking app for field crews." : "Licensed residential plumbing, water heaters and drain clearing.";
+      }
+      updateLlms();
+    });
+    updateLlms();
+  }
+
+  // LocalBusiness JSON-LD builder
+  const schemaBox = document.querySelector(".gd-schema");
+  if (schemaBox) {
+    const updateSchema = () => {
+      const kind = schemaBox.querySelector("[name=sc-kind]:checked")?.value || "shop";
+      const name = schemaBox.querySelector("#sc-name").value.trim() || "Your Business";
+      const phone = schemaBox.querySelector("#sc-phone").value.trim() || "+1-555-010-0000";
+      const cityRaw = schemaBox.querySelector("#sc-city").value.trim() || "Fremont, CA";
+      const url = schemaBox.querySelector("#sc-url").value.trim() || "https://example.com";
+      const [loc, reg] = cityRaw.split(",").map((x) => x.trim());
+      const obj = { "@context": "https://schema.org", "@type": "LocalBusiness", name, url, telephone: phone };
+      if (kind === "shop") {
+        obj.address = { "@type": "PostalAddress", addressLocality: loc || "Fremont", addressRegion: reg || "CA", addressCountry: "US" };
+      } else {
+        obj.areaServed = cityRaw;
+      }
+      schemaBox.querySelector("#sc-code").textContent = JSON.stringify(obj, null, 2);
+    };
+    schemaBox.addEventListener("input", updateSchema);
+    updateSchema();
+  }
+
+  // robots.txt policy builder
+  const robotsBox = document.querySelector(".gd-robots");
+  if (robotsBox) {
+    const updateRobots = () => {
+      const mode = robotsBox.querySelector("[name=rb-mode]:checked")?.value || "hybrid";
+      const hide = robotsBox.querySelector("#rb-hide").value.trim();
+      const map = robotsBox.querySelector("#rb-map").value.trim() || "https://example.com/sitemap.xml";
+      const lines = ["User-agent: *", "Allow: /"];
+      if (hide) lines.push(`Disallow: ${hide.startsWith("/") ? hide : "/" + hide}`);
+      if (mode === "open") {
+        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: GPTBot", "Allow: /", "", "User-agent: ClaudeBot", "Allow: /");
+      } else if (mode === "strict") {
+        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: Google-Extended", "Disallow: /", "", "User-agent: OAI-SearchBot", "Disallow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: Claude-SearchBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: PerplexityBot", "Disallow: /");
+      } else {
+        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: Claude-SearchBot", "Allow: /", "", "User-agent: PerplexityBot", "Allow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: Google-Extended", "Disallow: /");
+      }
+      lines.push("", `Sitemap: ${map}`);
+      robotsBox.querySelector("#rb-code").textContent = lines.join("\n");
+    };
+    robotsBox.addEventListener("input", updateRobots);
+    updateRobots();
+  }
 })();

@@ -13,6 +13,9 @@ const COVERS={
  "rank-in-chatgpt":{ground:"tan",h:933,at:"60% 50%",alt:"Two hands typing on a phone in the dark"},
  "seo-cost-small-business":{ground:"grey",h:924,at:"36% 45%",alt:"A card machine with a long curl of blank receipt paper"},
  "how-to-choose-an-seo-company":{ground:"white",h:951,at:"50% 50%",alt:"Two business people shaking hands across an office desk"},
+ "do-i-need-llms-txt":{ground:"ink",h:1019,at:"50% 42%",alt:"Curved wooden library bookshelves filled with rows of reference books"},
+ "schema-markup-small-business":{ground:"grey",h:895,at:"50% 45%",alt:"A fountain pen signing a tidy business document on a desk"},
+ "robots-txt-ai-crawlers":{ground:"tan",h:860,at:"50% 45%",alt:"A closed metal scissor gate locked with a small brass padlock"},
 };
 const photo=(name,w,h,alt,extra="")=>`<img src="assets/guides/${name}-${w}.webp" width="${w}" height="${h}" alt="${alt}"${extra}>`;
 const ground=file=>{if(!COVERS[file])throw Error("guide-art.js: "+file+" has no cover photo yet. guide-photos/README.md says how to add one");return COVERS[file].ground};
@@ -56,6 +59,58 @@ const figures=({plans,SALE})=>{
  "seo-cost-small-business":{
   limits:["So it runs high",fig("gd-scale",`<div class="gd-axis" role="img" aria-label="A price line from $0 to $${usd(top)} a month. The most common price in both surveys is $500 to $1,000. The average from Ahrefs is $3,209. Our plans are ${now.map(p=>"$"+usd(p.n)).join(", ")}."><span class="band" style="left:${at(500)};width:${at(500)}"><em>Most common<b>$500 to $1,000</b></em></span><span class="mark" style="left:${at(3209)}"><em>The "average"<b>$3,209</b></em></span>${now.map(p=>`<span class="plan" style="left:${at(p.n)}"><em>${p.name}<b>$${usd(p.n)}</b></em></span>`).join("")}</div>`,"Dollars a month. Survey prices are above the line and our three plans are below it.")],
   earn:["before those jobs come",fig("gd-try gd-even",`<div class="gd-ask"><label for="ev-p">Monthly price <output for="ev-p" data-p>$${usd(low)}</output></label><input id="ev-p" type="range" min="250" max="${top}" step="250" value="${low}"><label for="ev-k">What you keep from one job <output for="ev-k" data-k>$${usd(keep)}</output></label><input id="ev-k" type="range" min="50" max="2000" step="50" value="${keep}"></div><p class="gd-ans" aria-live="polite"><strong data-out>${Math.ceil(low/keep)}</strong><span data-unit>extra jobs a month to break even</span></p>`,"Move the two sliders to your own numbers. Setup is not included.")]},
+ "do-i-need-llms-txt":{
+  who:["agentic browsing checks",fig("gd-route",`<div class="gd-rcol gd-rcol--main"><p class="gd-rlab">Web &amp; local search</p><ul><li><b>Google &amp; AI Overviews</b><span>Reads HTML pages, ignores llms.txt</span></li><li><b>ChatGPT Search</b><span>Crawls live web pages with OAI-SearchBot</span></li><li><b>Claude Search</b><span>Reads normal web pages with Claude-SearchBot</span></li></ul></div><div class="gd-rcol gd-rcol--side"><p class="gd-rlab">Docs &amp; coding agents</p><ul><li><b>Coding &amp; API assistants</b><span>Fetches /llms.txt for clean Markdown links</span></li><li><b>Chrome Lighthouse audit</b><span>Checks for /llms.txt under agentic browsing</span></li><li><b>Software doc hosts</b><span>Generate /llms.txt automatically on docs sites</span></li></ul></div>`,"Where search tools read vs. where coding and documentation agents look.")],
+  build:["Upload that plain text file",fig("gd-try gd-builder gd-llms",`<div class="gd-ask gd-build-in"><fieldset><legend>Pick a starting shape</legend><label><input type="radio" name="llms-mode" value="local" checked><span>Local service shop</span></label><label><input type="radio" name="llms-mode" value="saas"><span>Software or B2B</span></label></fieldset><label class="gd-field" for="llms-name"><span>Business name</span><input id="llms-name" type="text" value="Rivera Plumbing"></label><label class="gd-field" for="llms-city"><span>Town or service area</span><input id="llms-city" type="text" value="Fremont and Hayward, CA"></label><label class="gd-field" for="llms-note"><span>What you do (one plain line)</span><input id="llms-note" type="text" value="Licensed residential plumbing, water heaters and drain clearing."></label><label class="gd-field" for="llms-url"><span>Main website address</span><input id="llms-url" type="url" value="https://example.com"></label></div><div class="gd-ans gd-build-out"><div class="gd-out-top"><span>/llms.txt preview</span><button type="button" class="gd-copy" data-copy="llms-code">Copy file text</button></div><pre><code id="llms-code"># Rivera Plumbing
+
+> Licensed residential plumbing, water heaters and drain clearing in Fremont and Hayward, CA.
+
+## Services
+- [Emergency plumbing](https://example.com/emergency-plumbing.html): same-day leak and pipe repair.
+- [Book a visit](https://example.com/book.html): call or request an arrival window online.</code></pre></div>`,"A made-up example. Edit any box and copy the text into a plain /llms.txt file.")]},
+ "schema-markup-small-business":{
+  dropped:["filtered out",fig("gd-keepdrop",`<div class="gd-kd gd-kd--keep"><p>Worth keeping</p><ul><li><b>LocalBusiness</b><span>Matches visible name, address and hours</span></li><li><b>Service</b><span>Labels what each trade page sells</span></li><li><b>BlogPosting</b><span>Shows author and checked date</span></li></ul></div><div class="gd-kd gd-kd--drop"><p>Skip or dropped</p><ul><li><b>FAQPage rich results</b><span>Removed from Google Search in May 2026</span></li><li><b>Self-serving star ratings</b><span>Reviews on your own site are filtered out</span></li><li><b>Hidden schema claims</b><span>Anything missing from visible text breaks rules</span></li></ul></div>`,"What helps Google understand your pages vs. markup that no longer pays off.")],
+  test:["Paste your code or page address",fig("gd-try gd-builder gd-schema",`<div class="gd-ask gd-build-in"><fieldset><legend>Where you meet customers</legend><label><input type="radio" name="sc-kind" value="shop" checked><span>Customers visit a shop</span></label><label><input type="radio" name="sc-kind" value="sab"><span>You drive to them</span></label></fieldset><label class="gd-field" for="sc-name"><span>Business name</span><input id="sc-name" type="text" value="Rivera Plumbing"></label><label class="gd-field" for="sc-phone"><span>Public phone</span><input id="sc-phone" type="text" value="+1-555-014-8820"></label><label class="gd-field" for="sc-city"><span>City and state</span><input id="sc-city" type="text" value="Fremont, CA"></label><label class="gd-field" for="sc-url"><span>Website address</span><input id="sc-url" type="url" value="https://example.com"></label></div><div class="gd-ans gd-build-out"><div class="gd-out-top"><span>JSON-LD snippet</span><button type="button" class="gd-copy" data-copy="sc-code">Copy JSON-LD</button></div><pre><code id="sc-code">{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Rivera Plumbing",
+  "url": "https://example.com",
+  "telephone": "+1-555-014-8820",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Fremont",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+  }
+}</code></pre></div>`,"A made-up example. Put it inside a script type application/ld+json tag on your homepage.")]},
+ "robots-txt-ai-crawlers":{
+  split:["separate user-fetch bot",fig("gd-bots",`<div class="gd-bgroup"><p class="gd-btog">Search &amp; live citations</p><ul><li><code>Googlebot</code><span>Google Search &amp; AI Overviews</span></li><li><code>OAI-SearchBot</code><span>ChatGPT search answers</span></li><li><code>Claude-SearchBot</code><span>Claude web search</span></li><li><code>PerplexityBot</code><span>Perplexity search links (no model training)</span></li></ul></div><div class="gd-bgroup gd-bgroup--mute"><p class="gd-btog">AI model training</p><ul><li><code>Google-Extended</code><span>Gemini training &amp; grounding control</span></li><li><code>GPTBot</code><span>OpenAI model training</span></li><li><code>ClaudeBot</code><span>Anthropic model training</span></li><li><code>__usage_ai-training</code><span>Google early-2027 shared preference token</span></li></ul></div>`,"Live search bots read pages so buyers can find you. Training bots collect copy to build future models.")],
+  maker:["save it at the root of your site",fig("gd-try gd-builder gd-robots",`<div class="gd-ask gd-build-in"><fieldset><legend>Pick your policy</legend><label><input type="radio" name="rb-mode" value="hybrid" checked><span>Allow AI search, block training</span></label><label><input type="radio" name="rb-mode" value="open"><span>Allow all search and training</span></label><label><input type="radio" name="rb-mode" value="strict"><span>Search engines only</span></label></fieldset><label class="gd-field" for="rb-hide"><span>Folder to keep out of crawl (optional)</span><input id="rb-hide" type="text" value="/admin/"></label><label class="gd-field" for="rb-map"><span>Your sitemap link</span><input id="rb-map" type="url" value="https://example.com/sitemap.xml"></label></div><div class="gd-ans gd-build-out"><div class="gd-out-top"><span>/robots.txt file</span><button type="button" class="gd-copy" data-copy="rb-code">Copy robots.txt</button></div><pre><code id="rb-code">User-agent: *
+Allow: /
+Disallow: /admin/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml</code></pre></div>`,"Pick one rule set and replace example.com with your real domain.")]},
  };};
 // the website check in "not on Google Maps" is a search box with its two answers
 const site=fig("gd-site",`<p class="gd-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><span>site:example.com</span></p><dl><div><dt>Pages come up</dt><dd>Google has your site. Work on how it ranks.</dd></div><div><dt>Nothing comes up</dt><dd>Google may not have it yet.</dd></div></dl>`,"Put your own web address after the colon.");

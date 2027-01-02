@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=92c91c00">
+<link rel="stylesheet" href="style.css?v=c56bb4c7">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How much does SEO cost for a small business?","description":"What SEO companies say they charge, what our own plans cost and include, and how many extra jobs a monthly price has to bring in to pay for itself.","url":"https://marcoseo.com/seo-cost-small-business.html","mainEntityOfPage":"https://marcoseo.com/seo-cost-small-business.html","image":"https://marcoseo.com/assets/guides/seo-cost-small-business-share.jpg","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"},"publisher":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I have to pay Google for SEO?","acceptedAnswer":{"@type":"Answer","text":"No. It costs nothing (opens in a new tab) to appear in the regular results, and Google does not take money to rank a site there. You pay for the work, not the spot. Ads are separate."}},{"@type":"Question","name":"Can I pay once instead of every month?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. In SE Ranking's survey (opens in a new tab), one-time projects most commonly cost $500 to $2,000. That can suit a clear job, such as fixing five pages. Writing new pages and asking for reviews is work that goes on."}},{"@type":"Question","name":"Does a higher price mean better results?","acceptedAnswer":{"@type":"Answer","text":"Not by itself, and neither survey shows that it does. Look at what gets done each month and whether calls go up."}}]}]}</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
@@ -240,6 +240,98 @@
     $("[data-out]").textContent = jobs;
     $("[data-unit]").textContent = `extra ${jobs === 1 ? "job" : "jobs"} a month to break even`;
   });
+
+  // copy buttons on guide code builders
+  document.querySelectorAll(".gd-copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = document.getElementById(btn.dataset.copy);
+      if (!code) return;
+      const old = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        btn.textContent = "Copied";
+      } catch {
+        const r = document.createRange();
+        r.selectNodeContents(code);
+        const s = getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        btn.textContent = "Selected text";
+      }
+      setTimeout(() => { btn.textContent = old; }, 1600);
+    });
+  });
+
+  // llms.txt v2.1 builder
+  const llms = document.querySelector(".gd-llms");
+  if (llms) {
+    const updateLlms = () => {
+      const mode = llms.querySelector("[name=llms-mode]:checked")?.value || "local";
+      const name = llms.querySelector("#llms-name").value.trim() || "Your Business";
+      const city = llms.querySelector("#llms-city").value.trim() || "Your City";
+      const note = llms.querySelector("#llms-note").value.trim() || "Plain summary of what your business sells.";
+      const raw = llms.querySelector("#llms-url").value.trim().replace(/\/+$/, "") || "https://example.com";
+      const list = mode === "saas"
+        ? `## Product & Docs\n- [Features](${raw}/features.html): core workflows, integrations and limits.\n- [Pricing](${raw}/pricing.html): current monthly and annual plans.\n- [Documentation](${raw}/docs/): setup guides and API reference.`
+        : `## Services\n- [Main services](${raw}/services.html): repairs, installs and standard service areas.\n- [Book a visit](${raw}/book.html): call or request an appointment online.`;
+      llms.querySelector("#llms-code").textContent = `# ${name}\n\n> ${note.replace(/\.$/, "")} serving ${city}.\n\n${list}`;
+    };
+    llms.addEventListener("input", (e) => {
+      if (e.target.name === "llms-mode") {
+        const isSaas = e.target.value === "saas";
+        llms.querySelector("#llms-name").value = isSaas ? "Pinecrest Software" : "Rivera Plumbing";
+        llms.querySelector("#llms-city").value = isSaas ? "United States" : "Fremont and Hayward, CA";
+        llms.querySelector("#llms-note").value = isSaas ? "Scheduling and job-tracking app for field crews." : "Licensed residential plumbing, water heaters and drain clearing.";
+      }
+      updateLlms();
+    });
+    updateLlms();
+  }
+
+  // LocalBusiness JSON-LD builder
+  const schemaBox = document.querySelector(".gd-schema");
+  if (schemaBox) {
+    const updateSchema = () => {
+      const kind = schemaBox.querySelector("[name=sc-kind]:checked")?.value || "shop";
+      const name = schemaBox.querySelector("#sc-name").value.trim() || "Your Business";
+      const phone = schemaBox.querySelector("#sc-phone").value.trim() || "+1-555-010-0000";
+      const cityRaw = schemaBox.querySelector("#sc-city").value.trim() || "Fremont, CA";
+      const url = schemaBox.querySelector("#sc-url").value.trim() || "https://example.com";
+      const [loc, reg] = cityRaw.split(",").map((x) => x.trim());
+      const obj = { "@context": "https://schema.org", "@type": "LocalBusiness", name, url, telephone: phone };
+      if (kind === "shop") {
+        obj.address = { "@type": "PostalAddress", addressLocality: loc || "Fremont", addressRegion: reg || "CA", addressCountry: "US" };
+      } else {
+        obj.areaServed = cityRaw;
+      }
+      schemaBox.querySelector("#sc-code").textContent = JSON.stringify(obj, null, 2);
+    };
+    schemaBox.addEventListener("input", updateSchema);
+    updateSchema();
+  }
+
+  // robots.txt policy builder
+  const robotsBox = document.querySelector(".gd-robots");
+  if (robotsBox) {
+    const updateRobots = () => {
+      const mode = robotsBox.querySelector("[name=rb-mode]:checked")?.value || "hybrid";
+      const hide = robotsBox.querySelector("#rb-hide").value.trim();
+      const map = robotsBox.querySelector("#rb-map").value.trim() || "https://example.com/sitemap.xml";
+      const lines = ["User-agent: *", "Allow: /"];
+      if (hide) lines.push(`Disallow: ${hide.startsWith("/") ? hide : "/" + hide}`);
+      if (mode === "open") {
+        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: GPTBot", "Allow: /", "", "User-agent: ClaudeBot", "Allow: /");
+      } else if (mode === "strict") {
+        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: Google-Extended", "Disallow: /", "", "User-agent: OAI-SearchBot", "Disallow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: Claude-SearchBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: PerplexityBot", "Disallow: /");
+      } else {
+        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: Claude-SearchBot", "Allow: /", "", "User-agent: PerplexityBot", "Allow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: Google-Extended", "Disallow: /");
+      }
+      lines.push("", `Sitemap: ${map}`);
+      robotsBox.querySelector("#rb-code").textContent = lines.join("\n");
+    };
+    robotsBox.addEventListener("input", updateRobots);
+    updateRobots();
+  }
 })();
 </script>
 <i id="page-ready" hidden></i>
