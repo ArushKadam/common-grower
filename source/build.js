@@ -97,7 +97,7 @@ const QA=[
   ["Should I reply to bad reviews?","Yes, calmly and briefly. Future customers read your reply as closely as the review. Our guide shows <a href=\"remove-google-review.html\">which reviews Google will remove, and how to report one</a>."]]],
  ["Working with us",[
   ["What happens on the free consultation?","You tell us about your business. We talk through how people find you and suggest a first step."],
-  ["Who do you work with?","Small, local service businesses that want steady, clear help getting found and booked. We have a guide to <a href=\"auto-detailing-seo.html\">SEO for auto detailing, PPF and ceramic coating shops</a>, and one to <a href=\"hvac-seo.html\">SEO for HVAC companies</a>."]]]];
+  ["Who do you work with?","Small, local service businesses that want steady, clear help getting found and booked. We have a guide to <a href=\"auto-detailing-seo.html\">SEO for auto detailing, PPF and ceramic coating shops</a>, one to <a href=\"hvac-seo.html\">SEO for HVAC companies</a>, and one to <a href=\"roofing-seo.html\">SEO for roofing companies</a>."]]]];
 // ---------- shared ----------
 const head=(title,desc,ogt,extra="",share="img/og.jpg")=>`<!DOCTYPE html>
 <html lang="en">
@@ -144,7 +144,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
 const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html"${page=="guides"?' aria-current="page"':""}>Guides</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
+    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html"${page=="guides"?' aria-current="page"':""}>Guides</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="roofing-seo.html">Roofing SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
@@ -519,7 +519,7 @@ const index=head("Local SEO for Service Businesses | MarcoSEO","MarcoSEO helps l
   <section class="about ruled" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
       <h2 id="about-h" class="rise"><span>A calm guide for your next step</span></h2>
-      <p>We help small, local businesses across the United States grow online, one clear step at a time. See how it works for <a href="auto-detailing-seo.html">detailing shops</a>, <a href="ppf-marketing.html">PPF shops</a>, <a href="ceramic-coating-marketing.html">ceramic coating shops</a> or <a href="hvac-seo.html">HVAC companies</a>.</p>
+      <p>We help small, local businesses across the United States grow online, one clear step at a time. See how it works for <a href="auto-detailing-seo.html">detailing shops</a>, <a href="ppf-marketing.html">PPF shops</a>, <a href="ceramic-coating-marketing.html">ceramic coating shops</a>, <a href="hvac-seo.html">HVAC companies</a> or <a href="roofing-seo.html">roofing companies</a>.</p>
       <p>Fieldwork SEO Studio is MarcoSEO's keyword research and website planning tool. It helps research search demand, group related keywords, plan landing pages and review search performance using authorized Google data. <a href="privacy.html#fieldwork">Learn how Fieldwork handles Google data.</a></p>
     </div>
   </section>
@@ -614,7 +614,7 @@ const PRIVACY=[
 <p>Each has its own privacy policy. We may also share details if the law requires it.</p>`],
  ["The free check",`<p>The service and town you type into the free check stay in your browser. If you then choose to book a call, they are copied into the booking form, and we only get them if you press Book my call.</p>
 <p>While you answer the booking questions, your answers are kept in your browser tab so a reload does not lose them. They are removed once you book, or when you close the tab.</p>
-<p>The free check links open Google, Yelp or ChatGPT with your search filled in. From there, those companies' own policies apply. Numbers you type into the calculator on our HVAC page stay in your browser too.</p>`],
+<p>The free check links open Google, Yelp or ChatGPT with your search filled in. From there, those companies' own policies apply. Numbers you type into the calculators on our HVAC and roofing pages stay in your browser too.</p>`],
  ["Fieldwork SEO Studio and Google data",`<p>Fieldwork SEO Studio, a MarcoSEO research tool, helps businesses plan website content using search demand and performance data. Connecting Google is optional; demonstration mode does not access your Google account.</p>
 <p>When you authorize the Google Ads connection, Fieldwork uses an OAuth access token and, where configured, a refresh token and your selected Ads customer ID. It sends keyword candidates, geographic targets and language settings to Google to request keyword ideas and historical metrics such as estimated search volume, advertiser competition and bid ranges. Fieldwork uses these results to prioritize search opportunities, organize page plans and prepare SEO reports. Its Ads integration performs planning reads; it does not create campaigns, change budgets or buy advertising.</p>
 <p>Optional Google Search Console and Google Analytics connections, when separately authorized, read search query and page performance and aggregate organic conversion statistics to identify improvement opportunities.</p>
@@ -644,6 +644,9 @@ const film=require("./ppf-and-coating.js")({head,nav,foot,end,ask,CTA,I,plans,SA
 
 // ---------- HVAC SEO ----------
 const hvac=require("./hvac-seo.js")({head,nav,foot,end,ask,shots,CTA,I,plans,SALE,usd,END_FONTS});
+
+// ---------- Roofing SEO ----------
+const roofing=require("./roofing-seo.js")({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS});
 
 // ---------- guides (one question each) ----------
 const guides=require("./guides.js")({head,nav,foot,end,ask,plans,SALE,usd,END_FONTS});
@@ -689,16 +692,16 @@ ${TERMS.map(([t,b])=>`  <h2>${t}</h2>\n${b}`).join("\n")}
 `+foot("terms");
 
 const tidy=s=>s.replace(/(\d\.\d)00\b/g,"$1");
-fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);fs.writeFileSync(out+"book.html",book);fs.writeFileSync(out+"auto-detailing-seo.html",detail);fs.writeFileSync(out+"privacy.html",priv);fs.writeFileSync(out+"terms.html",terms);fs.writeFileSync(out+"hvac-seo.html",hvac);fs.writeFileSync(out+"ppf-marketing.html",film.ppf);fs.writeFileSync(out+"ceramic-coating-marketing.html",film.coating);
+fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.html",ans);fs.writeFileSync(out+"pricing.html",pri);fs.writeFileSync(out+"book.html",book);fs.writeFileSync(out+"auto-detailing-seo.html",detail);fs.writeFileSync(out+"privacy.html",priv);fs.writeFileSync(out+"terms.html",terms);fs.writeFileSync(out+"hvac-seo.html",hvac);fs.writeFileSync(out+"roofing-seo.html",roofing);fs.writeFileSync(out+"ppf-marketing.html",film.ppf);fs.writeFileSync(out+"ceramic-coating-marketing.html",film.coating);
 for(const g of guides)fs.writeFileSync(out+g.file+".html",g.html);
-for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"],["ppf-marketing","ppf-marketing.html"],["ceramic-coating-marketing","ceramic-coating-marketing.html"],...guides.map(g=>[g.file,g.file+".html"])]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
+for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"],["roofing-seo","roofing-seo.html"],["ppf-marketing","ppf-marketing.html"],["ceramic-coating-marketing","ceramic-coating-marketing.html"],...guides.map(g=>[g.file,g.file+".html"])]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
-fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-guides.css")+read("8-booking.css")+read("9-coating-hood.css"));
+fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-guides.css")+read("8-booking.css")+read("9-coating-hood.css")+read("10-roofing-seo.css"));
 const m=read("menu-and-forms.js"),from=m.indexOf("// Example screens on the Services"),to=m.indexOf("// Booking form:");
 if(from<0||to<0)throw Error("menu-and-forms.js has lost its markers");
 fs.writeFileSync(out+"main.js",m.slice(0,from)+read("motion.js")+m.slice(to));
 // Each new version of these two files gets its own address, so a browser never runs a new page with an old saved copy
 for(const f of["style.css","main.js"]){const v=require("crypto").createHash("sha256").update(fs.readFileSync(out+f)).digest("hex").slice(0,8);
-for(const p of["index","answers","book","auto-detailing-seo","privacy","terms","hvac-seo","ppf-marketing","ceramic-coating-marketing",...guides.map(g=>g.file)]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
+for(const p of["index","answers","book","auto-detailing-seo","privacy","terms","hvac-seo","roofing-seo","ppf-marketing","ceramic-coating-marketing",...guides.map(g=>g.file)]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
 console.log("Website rebuilt");
