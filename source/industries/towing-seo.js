@@ -22,23 +22,23 @@ const SCENARIOS=[
 ];
 
 const CALLS=[
- ["flatbed tow near me","AWD, lowered or broken axle","They need the right truck the first time.",["Whether you run flatbeds for AWD and low-clearance cars","Your service radius along major highways and exits","Direct dispatch phone number at the very top"]],
- ["emergency towing near me","Stranded on the shoulder","They will tap the first clear Maps listing.",["Real 24-hour dispatch hours if someone answers overnight","Average local ETA range without fake 10-minute promises","Cash and card payment options shown clearly"]],
- ["car lockout service near me","Keys locked inside","They want a fast arrival and honest price range.",["Damage-free air-wedge and tool approach","Hookup or call-out pricing factors explained plainly","Clear local business name matching your truck doors"]],
- ["winch out and recovery near me","Stuck in mud, ditch or snow","A motor club often declines off-road pulls.",["Winch capacity and 4x4 recovery equipment","Photos of real local recoveries you handled","How direct dispatch works without waiting on a call center"]]];
+ ["emergency towing near me","On the shoulder","They tap the first listing that looks real and open.",["24 hours shown only if the night line is answered","An honest arrival range","Cash and card, said plainly"]],
+ ["flatbed tow near me","A car that cannot be dragged","All-wheel drive, lowered, or something broken underneath.",["That you send a flatbed for these","How far along which highways you go","Your dispatch number at the top"]],
+ ["car lockout service near me","Keys on the seat","They want to know the price before you leave the yard.",["How you open it without damage","What the call-out costs and what adds to it","The same business name as on your truck doors"]],
+ ["winch out and recovery near me","Stuck off the road","Their motor club may not come out there.",["Your winch and four-wheel-drive gear","Photos of recoveries you did","That they can call you directly"]]];
 
 const MONTHS=[
- ["Month 1","Google profile accuracy and dispatch text-back","We clean up your Google Business Profile, verify your address or service-area rules, confirm real 24-hour staffing, and turn on missed-call text-back so callers get an immediate reply while you are on a hookup."],
- ["Month 2","Equipment, highway and town pages","We build separate pages for flatbed towing, roadside lockouts and winch recovery, plus pages for the specific corridors and towns your trucks actually cover."],
- ["Month 3","Direct call tracking and compliant reviews","We separate cash-call leads from motor-club traffic, set up clean post-drop review links, and adjust pages sitting below the local Maps pack."]];
+ ["Month 1","A listing that passes Google's rules","Address or service area set the right way, true hours, Yelp matched, and missed-call text-back switched on."],
+ ["Month 2","Your trucks and your roads","We work on five services, such as flatbed, lockout and winch-out, naming the highways you cover."],
+ ["Month 3","Cash calls, counted","We check the dashboard with you and ask which calls were cash and which were club, then lean on the first kind."]];
 
 const FIRST=[
- ["Test your listing from the highway corridor",`Use our <a href="index.html#free-check">free check</a> for towing and roadside help in your town. Check whether spam listings or lead brokers sit above your real local yard.`],
- ["Follow FTC rules on every driver review",`Send a direct review link after the car is safely dropped off. The ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms","FTC review guidance")} forbids buying fake reviews, trading discounts for ratings or suppressing negative feedback.`],
- ["Separate your yard from pure service-area rules","If drivers cannot visit your tow yard, set your service area properly in Google Business Profile. If your lot is staffed for impound pickup, match your signage and paperwork."],
- ["Keep your 24-hour badge honest","Only mark Open 24 hours on Google if a live person or dispatch line answers at 3 AM. Unanswered 24-hour calls hurt conversion and invite angry 1-star reviews."],
- ["Name your trucks and highway exits","Mentioning flatbeds, wheel-lifts, low-clearance garage trucks and the actual interstates or routes you patrol gives drivers and AI tools concrete facts."],
- ["Text missed callers for a pin right away","When a driver calls while you are strapping down chains, an instant text asking for their mile marker and vehicle saves the direct cash tow before they dial the next pin."]];
+ ["Search from the shoulder","On a phone, run our <a href=\"index.html#free-check\">free check</a> for towing and roadside help in your town. Note listings with no real yard or truck behind them."],
+ ["Get the address rule right","If drivers never come to you, show a service area. If your lot handles impound pickup, signs and paperwork should match the listing."],
+ ["Tell the truth about 3 a.m.","Open 24 hours means someone answers. Rings that go nowhere earn one-star reviews."],
+ ["Name trucks and exits","Flatbed, wheel-lift, low-clearance, and the interstate numbers. Concrete words help a driver and a search engine."],
+ ["Ask once the car is dropped",`No discount for it. The ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms","FTC review guidance")} covers fake reviews and hiding bad ones.`],
+ ["Text back for a mile marker","Ask where they are and what they drive, before they tap the next name."]];
 
 const PAGE_JS=()=>{
  const tabs=[...document.querySelectorAll(".tw-simtabs button")];
@@ -72,24 +72,19 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("towing-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
-  ["How much does towing SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and includes Google and Yelp profile cleanup, five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra.`],
-  ["Can SEO bring direct cash calls instead of motor-club dispatches?",`Yes. Motor-club calls come through fixed-rate contracts, while drivers searching Google Maps on a phone call the nearest trusted local company directly.`],
-  ["How fast does towing SEO work?",`Plan on months, not days. Cleaning up Google Business Profile categories, hours and verification can help Maps visibility earlier, while corridor and town pages take longer in busy cities.`],
-  ["Does my tow yard address need to be public?",`If you only dispatch trucks to stranded drivers and never receive customers at a yard, Google asks you to hide the street address and list your service area. Follow Google's rules closely because towing is heavily checked for spam.`],
-  ["Should a towing company run ads or SEO first?",`If trucks are sitting parked this week, start with Google Ads alongside fast dispatch pickup. Build SEO at the same time so you earn organic Maps calls without paying per click on every breakdown.`],
-  ["Can you guarantee first place on Google Maps?",`No. Nobody controls Google rankings. Our Dominate plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your bill, not a claim about controlling Google.`]];
+  ["What does towing SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}, with profile cleanup, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Plan details</a>.`],
+  ["Have you worked with a tow company?","No. You would be our first. Oakridge Towing &amp; Recovery and every screen message are made up."],
+  ["Will this replace motor-club work?",`Do not count on it. It can add calls from drivers who find you themselves. Keep your contracts until those calls are real.`],
+  ["Must my yard address be public?",`Not if customers never visit. Google asks you to hide it and list a service area. Towing is watched closely for spam.`],
+  ["Trucks are parked this week. What now?","Ads, and someone on the phone. Pages take months."],
+  ["Can you promise the top of Maps?",`No. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says no one can")}. Dominate has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`],
+  ["Do you work for the other tow company in town?","City exclusivity is part of Dominate only."],
+  ["What is still mine if I stop?","Your website, domain, pages and primary ownership of your Google Business Profile."]];
 
  const url="https://marcoseo.com/towing-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
   {"@type":"Service",name:"Towing SEO",serviceType:"Search engine optimization and dispatch call follow-up for towing and roadside assistance companies",url,areaServed:"US",provider:{"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"}},
   {"@type":"FAQPage",mainEntity:FAQ.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
-
- const ANSWERS=[
-  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on Dominate. <a href="index.html#pricing">Every plan and full feature list</a> sits in the open on our home page.`],
-  ["Which towing companies have you done this for?","None yet. You would be our first towing client. Oakridge Towing &amp; Recovery and every phone screen on this page are made-up examples. On our call, we check your live Maps spots and show what to fix first."],
-  ["Will you guarantee top rankings on Google?",`No. Google Search Central warns business owners against promises of #1 rankings. Dominate covers your next month if you are not in the Maps top 3 in 90 days.`],
-  ["Will you also work with another tow company in my town?","City exclusivity comes with our Dominate plan only. Starter and Growth do not lock out a nearby yard, so check before choosing a plan."],
-  ["What stays mine if I cancel?",`Your website, your domain, your pages and primary ownership of your Google Business Profile remain yours.`]];
 
  const swap=(t,list)=>list.reduce((x,[a,b])=>{if(!x.includes(a))throw Error("towing-seo.js: shared screen missing: "+a);return x.split(a).join(b)},t);
  const fav1='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1B1E22"/><path d="M7 21h18M9 17h11l3 4H9z" fill="none" stroke="#FF9254" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -112,47 +107,26 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const first=SCENARIOS[0];
  const simPhone=`${topBar}<p class="i-when">Mobile search &middot; <b id="tw-sim-q">${first.query}</b></p><div class="tw-card"><p><b>Oakridge Towing &amp; Recovery</b></p><small>4.9 &middot; 142 Google reviews &middot; Open 24 hours &middot; Avg arrival <span id="tw-sim-eta">${first.eta}</span></small></div><p class="bub-in" id="tw-sim-d1">${first.driver}</p><p class="bub-out" id="tw-sim-r1">${first.reply}</p><p class="bub-in" id="tw-sim-d2">${first.driver2}</p><p class="booked">${I("check")}<span id="tw-sim-bk">${first.booked}</span></p>${bottomBar}`;
 
- return head("Towing SEO for Towing & Roadside Companies | MarcoSEO","Towing SEO that brings direct cash calls instead of low-margin motor-club queues. Try the stranded-driver call simulator and cash-call break-even math.","Towing SEO that wins cash calls on the shoulder",
+ return head("Towing SEO for Towing & Roadside Companies | MarcoSEO","Towing SEO for cash calls: what a stranded driver sees on a phone, how few direct tows cover the fee and six free fixes.","Towing SEO for drivers who call you directly",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("towing")+`
 <main id="main" class="towing">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Towing SEO that wins cash calls on the shoulder.</h1>
-        <p>MarcoSEO helps towing and roadside companies show up on Google Maps and AI search when a driver breaks down nearby, then catches missed dispatch calls by text while your hands are on the winch.</p>
+        <h1>Towing SEO for drivers who call you directly.</h1>
+        <p>We help stranded drivers find your company on Google Maps, and text back the calls you miss during a hookup.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="tw-from">Plans from $${low} a month. <a href="#tw-cost">Compare cash calls vs motor clubs</a></p>
+        <p class="tw-from">Plans from $${low} a month. <a href="#tw-cost">Set cash calls against club rates</a></p>
       </div>
       ${serpScreen}
-    </div>
-  </section>
-
-  <section class="tw-what ruled" aria-labelledby="tw-what-h">
-    <div class="wrap">
-      <h2 id="tw-what-h" class="rise"><span>What is towing SEO?</span></h2>
-      <p class="tw-big">Towing SEO puts your company in front of drivers standing next to a disabled car on a phone, so they tap your dispatch number directly instead of calling a national roadside club or a lead broker.</p>
-      <div class="tw-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You want more retail cash calls instead of fixed-rate motor-club tows","Someone answers your dispatch line or follows up on texts quickly","You serve clear towns and highway corridors with real local trucks"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="tw-wait">
-            <li>Calls already ring out when drivers are on a hookup. Fix dispatch pickup first</li>
-            <li>You only want police rotation work and do not take retail roadside calls</li>
-            <li>Your Google profile has fewer than 10 reviews. Ask dropped-off drivers first, it is free</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
   <section class="tw-sim ruled" aria-labelledby="tw-sim-h">
     <div class="wrap tw-sim__in">
       <div>
-        <h2 id="tw-sim-h" class="rise"><span>What a stranded driver sees on their phone</span></h2>
-        <p class="lead">On the side of the road, drivers tap the first clear truck on Google Maps and move on in ten seconds if nobody replies. Pick a breakdown to preview the screen flow.</p>
+        <h2 id="tw-sim-h" class="rise"><span>Ten seconds on the side of the road</span></h2>
+        <p class="lead">A stranded driver will not read much. Pick a breakdown and see what they would see.</p>
         <div class="tw-simtabs" role="group" aria-label="Stranded driver scenarios">
           ${SCENARIOS.map((sc,i)=>`<button type="button" aria-pressed="${!i}" data-query="${sc.query}" data-driver="${sc.driver}" data-reply="${sc.reply}" data-driver2="${sc.driver2}" data-booked="${sc.booked}" data-eta="${sc.eta}">${sc.label}</button>`).join("")}
         </div>
@@ -167,35 +141,10 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="tw-calls ruled" aria-labelledby="tw-calls-h">
-    <div class="wrap">
-      <h2 id="tw-calls-h" class="rise"><span>Four emergencies, four dedicated pages</span></h2>
-      <p class="lead">Do not lump heavy recovery, lockouts and AWD flatbeds onto one paragraph. Give each call its own page.</p>
-      <ol>${CALLS.map(([q,t,w,a])=>`<li><p class="tw-q">${I("search")}<span>${q}</span></p><div><h3>${t}</h3><p>${w}</p></div><ul class="ticks">${a.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></li>`).join("")}</ol>
-    </div>
-  </section>
-
-  <section class="tw-months ruled" aria-labelledby="tw-months-h">
-    <div class="wrap">
-      <h2 id="tw-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">No vague retainers. Here is the exact sequence we run once your trucks come on board.</p>
-      <div class="tw-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="tw-cardbox"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
-    </div>
-  </section>
-
-  <section class="tw-first ruled" aria-labelledby="tw-first-h">
-    <div class="wrap tw-split">
-      <div><h2 id="tw-first-h" class="rise"><span>Do these six things before you pay anyone</span></h2><p class="lead">All free. External sources verified on January 1, 2027.</p></div>
-      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
-    </div>
-  </section>
-
   <section class="tw-cost ruled" id="tw-cost" aria-labelledby="tw-cost-h">
     <div class="wrap">
-      <h2 id="tw-cost-h" class="rise"><span>Motor-club vs direct cash-call break-even</span></h2>
-      <p class="lead">Plans run from $${low} to $${high} a month, plus setup. See how few direct cash calls cover the plan compared to motor-club dispatches.</p>
+      <h2 id="tw-cost-h" class="rise"><span>A club tow and a cash tow are not equal</span></h2>
+      <p class="lead">Put in your profit on each. Then see what covers a plan of $${low} to $${high} a month, plus setup.</p>
       <div class="tw-cost__in">
         <form id="tw-sum" class="tw-sum" novalidate>
           <h3>Would direct cash calls pay for it?</h3>
@@ -222,20 +171,59 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="tw-ask ruled" aria-labelledby="tw-ask-h">
+  <section class="tw-calls ruled" aria-labelledby="tw-calls-h">
     <div class="wrap">
-      <h2 id="tw-ask-h" class="rise"><span>Ask every towing SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="tw-calls-h" class="rise"><span>The four calls worth a page</span></h2>
+      <p class="lead">Each has its own truck, price and worry.</p>
+      <ol>${CALLS.map(([q,t,w,a])=>`<li><p class="tw-q">${I("search")}<span>${q}</span></p><div><h3>${t}</h3><p>${w}</p></div><ul class="ticks">${a.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></li>`).join("")}</ol>
+    </div>
+  </section>
+
+  <section class="tw-first ruled" aria-labelledby="tw-first-h">
+    <div class="wrap tw-split">
+      <div><h2 id="tw-first-h" class="rise"><span>Six fixes between calls</span></h2><p class="lead">Free. Sources opened on January 1, 2027.</p></div>
+      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
+    </div>
+  </section>
+
+  <section class="tw-what ruled" aria-labelledby="tw-what-h">
+    <div class="wrap">
+      <h2 id="tw-what-h" class="rise"><span>Would more direct calls help you?</span></h2>
+      <p class="tw-big">Towing SEO is the work of showing up on a driver's phone when they search for help near where they stopped.</p>
+      <div class="tw-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You want more cash tows in your mix","Someone answers, or texts back fast","You cover towns and highways you can name"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="tw-wait">
+            <li>The line rings out during hookups. Fix that first</li>
+            <li>You only run police rotation. This will not help</li>
+            <li>Drivers you helped were never asked for a review</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tw-months ruled" aria-labelledby="tw-months-h">
+    <div class="wrap">
+      <h2 id="tw-months-h" class="rise"><span>Three months of work</span></h2>
+      <p class="lead">Starting with a free 30-minute call.</p>
+      <div class="tw-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="tw-cardbox"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from tow company owners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Tow operators ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("towing").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};
