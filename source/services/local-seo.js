@@ -172,7 +172,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
         <li><h3>Search your two highest-margin jobs</h3><p>Use our <a href="index.html#free-check">free search check</a> for your top two services in your town. Notice whether you appear in Maps, organic links, or neither.</p></li>
         <li><h3>Split urgent work from planned work</h3><p>An emergency repair caller needs a tap-to-call phone number and trip fee. A big replacement buyer reads scope and financing.</p></li>
         <li><h3>Check your title tags</h3><p>Your main page title should state the exact job and city naturally instead of only your company name.</p></li>
-        <li><h3>Delete or merge doorway copies</h3><p>If five city pages share 90% of the same sentences with swapped town names, fold them into stronger regional or service pages.</p></li>
+        <li><h3>Delete or merge doorway copies</h3><p>If five city pages share 90% of the same sentences with swapped town names, fold them into stronger regional or service pages. See our <a href="locations.html">25 California location playbooks</a> for city-specific examples.</p></li>
         <li><h3>Match your phone and hours everywhere</h3><p>Keep the same business name, primary phone number and hours across Google, Yelp and your website footer.</p></li>
         <li><h3>Fix unanswered calls first</h3><p>Better rankings waste money if callers hit voicemail. Pair SEO with <a href="missed-call-text-back.html">missed-call text-back</a>, <a href="google-business-profile.html">Google Business Profile management</a>, and <a href="review-management.html">review systems</a> so leads hear back immediately.</p></li>
       </ol>

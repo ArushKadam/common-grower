@@ -199,8 +199,40 @@ const nav=(page)=>{
         <a class="mega__all" href="${allHref}">${allLabel}</a>
       </div>
     </div>`;
+  const LOC_MENU=[
+    {title:"Tri-Valley",href:"locations.html",sub:"San Ramon, Amador &amp; Livermore valleys",items:[
+      ["san-ramon-seo.html","San Ramon SEO"],
+      ["pleasanton-seo.html","Pleasanton SEO"],
+      ["dublin-seo.html","Dublin SEO"],
+      ["livermore-seo.html","Livermore SEO"],
+      ["danville-seo.html","Danville SEO"],
+      ["alamo-seo.html","Alamo SEO"]]},
+    {title:"East Bay",href:"locations.html",sub:"Central &amp; East Contra Costa",items:[
+      ["walnut-creek-seo.html","Walnut Creek SEO"],
+      ["lafayette-seo.html","Lafayette SEO"],
+      ["orinda-seo.html","Orinda SEO"],
+      ["moraga-seo.html","Moraga SEO"],
+      ["pleasant-hill-seo.html","Pleasant Hill SEO"],
+      ["concord-seo.html","Concord SEO"],
+      ["antioch-seo.html","Antioch SEO"],
+      ["brentwood-seo.html","Brentwood SEO"]]},
+    {title:"Central Valley &amp; Delta",href:"locations.html",sub:"River, Valley &amp; Sacramento metro",items:[
+      ["rio-vista-seo.html","Rio Vista SEO"],
+      ["the-delta-seo.html","The Delta SEO"],
+      ["modesto-seo.html","Modesto SEO"],
+      ["central-valley-seo.html","Central Valley SEO"],
+      ["sacramento-area-seo.html","Sacramento area SEO"]]},
+    {title:"Regions",href:"locations.html",sub:"Multi-county California corridors",items:[
+      ["bay-area-seo.html","Bay Area SEO"],
+      ["silicon-valley-seo.html","Silicon Valley SEO"],
+      ["east-bay-and-delta-seo.html","East Bay and Delta SEO"],
+      ["peninsula-and-south-bay-seo.html","Peninsula and South Bay SEO"],
+      ["north-bay-and-solano-seo.html","North Bay and Solano SEO"],
+      ["central-coast-seo.html","Central Coast SEO"]]}
+  ];
   const svcActive=SVC_MENU.some(c=>c.items.some(([u])=>slug(u)===page));
-  const indActive=page=="industries"||/(-seo|ppf-marketing|ceramic-coating-marketing)$/.test(page);
+  const locActive=page=="locations"||LOC_MENU.some(c=>c.items.some(([u])=>slug(u)===page));
+  const indActive=!locActive&&(page=="industries"||/(-seo|ppf-marketing|ceramic-coating-marketing)$/.test(page));
   return `<header class="bar">
   <div class="bar__in">
     <a class="wordmark" href="${home?"#top":"index.html"}"${cur("home")}><svg viewBox="${MARK_VB}" aria-hidden="true">${mark("currentColor")}</svg>MarcoSEO</a>
@@ -217,6 +249,10 @@ const nav=(page)=>{
       <div class="nav-drop" data-drop="industries">
         <div class="nav-drop__trig"><a class="nav-drop__link" href="industries.html"${indActive?' aria-current="true"':""}>Industries</a><button type="button" class="nav-drop__tgl" aria-expanded="false" aria-controls="drop-industries" aria-label="Industries menu">${DI.down}</button></div>
         ${mega("drop-industries",IND_MENU,"industries.html","Browse all 29 industry playbooks")}
+      </div>
+      <div class="nav-drop" data-drop="locations">
+        <div class="nav-drop__trig"><a class="nav-drop__link" href="locations.html"${locActive?' aria-current="true"':""}>Locations</a><button type="button" class="nav-drop__tgl" aria-expanded="false" aria-controls="drop-locations" aria-label="Locations menu">${DI.down}</button></div>
+        ${mega("drop-locations",LOC_MENU,"locations.html","Browse all 25 service areas")}
       </div>
       <a href="${h}#about">About</a>
       <a class="btn btn--primary${home?" btn--line":""}" href="${page=="book"?"#contact":"book.html"}">${CTA}</a>
@@ -295,11 +331,44 @@ const foot=(page)=>{
       ["how-to-choose-an-seo-company.html","How to Choose an SEO Company"],
       ["rank-in-chatgpt.html","Show Up in ChatGPT"]]]]
   ];
+  const LOC_COLS=[
+    [["Tri-Valley",[
+      ["san-ramon-seo.html","San Ramon SEO"],
+      ["pleasanton-seo.html","Pleasanton SEO"],
+      ["dublin-seo.html","Dublin SEO"],
+      ["livermore-seo.html","Livermore SEO"],
+      ["danville-seo.html","Danville SEO"],
+      ["alamo-seo.html","Alamo SEO"]]]],
+    [["East Bay",[
+      ["walnut-creek-seo.html","Walnut Creek SEO"],
+      ["lafayette-seo.html","Lafayette SEO"],
+      ["orinda-seo.html","Orinda SEO"],
+      ["moraga-seo.html","Moraga SEO"],
+      ["pleasant-hill-seo.html","Pleasant Hill SEO"],
+      ["concord-seo.html","Concord SEO"],
+      ["antioch-seo.html","Antioch SEO"],
+      ["brentwood-seo.html","Brentwood SEO"]]]],
+    [["Central Valley &amp; Delta",[
+      ["rio-vista-seo.html","Rio Vista SEO"],
+      ["the-delta-seo.html","The Delta SEO"],
+      ["modesto-seo.html","Modesto SEO"],
+      ["central-valley-seo.html","Central Valley SEO"],
+      ["sacramento-area-seo.html","Sacramento area SEO"]]]],
+    [["Regions &amp; Hub",[
+      ["locations.html","All 25 Locations Directory"],
+      ["bay-area-seo.html","Bay Area SEO"],
+      ["silicon-valley-seo.html","Silicon Valley SEO"],
+      ["east-bay-and-delta-seo.html","East Bay and Delta SEO"],
+      ["peninsula-and-south-bay-seo.html","Peninsula and South Bay SEO"],
+      ["north-bay-and-solano-seo.html","North Bay and Solano SEO"],
+      ["central-coast-seo.html","Central Coast SEO"]]]]
+  ];
   const COMPANY=[
       [home?"#top":"index.html","Home"],
       [h+"#pricing","Pricing"],
       [h+"#free-check","Free Search Check"],
       [h+"#about","About"],
+      ["locations.html","Locations"],
       [page=="book"?"#contact":"book.html","Book a Free Consultation"],
       ["privacy.html","Privacy"],
       ["terms.html","Terms"]];
@@ -315,6 +384,7 @@ const foot=(page)=>{
     <nav aria-label="Footer">
       ${band("Services",SVC_COLS)}
       ${band("Industries",IND_COLS)}
+      ${band("Locations",LOC_COLS)}
       <div class="foot__company">${COMPANY.map(([u,l])=>flink(u,l)).join("")}</div>
     </nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
@@ -708,7 +778,7 @@ const index=head("Local SEO for Service Businesses | MarcoSEO","MarcoSEO helps l
   <section class="about ruled" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
       <h2 id="about-h" class="rise"><span>A calm guide for your next step</span></h2>
-      <p>We help small, local businesses across the United States grow online, one clear step at a time. Browse <a href="industries.html">all 29 industry pages</a>, or start with <a href="home-service-seo.html">home services</a>, <a href="dental-seo.html">dental practices</a>, <a href="auto-detailing-seo.html">detailing shops</a>, <a href="hvac-seo.html">HVAC companies</a>, or <a href="roofing-seo.html">roofing companies</a>.</p>
+      <p>We help small, local businesses across the United States grow online, one clear step at a time. Browse <a href="industries.html">all 29 industry pages</a>, explore our <a href="locations.html">25 California service-area playbooks</a>, or start with <a href="home-service-seo.html">home services</a>, <a href="dental-seo.html">dental practices</a>, <a href="auto-detailing-seo.html">detailing shops</a>, <a href="hvac-seo.html">HVAC companies</a>, or <a href="roofing-seo.html">roofing companies</a>.</p>
       <p>Fieldwork SEO Studio is MarcoSEO's keyword research and website planning tool. It helps research search demand, group related keywords, plan landing pages and review search performance using authorized Google data. <a href="privacy.html#fieldwork">Learn how Fieldwork handles Google data.</a></p>
     </div>
   </section>
@@ -845,6 +915,10 @@ const indPages=INDUSTRIES.map(f=>({file:f,html:require("./industries/"+f+".js")(
 const SERVICES=["local-seo","aeo-services","google-business-profile","seo-content-writing","review-management","missed-call-text-back","seo-dashboard","booking-scheduling","web-design","website-redesign","landing-page-design","shopify-development","website-maintenance","website-speed-optimization","ada-accessibility","brand-identity-design","print-signage-design","saas-app-development"];
 const svcPages=SERVICES.map(f=>({file:f,html:require("./services/"+f+".js")({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS})}));
 
+// ---------- All dedicated location pages & hub ----------
+const LOCATIONS=["locations","san-ramon-seo","pleasanton-seo","dublin-seo","livermore-seo","danville-seo","alamo-seo","walnut-creek-seo","lafayette-seo","orinda-seo","moraga-seo","pleasant-hill-seo","concord-seo","antioch-seo","brentwood-seo","rio-vista-seo","the-delta-seo","modesto-seo","central-valley-seo","sacramento-area-seo","bay-area-seo","silicon-valley-seo","east-bay-and-delta-seo","peninsula-and-south-bay-seo","north-bay-and-solano-seo","central-coast-seo"];
+const locPages=LOCATIONS.map(f=>({file:f,html:require("./locations/"+f+".js")({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS})}));
+
 // ---------- guides (one question each) ----------
 const guides=require("./guides.js")({head,nav,foot,end,ask,plans,SALE,usd,END_FONTS});
 
@@ -893,14 +967,15 @@ fs.writeFileSync(out+"index.html",tidy(index));fs.writeFileSync(out+"answers.htm
 for(const g of guides)fs.writeFileSync(out+g.file+".html",g.html);
 for(const i of indPages)fs.writeFileSync(out+i.file+".html",i.html);
 for(const s of svcPages)fs.writeFileSync(out+s.file+".html",s.html);
-for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"],["roofing-seo","roofing-seo.html"],["ppf-marketing","ppf-marketing.html"],["ceramic-coating-marketing","ceramic-coating-marketing.html"],...guides.map(g=>[g.file,g.file+".html"]),...indPages.map(i=>[i.file,i.file+".html"]),...svcPages.map(s=>[s.file,s.file+".html"])]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
+for(const l of locPages)fs.writeFileSync(out+l.file+".html",l.html);
+for(const[f,h]of[["index",""],["answers","answers.html"],["book","book.html"],["auto-detailing-seo","auto-detailing-seo.html"],["privacy","privacy.html"],["terms","terms.html"],["hvac-seo","hvac-seo.html"],["roofing-seo","roofing-seo.html"],["ppf-marketing","ppf-marketing.html"],["ceramic-coating-marketing","ceramic-coating-marketing.html"],...guides.map(g=>[g.file,g.file+".html"]),...indPages.map(i=>[i.file,i.file+".html"]),...svcPages.map(s=>[s.file,s.file+".html"]),...locPages.map(l=>[l.file,l.file+".html"])]){const p=out+f+".html";fs.writeFileSync(p,fs.readFileSync(p,"utf8").replaceAll("__HERE__",h))}
 // The style and script files are joined from the parts in this folder
 const read=f=>fs.readFileSync(path.join(__dirname,f),"utf8").replace(/\r\n/g,"\n");
-fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-guides.css")+read("8-booking.css")+read("9-coating-hood.css")+read("10-roofing-seo.css")+INDUSTRIES.map(f=>read("industries/"+f+".css")).join("")+SERVICES.map(f=>read("services/"+f+".css")).join(""));
+fs.writeFileSync(out+"style.css",read("1-base.css")+read("2-screens.css")+read("3-motion-and-phones.css")+read("4-auto-detailing-seo.css")+read("5-hvac-seo.css")+read("6-ppf-and-coating.css")+read("7-guides.css")+read("8-booking.css")+read("9-coating-hood.css")+read("10-roofing-seo.css")+INDUSTRIES.map(f=>read("industries/"+f+".css")).join("")+SERVICES.map(f=>read("services/"+f+".css")).join("")+read("locations/locations-base.css")+read("locations/locations.css"));
 const m=read("menu-and-forms.js"),from=m.indexOf("// Example screens on the Services"),to=m.indexOf("// Booking form:");
 if(from<0||to<0)throw Error("menu-and-forms.js has lost its markers");
 fs.writeFileSync(out+"main.js",m.slice(0,from)+read("motion.js")+m.slice(to));
 // Each new version of these two files gets its own address, so a browser never runs a new page with an old saved copy
 for(const f of["style.css","main.js"]){const v=require("crypto").createHash("sha256").update(fs.readFileSync(out+f)).digest("hex").slice(0,8);
-for(const p of["index","answers","book","auto-detailing-seo","privacy","terms","hvac-seo","roofing-seo","ppf-marketing","ceramic-coating-marketing",...guides.map(g=>g.file),...INDUSTRIES,...SERVICES]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
+for(const p of["index","answers","book","auto-detailing-seo","privacy","terms","hvac-seo","roofing-seo","ppf-marketing","ceramic-coating-marketing",...guides.map(g=>g.file),...INDUSTRIES,...SERVICES,...LOCATIONS]){const h=out+p+".html";fs.writeFileSync(h,fs.readFileSync(h,"utf8").replace(`"${f}"`,`"${f}?v=${v}"`))}}
 console.log("Website rebuilt");
