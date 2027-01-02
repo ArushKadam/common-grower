@@ -28,7 +28,7 @@ const INTENTS={
   state:"They want a dependable crew they can trust at their home every week or month.",
   summary:"Buyers check pricing clarity, background or insurance trust, and how easy it is to book and reschedule.",
   page:"Visit checklist, frequency options, service area boundaries, automated reminders, and steady review requests.",
-  trades:[["Cleaning","cleaning-seo.html"],["Pest control","pest-control-seo.html"],["Landscaping","landscaping-seo.html"],["HVAC maintenance","hvac-seo.html"],["Auto detailing","auto-detailing-seo.html"]],
+  trades:[["Cleaning","cleaning-seo.html"],["Pest control","pest-control-seo.html"],["Landscaping","landscaping-seo.html"],["HVAC maintenance","hvac-seo.html"]],
   win:"Consistent reviews and automated follow-up turn one visit into a standing route."
  }
 };
@@ -43,8 +43,7 @@ const TRADES=[
  ["Landscaping","landscaping-seo.html","recurring","Recurring + Planned","Lawn routes, irrigation, patios, grading","Separate pages for weekly care vs design"],
  ["Cleaning","cleaning-seo.html","recurring","Recurring","Recurring home cleaning, move-out, deep clean","Clear checklists and repeat booking"],
  ["Pest control","pest-control-seo.html","recurring","Recurring + Urgent","Quarterly barrier plans, termites, rodents","Fast inspection slots and plan sign-ups"],
- ["Remodeling","remodeling-seo.html","planned","Planned","Kitchens, baths, additions, permit workflow","Portfolio proof and budget filtering"],
- ["Auto detailing","auto-detailing-seo.html","recurring","Planned + Recurring","Paint protection film, ceramic coating, details","Bay booking while your hands are busy"]
+ ["Remodeling","remodeling-seo.html","planned","Planned","Kitchens, baths, additions, permit workflow","Portfolio proof and budget filtering"]
 ];
 
 const CALLS=[
@@ -142,7 +141,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
         <p class="hsx-exp__note">Example search phrases are made-up samples to illustrate buyer urgency.</p>
       </aside>`;
 
- return head("Home Service SEO for Local Trades | MarcoSEO","Home service SEO built for emergency dispatch, planned installs and recurring routes across 11 local trades. See trade comparisons, real plan prices and free checks.","Home service SEO for local contractors",
+ return head("Home Service SEO for Local Trades | MarcoSEO","Home service SEO built for emergency dispatch, planned installs and recurring routes across 10 local trades. See trade comparisons, real plan prices and free checks.","Home service SEO for local contractors",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("home-service")+`
 <main id="main" class="homesvc">
   <section class="duo">
@@ -182,11 +181,11 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="wrap">
       <div class="hsx-trades__head">
         <div>
-          <h2 id="hsx-trades-h" class="rise"><span>Compare SEO across eleven home service trades</span></h2>
+          <h2 id="hsx-trades-h" class="rise"><span>Compare SEO across ten home service trades</span></h2>
           <p class="lead">Every trade balances urgency, ticket size and repeat visits differently. Open your trade page for its exact checklist and calculator.</p>
         </div>
         <div class="hsx-filters" role="group" aria-label="Filter trades by buyer intent">
-          <button type="button" class="hsx-fbtn" aria-pressed="true" data-filter="all">All 11 trades</button>
+          <button type="button" class="hsx-fbtn" aria-pressed="true" data-filter="all">All 10 trades</button>
           <button type="button" class="hsx-fbtn" aria-pressed="false" data-filter="emergency">Emergency</button>
           <button type="button" class="hsx-fbtn" aria-pressed="false" data-filter="planned">Planned</button>
           <button type="button" class="hsx-fbtn" aria-pressed="false" data-filter="recurring">Recurring</button>

@@ -97,7 +97,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const aeoScreen=swap(shots.aeo,[
   [favs[0],fav1],
   ["My roof is leaking. Who should I call in my town?","I own a plumbing business and need a small business CPA for monthly books and taxes. Who is good near Oakridge?"],
-  ["Oakridge Roofing Co.","Oakridge Tax &amp; Advisory CPA"],["oakridgeroofing.com","oakridgecpa.com"],
+  ["Oakridge Roofing Co.","Oakridge Tax &amp; Advisory CPA."],["oakridgeroofing.com","oakridgecpa.com"],
   ["They are local, they repair leaks, and you can book online.","They work with local trades on monthly close, S-Corp planning and quarterly tax estimates with fixed monthly pricing."],
   ["Before you call:","Before your intro call:"],
   ["Take a few photos of the leak","Have your prior-year business tax return ready"],["Put a bucket under it","Know which accounting software you use"]]);

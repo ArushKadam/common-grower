@@ -46,7 +46,7 @@ const PAGES=[
 
  // Food, Fitness & Education (4)
  {file:"restaurant-seo.html",name:"Restaurant, cafe, brewery and bakery SEO",tab:"community",sector:"Food, Hospitality, Retail, Events & Outdoor",badge:"New",desc:"Direct Google Maps ordering math, HTML menu checklists and catering follow-up to cut 25% to 30% app fees."},
- {file:"fitness-studio-seo.html",name:"Fitness, martial arts, dance and yoga SEO",tab:"community",sector:"Healthcare, Wellness & Beauty",badge:"New",desc:"Intro-trial to monthly membership retention math and class schedule pages for studios and gyms."},
+ {file:"fitness-studio-seo.html",name:"Fitness, martial arts, dance and yoga SEO",tab:"community",sector:"Education, Pets & Community Services",badge:"New",desc:"Intro-trial to monthly membership retention math and class schedule pages for studios and gyms."},
  {file:"daycare-preschool-seo.html",name:"Daycare, preschool and Montessori SEO",tab:"community",sector:"Education, Pets & Community Services",badge:"New",desc:"Tour-to-enrollment waitlist math and parent licensing trust checklists for childcare centers."},
  {file:"veterinary-seo.html",name:"Veterinary and pet care SEO",tab:"community",sector:"Education, Pets & Community Services",badge:"New",desc:"Emergency care, wellness exams, boarding and grooming pages that fill daily pet visits."}
 ];
@@ -54,7 +54,7 @@ const PAGES=[
 // All 6 parent sectors from the Tri-Valley industry inventory
 const SECTORS=[
  {name:"Home & Trade Services",tab:"trades",summary:"Dispatch trades, repairs, exterior builds, cleaning and seasonal property work.",links:[["Home service hub","home-service-seo.html"],["HVAC","hvac-seo.html"],["Roofing","roofing-seo.html"],["Plumber","plumber-seo.html"],["Electrician","electrician-seo.html"],["Solar","solar-seo.html"],["Cleaning","cleaning-seo.html"],["Restoration","restoration-seo.html"],["Landscaping","landscaping-seo.html"],["Pest control","pest-control-seo.html"],["Remodeling","remodeling-seo.html"]]},
- {name:"Healthcare, Wellness & Beauty",tab:"health",summary:"Dental offices, med spas, chiropractors, physical therapy, senior care and studios.",links:[["Dental","dental-seo.html"],["Med spa & beauty","med-spa-seo.html"],["Chiropractor & PT","chiropractor-pt-seo.html"],["Senior care","senior-care-seo.html"],["Fitness & yoga","fitness-studio-seo.html"]]},
+ {name:"Healthcare, Wellness & Beauty",tab:"health",summary:"Dental offices, med spas, chiropractors, physical therapy, and senior care.",links:[["Dental","dental-seo.html"],["Med spa & beauty","med-spa-seo.html"],["Chiropractor & PT","chiropractor-pt-seo.html"],["Senior care","senior-care-seo.html"]]},
  {name:"Automotive, Towing, Logistics & Industrial",tab:"auto",summary:"Repair bays, detailing, PPF, ceramic coating, roadside towing and commercial fleets.",links:[["Auto detailing","auto-detailing-seo.html"],["PPF marketing","ppf-marketing.html"],["Ceramic coating","ceramic-coating-marketing.html"],["Auto repair","auto-repair-seo.html"],["Towing","towing-seo.html"]]},
  {name:"Professional, Legal, Financial & Real Estate",tab:"b2b",summary:"Attorneys, CPAs, real estate, property management and managed IT providers.",links:[["Law firms","law-firm-seo.html"],["CPA & accounting","accountant-cpa-seo.html"],["Real estate","real-estate-seo.html"],["IT & MSP","it-msp-seo.html"]]},
  {name:"Food, Hospitality, Retail, Events & Outdoor",tab:"community",summary:"Independent restaurants, cafes, bakeries, breweries, caterers, venues and local retail.",links:[["Restaurants, cafes & bakeries","restaurant-seo.html"]]},
@@ -169,7 +169,7 @@ module.exports=({head,nav,foot,end,CTA,I,plans,SALE,usd,END_FONTS})=>{
 
  const ANSWERS=[
   ["Do you only work with the 28 industries listed as full pages?",`No. Every local service business runs on the same foundation: clear service pages, accurate Google and Yelp profiles, honest reviews and fast lead follow-up. The 25 mapped niches below show how we adapt that structure for specialized trades.`],
-  ["How many live clients do you have in these industries?",`None yet in the new industry playbooks. Every example screen on our trade pages is labeled as made up. On the consultation call, we look at your live Google Maps listing and website first.`],
+  ["How many live clients do you have in these industries?",`Where a trade page says you would be our first client in that trade, that is true today. Every example screen on our trade pages is labeled as made up. On the consultation call, we look at your live Google Maps listing and website first.`],
   ["What do your plans cost across different industries?",`Every trade uses the same published plans: $${low} to $${high} a month, plus setup. You can review every feature on our <a href="index.html#pricing">home page pricing table</a>.`],
   ["What if my niche has strict licensing or ad rules?",`Contractors, medical clinics, attorneys, CPAs and childcare centers each face specific state licensing or federal review rules. We check your licensing and primary sources before publishing a page.`]];
 

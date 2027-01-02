@@ -129,7 +129,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const aeoShot=swap(shots.aeo,[
   [favs[0],fav],
   ["My roof is leaking. Who should I call in my town?","I see mud tubes on my foundation. Who should I call for a termite check?"],
-  ["Oakridge Roofing Co.","Oakridge Pest &amp; Termite"],
+  ["Oakridge Roofing Co.","Oakridge Pest &amp; Termite."],
   ["They are local, they repair leaks, and you can book online.","They are local, licensed for termite inspections, and you can book online."],
   ["<li>Take a few photos of the leak</li><li>Put a bucket under it</li>","<li>Take clear photos of the mud tubes</li><li>Leave the tubes untouched for inspection</li>"],
   ["oakridgeroofing.com","oakridgepest.com"]]);

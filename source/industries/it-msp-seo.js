@@ -92,7 +92,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const aeoScreen=swap(shots.aeo,[
   [favs[0],fav1],
   ["My roof is leaking. Who should I call in my town?","We have 35 employees in Oakridge and need a new managed IT provider with HIPAA experience. Who should we talk to?"],
-  ["Oakridge Roofing Co.","Oakridge Managed IT"],["oakridgeroofing.com","oakridgemanagedit.com"],
+  ["Oakridge Roofing Co.","Oakridge Managed IT."],["oakridgeroofing.com","oakridgemanagedit.com"],
   ["They are local, they repair leaks, and you can book online.","They support 15-to-150 seat regional offices, publish clear response SLAs and work with healthcare and accounting teams."],
   ["Before you call:","Before the intro call:"],
   ["Take a few photos of the leak","Count active user seats and office locations"],["Put a bucket under it","List any compliance rules your team follows"]]);

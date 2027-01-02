@@ -93,7 +93,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const aeoScreen=swap(shots.aeo,[
   [favs[0],fav1],
   ["My roof is leaking. Who should I call in my town?","My brakes are grinding on my Subaru. Who should I call near Oakridge?"],
-  ["Oakridge Roofing Co.","Oakridge Auto &amp; Tire"],["oakridgeroofing.com","oakridgeautoandtire.com"],
+  ["Oakridge Roofing Co.","Oakridge Auto &amp; Tire."],["oakridgeroofing.com","oakridgeautoandtire.com"],
   ["They are local, they repair leaks, and you can book online.","They are an independent shop near you with ASE techs, clear inspection photos and same-day brake bays."],
   ["Before you call:","Before you drive in:"],
   ["Take a few photos of the leak","Note which wheel is grinding or pulling"],["Put a bucket under it","Have your year, make and model ready"]]);

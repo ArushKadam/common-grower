@@ -187,7 +187,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
   <section class="ms-first ruled" aria-labelledby="ms-first-h">
     <div class="wrap ms-split">
-      <div><h2 id="ms-first-h" class="rise"><span>Six free things before you pay anyone</span></h2><p class="lead">All free. FDA dermal filler and FTC review links verified on January 2, 2027.</p></div>
+      <div><h2 id="ms-first-h" class="rise"><span>Six free things before you pay anyone</span></h2><p class="lead">All free. FDA dermal filler and FTC review links verified on January 1, 2027.</p></div>
       <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
     </div>
   </section>

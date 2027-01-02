@@ -6,7 +6,7 @@ const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}
 const IDX_CMP=[
  ["Content on the page","Thousands of duplicate MLS listing pages copied across every agent site in town","Original neighborhood notes: lot sizes, HOA rules, commute corridors and local home styles"],
  ["Who it reaches","Casual browsers who already use Zillow or Redfin for map alerts","Homeowners thinking about selling, relocating buyers and rental owners checking local management"],
- ["How Google and AI treat it","Skipped or folded together because the exact MLS text lives on 40 other domains","Quoted and ranked because your local guide holds original, verifiable area answers"],
+ ["How Google and AI treat it","Skipped or folded together because the exact MLS text lives on 40 other domains","It has something to show that the other sites do not: your own notes on the area"],
  ["How a visitor turns into a lead","Forced sign-up popups that people close in two seconds","Direct call, home-valuation consult or rental analysis request answered by text"]
 ];
 
