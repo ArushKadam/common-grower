@@ -154,7 +154,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap">
       <h2 id="rv-rem-h" class="rise"><span>What Google removes vs. what stays</span></h2>
       <p class="lead">Before paying anyone promising guaranteed deletion, check Google's real line.</p>
-      <div class="rv-table-wrap">
+      <div class="rv-table-wrap" tabindex="0" role="region" aria-label="Which reviews Google removes, and what to do instead">
         <table class="rv-table">
           <thead>
             <tr><th>Situation</th><th>Does Google remove it?</th><th>What to do instead</th></tr>

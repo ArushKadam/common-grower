@@ -114,7 +114,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       </figure>
     </div>
 
-    <div class="wrap wd-table-wrap">
+    <div class="wrap wd-table-wrap" tabindex="0" role="region" aria-label="Typical template site compared with a MarcoSEO custom build">
       <table class="wd-table">
         <thead>
           <tr><th>Decision</th><th>Typical template site</th><th>MarcoSEO custom build</th></tr>

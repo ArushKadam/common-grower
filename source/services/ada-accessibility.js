@@ -14,14 +14,14 @@ const PAIRS = {
   tangerine: {
     bg: "#FF9254",
     fg: "#1B1E22",
-    sample: "Book a free consultation (7.7:1 contrast)",
-    verdict: "Pass (WCAG AA). Dark graphite text on warm tangerine clears contrast rules, whereas white text on light orange fails."
+    sample: "Book a free consultation (7.6:1 contrast)",
+    verdict: "Pass (WCAG AA). Dark graphite text on warm tangerine clears contrast rules, whereas white text on tangerine fails."
   },
   fail: {
     bg: "#FF9254",
     fg: "#FFFFFF",
-    sample: "Book a free consultation (2.1:1 contrast)",
-    verdict: "Fail. White text on light orange drops below 4.5:1 and turns invisible for low-vision visitors and phone screens outdoors."
+    sample: "Book a free consultation (2.2:1 contrast)",
+    verdict: "Fail. White text on tangerine drops below 4.5:1 and turns invisible for low-vision visitors and phone screens outdoors."
   }
 };
 
@@ -96,7 +96,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
           <select id="ada-pair" data-pairs='${escAttr(PAIRS)}'>
             <option value="good">White text on Graphite (#1B1E22)</option>
             <option value="tangerine">Graphite text on Tangerine (#FF9254)</option>
-            <option value="fail">White text on Light Orange (#FF9254)</option>
+            <option value="fail">White text on Tangerine (#FF9254)</option>
           </select>
         </div>
         <div class="ada-preview" aria-live="polite">

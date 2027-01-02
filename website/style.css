@@ -128,7 +128,7 @@ html:not(.js) .mega, html:not(.js) .nav-drop__tgl { display: none; }
 .map__you { translate: -50% 0; padding: .25rem .65rem; border-radius: 8px; background: var(--text); color: #FFFFFF; font-size: .8125rem; font-weight: 600; }
 .page__copy { width: min(94%, 1040px); margin-inline: auto; text-align: center; }
 .page h1 { font-size: clamp(3rem, 6.2vw, 6rem); font-weight: 700; line-height: .95; letter-spacing: -.035em; text-transform: uppercase; }
-.page h1 em { font-style: normal; color: #FF6829; }
+.page h1 em { font-style: normal; color: #DE5314; }
 .page__kicker { margin: 0 0 1rem; font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #B0460C; }   /* darker than --leaf, so small letters are easy to read (4.5 to 1 or better) */
 /* under the search: the way to book, for people who would rather talk first */
 .page__talk { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .4rem .9rem; margin: 1.1rem 0 0; font-size: 1rem; font-weight: 500; color: var(--text); }
