@@ -6,6 +6,8 @@ const FAQ=[
  ["Do PPF and ceramic coating need separate pages?","Yes, if you sell both. One protects against rock chips and the other makes the car easier to clean, so buyers ask different things. A shared page tends to answer neither one well."],
  ["I am a mobile detailer. Does this work without a shop?","Yes. If customers never come to you, Google asks you to hide your address and set the area you serve instead. Your reviews and photos count the same way."],
  ["Can I do some of this myself?","Yes, a lot of it. Your Google profile, your photos and your reviews cost nothing but time. Many owners start there and get help with the website pages later."],
+ ["Does this help me show up in ChatGPT?","It can. ChatGPT and Google's AI answers read public pages and business profiles, so plain service pages with real facts give them something to use. Nobody can promise a mention. Here is <a href=\"rank-in-chatgpt.html\">how to set it up</a>."],
+ ["Who keeps my website and Google profile if I leave?","You do. Your website, your domain, your pages and primary ownership of your Google Business Profile stay yours."],
  ["Can you guarantee a spot on Google?","Nobody controls Google, so be careful with anyone who says they do. Our Dominate plan does have a results guarantee: top 3 on Google Maps in 90 days, or the next month is free. That is a promise about your bill, not about what Google will do. See <a href=\"how-to-choose-an-seo-company.html\">how to choose an SEO company without getting scammed</a>."]];
 const PAGES=[
  ["Full detail","car detailing near me",["What is included, inside and out","How long you keep the car","A starting price for a car, an SUV and a truck"]],

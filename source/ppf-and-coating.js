@@ -36,6 +36,8 @@ const PPF_FAQ=[
  ["Does each package need its own page?","Not at first. Start with one strong film page that shows every package. Split out a full car page later, if you have enough of your own photos and answers to fill it."],
  ["Should I put prices on the page?","A starting price, yes. Buyers are going to compare anyway, and a number helps the wrong ones leave early. Say what makes it go up."],
  ["Do I need to name the film brand?","Yes. Buyers look up the brand and its warranty. Say which film you use, link to its warranty and add what your shop covers on top."],
+ ["Does this help me show up in ChatGPT?","It can. ChatGPT and Google's AI answers read public pages and business profiles, so plain service pages with real facts give them something to use. Nobody can promise a mention. Here is <a href=\"rank-in-chatgpt.html\">how to set it up</a>."],
+ ["Who keeps my website and Google profile if I leave?","You do. Your website, your domain, your pages and primary ownership of your Google Business Profile stay yours."],
  ["Can you promise me a number of film jobs?","No. We cannot know how many people near you want film this month, or how you price it. We can show you the calls, the reviews and where you rank, and tell you what we would change."]];
 
 // ---------- ceramic coating ----------
@@ -64,6 +66,9 @@ const CC_FAQ=[
  ["How do I compete with cheap spray coatings?","Do not argue with them. Explain the prep. A spray goes on over whatever is already on the paint, and your price is mostly for the hours before the coating goes on."],
  ["Should I put coating prices online?","Yes, a starting price by size of car. Then say what adds to it, such as deep swirls or a second correction step. If you leave the price out, expect it to be the first question on every call."],
  ["I coat cars at the customer's home. Does this work?","Yes. Say where you work, and what you need when you get there, such as a garage, power and water. On Google, hide your address and set the towns you serve."],
+ ["Can I show up for the coating brand I install?","You can try. If you are certified, say so on that coating page, name the coating and link to your listing on the brand's installer page. Claim only what you hold, and check the brand's rules before you use its logo. Nobody can promise a place."],
+ ["Does this help me show up in ChatGPT?","It can. ChatGPT and Google's AI answers read public pages and business profiles, so plain service pages with real facts give them something to use. Nobody can promise a mention. Here is <a href=\"rank-in-chatgpt.html\">how to set it up</a>."],
+ ["Who keeps my website and Google profile if I leave?","You do. Your website, your domain, your pages and primary ownership of your Google Business Profile stay yours."],
  ["How long before I get more coating jobs?","Often months for new pages, and sooner for fixes to your Google profile. Calling back last year's coating customers can be quicker than either, and it is free."]];
 
 module.exports=({head,nav,foot,end,ask,CTA,I,plans,SALE,usd,END_FONTS})=>{
