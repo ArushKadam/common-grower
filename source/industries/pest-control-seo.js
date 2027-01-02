@@ -91,7 +91,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does pest control SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra. <a href="index.html#pricing">Plans and what is in them</a>.`],
-  ["Do you already have pest control clients?","No. You would be our first. Oakridge Pest and Termite and its messages are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Pest and Termite and its messages are made up."],
   ["When should a termite page go live?",`Well before swarm season. New pages often take several months, so a page published in April may miss April.`],
   ["Can I compete with the national chains?",`Not on their budget. Your own reviews, technicians' photos, license and town pages are things they cannot copy.`],
   ["Should the site sell the quarterly plan?",`Yes. Say what each visit checks, what happens between visits and how to cancel.`],

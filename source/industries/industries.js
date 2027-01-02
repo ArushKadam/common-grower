@@ -169,7 +169,7 @@ module.exports=({head,nav,foot,end,CTA,I,plans,SALE,usd,END_FONTS})=>{
 
  const ANSWERS=[
   ["Do you only work with the 28 industries listed as full pages?",`No. Every local service business runs on the same foundation: clear service pages, accurate Google and Yelp profiles, honest reviews and fast lead follow-up. The 25 mapped niches below show how we adapt that structure for specialized trades.`],
-  ["How many live clients do you have in these industries?",`Where a trade page says you would be our first client in that trade, that is true today. Every example screen on our trade pages is labeled as made up. On the consultation call, we look at your live Google Maps listing and website first.`],
+  ["Are the examples on the trade pages real clients?",`No. Every example screen on our trade pages is labeled as made up. On the consultation call, we look at your live Google Maps listing and website first.`],
   ["What do your plans cost across different industries?",`Every trade uses the same published plans: $${low} to $${high} a month, plus setup. You can review every feature on our <a href="index.html#pricing">home page pricing table</a>.`],
   ["What if my niche has strict licensing or ad rules?",`Contractors, medical clinics, attorneys, CPAs and childcare centers each face specific state licensing or federal review rules. We check your licensing and primary sources before publishing a page.`]];
 

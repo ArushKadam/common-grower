@@ -101,7 +101,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does remodeling SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: Google and Yelp profiles, five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra. <a href="index.html#pricing">See every plan</a>.`],
-  ["Which remodelers are your clients?","None yet. You would be our first in remodeling. Oakridge Design and Remodel, its screens and its dollar figures are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Design and Remodel, its screens and its dollar figures are made up."],
   ["How do we stop getting $5,000 handyman requests?",`Print your starting ranges, show that you handle permits, and ask for a budget on the quote form. A few will still ask.`],
   ["How long before the calendar changes?",`Plan on months. Remodeling searches are crowded, and people take a long while to hire.`],
   ["Do we need a page for every town?",`Only where you have finished jobs to show. City pages come with Growth.`],

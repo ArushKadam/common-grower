@@ -60,7 +60,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does CPA and accountant SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Which firms are your clients?","None yet. You would be our first accounting firm. Oakridge Tax & Advisory CPA and Devon Kim are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Tax & Advisory CPA and Devon Kim are made up."],
   ["When should we start, if we want next season's clients?",`About six months ahead. Pages need time to be found before owners search for year-end planning.`],
   ["Can this bring monthly clients instead of April ones?",`It can help if the pages are about monthly problems: close, payroll, entity choice and your industries. It cannot choose who calls.`],
   ["Do bookkeeping and tax need separate pages?",`Yes. A founder comparing retainers and a household with two W-2s want different things.`],

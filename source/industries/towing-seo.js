@@ -73,7 +73,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does towing SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}, with profile cleanup, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Plan details</a>.`],
-  ["Have you worked with a tow company?","No. You would be our first. Oakridge Towing & Recovery and every screen message are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Towing & Recovery and every screen message are made up."],
   ["Will this replace motor-club work?",`Do not count on it. It can add calls from drivers who find you themselves. Keep your contracts until those calls are real.`],
   ["Must my yard address be public?",`Not if customers never visit. Google asks you to hide it and list a service area. Towing is watched closely for spam.`],
   ["Trucks are parked this week. What now?","Ads, and someone on the phone. Pages take months."],

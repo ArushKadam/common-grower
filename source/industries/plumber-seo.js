@@ -103,7 +103,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const ANSWERS=[
   ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra. <a href="index.html#pricing">Every plan and its full list</a> is on our home page.`],
-  ["Which plumbing companies have you done this for?","None yet. You would be our first plumbing client. The names and messages on this page are made up. On the call, we show you what we would fix first for your company, and why."],
+  ["Are the examples on this page real clients?","No. The names and messages on this page are made up. On the call, we show you what we would fix first for your company, and why."],
   ["Will you guarantee first place on Google?",`${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says nobody can")}. Our Dominate plan has a results guarantee: top 3 on Google Maps in 90 days, or the next month is free. That is a promise about your bill, not about what Google will do.`],
   ["Which jobs will you write about first?","The ones you want more of. If repipes pay you better than drain calls, say so on the call and that page comes first."],
   ["What do I keep if I leave?",`Your website, your domain, the pages we write and primary ownership of your Google Business Profile.`]];

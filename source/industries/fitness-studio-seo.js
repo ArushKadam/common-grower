@@ -56,7 +56,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does fitness studio SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: your profiles, five program pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Have you worked with a studio?","Not yet. You would be our first. Oakridge Martial Arts & Fitness and Maya Patel are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Martial Arts & Fitness and Maya Patel are made up."],
   ["How long before classes fill?",`Plan on months. Categories, schedule links and reviews can help sooner than broad searches like gym near me.`],
   ["Do kids and adult classes need separate pages?",`Yes. A parent reads for safety and times. An adult reads for level and whether they will fit in.`],
   ["We open next week. Is this the right tool?","Use ads for the opening and let pages build behind them."],

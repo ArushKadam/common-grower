@@ -97,7 +97,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does med spa SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: your profiles, five treatment pages, two articles a month and missed-call text-back. Booking with deposits and rebooking texts start on Growth. <a href="index.html#pricing">Every plan</a>.`],
-  ["Do you have med spa clients?","No. You would be our first. Oakridge Aesthetic Studio, Elena Vance and Jordan Kim are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Aesthetic Studio, Elena Vance and Jordan Kim are made up."],
   ["Who checks the medical wording?",`You do. We draft, and your licensed provider approves. We do not give medical or legal advice.`],
   ["How long until consultations pick up?",`Plan on months. Injectable and laser searches are crowded, and profile fixes tend to show first.`],
   ["Why not one Aesthetics page?",`Someone worried about filler safety and someone asking if a laser suits their skin tone need different answers.`],
@@ -114,7 +114,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const ANSWERS=[
   ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Paid ad spend on our top plan is extra. <a href="index.html#pricing">Every plan and full feature list</a> is posted openly on our home page.`],
-  ["Which med spas have you done this for?","None yet. You would be our first med spa client. Oakridge Aesthetic Studio and every screen on this page are made-up examples. On the call, we inspect your live rankings and show which treatment pages we would fix first."],
+  ["Are the examples on this page real clients?","No. Oakridge Aesthetic Studio and every screen on this page are made-up examples. On the call, we inspect your live rankings and show which treatment pages we would fix first."],
   ["Will you guarantee top rankings on Google?",`No. Google Search Central says plainly to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","avoid promises of #1 rankings")}. Our top plan covers your next month if you are not in the Maps top 3 in 90 days.`],
   ["Will you also work with another aesthetic clinic in my city?","City exclusivity comes with our top plan only. Starter and Growth do not restrict nearby clinics, so ask before choosing a tier."],
   ["What do I own if I ever leave?",`Your website, your domain, your treatment pages, your photo galleries, and primary ownership of your Google Business Profile stay yours.`]

@@ -20,6 +20,7 @@ const covers = {
   "google-reviews-not-showing": { photo: "W6NGECt_yE4", crop: [0.3, 0.27, 0.62, 0.62], light: 0.94, lean: 0.95 },
   "rank-in-chatgpt": { photo: "pb_lF8VWaPU", crop: [0.2, 0.28, 0.66, 0.66], light: 1.6, warm: 1.25, quality: 84 },
   "seo-cost-small-business": { photo: "xkArbdUcUeE", crop: [0, 0.02, 0.97, 0.96], lean: 0.85 },
+  "how-to-choose-an-seo-company": { photo: "9h8Nhj8fy_E", crop: [0.05, 0.2, 0.92, 0.5] },
 };
 const frames = {
   "film-sign": { photo: "rNg1TyoCWsA", crop: [0.02, 0.22, 0.96, 0.72] },

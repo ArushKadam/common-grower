@@ -63,7 +63,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const FAQ=[
   ["Do parents find us or a directory?","Run the <a href=\"index.html#free-check\">free check</a> for infant daycare or preschool in your city and see what sits above you."],
   ["What does daycare and preschool SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five program pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Have you worked with a childcare center?","No. You would be our first. Oakridge Early Learning Center and Elena Wright are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Early Learning Center and Elena Wright are made up."],
   ["Our infant room has a waitlist. Why bother?",`Because children age up and preschool rooms may have seats. Point the work at the room you need to fill.`],
   ["Should we post tuition?",`A starting monthly figure saves a family, and your director, a tour that cannot lead anywhere.`],
   ["How do we show the center without showing children?",`Photograph tidy rooms, the yard and teachers. Show a child's face only with a signed release, and never answer a review with family details.`],

@@ -72,7 +72,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const FAQ=[
   ["What does solar SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}, for profile setup, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan is listed here</a>.`],
   ["Can I stop buying shared leads?",`Not at first. Keep buying while your own pages climb, which takes months. Cut back only when your own inquiries show it is safe.`],
-  ["Who in solar have you worked with?","Nobody yet. You would be our first solar client. The names, texts and lead figures here are made up."],
+  ["Are the examples on this page real clients?","No. The names, texts and lead figures here are made up."],
   ["Do batteries and panel removal really need their own pages?",`Yes. A homeowner with a roofing date and one shopping for a first system have nothing in common but your panels.`],
   ["Can the site screen out renters and shaded roofs?",`It can ask about roof age, shade, the power bill and the main panel before anyone books a survey. Some will still slip through.`],
   ["We also do roofing or electrical. Does that work?","Yes. Each licensed trade gets its own set of pages, so a roofing search does not land on a battery page."],
