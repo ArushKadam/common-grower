@@ -121,7 +121,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Law firm SEO, one practice area at a time.</h1>
-        <p>We help people with a family, estate, work, business or injury problem find your firm on Google, and text back calls you miss while in court.</p>
+        <p>MarcoSEO helps people with a family, estate, work, business or injury problem find your firm on Google, and text back calls you miss while in court.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="lw-from">Plans from $${low} a month. <a href="#lw-cost">See how many retainers cover it</a></p>
       </div>

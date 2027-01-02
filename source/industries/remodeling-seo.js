@@ -151,7 +151,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Remodeling SEO for kitchen, bath and ADU builders.</h1>
-        <p>We help homeowners planning a real project find your company on Google, and say enough on the page that a poor fit knows before calling.</p>
+        <p>MarcoSEO helps homeowners planning a real project find your company on Google, and say enough on the page that a poor fit knows before calling.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="rm-from">Plans from $${low} a month. <a href="#rm-cost">Work out what one job earns</a></p>
       </div>

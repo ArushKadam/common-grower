@@ -56,7 +56,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does auto repair SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: Google and Yelp profiles, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Which shops have you worked with?","None yet. You would be our first auto repair client. Oakridge Auto &amp; Tire and Jordan Lee are made up."],
+  ["Which shops have you worked with?","None yet. You would be our first auto repair client. Oakridge Auto & Tire and Jordan Lee are made up."],
   ["Can a small shop beat the dealer in search?",`Sometimes, on local Maps and make-specific searches, where your photos and reviews are yours. Nobody can promise it.`],
   ["Do I need a page per make?",`Only for makes you really know. A thin page for thirty brands helps no one.`],
   ["My bays are empty Monday. Now what?","Run ads for Monday. Let the pages build behind them."],
@@ -107,7 +107,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Auto repair SEO for brakes, tires and the makes you know.</h1>
-        <p>We help drivers find your independent shop on Google when a light comes on or the brakes grind, and text back the calls your front desk misses.</p>
+        <p>MarcoSEO helps drivers find your independent shop on Google when a light comes on or the brakes grind, and text back the calls your front desk misses.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="ar-from">Plans from $${low} a month. <a href="#ar-cost">Count the bay hours that cover it</a></p>
       </div>

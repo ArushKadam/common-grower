@@ -133,14 +133,14 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
         <p class="el-sw__note">The searches and buyers here are made-up examples.</p>
       </aside>`;
 
- return head("Electrician SEO for Electrical Contractors | MarcoSEO","Electrician SEO built for 200A panel upgrades, EV chargers, standby generators and troubleshooting calls. What each job page needs, what a job has to earn and six free fixes.","Electrician SEO for panels, EV chargers and repair calls",
+ return head("Electrician SEO for Electrical Contractors | MarcoSEO","Electrician SEO for panel upgrades, EV chargers, generators and repair calls: what each job page needs, how many jobs cover the fee and six free fixes.","Electrician SEO for panels, EV chargers and repair calls",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("electrician")+`
 <main id="main" class="electrician">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Electrician SEO for panel upgrades, EV chargers and repair calls.</h1>
-        <p>We work on how licensed electricians show up on Google Maps and in search, and text back the calls you miss while you are on a job.</p>
+        <p>MarcoSEO works on how licensed electricians show up on Google Maps and in search, and text back the calls you miss while you are on a job.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="el-from">Plans from $${low} a month. <a href="#el-cost">See how many jobs cover it</a></p>
       </div>

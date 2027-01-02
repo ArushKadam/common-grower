@@ -150,7 +150,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Cleaning SEO for homes, offices, carpets and windows.</h1>
-        <p>We help people nearby find your cleaning company on Google, and text back the calls you miss while you are working.</p>
+        <p>MarcoSEO helps people nearby find your cleaning company on Google, and text back the calls you miss while you are working.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="cl-from">Plans from $${low} a month. <a href="#cl-cost">See what a repeat client is worth</a></p>
       </div>

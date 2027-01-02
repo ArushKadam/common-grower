@@ -56,7 +56,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does fitness studio SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: your profiles, five program pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Have you worked with a studio?","Not yet. You would be our first. Oakridge Martial Arts &amp; Fitness and Maya Patel are made up."],
+  ["Have you worked with a studio?","Not yet. You would be our first. Oakridge Martial Arts & Fitness and Maya Patel are made up."],
   ["How long before classes fill?",`Plan on months. Categories, schedule links and reviews can help sooner than broad searches like gym near me.`],
   ["Do kids and adult classes need separate pages?",`Yes. A parent reads for safety and times. An adult reads for level and whether they will fit in.`],
   ["We open next week. Is this the right tool?","Use ads for the opening and let pages build behind them."],
@@ -112,8 +112,8 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Gym and studio SEO that welcomes the first-timer.</h1>
-        <p>We help people nearby find your classes on Google, and text back the trial questions that come in while you are teaching.</p>
+        <h1>Fitness studio SEO that welcomes the first-timer.</h1>
+        <p>MarcoSEO helps people nearby find your classes on Google, and text back the trial questions that come in while you are teaching.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="ft-from">Plans from $${low} a month. <a href="#ft-cost">See what a member who stays is worth</a></p>
       </div>

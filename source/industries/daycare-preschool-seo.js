@@ -121,7 +121,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Daycare and preschool SEO for the rooms you need to fill.</h1>
-        <p>We help parents nearby find your center on Google, and text back a tour call your director cannot take.</p>
+        <p>MarcoSEO helps parents nearby find your center on Google, and text back a tour call your director cannot take.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="dc-from">Plans from $${low} a month. <a href="#dc-cost">See what one filled seat is worth</a></p>
       </div>

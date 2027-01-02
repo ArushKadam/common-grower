@@ -161,7 +161,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Dental SEO for cleanings, toothaches and implants.</h1>
-        <p>We help nearby patients find your practice on Google, and text back the calls your front desk cannot take.</p>
+        <p>MarcoSEO helps nearby patients find your practice on Google, and text back the calls your front desk cannot take.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="dn-from">Plans from $${low} a month. <a href="#dn-cost">Work out what a patient is worth</a></p>
       </div>

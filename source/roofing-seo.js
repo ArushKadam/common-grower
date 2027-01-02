@@ -64,7 +64,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Roofing SEO for leaks, storm damage and new roofs.</h1>
-        <p>We help homeowners and building owners near you find your roofing company on Google, and send a text when you miss their call.</p>
+        <p>MarcoSEO helps homeowners and building owners near you find your roofing company on Google, and send a text when you miss their call.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="rf-from">Plans from $${low} a month. <a href="#rf-cost">Check if one job covers it</a></p>
       </div>

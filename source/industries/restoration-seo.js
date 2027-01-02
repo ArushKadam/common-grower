@@ -155,7 +155,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Restoration SEO for water, fire and mold calls, day or night.</h1>
-        <p>We help restoration companies get found on Google, and text back a missed call before the caller has dialed the next one.</p>
+        <p>MarcoSEO helps restoration companies get found on Google, and text back a missed call before the caller has dialed the next one.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="rs-from">Plans from $${low} a month. <a href="#rs-cost">See what one job covers</a></p>
       </div>

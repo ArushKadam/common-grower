@@ -142,7 +142,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Pest control SEO, timed to the season your phone rings.</h1>
-        <p>We help homeowners find your pest control company on Google, and text back a missed call while your technician is under a house.</p>
+        <p>MarcoSEO helps homeowners find your pest control company on Google, and text back a missed call while your technician is under a house.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="ps-from">Plans from $${low} a month. <a href="#ps-cost">Count what a quarterly client is worth</a></p>
       </div>

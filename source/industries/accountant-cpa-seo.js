@@ -60,7 +60,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does CPA and accountant SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Which firms are your clients?","None yet. You would be our first accounting firm. Oakridge Tax &amp; Advisory CPA and Devon Kim are made up."],
+  ["Which firms are your clients?","None yet. You would be our first accounting firm. Oakridge Tax & Advisory CPA and Devon Kim are made up."],
   ["When should we start, if we want next season's clients?",`About six months ahead. Pages need time to be found before owners search for year-end planning.`],
   ["Can this bring monthly clients instead of April ones?",`It can help if the pages are about monthly problems: close, payroll, entity choice and your industries. It cannot choose who calls.`],
   ["Do bookkeeping and tax need separate pages?",`Yes. A founder comparing retainers and a household with two W-2s want different things.`],
@@ -110,7 +110,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>CPA and accountant SEO, built before tax season arrives.</h1>
-        <p>We help business owners find your firm on Google when they need books, planning or help with a notice, and text back calls you miss in March.</p>
+        <p>MarcoSEO helps business owners find your firm on Google when they need books, planning or help with a notice, and text back calls you miss in March.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="cp-from">Plans from $${low} a month. <a href="#cp-cost">Set a retainer against a return</a></p>
       </div>

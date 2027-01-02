@@ -123,8 +123,8 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Vet and pet care SEO, from sick visits to boarding.</h1>
-        <p>We help pet owners nearby find your clinic, salon or kennel on Google, and text back calls that ring while you are with an animal.</p>
+        <h1>Veterinary and pet care SEO, from sick visits to boarding.</h1>
+        <p>MarcoSEO helps pet owners nearby find your clinic, salon or kennel on Google, and text back calls that ring while you are with an animal.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="vt-from">Plans from $${low} a month. <a href="#vt-cost">See what a pet family is worth</a></p>
       </div>

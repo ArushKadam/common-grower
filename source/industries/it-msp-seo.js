@@ -106,7 +106,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>MSP and IT SEO for buyers who check before they call.</h1>
-        <p>We help office managers searching for IT support find your firm on Google, and text back a missed call while your engineers are busy.</p>
+        <p>MarcoSEO helps office managers searching for IT support find your firm on Google, and text back a missed call while your engineers are busy.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="it-from">Plans from $${low} a month. <a href="#it-cost">See how one client covers it</a></p>
       </div>

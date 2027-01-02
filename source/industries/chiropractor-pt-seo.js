@@ -160,8 +160,8 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Chiropractor and PT SEO for pain, rehab and upkeep visits.</h1>
-        <p>We help people with a sore back or a new knee find your clinic on Google, and text back calls that ring while you are with a patient.</p>
+        <h1>Chiropractor and physical therapy SEO for pain, rehab and upkeep visits.</h1>
+        <p>MarcoSEO helps people with a sore back or a new knee find your clinic on Google, and text back calls that ring while you are with a patient.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="ch-from">Plans from $${low} a month. <a href="#ch-cost">Work out what a care plan is worth</a></p>
       </div>

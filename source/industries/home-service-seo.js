@@ -143,7 +143,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Home service SEO, sorted by how your customers book.</h1>
-        <p>We help contractors get found on Google and answer missed calls by text. Find your trade below.</p>
+        <p>MarcoSEO helps contractors get found on Google and answer missed calls by text. Find your trade below.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="hsx-from">Plans from $${low} a month. <a href="#hsx-cost">See what it has to earn</a></p>
       </div>

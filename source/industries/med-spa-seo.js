@@ -127,7 +127,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Med spa SEO for injectables, laser and body contouring.</h1>
-        <p>We help people comparing treatments find your clinic on Google, and text back calls that ring while your providers have gloves on.</p>
+        <p>MarcoSEO helps people comparing treatments find your clinic on Google, and text back calls that ring while your providers have gloves on.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="ms-from">Plans from $${low} a month. <a href="#ms-cost">See what a returning client is worth</a></p>
       </div>

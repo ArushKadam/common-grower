@@ -115,7 +115,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Solar SEO, so fewer of your jobs start as a bought lead.</h1>
-        <p>We help solar and battery installers get found on Google, so more homeowners come to you and not to a company that sells their number.</p>
+        <p>MarcoSEO helps solar and battery installers get found on Google, so more homeowners come to you and not to a company that sells their number.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="so-from">Plans from $${low} a month. <a href="#so-cost">Compare it with your lead bill</a></p>
       </div>
