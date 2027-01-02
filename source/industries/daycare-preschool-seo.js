@@ -5,10 +5,10 @@ const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}
 const CHILDCARE="https://www.childcare.gov/";
 
 const CALLS=[
- ["infant daycare near me","Parents are comparing safety and open spots months ahead","They check state licensing, ratios and nap rooms before they call.",["State childcare license number and inspection summary","Infant-to-teacher ratio and feeding or sleep updates","Current availability or how the waitlist deposit works"]],
- ["montessori preschool near me","They are weighing teaching style and daily rhythm","Families want to know what Montessori or play-based actually looks like at 10 AM.",["Age classrooms (toddler, primary, pre-K) and class sizes","A real hour-by-hour sample daily schedule","Photos of classrooms, yards and learning materials"]],
- ["part time preschool for 3 year olds","They need Tuesday/Thursday or morning-only options","Many websites hide part-time schedules or potty-training rules.",["Full-day vs half-day schedules and pickup times","Whether potty training is required for the 3-year-old room","Starting monthly tuition range and sibling policies"]],
- ["licensed childcare center after school","Working parents need reliable pickup and homework care","They search by elementary school pickup route and summer camp continuity.",["Elementary schools on your pickup route","Hours from morning drop-off through late pickup","Holiday break, teacher-in-service and summer camp coverage"]]];
+ ["infant daycare near me","Expecting, or back to work soon","They look months ahead and safety comes first.",["License number and inspection record","Ratios, naps and feeding updates","Open spots, or how the waitlist deposit works"]],
+ ["montessori preschool near me","Choosing a way of learning","They want to picture their child there at 10 a.m.",["Ages and class sizes in each room","One real day, hour by hour","Your rooms, yard and materials in photos"]],
+ ["part time preschool for 3 year olds","Two mornings a week","Their first question is often about potty training.",["Half-day and full-day times","Whether a child must be potty trained","Starting tuition and sibling rate"]],
+ ["licensed childcare center after school","Work ends after school does","Pickup is the whole problem.",["Which schools you pick up from","Latest pickup time","Cover on holidays, teacher days and summer"]]];
 
 const TRUST=[
  ["Display your state childcare license number in plain text",`Parents verify programs through ${out(CHILDCARE,"ChildCare.gov")} and state licensing portals. Put your license ID in your website footer and on your About and Tour pages.`],
@@ -19,17 +19,9 @@ const TRUST=[
  ["Answer missed tour calls while directors are in classrooms","Send an automatic text offering two tour times and a link to your tour form so working parents do not book the next center."]];
 
 const MONTHS=[
- ["Month 1","Google profile, classroom pages and tour follow-up","We clean up your Google Business Profile and Yelp listing, turn on missed-call text-back for tour requests, and rewrite your core infant, toddler, preschool and tour pages."],
- ["Month 2","Program, schedule and neighborhood pages","We publish honest tuition and schedule guides, build separate pages for Montessori, Pre-K or summer camp programs, and add local town pages where families commute from."],
- ["Month 3","Tour tracking, parent reviews and waitlist balance","We check which searches bring real tour bookings, guide clean parent review requests, and shift focus toward classrooms that have open seats."]];
-
-const FIRST=[
- ["Search like a parent on your street","Use our <a href=\"index.html#free-check\">free check</a> for infant daycare and preschool in your city. See whether directories outrank your own center."],
- ["Verify your state licensing links",`Check your listing through ${out(CHILDCARE,"ChildCare.gov")} so your business name, address and capacity match your Google Business Profile word for word.`],
- ["Put real room photos on Google Business Profile","Upload clear photos of empty, tidy classrooms, reading corners, art shelves and your outdoor playground so families trust the space before touring."],
- ["Separate classrooms and schedules into clear pages","Give infant care, toddler care, preschool and summer camps their own headings and clear starting tuition ranges."],
- ["Ask satisfied parents for reviews cleanly","Share a direct Google review link after a parent-teacher conference or pre-K graduation. Never trade tuition credits or gift cards for reviews."],
- ["Add instant text-back for tour requests","Directors spend mornings helping teachers and greeting families. An automatic text reply holds the parent's spot until lunch break."]];
+ ["Month 1","Tours first","Google and Yelp profiles, missed-call text-back for tour calls, and five pages chosen around the rooms with open seats."],
+ ["Month 2","A page per room or program","We work infant, toddler, preschool and summer pages with your schedules and ratios, plus two articles."],
+ ["Month 3","Which rooms got tours?","We go through the dashboard with you and shift attention from full rooms to open ones."]];
 
 const PAGE_JS=()=>{
  const f=document.getElementById("dc-sum"),say=document.getElementById("dc-out");
@@ -69,24 +61,20 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("daycare-preschool-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
-  ["How much does daycare and preschool SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and covers Google and Yelp profile cleanup, five core program pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra.`],
-  ["Why invest in SEO if our infant room already has a waitlist?",`Families age up every fall, and preschool or pre-K classrooms often have open seats even when infant care is full. Steady local search demand keeps your higher-capacity rooms filled without paying directory referral fees.`],
-  ["Should we list tuition on our childcare website?",`Publishing a starting monthly range or full-time vs part-time structure filters out families outside your budget before they book a 45-minute classroom tour.`],
-  ["Can parents verify our license from our website?",`Yes, and making it effortless builds immediate trust. Show your state license number in plain text and refer parents to ${out(CHILDCARE,"ChildCare.gov")} or your state licensing portal.`],
-  ["How do we protect children's privacy in photos and reviews?",`Use clear photos of tidy classrooms, outdoor play areas and teachers without children's faces unless you hold written parent photo releases. Never reply to a review with a child's or parent's private details.`],
-  ["Can you guarantee first place on Google Maps for preschool near me?",`No. Nobody controls Google rankings. Our Dominate plan includes a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free. That is a promise about your invoice, not a claim about Google.`]];
+  ["What does daycare and preschool SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five program pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
+  ["Have you worked with a childcare center?","No. You would be our first. Oakridge Early Learning Center and Elena Wright are made up."],
+  ["Our infant room has a waitlist. Why bother?",`Because children age up and preschool rooms may have seats. Point the work at the room you need to fill.`],
+  ["Should we post tuition?",`A starting monthly figure saves a family, and your director, a tour that cannot lead anywhere.`],
+  ["How do we show the center without showing children?",`Photograph tidy rooms, the yard and teachers. Show a child's face only with a signed release, and never answer a review with family details.`],
+  ["How soon will tours increase?",`We cannot promise a date. Plan on months, and start before fall enrollment.`],
+  ["Can you promise first place on Maps?",`No. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says no one can")}. Dominate has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`],
+  ["Will you also work with the preschool nearby?","City exclusivity comes only with Dominate."],
+  ["What is ours if we stop?","Your website, domain, pages and primary ownership of your Google Business Profile."]];
 
  const url="https://marcoseo.com/daycare-preschool-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
   {"@type":"Service",name:"Daycare and Preschool SEO",serviceType:"Search engine optimization and tour-inquiry follow-up for daycares, preschools, Montessori programs and learning centers",url,areaServed:"US",provider:{"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"}},
   {"@type":"FAQPage",mainEntity:FAQ.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
-
- const ANSWERS=[
-  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on Dominate. <a href="index.html#pricing">Every plan and full feature list</a> is visible on our home page.`],
-  ["Which daycares, preschools or learning centers have you done this for?","None yet. You would be our first childcare and early education client. Oakridge Early Learning Center and every screen on this page are made-up examples. On the call, we inspect your live Google rankings and tour booking steps."],
-  ["Do you work with Montessori, home daycares and multi-room centers?","Yes, provided you hold active state licensing and want more direct family tours rather than directory leads."],
-  ["Will you guarantee top rankings on Google?",`No. Google Search Central says plainly to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","be wary of guarantees of #1 rankings")}. Dominate covers your next month if you are not in the Maps top 3 in 90 days.`],
-  ["What do I own if I ever leave?",`Your website, your domain, your classroom pages and primary ownership of your Google Business Profile stay yours.`]];
 
  const swap=(t,list)=>list.reduce((x,[a,b])=>{if(!x.includes(a))throw Error("daycare-preschool-seo.js: shared screen no longer has: "+a);return x.split(a).join(b)},t);
  const fav='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1B1E22"/><circle cx="16" cy="13" r="4" fill="#FF9254"/><path d="M9 24c1.5-4 12.5-4 14 0" fill="none" stroke="#FF9254" stroke-width="2.4" stroke-linecap="round"/></svg>';
@@ -125,54 +113,46 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   `<p class="bub-out">We have two openings in our 3-year-old room. Would Thursday at 9:30 AM or Friday at 10:00 AM work for a parent tour?</p>`+
   `<p class="booked">${I("check")}Tour booked: Thu 9:30 AM</p>`+bottom;
 
- return head("Daycare & Preschool SEO for Childcare & Learning Centers | MarcoSEO","Daycare, preschool, Montessori and learning center SEO that turns local parent searches into classroom tours and waitlists. Includes Tour-to-Enrollment calculator and Parent Trust Checklist.","Daycare and preschool SEO that fills tours and classrooms",
+ return head("Daycare & Preschool SEO for Childcare & Learning Centers | MarcoSEO","Daycare and preschool SEO: what parents check before a tour, a page for each room and program, and what one filled seat is worth.","Daycare and preschool SEO for the rooms you need to fill",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("daycare")+`
 <main id="main" class="daycare">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Daycare and preschool SEO that fills tours and classrooms.</h1>
-        <p>MarcoSEO helps licensed daycares, preschools, Montessori programs and learning centers show up on Google Maps, local search and ChatGPT when parents search nearby, then texts back tour inquiries while your director is in the classroom.</p>
+        <h1>Daycare and preschool SEO for the rooms you need to fill.</h1>
+        <p>We help parents nearby find your center on Google, and text back a tour call your director cannot take.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="dc-from">Plans from $${low} a month. <a href="#dc-cost">Calculate tour and waitlist value</a></p>
+        <p class="dc-from">Plans from $${low} a month. <a href="#dc-cost">See what one filled seat is worth</a></p>
       </div>
       ${serpScreen}
     </div>
   </section>
 
-  <section class="dc-what ruled" aria-labelledby="dc-what-h">
-    <div class="wrap">
-      <h2 id="dc-what-h" class="rise"><span>What is daycare and preschool SEO?</span></h2>
-      <p class="dc-big">It is the work that helps local parents find your center directly on Google and AI search when they look for safe, licensed infant care, toddler rooms, preschool or after-school learning, without paying directory referral commissions.</p>
-      <div class="dc-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You have open seats in toddler, preschool, pre-K or summer rooms","You want steady waitlist inquiries ahead of fall and spring transitions","You hold active state licensing and can host regular morning parent tours"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="dc-wait">
-            <li>Every age group has a year-long waitlist and you do not want new tour calls</li>
-            <li>You are still waiting on state licensing approval to open</li>
-            <li>Your Google Business Profile has no classroom photos or current hours yet. Add those first, they are free</li>
-          </ul>
-        </div>
+  <section class="dc-trust ruled" aria-labelledby="dc-trust-h">
+    <div class="wrap dc-split">
+      <div>
+        <h2 id="dc-trust-h" class="rise"><span>Could a parent trust you from your website alone?</span></h2>
+        <p class="lead">Tick what your site shows today. Nothing leaves your browser.</p>
+        <p class="dc-progress" id="dc-count" aria-live="polite">0 of 6 parent trust checks ready</p>
       </div>
+      <ul class="dc-checks" id="dc-list">
+        ${TRUST.map(([t,p],i)=>`<li><label class="dc-chk"><input type="checkbox" id="dc-c-${i}"><span><b>${t}</b><small>${p}</small></span></label></li>`).join("\n        ")}
+      </ul>
     </div>
   </section>
 
   <section class="dc-calls ruled" aria-labelledby="dc-calls-h">
     <div class="wrap">
-      <h2 id="dc-calls-h" class="rise"><span>Four parent searches, four different pages</span></h2>
-      <p class="lead">Parents of a four-month-old and parents of a four-year-old look for different proof. Put each classroom group on its own page.</p>
+      <h2 id="dc-calls-h" class="rise"><span>Four parents, four first questions</span></h2>
+      <p class="lead">A four-month-old's parent and a four-year-old's parent need different pages.</p>
       <ol>${CALLS.map(([q,t,w,a])=>`<li><p class="dc-q">${I("search")}<span>${q}</span></p><div><h3>${t}</h3><p>${w}</p></div><ul class="ticks">${a.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></li>`).join("")}</ol>
     </div>
   </section>
 
   <section class="dc-cost ruled" id="dc-cost" aria-labelledby="dc-cost-h">
     <div class="wrap">
-      <h2 id="dc-cost-h" class="rise"><span>Tour-to-enrollment waitlist calculator</span></h2>
-      <p class="lead">Childcare tuition stays on the books for years, not one afternoon. Enter your classroom numbers to see what one filled seat covers.</p>
+      <h2 id="dc-cost-h" class="rise"><span>A seat pays for months</span></h2>
+      <p class="lead">Put in your tours, tuition and how long children stay.</p>
       <div class="dc-cost__in">
         <form id="dc-sum" class="dc-sum" novalidate>
           <h3>How many enrollments pay for SEO?</h3>
@@ -199,34 +179,11 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="dc-trust ruled" aria-labelledby="dc-trust-h">
-    <div class="wrap dc-split">
-      <div>
-        <h2 id="dc-trust-h" class="rise"><span>Parent trust checklist</span></h2>
-        <p class="lead">Families check licensing and safety before they ever request a tour. Check off what your site already shows clearly. Nothing leaves your browser.</p>
-        <p class="dc-progress" id="dc-count" aria-live="polite">0 of 6 parent trust checks ready</p>
-      </div>
-      <ul class="dc-checks" id="dc-list">
-        ${TRUST.map(([t,p],i)=>`<li><label class="dc-chk"><input type="checkbox" id="dc-c-${i}"><span><b>${t}</b><small>${p}</small></span></label></li>`).join("\n        ")}
-      </ul>
-    </div>
-  </section>
-
-  <section class="dc-months ruled" aria-labelledby="dc-months-h">
-    <div class="wrap">
-      <h2 id="dc-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">Structured around age rooms, licensing proof and steady parent tours.</p>
-      <div class="dc-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="dc-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
-    </div>
-  </section>
-
   <section class="dc-proof ruled" aria-labelledby="dc-proof-h">
     <div class="wrap dc-proof__in">
       <div>
-        <h2 id="dc-proof-h" class="rise"><span>Never miss a parent tour call during classroom hours</span></h2>
-        <p class="lead">Your director cannot pick up every call during morning drop-off or nap setup. A calm text reply answers immediately and keeps the family on your tour calendar.</p>
+        <h2 id="dc-proof-h" class="rise"><span>Drop-off, naps and the phone</span></h2>
+        <p class="lead">Nobody can answer during nap setup. Starter sends a calm text, and you offer the tour time.</p>
         <dl class="dc-tiers">
           <div><dt>Starter</dt><dd>Missed calls receive an instant text asking which age room they need and sharing your tour booking link.</dd></div>
           <div><dt>Growth</dt><dd>An AI receptionist answers calls and texts 24/7, shares hours and age brackets and books morning tours.</dd></div>
@@ -237,27 +194,44 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     <div class="wrap"><p class="dc-src">Oakridge Early Learning Center and Elena Wright are made-up examples showing how search visibility and tour text-back work.</p></div>
   </section>
 
-  <section class="dc-first ruled" aria-labelledby="dc-first-h">
-    <div class="wrap dc-split">
-      <div><h2 id="dc-first-h" class="rise"><span>Do these six things before you pay anyone</span></h2><p class="lead">All free. External ChildCare.gov guidance verified on January 1, 2027.</p></div>
-      <ol class="dc-ol">${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
+  <section class="dc-what ruled" aria-labelledby="dc-what-h">
+    <div class="wrap">
+      <h2 id="dc-what-h" class="rise"><span>Do you need more families now?</span></h2>
+      <p class="dc-big">Daycare SEO is the work of being found when a parent nearby searches for care, without a directory in between.</p>
+      <div class="dc-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You have seats in some rooms","You want a waitlist before fall","You are licensed and can give tours"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="dc-wait">
+            <li>Every room has a year-long waitlist</li>
+            <li>Your license is not approved yet</li>
+            <li>Your Google profile has no photos or hours. Add them free</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="dc-ask ruled" aria-labelledby="dc-ask-h">
+  <section class="dc-months ruled" aria-labelledby="dc-months-h">
     <div class="wrap">
-      <h2 id="dc-ask-h" class="rise"><span>Ask every childcare SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="dc-months-h" class="rise"><span>Three months, starting with tours</span></h2>
+      <p class="lead">After a free 30-minute call.</p>
+      <div class="dc-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="dc-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from daycare and preschool directors</span></h2>
+      <h2 id="quick-h" class="rise"><span>Directors ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("daycare").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};

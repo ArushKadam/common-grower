@@ -10,18 +10,18 @@ const TRACKS=[
 ];
 
 const MONTHS=[
- ["Month 1","Google profile, tracking and core pages","We verify Veterinarian, Pet Groomer, or Pet Boarding categories, turn on missed-call text-back while teams are in exam rooms, and rewrite your top five service pages."],
- ["Month 2","Urgent care, wellness and grooming pages","We separate sick-pet triage, puppy and kitten vaccine plans, and boarding or grooming requirements onto dedicated pages with clear fees."],
- ["Month 3","Vaccine reminders, reviews and Map fixes","We review call logs, tighten pages near page one, and turn on annual vaccine and grooming reminder texts."]
+ ["Month 1","Who you treat, and when","The right category for a vet, groomer or boarding business, your species and hours, missed-call text-back and five services."],
+ ["Month 2","Sick, well and staying over","We work those five pages with fees and vaccine rules your team confirms, and start two articles a month."],
+ ["Month 3","Families who came back","We look at the dashboard with you and ask which new callers booked a second visit."]
 ];
 
 const FIRST=[
- ["Search all three pet-care tracks",`Use our <a href="index.html#free-check">free check</a> for urgent sick visits, annual vaccines, and grooming or boarding in your town.`],
- ["Link preventive guides to CDC healthy-pet facts",`Write clear pages on zoonotic hygiene, ticks, and household pet care backed by ${out("https://www.cdc.gov/healthy-pets/about/index.html","CDC Healthy Pets, Healthy People")} guidance rather than recycled articles.`],
- ["Put urgent triage vs 24-hour ER rules at the top","Tell worried owners which symptoms you can see today (vomiting, ear infection, limping) and which need an emergency hospital right now."],
- ["Publish your boarding vaccine checklist plainly","List exact lead times for Bordetella, rabies, and DHPP so owners do not show up at drop-off with expired records."],
- ["Separate dogs, cats, and exotics on their own lines","Cat owners look for quiet fear-free handling, and exotic owners need to know right away whether you treat rabbits, birds, or reptiles."],
- ["Text back missed exam-room calls right away","A quick text asking the pet's species, age, and main symptom keeps a worried owner from calling three clinics in a row."]
+ ["Say what you cannot treat","List the symptoms you see the same day, and the ones that need an emergency hospital now, with its number. This one protects animals."],
+ ["Publish your vaccine rules for boarding","Bordetella, rabies and DHPP, and how many days ahead. It saves a turned-away drop-off."],
+ ["Name your species","Dogs, cats, rabbits, birds, reptiles. Cat owners also want to know about quiet handling."],
+ ["Use a public health source for home care",`${out("https://www.cdc.gov/healthy-pets/about/index.html","CDC's Healthy Pets, Healthy People pages")} cover germs that pass between pets and people.`],
+ ["Look up your own services","Run our <a href=\"index.html#free-check\">free check</a> for sick visits, vaccines, and grooming or boarding."],
+ ["Text back between exams","Ask species, age and the main problem."]
 ];
 
 const PAGE_JS=()=>{
@@ -93,12 +93,15 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const recallSms=phone("2:45","Samir Ali","2:42 PM",[[1,"Hi Samir, Pepper is due for annual rabies and Bordetella boosters this month. Want us to send open morning times?"],[0,"Yes, Friday morning works great."],[1,"Friday at 9:15 AM is saved for Pepper. Bring any boarding forms if you need copies."],[0,"Thanks so much."]], "Booked: Fri 9:15 AM");
 
  const FAQ=[
-  ["How much does veterinary and pet care SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} for Google and Yelp profile cleanup, five core service pages, two articles a month, and missed-call text-back. Annual reminder texts and booking deposits come with Growth.`],
-  ["How long does veterinary SEO take to bring new pet families?",`Plan on months. Updates to your Google Business Profile and triage hours can improve local calls sooner, while competitive vaccine, surgery, and boarding pages take longer.`],
-  ["Should urgent sick visits, vaccines, and grooming share one page?",`No. An owner with a sick dog today, a family adopting a new puppy, and a traveler booking boarding need separate pages with different details.`],
-  ["Can mobile vets and groomers use local SEO without a storefront?",`Yes. Google lets mobile businesses hide a street address and list the towns you serve instead, while still collecting reviews and showing up in local results.`],
-  ["Should a clinic run Google Ads or SEO first?",`If you have open exam or grooming slots next week, run ads paired with missed-call text-back. Build SEO alongside ads so recurring wellness and boarding families find you without paying per click.`],
-  ["Can you guarantee first place on Google for vet or grooming searches?",`No. Nobody controls Google rankings. Our top plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your invoice, not a claim that we control Google.`]
+  ["What does veterinary and pet care SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five service pages, two articles a month and missed-call text-back. Yearly reminder texts and booking deposits come with Growth. <a href="index.html#pricing">Every plan</a>.`],
+  ["Have you worked with a clinic or groomer?","No. You would be our first in pet care. Oakridge Animal Clinic and the pet owners shown are made up."],
+  ["Can a text reply give medical advice?",`It should not. It asks a few questions, points to an emergency hospital when needed and gets your staff to call.`],
+  ["How long before new families call?",`Plan on months. Correct hours and categories can help sooner than new pages.`],
+  ["Can grooming and vet care share a page?",`Better not. The worry and the price are different.`],
+  ["I am mobile, with no storefront. Can I show up?",`Yes. Hide the street address and list the towns you serve.`],
+  ["Can you promise first place?",`No. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says no one can")}. The top plan has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`],
+  ["Will you also work with the clinic nearby?","City exclusivity is part of Dominate only."],
+  ["What do we keep if we stop?","Your website, domain, pages and primary ownership of your Google Business Profile."]
  ];
 
  const url="https://marcoseo.com/veterinary-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
@@ -114,46 +117,25 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   ["What do I own if I leave?",`Your website, your domain, your service pages, and primary ownership of your Google Business Profile remain yours.`]
  ];
 
- return head("Veterinary & Pet Care SEO | MarcoSEO","Veterinary, grooming and boarding SEO that turns urgent sick visits, annual vaccines and boarding searches into booked families. See 3-track tables and lifetime visit math.","Veterinary and pet care SEO for booked visits",
+ return head("Veterinary & Pet Care SEO | MarcoSEO","SEO for vets, groomers and boarding: pages for sick visits, vaccines and overnight stays, what to tell worried owners and what a family is worth.","Vet and pet care SEO, from sick visits to boarding",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("ind")+`
 <main id="main" class="vet">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Veterinary and pet care SEO for clinics that want booked visits.</h1>
-        <p>MarcoSEO helps animal hospitals, mobile vets, groomers and boarding facilities show up on Google Maps, local search and ChatGPT when a pet gets sick, needs vaccines or needs a trusted place to stay, then texts callers back while your team is in an exam room.</p>
+        <h1>Vet and pet care SEO, from sick visits to boarding.</h1>
+        <p>We help pet owners nearby find your clinic, salon or kennel on Google, and text back calls that ring while you are with an animal.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="vt-from">Plans from $${low} a month. <a href="#vt-cost">See what it has to earn</a></p>
+        <p class="vt-from">Plans from $${low} a month. <a href="#vt-cost">See what a pet family is worth</a></p>
       </div>
       ${serpScreen}
     </div>
   </section>
 
-  <section class="vt-what ruled" aria-labelledby="vt-what-h">
-    <div class="wrap">
-      <h2 id="vt-what-h" class="rise"><span>What is veterinary and pet care SEO?</span></h2>
-      <p class="vt-big">It is the work that puts your clinic, grooming salon, or boarding kennel in front of local pet parents searching for urgent sick care, annual vaccines, and safe overnight stays.</p>
-      <div class="vt-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You have exam, grooming, or boarding capacity you want filled steadily","You state species treated, triage hours, and vaccine rules clearly","You want long-term pet families rather than one-off coupon hunters"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="vt-wait">
-            <li>Your clinic is already turning away urgent calls every morning. Add staff before marketing</li>
-            <li>You need boarding kennels filled for a holiday next week. Use search ads, not SEO alone</li>
-            <li>Your Google profile has fewer than 15 reviews. Send direct links to happy pet parents first</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="vt-tracks ruled" aria-labelledby="vt-tracks-h">
     <div class="wrap">
-      <h2 id="vt-tracks-h" class="rise"><span>Urgent sick visits vs vaccines vs grooming and boarding</span></h2>
-      <p class="lead">Each pet-care search carries different urgency and booking rules. Give each track its own page and follow-up path.</p>
+      <h2 id="vt-tracks-h" class="rise"><span>A sick dog, a puppy shot and a week away</span></h2>
+      <p class="lead">Three owners in three moods. Each needs a page.</p>
       <div class="vt-table" role="table" aria-label="Three veterinary and pet care tracks">
         <div class="vt-row vt-row--h" role="row"><span role="columnheader">Track</span><span role="columnheader">Sample search</span><span role="columnheader">What pet parents check</span><span role="columnheader">Page essentials</span></div>
         ${TRACKS.map(([n,q,w,e])=>`<div class="vt-row" role="row"><div role="rowheader"><h3>${n}</h3></div><p role="cell"><em aria-hidden="true">Sample search</em><span class="vt-q">${I("search")}<span>${q}</span></span></p><p role="cell"><em aria-hidden="true">What pet parents check</em>${w}</p><p role="cell"><em aria-hidden="true">Page essentials</em>${e}</p></div>`).join("\n        ")}
@@ -161,39 +143,22 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="vt-months ruled" aria-labelledby="vt-months-h">
-    <div class="wrap">
-      <h2 id="vt-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">Clear monthly work shaped around exam rooms, vaccine seasons, and boarding calendars.</p>
-      <div class="vt-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="vt-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
-    </div>
-  </section>
-
   <section class="vt-proof ruled" aria-labelledby="vt-proof-h">
     <div class="wrap">
-      <h2 id="vt-proof-h" class="rise"><span>Catch urgent calls and automate annual reminders</span></h2>
-      <p class="lead">Front desks get slammed during morning check-ins. An immediate text keeps a worried owner with you, and yearly reminders bring vaccine and grooming families back automatically.</p>
+      <h2 id="vt-proof-h" class="rise"><span>The morning rush, and next year's booster</span></h2>
+      <p class="lead">A text covers the missed call on every plan. Yearly reminders come with Growth.</p>
       <div class="vt-screens">
-        <figure><div aria-hidden="true">${urgentSms}</div><figcaption><h3>Urgent visit caught during morning exams</h3><p>Checks basic alertness and books the afternoon triage slot before they dial another clinic.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${recallSms}</div><figcaption><h3>Annual vaccine reminder text</h3><p>Keeps boosters and boarding paperwork up to date without manual front-desk calls.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${urgentSms}</div><figcaption><h3>Urgent visit caught during morning exams</h3><p>Asks whether the pet is alert, then offers a time. A person decides if it is an emergency.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${recallSms}</div><figcaption><h3>Annual vaccine reminder text</h3><p>Reminds owners when boosters are due. Comes with Growth.</p></figcaption></figure>
       </div>
       <p class="vt-src">Oakridge Animal Clinic, Hannah Gomez, and Samir Ali are made-up examples showing how our follow-up works.</p>
     </div>
   </section>
 
-  <section class="vt-first ruled" aria-labelledby="vt-first-h">
-    <div class="wrap vt-split">
-      <div><h2 id="vt-first-h" class="rise"><span>Six free things before you pay anyone</span></h2><p class="lead">All free. External CDC guidance verified on January 1, 2027.</p></div>
-      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
-    </div>
-  </section>
-
   <section class="vt-cost ruled" id="vt-cost" aria-labelledby="vt-cost-h">
     <div class="wrap">
-      <h2 id="vt-cost-h" class="rise"><span>Pet-parent lifetime visit calculator</span></h2>
-      <p class="lead">Our veterinary and pet care SEO plans run from $${low} to $${high} a month, plus setup. Look at both first-year cash flow and multi-year family value.</p>
+      <h2 id="vt-cost-h" class="rise"><span>One family, years of visits</span></h2>
+      <p class="lead">Count the first year and the years after. Our plans are $${low} to $${high} a month, plus setup.</p>
       <div class="vt-cost__in">
         <form id="vt-sum" class="vt-sum" novalidate>
           <h3>Would it pay for your clinic?</h3>
@@ -222,20 +187,51 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="vt-ask ruled" aria-labelledby="vt-ask-h">
+  <section class="vt-first ruled" aria-labelledby="vt-first-h">
+    <div class="wrap vt-split">
+      <div><h2 id="vt-first-h" class="rise"><span>Six things worried owners need from your site</span></h2><p class="lead">Free. CDC page opened on January 1, 2027.</p></div>
+      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
+    </div>
+  </section>
+
+  <section class="vt-what ruled" aria-labelledby="vt-what-h">
     <div class="wrap">
-      <h2 id="vt-ask-h" class="rise"><span>Ask every veterinary SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="vt-what-h" class="rise"><span>Should you take this on now?</span></h2>
+      <p class="vt-big">Vet and pet care SEO is the work of being found when an owner nearby searches for care, shots, grooming or a place to board.</p>
+      <div class="vt-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You have exam, grooming or kennel space to fill","You can state species, hours and vaccine rules","You want families who stay"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="vt-wait">
+            <li>You already turn sick pets away. Hire before you market</li>
+            <li>Kennels are empty for next week's holiday. Use ads</li>
+            <li>Happy owners were never asked for a review</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vt-months ruled" aria-labelledby="vt-months-h">
+    <div class="wrap">
+      <h2 id="vt-months-h" class="rise"><span>Our first ninety days</span></h2>
+      <p class="lead">After a free 30-minute call.</p>
+      <div class="vt-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="vt-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from veterinary and pet care owners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Clinic, salon and kennel owners ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("ind").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};

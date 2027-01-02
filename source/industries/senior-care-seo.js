@@ -34,18 +34,18 @@ const STAGES=[
 ];
 
 const MONTHS=[
- ["Month 1","Google profile, tracking and core pages","We verify Home Health Care Service and Assisted Living Facility categories, turn on missed-call text-back day and night, and tune your top five care-track pages."],
- ["Month 2","Care-stage, discharge and city pages","We build separate pages for personal home care, dementia support, hospital discharge transitions, and senior living tours, plus local neighborhood proof."],
- ["Month 3","Assessments, reviews and family trust","We review inquiry calls, tighten pages near page one, and set up HIPAA-safe family review workflows."]
+ ["Month 1","The listing a daughter finds","The right category for home care or assisted living, Yelp matched, missed-call text-back on, and five services agreed."],
+ ["Month 2","Plain pages on hard choices","We work pages such as personal care, dementia support and coming home from hospital, with your wording on what you may and may not do."],
+ ["Month 3","Which calls became visits","We read the dashboard with you and ask which inquiries became assessments."]
 ];
 
 const FIRST=[
- ["Search every care stage in your service area",`Use our <a href="index.html#free-check">free check</a> for home care, memory care, and senior living in your city. Count how many spots above yours belong to paid lead brokers.`],
- ["Link skilled or residential listings to Medicare Care Compare",`If you offer Medicare-certified home health, hospice, or nursing care, link families directly to ${out("https://www.medicare.gov/care-compare/","Medicare Care Compare")} so they can verify inspection records and quality scores themselves.`],
- ["Protect family privacy in reviews and intake texts",`Follow the ${out("https://www.hhs.gov/hipaa/for-professionals/privacy/index.html","HHS HIPAA Privacy Rule")} whenever handling patient details. Never mention diagnoses, medications, or care plans in public review replies or open text messages.`],
- ["State non-medical vs skilled care clearly","Families confuse companion care, personal care, and Medicare home health. Explain in plain terms what your caregivers do and what requires a home health nurse."],
- ["Show your state license and screening steps","Put your state agency license number, background check steps, and bonding details near the top of every care page."],
- ["Answer after-hours family texts without collecting medical records","Adult children often reach out after 8 PM. Send a calm text offering a morning assessment call without asking for sensitive medical history by SMS."]
+ ["Say what your caregivers may not do","Companion care, personal care and Medicare home health get confused. Spell out which you are."],
+ ["Put your license where a family looks","The state license number, background checks and bonding, near the top."],
+ ["Link the public quality record, if you have one",`Medicare-certified home health and hospice agencies appear on ${out("https://www.medicare.gov/care-compare/","Medicare Care Compare")}. Non-medical agencies usually do not, so do not imply it.`],
+ ["Keep health details out of public replies",`Follow the ${out("https://www.hhs.gov/hipaa/for-professionals/privacy/index.html","HHS HIPAA Privacy Rule")} where it applies to you. Do not confirm who is a client.`],
+ ["Search as a family would","Run our <a href=\"index.html#free-check\">free check</a> for home care, memory care and senior living. Count the broker sites above you."],
+ ["Have an evening reply ready","Offer a morning call. Do not ask for medical history by text."]
 ];
 
 const PAGE_JS=()=>{
@@ -132,12 +132,15 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const tourSms=phone("1:40","David Lin","1:37 PM",[[1,"Hi David, thanks for reaching out to Oakridge Home Care. Would you prefer an in-home assessment this week or an hourly pricing guide first?"],[0,"A quick call and hourly guide first please."],[1,"Sending our hourly minimums and licensing sheet now. Our director has 10:00 AM Thursday open for a 20-minute call."],[0,"Thursday at 10 works."]], "Booked: Thu 10:00 AM");
 
  const FAQ=[
-  ["How much does senior care SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} for Google and Yelp profile cleanup, five core care pages, two articles a month, and missed-call text-back. 24/7 receptionist follow-up and city pages come with Growth.`],
-  ["How long does home care and senior living SEO take to bring direct family calls?",`Plan on months. Cleaning up your Google Business Profile and care categories can lift Map calls sooner, while competitive city and memory-care pages take several months.`],
-  ["Why build organic search when paid senior-living lead brokers already send referrals?",`Lead brokers share the same family across multiple agencies and take steep placement or referral fees. Direct search puts families on your own website and phone line without sharing the call.`],
-  ["How should we handle HIPAA rules on website forms, texts, and Google reviews?",`Never repeat a client's condition, diagnosis, or care history in a public review reply or unencrypted text message. Keep initial texts to scheduling an assessment call, then handle clinical intake securely.`],
-  ["Should home care agencies run Google Ads or SEO first?",`If you have trained caregivers sitting idle this week, pair targeted local ads with 24/7 call and text follow-up. Build SEO alongside ads so you own steady organic inquiries over time.`],
-  ["Can you guarantee first place on Google for home care searches?",`No. Nobody controls Google rankings. Our top plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your invoice, not a claim that we control Google.`]
+  ["What does senior care SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five care pages, two articles a month and missed-call text-back. The around-the-clock receptionist and city pages come with Growth. <a href="index.html#pricing">Every plan</a>.`],
+  ["Have you worked with a care agency?","Not yet. You would be our first. Oakridge Home Care, Rachel Moore and David Lin are made up."],
+  ["Why do this if a broker already sends families?",`A broker may send the same family to several providers and charges for it. A family that finds your own site calls only you.`],
+  ["What may a text or review reply say?",`Scheduling, not conditions or care. Ask your own compliance person to approve the wording. We do not give legal advice.`],
+  ["How long before families call directly?",`Plan on months. Fixing your profile and categories can help sooner than new city or memory-care pages.`],
+  ["Caregivers are waiting for hours. What now?","Local ads and a fast call back this week, with pages building behind them."],
+  ["Can you promise first place?",`No. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says no one can")}. The top plan has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`],
+  ["Will you take another agency here?","City exclusivity is part of Dominate only."],
+  ["What stays ours?","Your website, domain, pages and primary ownership of your Google Business Profile."]
  ];
 
  const url="https://marcoseo.com/senior-care-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
@@ -153,46 +156,25 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   ["What do I own if I leave?",`Your website, your domain, your care-guide pages, and primary ownership of your Google Business Profile remain yours.`]
  ];
 
- return head("Home Care & Senior Living SEO | MarcoSEO","Senior care SEO that turns family research, hospital discharge and tour searches into direct care assessments without broker fees. See decision stages and caregiver-hour math.","Senior care SEO for agencies families trust",
+ return head("Home Care & Senior Living SEO | MarcoSEO","Senior care SEO for home care and senior living: what families ask at each stage, what to say about care and privacy, and what a client is worth.","Senior care SEO for the family doing the searching",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("ind")+`
 <main id="main" class="senior">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Senior care SEO for agencies and communities families trust.</h1>
-        <p>MarcoSEO helps non-medical home care agencies and senior living communities show up on Google Maps, local search and ChatGPT when an adult child starts comparing care options, then answers every family call calmly day or night.</p>
+        <h1>Senior care SEO, written for the family doing the searching.</h1>
+        <p>We help sons and daughters comparing care find your agency or community on Google, and send a calm text when you miss their call.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="sc-from">Plans from $${low} a month. <a href="#sc-cost">See what it has to earn</a></p>
+        <p class="sc-from">Plans from $${low} a month. <a href="#sc-cost">Work out what one client is worth</a></p>
       </div>
       ${serpScreen}
     </div>
   </section>
 
-  <section class="sc-what ruled" aria-labelledby="sc-what-h">
-    <div class="wrap">
-      <h2 id="sc-what-h" class="rise"><span>What is senior care SEO?</span></h2>
-      <p class="sc-big">Senior care SEO is the work that connects local families directly to your agency or community when they search for in-home help, memory care, or post-hospital support, without handing every lead through a paid directory broker.</p>
-      <div class="sc-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You have caregivers or suites available for direct assessments","You state licensing, care boundaries, and hourly minimums clearly","You want steady direct family calls instead of shared broker leads"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="sc-wait">
-            <li>After-hours family calls wait until Monday morning. Fix response coverage first</li>
-            <li>You cannot staff new weekly caregiver hours right now. Hire before expanding intake</li>
-            <li>Your Google profile has fewer than 10 family reviews. Collect those safely first</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="sc-stages ruled" aria-labelledby="sc-stages-h">
     <div class="wrap">
-      <h2 id="sc-stages-h" class="rise"><span>Family care stages vs paid lead brokers</span></h2>
-      <p class="lead">Families search differently at each point in the decision. Select a stage to compare owning the inquiry directly against buying shared leads from a broker.</p>
+      <h2 id="sc-stages-h" class="rise"><span>Where is the family in their decision?</span></h2>
+      <p class="lead">Pick a stage. Compare your own page with a broker's referral.</p>
       <div class="sc-tabs" role="group" aria-label="Family care-decision stage switcher">
         ${STAGES.map((st,i)=>`<button type="button" aria-pressed="${i==0?"true":"false"}" data-query="${st.query}" data-mind="${st.mindset}" data-direct="${st.direct}" data-broker="${st.broker}" data-list='${JSON.stringify(st.points)}'>${st.label}</button>`).join("")}
       </div>
@@ -219,39 +201,29 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="sc-months ruled" aria-labelledby="sc-months-h">
-    <div class="wrap">
-      <h2 id="sc-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">Methodical local work built around family trust, privacy rules, and direct assessments.</p>
-      <div class="sc-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="sc-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
+  <section class="sc-first ruled" aria-labelledby="sc-first-h">
+    <div class="wrap sc-split">
+      <div><h2 id="sc-first-h" class="rise"><span>Earn trust before you ask for the call</span></h2><p class="lead">Free. Medicare and HHS pages opened on January 1, 2027.</p></div>
+      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
     </div>
   </section>
 
   <section class="sc-proof ruled" aria-labelledby="sc-proof-h">
     <div class="wrap">
-      <h2 id="sc-proof-h" class="rise"><span>Calm after-hours replies without exposing health details</span></h2>
-      <p class="lead">Families often message late at night after visiting a parent or talking to a hospital social worker. Reply right away to schedule a private call, and keep clinical details out of SMS.</p>
+      <h2 id="sc-proof-h" class="rise"><span>The message sent at 8 p.m.</span></h2>
+      <p class="lead">People call after visiting a parent. Starter texts them back. Arrange the call, and save health details for it.</p>
       <div class="sc-screens">
-        <figure><div aria-hidden="true">${afterHoursSms}</div><figcaption><h3>After-hours discharge inquiry</h3><p>Confirms service area at 8:15 PM and locks in a morning call without collecting medical history by text.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${tourSms}</div><figcaption><h3>Hourly pricing and assessment check-in</h3><p>Shares licensing and hourly minimums clearly so families move forward with confidence.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${afterHoursSms}</div><figcaption><h3>After-hours discharge inquiry</h3><p>Confirms the area and sets a morning call. No medical history.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${tourSms}</div><figcaption><h3>Hourly pricing and assessment check-in</h3><p>Says the license and the hourly minimum plainly.</p></figcaption></figure>
       </div>
       <p class="sc-src">Oakridge Home Care, Rachel Moore, and David Lin are made-up examples showing how our follow-up works.</p>
     </div>
   </section>
 
-  <section class="sc-first ruled" aria-labelledby="sc-first-h">
-    <div class="wrap sc-split">
-      <div><h2 id="sc-first-h" class="rise"><span>Six free things before you pay anyone</span></h2><p class="lead">All free. Medicare Care Compare and HHS HIPAA links verified on January 1, 2027.</p></div>
-      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
-    </div>
-  </section>
-
   <section class="sc-cost ruled" id="sc-cost" aria-labelledby="sc-cost-h">
     <div class="wrap">
-      <h2 id="sc-cost-h" class="rise"><span>Caregiver-hours break-even calculator</span></h2>
-      <p class="lead">Our senior care SEO plans run from $${low} to $${high} a month, plus setup. Measure against gross profit per caregiver hour and weekly client hours.</p>
+      <h2 id="sc-cost-h" class="rise"><span>What one client's hours are worth</span></h2>
+      <p class="lead">Use profit per caregiver hour, weekly hours and months of care. Plans are $${low} to $${high} a month, plus setup.</p>
       <div class="sc-cost__in">
         <form id="sc-sum" class="sc-sum" novalidate>
           <h3>Would it pay for your agency?</h3>
@@ -280,20 +252,44 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="sc-ask ruled" aria-labelledby="sc-ask-h">
+  <section class="sc-what ruled" aria-labelledby="sc-what-h">
     <div class="wrap">
-      <h2 id="sc-ask-h" class="rise"><span>Ask every senior care SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="sc-what-h" class="rise"><span>Are you ready for more families?</span></h2>
+      <p class="sc-big">Senior care SEO is the work of being found by a family searching for help at home, memory care or support after a hospital stay.</p>
+      <div class="sc-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You have caregivers or suites available","You can state your license, limits and minimum hours","You want calls that are only yours"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="sc-wait">
+            <li>Weekend calls wait until Monday. Fix that first</li>
+            <li>You cannot staff more hours. Hire first</li>
+            <li>Families you served were never asked for a review</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-months ruled" aria-labelledby="sc-months-h">
+    <div class="wrap">
+      <h2 id="sc-months-h" class="rise"><span>The first three months with us</span></h2>
+      <p class="lead">They begin with a free 30-minute call.</p>
+      <div class="sc-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="sc-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from senior care owners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Care owners ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("ind").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};
