@@ -133,7 +133,7 @@
       <h2 id="who-h">Which crawlers read llms.txt vs normal web pages</h2>
 <p>Live consumer answer engines and developer tools read different parts of your website. The <a href="https://llmstxt.org/" target="_blank" rel="noopener">llms.txt v2.1 proposal<span class="vh"> (opens in a new tab)</span></a> notes that thousands of sites publish the file, documentation hosts generate it automatically, and Chrome Lighthouse checks for one under agentic browsing checks.</p>
 <figure class="gd-fig gd-route"><div class="gd-rcol gd-rcol--main"><p class="gd-rlab">Web &amp; local search</p><ul><li><b>Google &amp; AI Overviews</b><span>Reads HTML pages, ignores llms.txt</span></li><li><b>ChatGPT Search</b><span>Crawls live web pages with OAI-SearchBot</span></li><li><b>Claude Search</b><span>Reads normal web pages with Claude-SearchBot</span></li></ul></div><div class="gd-rcol gd-rcol--side"><p class="gd-rlab">Docs &amp; coding agents</p><ul><li><b>Coding &amp; API assistants</b><span>Fetches /llms.txt for clean Markdown links</span></li><li><b>Chrome Lighthouse audit</b><span>Checks for /llms.txt under agentic browsing</span></li><li><b>Software doc hosts</b><span>Generate /llms.txt automatically on docs sites</span></li></ul></div><figcaption>Where search tools read vs. where coding and documentation agents look.</figcaption></figure>
-<p>Consumer search bots work differently. OpenAI's <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OAI-SearchBot<span class="vh"> (opens in a new tab)</span></a> and Anthropic's <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">Claude-SearchBot<span class="vh"> (opens in a new tab)</span></a> crawl your standard web pages and follow <a href="robots-txt-ai-crawlers.html">your robots.txt rules</a>. Publishing an llms.txt file never overrides a blocked website.</p>
+<p>Consumer search bots work differently. OpenAI's <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OAI-SearchBot<span class="vh"> (opens in a new tab)</span></a> and Anthropic's <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">Claude-SearchBot<span class="vh"> (opens in a new tab)</span></a> crawl your standard web pages and follow <a href="robots-txt-ai-crawlers.html">your robots.txt rules</a>. Publishing an llms.txt file never overrides a blocked website. If your real question is how to get named, see <a href="rank-in-chatgpt.html">how to show up in ChatGPT</a>.</p>
     </section>
     <section id="how" aria-labelledby="how-h">
       <h2 id="how-h">What sits inside a valid llms.txt v2.1 file</h2>
@@ -161,7 +161,7 @@
 
 ## Services
 - [Emergency plumbing](https://example.com/emergency-plumbing.html): same-day leak and pipe repair.
-- [Book a visit](https://example.com/book.html): call or request an arrival window online.</code></pre></div><figcaption>A made-up example. Edit any box and copy the text into a plain /llms.txt file.</figcaption></figure>
+- [Book a visit](https://example.com/book.html): call or request an arrival window online.</code></pre></div><figcaption>A made-up example. Edit the boxes, copy the text into a plain /llms.txt file, then change the links to your own real pages.</figcaption></figure>
     </section>
     <section id="gd-stop" class="gd-stop" aria-labelledby="gd-stop-h">
       <h2 id="gd-stop-h">When to pay someone vs skip it altogether</h2>
@@ -184,7 +184,7 @@
     <div class="gd-words">
       <p class="gd-by">Next guide</p>
       <p class="gd-title"><a href="schema-markup-small-business.html">What schema markup does a small business website actually need?</a></p>
-      <p>Which JSON-LD blocks Google still supports, which rich results were dropped, and a generator you can copy.</p>
+      <p>Which JSON-LD blocks are worth adding, which rich results were dropped, and a generator you can copy.</p>
     </div>
     <div class="cv"><img src="assets/guides/schema-markup-small-business-1400.webp" width="1400" height="895" alt="A fountain pen signing a tidy business document on a desk" srcset="assets/guides/schema-markup-small-business-720.webp 720w, assets/guides/schema-markup-small-business-1400.webp 1400w" sizes="(max-width: 680px) 94vw, 55vw" style="object-position:50% 45%" loading="lazy" decoding="async"></div>
   </aside>
@@ -313,9 +313,11 @@
       if (kind === "shop") {
         obj.address = { "@type": "PostalAddress", addressLocality: loc || "Fremont", addressRegion: reg || "CA", addressCountry: "US" };
       } else {
+        obj.address = { "@type": "PostalAddress", addressLocality: loc || "Fremont", addressRegion: reg || "CA", addressCountry: "US" };
         obj.areaServed = cityRaw;
       }
-      schemaBox.querySelector("#sc-code").textContent = JSON.stringify(obj, null, 2);
+      // the whole tag, so it is safe to paste. "<" is escaped so typed text cannot close the tag early
+      schemaBox.querySelector("#sc-code").textContent = `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2).replace(/</g, "\\u003c")}\n<\/script>`;
     };
     schemaBox.addEventListener("input", updateSchema);
     updateSchema();
@@ -328,15 +330,16 @@
       const mode = robotsBox.querySelector("[name=rb-mode]:checked")?.value || "hybrid";
       const hide = robotsBox.querySelector("#rb-hide").value.trim();
       const map = robotsBox.querySelector("#rb-map").value.trim() || "https://example.com/sitemap.xml";
-      const lines = ["User-agent: *", "Allow: /"];
+      // A bot with its own group ignores the * group, so every allowed bot shares one group with the hidden folder
+      const search = ["*", "Googlebot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"];
+      const training = ["GPTBot", "ClaudeBot", "Google-Extended"];
+      const allowed = mode === "open" ? [...search, ...training] : mode === "strict" ? ["*", "Googlebot"] : search;
+      const blocked = mode === "open" ? [] : mode === "strict" ? [...search.slice(2), ...training] : training;
+      const agents = (list) => list.map((bot) => `User-agent: ${bot}`);
+      const lines = agents(allowed);
       if (hide) lines.push(`Disallow: ${hide.startsWith("/") ? hide : "/" + hide}`);
-      if (mode === "open") {
-        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: GPTBot", "Allow: /", "", "User-agent: ClaudeBot", "Allow: /");
-      } else if (mode === "strict") {
-        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: Google-Extended", "Disallow: /", "", "User-agent: OAI-SearchBot", "Disallow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: Claude-SearchBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: PerplexityBot", "Disallow: /");
-      } else {
-        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: Claude-SearchBot", "Allow: /", "", "User-agent: PerplexityBot", "Allow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: Google-Extended", "Disallow: /");
-      }
+      lines.push("Allow: /");
+      if (blocked.length) lines.push("", ...agents(blocked), "Disallow: /");
       lines.push("", `Sitemap: ${map}`);
       robotsBox.querySelector("#rb-code").textContent = lines.join("\n");
     };

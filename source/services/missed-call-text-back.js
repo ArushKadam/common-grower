@@ -90,7 +90,7 @@ module.exports = ({ head, nav, foot, end, ask, shots, CTA, I, plans, SALE, usd, 
 
   const FAQ = [
     ["Do I need a new phone number?", `Usually not. You keep your number and forward the calls you do not answer. On a Verizon cell phone, ${out("https://www.verizon.com/support/call-forwarding-faqs/", "*71 plus a number")} forwards only unanswered calls, and *73 stops it. Other carriers do it their own way.`],
-    ["Is missed call text back legal?", `Keep the text about their call, say who you are, and leave out coupons. When someone replies STOP, stop. Federal rules under ${out("https://www.law.cornell.edu/cfr/text/47/64.1200", "47 CFR 64.1200")} give no more than 10 business days, though automated tools stop immediately. Ask a lawyer about your state.`],
+    ["Is missed call text back legal?", `Keep the text about their call, say who you are, and leave out coupons. When someone replies STOP, stop. Federal rules under ${out("https://www.law.cornell.edu/cfr/text/47/64.1200", "47 CFR 64.1200")} give you no more than 10 business days to honor it. A good tool stops right away. Ask a lawyer about your state.`],
     ["What is the difference between missed-call text-back and 24/7 follow-up?", `Missed-call text-back (included in Starter at $${low} a month plus ${fee}) sends the opening text when you miss a call. Our Growth plan ($${mid} a month) adds a 24/7 AI receptionist that answers questions, gives estimates and books onto your calendar.`],
     ["Will it work if I have no office staff?", `Yes, if you read your texts between jobs. The opening text buys you breathing room while your hands are full.`],
     ["How many missed calls will turn into jobs?", `We do not have a client conversion number to quote, so count your missed calls for two weeks first. If you miss two, you may not need software. If you miss twenty, you do.`]
@@ -145,7 +145,7 @@ module.exports = ({ head, nav, foot, end, ask, shots, CTA, I, plans, SALE, usd, 
       </figure>
       <div>
         <h2 id="mc-what-h" class="rise"><span>What it does, and when to skip it</span></h2>
-        <p class="mc-big" style="margin-top:1rem;">When an inbound call goes unanswered, software sends the caller a short text in seconds. They reply in the same thread, and you or our 24/7 receptionist send them to <a href="booking-scheduling.html">online booking</a>. After the job wraps, follow up cleanly with <a href="review-management.html">review requests</a> or track results against your <a href="local-seo.html">local SEO</a>.</p>
+        <p class="mc-big" style="margin-top:1rem;">When an inbound call goes unanswered, software sends the caller a short text in seconds. They reply in the same thread, and you, or the AI receptionist on our Growth plan, can point them to <a href="booking-scheduling.html">online booking</a>. After the job, send a <a href="review-management.html">review request</a>. To get more calls in the first place, see <a href="local-seo.html">local SEO</a>.</p>
         <div class="mc-fit">
           <p><b>It fits you if</b> you lose calls because you are driving, climbing or with a customer, and you can check replies or want 24/7 booking.</p>
           <p><b>Skip it if</b> an office dispatcher already answers every ring live, or if nobody reads replies within the hour.</p>
@@ -175,7 +175,7 @@ module.exports = ({ head, nav, foot, end, ask, shots, CTA, I, plans, SALE, usd, 
           <p class="mc-why"><b>Why this question:</b> <span id="mc-why">${TRADES[0][3]}</span></p>
         </div>
       </div>
-      <p class="mc-src">A plain text holds ${out("https://www.twilio.com/docs/glossary/what-sms-character-limit", "160 characters, or 70 with an emoji in it")}. Longer ones send as multiple segments.</p>
+      <p class="mc-src">A plain text holds ${out("https://www.twilio.com/docs/glossary/what-sms-character-limit", "160 characters, or 70 with an emoji in it")}. Longer ones are split into more than one text.</p>
     </div>
   </section>
 
@@ -196,8 +196,8 @@ module.exports = ({ head, nav, foot, end, ask, shots, CTA, I, plans, SALE, usd, 
     <div class="wrap">
       <h2 id="mc-way-h" class="rise"><span>Three ways to get it running</span></h2>
       <div class="mc-ways">
-        <article class="mc-way"><small>Free</small><h3>Your phone's built-in decline text</h3><p>Tap "Reply with message" when a call rings. Works free if you see the screen ring, does nothing when your hands are busy.</p></article>
-        <article class="mc-way mc-way--pick"><small>$${low}/mo + setup</small><h3>MarcoSEO Starter plan</h3><p>Includes registered missed-call text-back alongside Google and Yelp profiles, SEO for five service pages and two articles a month.</p></article>
+        <article class="mc-way"><small>Free</small><h3>Your phone's built-in decline text</h3><p>Your phone can send a ready-made text when you decline a call. Works free if you see the screen ring, does nothing when your hands are busy.</p></article>
+        <article class="mc-way mc-way--pick"><small>$${low}/mo + setup</small><h3>MarcoSEO Starter plan</h3><p>Includes missed-call text-back alongside Google and Yelp profiles, SEO for five service pages and two articles a month.</p></article>
         <article class="mc-way"><small>$${mid}/mo + setup</small><h3>MarcoSEO Growth 24/7</h3><p>Adds an AI receptionist for calls and texts around the clock, online booking with deposits and your live lead dashboard.</p></article>
       </div>
     </div>

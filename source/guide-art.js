@@ -69,10 +69,11 @@ const figures=({plans,SALE})=>{
 
 ## Services
 - [Emergency plumbing](https://example.com/emergency-plumbing.html): same-day leak and pipe repair.
-- [Book a visit](https://example.com/book.html): call or request an arrival window online.</code></pre></div>`,"A made-up example. Edit any box and copy the text into a plain /llms.txt file.")]},
+- [Book a visit](https://example.com/book.html): call or request an arrival window online.</code></pre></div>`,"A made-up example. Edit the boxes, copy the text into a plain /llms.txt file, then change the links to your own real pages.")]},
  "schema-markup-small-business":{
-  dropped:["filtered out",fig("gd-keepdrop",`<div class="gd-kd gd-kd--keep"><p>Worth keeping</p><ul><li><b>LocalBusiness</b><span>Matches visible name, address and hours</span></li><li><b>Service</b><span>Labels what each trade page sells</span></li><li><b>BlogPosting</b><span>Shows author and checked date</span></li></ul></div><div class="gd-kd gd-kd--drop"><p>Skip or dropped</p><ul><li><b>FAQPage rich results</b><span>Removed from Google Search in May 2026</span></li><li><b>Self-serving star ratings</b><span>Reviews on your own site are filtered out</span></li><li><b>Hidden schema claims</b><span>Anything missing from visible text breaks rules</span></li></ul></div>`,"What helps Google understand your pages vs. markup that no longer pays off.")],
-  test:["Paste your code or page address",fig("gd-try gd-builder gd-schema",`<div class="gd-ask gd-build-in"><fieldset><legend>Where you meet customers</legend><label><input type="radio" name="sc-kind" value="shop" checked><span>Customers visit a shop</span></label><label><input type="radio" name="sc-kind" value="sab"><span>You drive to them</span></label></fieldset><label class="gd-field" for="sc-name"><span>Business name</span><input id="sc-name" type="text" value="Rivera Plumbing"></label><label class="gd-field" for="sc-phone"><span>Public phone</span><input id="sc-phone" type="text" value="+1-555-014-8820"></label><label class="gd-field" for="sc-city"><span>City and state</span><input id="sc-city" type="text" value="Fremont, CA"></label><label class="gd-field" for="sc-url"><span>Website address</span><input id="sc-url" type="url" value="https://example.com"></label></div><div class="gd-ans gd-build-out"><div class="gd-out-top"><span>JSON-LD snippet</span><button type="button" class="gd-copy" data-copy="sc-code">Copy JSON-LD</button></div><pre><code id="sc-code">{
+  dropped:["not allowed in the markup either",fig("gd-keepdrop",`<div class="gd-kd gd-kd--keep"><p>Worth keeping</p><ul><li><b>LocalBusiness</b><span>Matches visible name, address and hours</span></li><li><b>Service</b><span>Labels what each trade page sells</span></li><li><b>BlogPosting</b><span>Shows author and checked date</span></li></ul></div><div class="gd-kd gd-kd--drop"><p>Skip or dropped</p><ul><li><b>FAQPage rich results</b><span>Removed from Google Search in May 2026</span></li><li><b>Self-serving star ratings</b><span>No stars for reviews of yourself on your own site</span></li><li><b>Hidden schema claims</b><span>Anything missing from visible text breaks rules</span></li></ul></div>`,"What helps Google understand your pages vs. markup that no longer pays off.")],
+  test:["Paste your code or page address",fig("gd-try gd-builder gd-schema",`<div class="gd-ask gd-build-in"><fieldset><legend>Where you meet customers</legend><label><input type="radio" name="sc-kind" value="shop" checked><span>Customers visit a shop</span></label><label><input type="radio" name="sc-kind" value="sab"><span>You drive to them</span></label></fieldset><label class="gd-field" for="sc-name"><span>Business name</span><input id="sc-name" type="text" value="Rivera Plumbing"></label><label class="gd-field" for="sc-phone"><span>Public phone</span><input id="sc-phone" type="text" value="+1-555-014-8820"></label><label class="gd-field" for="sc-city"><span>City and state</span><input id="sc-city" type="text" value="Fremont, CA"></label><label class="gd-field" for="sc-url"><span>Website address</span><input id="sc-url" type="url" value="https://example.com"></label></div><div class="gd-ans gd-build-out"><div class="gd-out-top"><span>JSON-LD snippet</span><button type="button" class="gd-copy" data-copy="sc-code">Copy JSON-LD</button></div><pre><code id="sc-code">&lt;script type="application/ld+json"&gt;
+{
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Rivera Plumbing",
@@ -84,31 +85,20 @@ const figures=({plans,SALE})=>{
     "addressRegion": "CA",
     "addressCountry": "US"
   }
-}</code></pre></div>`,"A made-up example. Put it inside a script type application/ld+json tag on your homepage.")]},
+}
+&lt;/script&gt;</code></pre></div>`,"Made-up example. Rivera Plumbing and its 555 phone number are not real. Put your own details in every box before you paste this into your homepage.")]},
  "robots-txt-ai-crawlers":{
   split:["separate user-fetch bot",fig("gd-bots",`<div class="gd-bgroup"><p class="gd-btog">Search &amp; live citations</p><ul><li><code>Googlebot</code><span>Google Search &amp; AI Overviews</span></li><li><code>OAI-SearchBot</code><span>ChatGPT search answers</span></li><li><code>Claude-SearchBot</code><span>Claude web search</span></li><li><code>PerplexityBot</code><span>Perplexity search links (no model training)</span></li></ul></div><div class="gd-bgroup gd-bgroup--mute"><p class="gd-btog">AI model training</p><ul><li><code>Google-Extended</code><span>Gemini training &amp; grounding control</span></li><li><code>GPTBot</code><span>OpenAI model training</span></li><li><code>ClaudeBot</code><span>Anthropic model training</span></li><li><code>__usage_ai-training</code><span>Google early-2027 shared preference token</span></li></ul></div>`,"Live search bots read pages so buyers can find you. Training bots collect copy to build future models.")],
   maker:["save it at the root of your site",fig("gd-try gd-builder gd-robots",`<div class="gd-ask gd-build-in"><fieldset><legend>Pick your policy</legend><label><input type="radio" name="rb-mode" value="hybrid" checked><span>Allow AI search, block training</span></label><label><input type="radio" name="rb-mode" value="open"><span>Allow all search and training</span></label><label><input type="radio" name="rb-mode" value="strict"><span>Search engines only</span></label></fieldset><label class="gd-field" for="rb-hide"><span>Folder to keep out of crawl (optional)</span><input id="rb-hide" type="text" value="/admin/"></label><label class="gd-field" for="rb-map"><span>Your sitemap link</span><input id="rb-map" type="url" value="https://example.com/sitemap.xml"></label></div><div class="gd-ans gd-build-out"><div class="gd-out-top"><span>/robots.txt file</span><button type="button" class="gd-copy" data-copy="rb-code">Copy robots.txt</button></div><pre><code id="rb-code">User-agent: *
-Allow: /
-Disallow: /admin/
-
 User-agent: Googlebot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: Claude-SearchBot
-Allow: /
-
 User-agent: PerplexityBot
+Disallow: /admin/
 Allow: /
 
 User-agent: GPTBot
-Disallow: /
-
 User-agent: ClaudeBot
-Disallow: /
-
 User-agent: Google-Extended
 Disallow: /
 

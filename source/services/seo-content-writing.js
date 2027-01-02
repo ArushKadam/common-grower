@@ -8,15 +8,15 @@ const escAttr = (v) => JSON.stringify(v).replace(/&/g, "&amp;").replace(/'/g, "&
 const SAMPLES = {
   ai: {
     btn: "Strip the vague fluff",
-    label: "Generic template draft (before)",
+    label: "Made-up generic draft (before)",
     quote: "Our experienced professionals provide customized heating and cooling care designed around your home comfort priorities across every season.",
     why: "What goes wrong: zero real details about tonnage, ductwork or repair pricing. A homeowner could swap in any company name and not notice."
   },
   human: {
     btn: "Show generic AI draft",
-    label: "MarcoSEO owner-voice rewrite (after)",
+    label: "Made-up rewrite in an owner's voice (after)",
     quote: "When your AC blows warm air in July, we check the capacitor, refrigerant charge and static pressure first, then show you the repair price before turning a wrench.",
-    why: "Why it converts: real parts, exact troubleshooting order, plain words and zero empty buzzwords."
+    why: "Why it is better: real parts, exact troubleshooting order, plain words and zero empty buzzwords."
   }
 };
 
@@ -31,7 +31,6 @@ const PAGE_JS = () => {
     btn.addEventListener("click", () => {
       clean = !clean;
       const s = clean ? data.human : data.ai;
-      btn.setAttribute("aria-pressed", String(clean));
       btn.textContent = s.btn;
       lbl.textContent = s.label;
       q.textContent = s.quote;
@@ -77,8 +76,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       name: "Dominate",
       badge: `$${high}/mo`,
       summary: "12 articles + 4 short videos a month",
-      head: "Dominate turns your job photos into twelve articles and four short videos every month.",
-      detail: "Built for multi-truck shops competing in crowded metros that need steady guides, before-and-after short videos and link-worthy local resources."
+      head: "Dominate adds twelve articles and four short videos every month.",
+      detail: "Built for multi-truck shops competing in crowded metros that need steady guides and short videos made from before and after photos."
     }
   ];
 
@@ -86,8 +85,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     ["Does Google punish content drafted with AI?", `No, when it is genuinely helpful and checked for accuracy. ${out("https://developers.google.com/search/blog/2023/02/google-search-and-ai-content", "Google's guidance on AI content")} states it rewards quality regardless of how it is produced, while penalizing scaled low-effort pages.`],
     ["How do you stop my pages from sounding like a robot?", `We build a voice profile from how you actually explain jobs to customers, include real parts and permit rules, cite primary sources and strip AI filler phrases before anything goes live.`],
     ["Will you make up client stories or fake savings numbers?", `Never. Any example scenario is labelled as an example, and outside facts link directly to primary agencies, code books or manufacturers.`],
-    ["Do I review pages before they publish?", `Yes. Drafts sit ready for your look over, and we only publish pages once facts about your hours, pricing and process are confirmed.`],
-    ["What if I already have twenty old blog posts?", `We audit what brings impressions first, rewrite pages that earn clicks and merge thin overlapping posts before writing new ones.`]
+    ["Do I review pages before they publish?", `Yes. You read each draft first, and we publish only after you confirm the facts about your hours, pricing and process.`],
+    ["What if I already have twenty old blog posts?", `We first check which posts people already see in Google, rewrite pages that earn clicks and merge thin overlapping posts before writing new ones.`]
   ];
 
   const url = "https://marcoseo.com/seo-content-writing.html";
@@ -123,7 +122,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
         <div class="cw-editor">
           <div class="cw-editor__bar">
             <span id="cw-lbl">${SAMPLES.ai.label}</span>
-            <button id="cw-flip" class="cw-editor__btn" type="button" aria-pressed="false" data-samples='${escAttr(SAMPLES)}'>${SAMPLES.ai.btn}</button>
+            <button id="cw-flip" class="cw-editor__btn" type="button" data-samples='${escAttr(SAMPLES)}'>${SAMPLES.ai.btn}</button>
           </div>
           <p class="cw-editor__quote" id="cw-quote">${SAMPLES.ai.quote}</p>
           <p class="cw-editor__why" id="cw-why">${SAMPLES.ai.why}</p>
@@ -138,8 +137,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
 
   <section class="ruled" aria-labelledby="cw-cad-h">
     <div class="wrap">
-      <h2 id="cw-cad-h" class="rise"><span>SEO content writing for small business teams at your pace</span></h2>
-      <p class="lead">Our local SEO content writing services scale from five core pages to full monthly guides. Click a plan to see how many pages, articles and updates you get each month.</p>
+      <h2 id="cw-cad-h" class="rise"><span>SEO content writing for small business, by plan</span></h2>
+      <p class="lead">Our local SEO content writing services scale from five core pages to full monthly guides. Click a plan to see what you get, or <a href="index.html#pricing">compare the full plans</a>.</p>
       <div class="cw-cadence">
         ${TIERS.map((t, i) => `<button type="button" class="cw-tier" aria-pressed="${i === 0 ? "true" : "false"}" data-head="${t.head}" data-detail="${t.detail}"><small>${t.badge}</small><h3>${t.name}</h3><p>${t.summary}</p></button>`).join("")}
       </div>
@@ -157,7 +156,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
         <article class="cw-step"><small>Step 1</small><h3>Find real buyer searches</h3><p>Check what customers actually type before hiring, using Search Console and Google results.</p></article>
         <article class="cw-step"><small>Step 2</small><h3>Pull real trade details</h3><p>Gather your pricing factors, dispatch window, state license and what makes a job tricky.</p></article>
         <article class="cw-step"><small>Step 3</small><h3>Draft answer-first copy</h3><p>Write short, clear sentences in plain English so visitors know what to do in five seconds.</p></article>
-        <article class="cw-step"><small>Step 4</small><h3>Run the clean-text gate</h3><p>Verify every external link, remove hidden AI characters and check that no two pages read alike.</p></article>
+        <article class="cw-step"><small>Step 4</small><h3>Check it before it goes live</h3><p>Verify every external link, remove hidden AI characters and check that no two pages read alike.</p></article>
       </div>
     </div>
   </section>

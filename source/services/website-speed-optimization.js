@@ -6,14 +6,14 @@ const escAttr = (v) => JSON.stringify(v).replace(/&/g, "&amp;").replace(/'/g, "&
 
 const STATES = {
   before: {
-    lcp: ["5.8s", "Needs work: >4.0s (4 MB hero PNG & render-blocking CSS)"],
-    inp: ["390ms", "Sluggish taps: >200ms from chat & pop-up scripts"],
-    cls: ["0.28", "Layout jumps as fonts and banners load late"]
+    lcp: ["5.8s", "Poor: over 4.0s (a 4 MB top photo and style files that block the page)"],
+    inp: ["390ms", "Needs work: over 200ms, from chat and pop-up scripts"],
+    cls: ["0.28", "Poor: over 0.25, the page jumps as banners load late"]
   },
   after: {
-    lcp: ["1.4s", "Good (<2.5s): compressed WebP/JPEG & preloaded hero"],
-    inp: ["65ms", "Good (<200ms): stripped unused third-party JS"],
-    cls: ["0.01", "Good (<0.1): explicit image width & height reserved"]
+    lcp: ["1.4s", "Good (2.5s or less): smaller photos, top photo loaded first"],
+    inp: ["65ms", "Good (200ms or less): unused outside scripts removed"],
+    cls: ["0.01", "Good (0.1 or less): space held for every image"]
   }
 };
 
@@ -38,8 +38,9 @@ const PAGE_JS = () => {
 
 module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const FAQ = [
-    ["What speed targets actually matter to Google?", `Google evaluates Core Web Vitals using three real-user thresholds defined on ${out("https://web.dev/articles/vitals", "web.dev")}: Largest Contentful Paint under 2.5 seconds, Interaction to Next Paint under 200 milliseconds and Cumulative Layout Shift under 0.1.`],
-    ["Why does my site score 95 on desktop and 42 on mobile?", `Desktop tests run on fast fiber and big CPUs. Phone buyers sit on busy cellular networks, where giant uncompressed images and tracking tags stall the screen.`],
+    ["What speed targets actually matter to Google?", `Google evaluates Core Web Vitals using three real-user thresholds defined on ${out("https://web.dev/articles/vitals", "web.dev")}: Largest Contentful Paint (how fast the main content shows) of 2.5 seconds or less, Interaction to Next Paint (how fast a tap responds) of 200 milliseconds or less and Cumulative Layout Shift (how much the page jumps) of 0.1 or less. Google looks at 75 out of every 100 real visits.`],
+    ["How can I check my own site for free?", `Put your address into ${out("https://pagespeed.web.dev/", "PageSpeed Insights")} and read the mobile tab first. Check your main service page too, not only your home page.`],
+    ["Why does my site score 95 on desktop and 42 on mobile?", `The mobile test acts like a slower phone on a slower connection. Big images and tracking tags hurt much more there than on a desktop computer.`],
     ["Can you speed up a slow site without changing its design?", `Usually yes. Compressing images, setting dimensions, cutting unused plugins and deferring heavy chat widgets often fixes speed without touching how the page looks.`],
     ["Do speed plugins fix Core Web Vitals by themselves?", `Caching plugins help server response, yet they cannot fix bloated DOM trees, unoptimized hero images or slow third-party marketing scripts.`],
     ["How is speed optimization priced?", `Speed cleanups are scoped after inspecting your site's PageSpeed / Core Web Vitals bottlenecks and theme setup.`]

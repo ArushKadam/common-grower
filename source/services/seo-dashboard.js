@@ -11,7 +11,8 @@ const CHANNELS = {
     ["Storm repair", "Alex T.", "$4,500", "Yelp", "Booked Wed 8:30 AM", true],
     ["Chimney leak", "Dan R.", "$850", "ChatGPT", "Replying...", false],
     ["New gutters", "Maria S.", "$3,200", "Yelp", "New 2m ago", false],
-    ["Skylight repair", "Jo P.", "$2,100", "ChatGPT", "Booked Fri 1:00 PM", true]
+    ["Skylight repair", "Jo P.", "$2,100", "ChatGPT", "Booked Fri 1:00 PM", true],
+    ["Shingle replacement quote", "Carla V.", "$8,900", "Google", "Booked Thu 10:00 AM", true]
   ],
   Google: [
     ["Leaking roof", "Nathan M.", "$2,400", "Google", "Booked Tue 2:00 PM", true],
@@ -56,12 +57,12 @@ const PAGE_JS = () => {
       const monthly = Number(f.plan.value);
       const profit = Number(f.profit.value);
       if (profit <= 0) {
-        outBox.innerHTML = "<b>Enter a positive profit per job</b><p>Type your real net or gross job profit to see how many calls cover the plan.</p>";
+        outBox.innerHTML = "<b>Enter a positive profit per job</b><p>Type what you keep from one job to see how many jobs cover the plan.</p>";
         return;
       }
       const jobs = Math.ceil(monthly / profit);
       const cpl = Math.round(monthly / Math.max(1, jobs * 2));
-      outBox.innerHTML = `<b>${jobs} booked ${jobs === 1 ? "job" : "jobs"} a month covers the plan</b><p>At $${profit.toLocaleString("en-US")} profit per job, ${jobs} booked jobs pay back $${monthly.toLocaleString("en-US")} a month. If half of qualified inquiries book, that means roughly ${jobs * 2} tracked leads at about $${cpl} per inquiry.</p>`;
+      outBox.innerHTML = `<b>${jobs} booked ${jobs === 1 ? "job" : "jobs"} a month covers the plan</b><p>At $${profit.toLocaleString("en-US")} profit per job, ${jobs} booked jobs pay back $${monthly.toLocaleString("en-US")} a month, not counting setup. If half of qualified inquiries book, that means roughly ${jobs * 2} tracked leads at about $${cpl} of plan fee per lead.</p>`;
     };
     f.addEventListener("input", calc);
     f.addEventListener("submit", (e) => e.preventDefault());
@@ -109,9 +110,9 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   <section class="db-hero">
     <div class="wrap">
       <div class="db-hero__head">
-        <h1>One live dashboard showing calls, bookings and what paid off.</h1>
+        <h1>An SEO dashboard for small businesses: calls, bookings and revenue.</h1>
         <div class="db-hero__side">
-          <p>Did that money do anything? MarcoSEO puts your calls, bookings, reviews and AI search checks on one screen, so you can see what paid off.</p>
+          <p>Did that money do anything? MarcoSEO puts your calls, bookings, reviews and AI search checks on one screen, so you can see what paid off. The live version comes with Growth and Dominate. Starter gets a monthly one.</p>
           <div class="db-hero__acts">
             <a class="btn btn--primary btn--big" href="book.html?service=dashboard">${CTA}</a>
             <a href="seo-cost-small-business.html">What SEO should pay back</a>
@@ -128,9 +129,9 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
         </div>
         <div class="db-panel">
           <div class="db-kpis">
-            <div><small>Tracked inquiries (example)</small><b id="db-kpi-count">${rows0.length}</b></div>
-            <div><small>Estimated pipeline shown</small><b id="db-kpi-val">$${sum0.toLocaleString("en-US")}</b></div>
-            <div><small>Typical text-back speed</small><b>14s</b></div>
+            <div><small>Inquiries (made up)</small><b id="db-kpi-count">${rows0.length}</b></div>
+            <div><small>Job values (made up)</small><b id="db-kpi-val">$${sum0.toLocaleString("en-US")}</b></div>
+            <div><small>Text-back speed (made up)</small><b>14s</b></div>
           </div>
           <div class="db-rows" id="db-rows" data-channels='${escAttr(CHANNELS)}' aria-live="polite">
             ${rows0.map(([job, who, val, ch, st, ok]) => `<div class="db-row"><div><b>${job}</b><span>${who}</span></div><span>Channel: ${ch}</span><b>${val}</b><em class="db-status${ok ? " db-status--ok" : ""}">${st}</em></div>`).join("")}
@@ -149,13 +150,13 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       </figure>
       <div>
         <h2 id="db-van-h" class="rise"><span>Measure booked jobs, not empty impressions</span></h2>
-        <p style="margin-top:1rem;color:var(--muted);">Most agency reports pad forty pages with "impressions" from people two states away. A local shop only needs to know which pages brought real calls, how fast missed calls heard back and what those jobs are worth.</p>
+        <p style="margin-top:1rem;color:var(--muted);">A long report can be full of "impressions" (times a link was shown) to people two states away. A local shop only needs to know which pages brought real calls, how fast missed calls heard back and what those jobs are worth.</p>
       </div>
     </div>
 
     <div class="wrap db-cards">
       <article class="db-card db-card--bad">
-        <h3>What typical agency PDFs hide behind</h3>
+        <h3>What a padded report can hide</h3>
         <ul>
           <li>National blog traffic that never books a local truck</li>
           <li>Combined "clicks" hiding branded searches for your own name</li>
@@ -185,7 +186,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
             <option value="${growth.price - SALE}" selected>Growth ($${mid}/mo today)</option>
             <option value="${dominate.price - SALE}">Dominate ($${high}/mo today)</option>
           </select>
-          <label for="db-profit">Average profit per booked job ($)</label>
+          <label for="db-profit">What you keep from one job, after parts and labor ($)</label>
           <input id="db-profit" name="profit" type="number" min="50" value="650">
         </form>
         <div id="db-calc-out" class="db-calc-out" aria-live="polite"></div>
@@ -198,7 +199,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       <h2 id="db-own-h" class="rise"><span>You keep your accounts and data</span></h2>
       <div class="db-own">
         <article><h3>Your Google login</h3><p>Search Console and Google Analytics stay owned by your business email from day one.</p></article>
-        <article><h3>No forced lock-in</h3><p>If you leave, every historical query, review and page stays in your hands.</p></article>
+        <article><h3>Your history stays yours</h3><p>If you leave, your Google accounts and their history stay with you.</p></article>
         <article><h3>Read-only data respect</h3><p>Authorized Google data is never sold or shared with advertisers, per our <a href="privacy.html#fieldwork">privacy policy</a>.</p></article>
       </div>
     </div>

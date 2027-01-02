@@ -17,7 +17,7 @@ const RULES = {
   "storefront": {
     title: "Shop, clinic or showroom with walk-in customers",
     items: [
-      "Keep permanent exterior signage matching your exact legal business name; temporary banners trigger rejections.",
+      "Keep permanent exterior signage matching your exact legal business name; a temporary banner may not be accepted.",
       "Staff the posted hours so walk-in customers and verification checks see someone on site.",
       "Add interior, reception and service-bay photos each month alongside your primary and secondary categories."
     ]
@@ -63,10 +63,10 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
 
   const FAQ = [
     ["What does Google Business Profile management cost?", `Google and Yelp profile setup and ongoing upkeep are included in every MarcoSEO plan, starting at $${low} a month plus ${fee} (up to $${high} on Dominate).`],
-    ["Can you fix a suspended Google Business Profile?", `Yes, we audit what triggered the suspension first. You can also use our free <a href="google-business-profile-suspended.html">suspended profile checklist</a> and <a href="google-business-profile-video-verification.html">video verification shot list</a> right now.`],
+    ["Can you fix a suspended Google Business Profile?", `Only Google can lift a suspension. We can look at what likely caused it and help you get the appeal ready. You can also use our free <a href="google-business-profile-suspended.html">suspended profile checklist</a> and <a href="google-business-profile-video-verification.html">video verification shot list</a> right now.`],
     ["Who owns the Google Business Profile while we work together?", `You stay the Primary Owner at all times. We work as a Manager inside your profile so nothing leaves your control if you ever stop.`],
-    ["Why do you manage Yelp alongside Google?", `Many homeowners check Yelp ratings, response times and photos before calling, and Apple Maps pulls local business details from Yelp in many categories.`],
-    ["Will adding keywords to my business name rank me higher?", `Temporarily sometimes, until a competitor flags it or Google suspends the listing under ${out("https://support.google.com/business/answer/3038177?hl=en", "Google's naming guidelines")}. Real category selection and reviews stay safe.`]
+    ["Why do you manage Yelp alongside Google?", `Many homeowners check Yelp ratings, response times and photos before calling, and Apple Maps can show Yelp photos and ratings.`],
+    ["Will adding keywords to my business name rank me higher?", `It might for a while, but it breaks ${out("https://support.google.com/business/answer/3038177?hl=en", "Google's naming rules")} and can get your profile suspended. Use your real name, pick the right categories and earn honest reviews.`]
   ];
 
   const url = "https://marcoseo.com/google-business-profile.html";
@@ -99,25 +99,25 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
           <a href="not-on-google-maps.html">Why am I missing on Maps?</a>
         </div>
       </div>
-      <div class="gbp-diff" aria-label="Made-up before and after profile comparison">
+      <div class="gbp-diff" aria-label="Made-up before and after profile comparison, an example">
         <article class="gbp-card">
-          <small>Before</small>
+          <small>Before (made-up example)</small>
           <h2>Unverified &amp; half-filled profile</h2>
           <ul>
             <li>Broad catch-all category instead of primary trade</li>
-            <li>Home address visible on a mobile service truck</li>
+            <li>Home address showing for a business that drives to customers</li>
             <li>Four-year-old photos and holiday hours wrong</li>
             <li>Yelp hours and phone number out of sync</li>
           </ul>
         </article>
         <article class="gbp-card gbp-card--after">
-          <small>After MarcoSEO setup</small>
+          <small>After setup (made-up example)</small>
           <h2>Verified, compliant &amp; active</h2>
           <ul>
             <li>Exact primary and secondary trade categories</li>
-            <li>Service area compliant with Google SAB rules</li>
+            <li>Service area that follows Google's rules</li>
             <li>Detailed service items matching website pages</li>
-            <li>Fresh job photos, Q&amp;A and Yelp sync kept current</li>
+            <li>Fresh job photos, and Yelp details that match</li>
           </ul>
         </article>
       </div>
@@ -155,7 +155,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap gbp-split">
       <div>
         <h2 id="gbp-two-h" class="rise"><span>Google Maps and Yelp do different jobs</span></h2>
-        <p style="margin-top:1rem;color:var(--muted);">Most agencies touch Google once at onboarding and ignore Yelp completely. As a hands-on Google Business Profile management agency, we pair accurate listings with <a href="local-seo.html">local SEO pages</a> and <a href="review-management.html">steady review workflows</a> because homeowners use Google for proximity and Yelp to double-check photos and response times.</p>
+        <p style="margin-top:1rem;color:var(--muted);">We look after both. We pair accurate listings with <a href="local-seo.html">local SEO pages</a> and <a href="review-management.html">steady review workflows</a> because homeowners use Google for proximity and Yelp to double-check photos and response times.</p>
       </div>
       <figure class="gbp-photo">
         <img src="assets/services/google-business-profile.jpg" width="1200" height="675" alt="Open canvas sign hanging in a local storefront window" loading="lazy">
@@ -169,10 +169,10 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
           <tr><th>Detail</th><th>Google Business Profile</th><th>Yelp Profile</th></tr>
         </thead>
         <tbody>
-          <tr><td><b>Where it shows</b></td><td>Google Search Map Pack and Google Maps app</td><td>Yelp search, Apple Maps places and Bing local results</td></tr>
+          <tr><td><b>Where it shows</b></td><td>Google Search Map Pack and Google Maps app</td><td>Yelp search, plus some Apple Maps and Bing listings</td></tr>
           <tr><td><b>What drives calls</b></td><td>Primary category, steady reviews, fresh photos and open hours</td><td>Complete service tags, response speed and clean photo gallery</td></tr>
           <tr><td><b>Biggest trap</b></td><td>Showing a residential address or P.O. Box triggers suspension</td><td>Inconsistent phone numbers or ignoring message inquiries</td></tr>
-          <tr><td><b>What MarcoSEO updates</b></td><td>Categories, services, weekly posts, photo uploads and Q&amp;A</td><td>Hours, service list, tracking-safe details and badge consistency</td></tr>
+          <tr><td><b>What MarcoSEO updates</b></td><td>Categories, services, weekly posts and photo uploads</td><td>Hours, service list, phone number and photos</td></tr>
         </tbody>
       </table>
     </div>
@@ -184,7 +184,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       <div class="gbp-rhythm">
         <article class="gbp-step"><b>Week 1</b><h3>Categories &amp; service sync</h3><p>Audit primary and secondary categories, trim clutter and align service items with your website pages.</p></article>
         <article class="gbp-step"><b>Weekly</b><h3>Photos &amp; updates</h3><p>Post plain job updates, seasonal reminders and verified team or project photos so your profile stays active.</p></article>
-        <article class="gbp-step"><b>Always</b><h3>Edits &amp; suspension watch</h3><p>Catch unauthorized Google map edits early, keep holiday hours right and answer Q&amp;A questions cleanly.</p></article>
+        <article class="gbp-step"><b>Always</b><h3>Edits &amp; suspension watch</h3><p>Catch unauthorized Google map edits early, and keep holiday hours right.</p></article>
       </div>
     </div>
   </section>

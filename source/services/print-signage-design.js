@@ -6,14 +6,14 @@ const escAttr = (v) => JSON.stringify(v).replace(/&/g, "&amp;").replace(/'/g, "&
 
 const SPECS = {
   yard: {
-    title: "Yard sign (18x24 in) read at 30 mph",
-    spec: "Keep it to three lines: 3-inch bold trade name, phone number or short domain, and zero paragraph text. Drivers only have two seconds to read.",
-    tip: "Skip QR codes on roadside yard signs; nobody scans a sign from a moving car."
+    title: "Yard sign (18x24 in) read from a passing car",
+    spec: "Keep it to three lines: your trade, your name and a phone number or short web address, in large bold letters. A driver only gets a glance.",
+    tip: "Skip QR codes on roadside yard signs. A driver should not be scanning anything."
   },
   truck: {
     title: "Service truck door or box wrap",
     spec: "Main trade and large phone number or short domain high on the doors so parked cars do not block them.",
-    tip: "Add a QR code only on the rear door for traffic stopped behind you at lights."
+    tip: "Put a QR code only where someone on foot can reach it while the truck is parked."
   },
   eddm: {
     title: "USPS neighborhood postcard & door hanger",
@@ -70,7 +70,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       </figure>
       <div>
         <h1>Print and signage designed to be read from across the street.</h1>
-        <p class="ps-hero__sub">Nobody reads a brochure on a truck door. MarcoSEO designs yard signs, truck graphics and postcards with a few big words people can catch in passing, matched to your <a href="brand-identity-design.html">brand</a>. See the basics of ${out("https://www.sba.gov/business-guide/manage-your-business/marketing-sales", "planning local marketing")}.</p>
+        <p class="ps-hero__sub">Nobody reads a brochure on a truck door. MarcoSEO designs yard signs, truck graphics and postcards with a few big words people can catch in passing, matched to your <a href="brand-identity-design.html">brand</a>.</p>
         <div class="ps-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=print">${CTA}</a>
           <a href="landing-page-design.html">Pair with a QR landing page</a>
@@ -104,6 +104,18 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
         <article class="ps-item"><h3>Tracked QR codes</h3><p>Route door hangers and postcards to a dedicated landing page so you know which zip code replied.</p></article>
         <article class="ps-item"><h3>Leave-behind review cards</h3><p>Hand every happy homeowner a card with your direct Google review QR code right at handoff, synced with <a href="review-management.html">review management</a> and <a href="local-seo.html">local SEO</a>.</p></article>
       </div>
+    </div>
+  </section>
+
+  <section class="ruled" aria-labelledby="ps-free-h">
+    <div class="wrap">
+      <h2 id="ps-free-h" class="rise"><span>Check these before you pay the printer</span></h2>
+      <div class="ps-three">
+        <article class="ps-item"><h3>Test it at real size</h3><p>Print one copy full size, or tape pages together. Stand across the street. If you cannot read the trade and the number, cut words.</p></article>
+        <article class="ps-item"><h3>Scan and dial the proof</h3><p>Scan the QR code from the printed proof with two phones. Call the number. Type the web address. A wrong digit means a reprint.</p></article>
+        <article class="ps-item"><h3>Ask before you post or hand out</h3><p>Check your city's sign rules and ask the homeowner before leaving a yard sign. Never offer a discount or gift for a review: ${out("https://support.google.com/business/answer/7035772", "Google does not allow it")}.</p></article>
+      </div>
+      <p style="margin-top:1.5rem;color:var(--muted);">Planning more than one piece? The SBA has a free ${out("https://www.sba.gov/business-guide/manage-your-business/marketing-sales", "guide to writing a marketing plan")}.</p>
     </div>
   </section>
 

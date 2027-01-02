@@ -5,9 +5,9 @@ const out = (url, words) => `<a href="${url}" target="_blank" rel="noopener">${w
 const escAttr = (v) => JSON.stringify(v).replace(/&/g, "&amp;").replace(/'/g, "&#39;");
 
 const SIZES = {
-  fav: { px: 20, title: "16px browser favicon & Google icon", note: "Thin strokes and tiny taglines turn to gray mud at 16px. A clean geometric mark stays sharp inside search tabs." },
+  fav: { px: 16, title: "16px browser favicon & Google icon", note: "Thin strokes and tiny taglines turn to gray mud at 16px. A clean geometric mark stays sharp inside search tabs." },
   shirt: { px: 44, title: "Embroidered crew polo & cap patch", note: "Two solid ink colors embroider cleanly without gradients or fine hairlines." },
-  van: { px: 76, title: "Truck door, wrap & storefront sign", note: "Vector SVG, EPS and PDF masters scale cleanly to 10-foot vans without blurring." }
+  van: { px: 76, title: "Truck door, wrap & storefront sign", note: "Vector files (SVG and PDF) grow to the side of a van without blurring." }
 };
 
 const PAGE_JS = () => {
@@ -30,7 +30,7 @@ const PAGE_JS = () => {
 module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const FAQ = [
     ["What files do I get with a logo and brand identity?", `Full vector masters (SVG, PDF), high-resolution transparent PNGs, app/favicon icons, hex and print color tokens, Google Font pairings and a plain one-page brand guide.`],
-    ["Why do you test logos at 16 pixels as well as on trucks?", `Most owners see their logo full screen during approval, then realize it vanishes inside a Google search snippet or browser tab.`],
+    ["Why do you test logos at 16 pixels as well as on trucks?", `A logo that looks good full screen can vanish next to your name in a Google result or a browser tab.`],
     ["Do you check USPTO trademarks before picking a name or mark?", `We encourage owners to review ${out("https://www.uspto.gov/trademarks/basics", "USPTO trademark basics")} and search active marks in their class before printing trucks or signs. Legal clearance sits with a trademark attorney.`],
     ["Can you refresh an existing logo without losing recognition?", `Yes. Many local businesses keep their familiar colors or initials while tightening geometry, removing dated gradients and generating clean vector files.`],
     ["How is brand identity design priced?", `Logo and brand-kit work is scoped by whether you need a clean mark and palette refresh or a complete multi-asset identity system.`]
@@ -56,7 +56,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
 <main id="main" class="bi">
   <section class="bi-hero">
     <div class="wrap">
-      <h1>Brand identity built to hold up on a favicon and a work truck.</h1>
+      <h1>Logo and brand identity design that holds up on a favicon and a work truck.</h1>
       <p class="bi-hero__sub">Your logo has to work as a tiny icon in search and as a big one on your truck. MarcoSEO draws a simple mark that stays clear on phones, shirts and doors. No gradients, no tiny slogans.</p>
       <div class="bi-hero__acts">
         <a class="btn btn--primary btn--big" href="book.html?service=brand">${CTA}</a>
@@ -71,7 +71,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
         </div>
         <div class="bi-stage" aria-live="polite">
           <div class="bi-markbox">
-            <svg id="bi-svg" data-sizes='${escAttr(SIZES)}' viewBox="4 2 44 42" style="width:20px;height:20px" aria-hidden="true">
+            <svg id="bi-svg" data-sizes='${escAttr(SIZES)}' viewBox="4 2 44 42" style="width:16px;height:16px" aria-hidden="true">
               <path d="M4 44V14H12L22 30L32 16V14H43V44H35V28L25 42H19L12 30V44z" fill="#1B1E22"/>
               <path d="M27 14L38 2L48 14z" fill="#FF6829"/>
             </svg>
@@ -93,7 +93,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       </figure>
       <div>
         <h2 id="bi-why-h" class="rise"><span>Why solid colors beat gradients for real businesses</span></h2>
-        <p style="margin-top:1rem;color:var(--muted);">A crisp two-color system prints cleanly on invoices, embroideries and yard signs, passes web contrast rules on your <a href="web-design.html">service website</a> or <a href="shopify-development.html">Shopify store</a>, and matches ${out("https://developer.mozilla.org/en-US/docs/Web/Manifest", "web app icon manifests")} automatically.</p>
+        <p style="margin-top:1rem;color:var(--muted);">A crisp two-color system prints cleanly on invoices, embroideries and yard signs, and is easy to check for <a href="ada-accessibility.html">readable contrast</a> on your <a href="web-design.html">service website</a> or <a href="shopify-development.html">Shopify store</a>.</p>
       </div>
     </div>
   </section>

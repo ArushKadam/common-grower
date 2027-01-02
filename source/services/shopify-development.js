@@ -24,10 +24,10 @@ const PAGE_JS = () => {
 module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const FAQ = [
     ["Who is Shopify development for at MarcoSEO?", `Local shops, detailers, salons, bakeries or supply stores that ship retail products alongside local services, plus small brands selling online.`],
-    ["Why do most Shopify stores slow down after six months?", `Store owners stack ten or fifteen marketing pop-ups and review apps that inject heavy JavaScript on every page load. We trim theme code following ${out("https://shopify.dev/docs/storefronts/themes/best-practices/performance", "Shopify's theme performance guide")}.`],
+    ["Why does a Shopify store get slower over time?", `Pop-up, review and marketing apps pile up, and many add code that loads on every page. We trim theme code following ${out("https://shopify.dev/docs/storefronts/themes/best-practices/performance", "Shopify's theme performance guide")}.`],
     ["Can Shopify handle both local pickup and shipping?", `Yes. We configure local pickup availability, store hours, shipping zones and Google Merchant Center product feeds together.`],
-    ["Do you set up Product structured data for Google?", `Yes. Matching visible price, stock availability and review markup follows ${out("https://developers.google.com/search/docs/appearance/structured-data/product", "Google's Product schema rules")}.`],
-    ["How is a Shopify store build priced?", `Store builds and speed cleanups are quoted based on SKU count, custom Liquid sections and migration needs after a free review call.`]
+    ["Do you set up Product structured data for Google?", `Yes. Product markup is a hidden label that tells Google your price, stock and reviews, as ${out("https://developers.google.com/search/docs/appearance/structured-data/product", "Google's product guide")} explains. Its ${out("https://developers.google.com/search/docs/appearance/structured-data/sd-policies", "markup rules")} say not to mark up anything a shopper cannot see.`],
+    ["How is a Shopify store build priced?", `Store builds and speed cleanups are quoted based on how many products you sell, custom Liquid sections and migration needs after a free review call.`]
   ];
 
   const url = "https://marcoseo.com/shopify-development.html";
@@ -88,6 +88,17 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
         <article class="sh-col"><h3>Clean collection taxonomy</h3><p>Group products by how shoppers actually search instead of fifty overlapping filter tags that dilute Google indexing.</p></article>
         <article class="sh-col"><h3>Lean Liquid templates</h3><p>Keep hero images sized properly, pair clean <a href="brand-identity-design.html">brand identity assets</a> with <a href="website-maintenance.html">monthly theme backups</a>, and drop leftover scripts from uninstalled apps.</p></article>
         <article class="sh-col"><h3>Matched schema &amp; pickup</h3><p>Show accurate in-stock status, local pickup availability and clean shipping rules before checkout.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ruled" aria-labelledby="sh-free-h">
+    <div class="wrap">
+      <h2 id="sh-free-h" class="rise"><span>Three checks you can run on your store for free</span></h2>
+      <div class="sh-cols">
+        <article class="sh-col"><h3>Shop it on your phone</h3><p>Find your best seller and go as far as checkout. Note every pop-up, slow screen and surprise cost. Shipping price and pickup should be clear before checkout.</p></article>
+        <article class="sh-col"><h3>Time a product page</h3><p>Paste its address into ${out("https://pagespeed.web.dev/", "PageSpeed Insights")} and read the mobile result. A product page often has more apps on it than your home page.</p></article>
+        <article class="sh-col"><h3>Review your apps</h3><p>List the apps in your Shopify admin and remove ones you no longer use. Copy your theme before editing it, because some apps leave code behind.</p></article>
       </div>
     </div>
   </section>

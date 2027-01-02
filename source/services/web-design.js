@@ -54,7 +54,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     ["How much does web design and development cost at MarcoSEO?", `Monthly SEO and growth plans start at $${low} a month plus setup, while standalone custom website builds are quoted by page count and scope after a free 30-minute consultation.`],
     ["Do I own my website and domain when it launches?", `Yes. Your domain registrar, hosting repository, HTML/CSS code and Google accounts stay in your name from day one.`],
     ["Do you build on WordPress, custom static HTML, or Shopify?", `We match the stack to the job: fast static HTML/CSS/JS like this site for local service trades, or Shopify when you ship physical products.`],
-    ["What if I already have a site that just needs better SEO?", `You may not need a full rebuild. Check our <a href="website-redesign.html">website redesign guide</a> or start with <a href="local-seo.html">local SEO</a> if your structure is sound.`],
+    ["What if I already have a site that just needs better SEO?", `You may not need a full rebuild. See our <a href="website-redesign.html">website redesign page</a> or start with <a href="local-seo.html">local SEO</a> if your structure is sound.`],
     ["How long does a new service website take?", `Usually three to six weeks once your trade details, photos and service list are confirmed.`]
   ];
 
@@ -80,11 +80,11 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
 <main id="main" class="wd">
   <section class="wd-hero">
     <div class="wrap">
-      <h1>Websites built to turn local searches into booked jobs.</h1>
+      <h1>Web design that turns local searches into booked jobs.</h1>
       <p class="wd-hero__sub">A visitor should know what you do and where you do it in five seconds. MarcoSEO builds your site around that, with plain answers, a tap-to-call button and clean code Google can read.</p>
       <div class="wd-hero__acts">
         <a class="btn btn--primary btn--big" href="book.html?service=web-design">${CTA}</a>
-        <a href="website-speed-optimization.html">See how fast our builds run</a>
+        <a href="website-speed-optimization.html">See how we make pages fast</a>
       </div>
 
       <div class="wd-anatomy">
@@ -122,7 +122,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
         <tbody>
           <tr><td><b>Page weight &amp; speed</b></td><td>Slow page builders and unused plugin scripts</td><td>Lean HTML/CSS/JS tuned for mobile networks</td></tr>
           <tr><td><b>Service pages</b></td><td>One generic bullet list</td><td>Dedicated pages per profitable job with clear scope</td></tr>
-          <tr><td><b>Lead capture</b></td><td>Email form only</td><td>Tap-to-call, live calendar booking and missed-call text sync</td></tr>
+          <tr><td><b>Lead capture</b></td><td>Email form only</td><td>Tap-to-call, plus online booking and missed-call text-back if your plan includes them</td></tr>
           <tr><td><b>Ownership</b></td><td>Locked inside agency hosting</td><td>Your domain, repository and Google accounts stay yours</td></tr>
         </tbody>
       </table>
@@ -133,8 +133,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap">
       <h2 id="wd-own-h" class="rise"><span>Included in every web build</span></h2>
       <div class="wd-own">
-        <article><h3>Mobile-first 375px layout</h3><p>Tested on phone screens first with 44px tap targets, <a href="ada-accessibility.html">ADA accessibility</a>, <a href="booking-scheduling.html">online booking</a> and consistent <a href="brand-identity-design.html">brand identity</a>.</p></article>
-        <article><h3>Clean SEO plumbing</h3><p>Canonical tags, XML sitemap, Open Graph cards and <a href="schema-markup-small-business.html">matching JSON-LD schema</a> baked in alongside <a href="website-maintenance.html">weekly site maintenance</a>.</p></article>
+        <article><h3>Mobile-first 375px layout</h3><p>Built for phone screens first, with buttons big enough for a thumb and <a href="ada-accessibility.html">accessible code</a>. <a href="booking-scheduling.html">Online booking</a> and <a href="brand-identity-design.html">logo and brand work</a> can be added.</p></article>
+        <article><h3>Clean SEO plumbing</h3><p>The behind-the-scenes labels Google reads: a sitemap, one main address for each page and <a href="schema-markup-small-business.html">schema markup</a>. Ongoing <a href="website-maintenance.html">maintenance</a> is quoted on its own.</p></article>
         <article><h3>Zero lock-in code</h3><p>Plain files and clean exports so you are never trapped on one proprietary builder.</p></article>
       </div>
     </div>

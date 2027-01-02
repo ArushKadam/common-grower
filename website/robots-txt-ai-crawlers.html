@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="style.css?v=555bf5f9">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Which AI crawlers should my robots.txt allow or block?","description":"Allow AI search bots like OAI-SearchBot and Claude-SearchBot while choosing whether to block GPTBot, ClaudeBot and Google-Extended. Includes Bing 2027 rules.","url":"https://marcoseo.com/robots-txt-ai-crawlers.html","mainEntityOfPage":"https://marcoseo.com/robots-txt-ai-crawlers.html","image":"https://marcoseo.com/assets/guides/robots-txt-ai-crawlers-share.jpg","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"},"publisher":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does blocking GPTBot or ClaudeBot hurt my Google ranking?","acceptedAnswer":{"@type":"Answer","text":"No. Googlebot runs separately from OpenAI and Anthropic crawlers. Blocking GPTBot or ClaudeBot stops model training fetches from those companies without touching your Google Search visibility."}},{"@type":"Question","name":"What happens if a customer clicks or pastes my link into ChatGPT or Claude?","acceptedAnswer":{"@type":"Answer","text":"User-initiated fetches such as ChatGPT-User and Claude-User happen when a real person asks about your page. Both OpenAI (opens in a new tab) and Anthropic (opens in a new tab) note those user-triggered actions behave differently from background training crawlers."}},{"@type":"Question","name":"How long after updating robots.txt do crawlers re-check?","acceptedAnswer":{"@type":"Answer","text":"According to OpenAI's bot documentation (opens in a new tab), it takes approximately 24 hours for OpenAI systems to adjust to a robots.txt update once cached."}},{"@type":"Question","name":"Can I use Crawl-delay in robots.txt for Googlebot?","acceptedAnswer":{"@type":"Answer","text":"No. Google ignores Crawl-delay directives, though Anthropic (opens in a new tab) states its bots respect Crawl-delay settings if crawler traffic needs slowing down."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Which AI crawlers should my robots.txt allow or block?","description":"Allow AI search bots like OAI-SearchBot and Claude-SearchBot while choosing whether to block GPTBot, ClaudeBot and Google-Extended. Includes Bing 2027 rules.","url":"https://marcoseo.com/robots-txt-ai-crawlers.html","mainEntityOfPage":"https://marcoseo.com/robots-txt-ai-crawlers.html","image":"https://marcoseo.com/assets/guides/robots-txt-ai-crawlers-share.jpg","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"},"publisher":{"@type":"Organization","name":"MarcoSEO","url":"https://marcoseo.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does blocking GPTBot or ClaudeBot hurt my Google ranking?","acceptedAnswer":{"@type":"Answer","text":"No. Googlebot runs separately from OpenAI and Anthropic crawlers. Blocking GPTBot or ClaudeBot stops model training fetches from those companies without touching your Google Search visibility."}},{"@type":"Question","name":"What happens if a customer clicks or pastes my link into ChatGPT or Claude?","acceptedAnswer":{"@type":"Answer","text":"That visit is made for a person, and the companies treat it differently. OpenAI (opens in a new tab) says robots.txt rules may not apply to ChatGPT-User. Anthropic (opens in a new tab) says its bots, Claude-User included, follow robots.txt. Perplexity (opens in a new tab) says Perplexity-User generally ignores it."}},{"@type":"Question","name":"How long after updating robots.txt do crawlers re-check?","acceptedAnswer":{"@type":"Answer","text":"According to OpenAI's bot documentation (opens in a new tab), it takes approximately 24 hours for OpenAI systems to adjust to a robots.txt update once cached."}},{"@type":"Question","name":"Can I use Crawl-delay in robots.txt for Googlebot?","acceptedAnswer":{"@type":"Answer","text":"No. Google ignores Crawl-delay directives, though Anthropic (opens in a new tab) states its bots respect Crawl-delay settings if crawler traffic needs slowing down."}}]}]}</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -109,7 +109,7 @@
       </div>
       <div class="cv" style="view-transition-name:cv-robots-txt-ai-crawlers"><img src="assets/guides/robots-txt-ai-crawlers-1400.webp" width="1400" height="860" alt="A closed metal scissor gate locked with a small brass padlock" srcset="assets/guides/robots-txt-ai-crawlers-720.webp 720w, assets/guides/robots-txt-ai-crawlers-1400.webp 1400w" sizes="(max-width: 680px) 94vw, 55vw" style="object-position:50% 45%" fetchpriority="high" decoding="sync"></div>
     </header>
-    <p class="gd-answer" data-answer>Allow AI search bots such as OAI-SearchBot, Claude-SearchBot and PerplexityBot in your robots.txt file if you want your pages cited when buyers ask ChatGPT, Claude or Perplexity. Block training bots such as GPTBot, ClaudeBot and Google-Extended if you want your writing kept out of future model training.</p>
+    <p class="gd-answer" data-answer>Allow AI search bots such as OAI-SearchBot, Claude-SearchBot and PerplexityBot in your robots.txt file if you want ChatGPT, Claude or Perplexity to be able to cite your pages. Block training bots such as GPTBot, ClaudeBot and Google-Extended if you want your writing kept out of future model training.</p>
     <div class="gd-body">
     <nav class="gd-toc" aria-label="In this guide">
       <ol><li><a href="#gd-start">Pick the crawler rule set that fits your goal</a></li><li><a href="#split">The split between search bots and training bots</a></li><li><a href="#google-bing">Google and Bing's 2027 training preference changes</a></li><li><a href="#hide">Why robots.txt never hides a private page by itself</a></li><li><a href="#check">Check your live file and firewall before blaming SEO</a></li><li><a href="#maker">Build your robots.txt rules by goal</a></li><li><a href="#gd-stop">When one plain text file is enough</a></li><li><a href="#gd-faq">Questions people ask next</a></li></ol>
@@ -127,7 +127,7 @@
       <h2 id="split-h">The split between search bots and training bots</h2>
 <p>One blanket block can hide your shop from buyers asking AI for local quotes. OpenAI separates <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">its published crawlers<span class="vh"> (opens in a new tab)</span></a>: <b>OAI-SearchBot</b> indexes for ChatGPT search links, <b>GPTBot</b> trains models, and <b>ChatGPT-User</b> runs user-initiated fetches.</p>
 <p>Anthropic documents the same split across <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">its three web crawlers<span class="vh"> (opens in a new tab)</span></a>. <b>Claude-SearchBot</b> indexes for search, <b>ClaudeBot</b> collects training data, and <b>Claude-User</b> fetches on demand.</p>
-<p>Meanwhile, <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers" target="_blank" rel="noopener">Perplexity's crawler docs<span class="vh"> (opens in a new tab)</span></a> confirm <b>PerplexityBot</b> surfaces search links and is not used to train foundation models. A separate user-fetch bot handles live clicks.</p>
+<p>Meanwhile, <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers" target="_blank" rel="noopener">Perplexity's crawler docs<span class="vh"> (opens in a new tab)</span></a> confirm <b>PerplexityBot</b> surfaces search links and is not used to train foundation models. A separate user-fetch bot handles live clicks. An <a href="do-i-need-llms-txt.html">llms.txt file</a> is a different thing, and it does not allow or block any bot.</p>
 <figure class="gd-fig gd-bots"><div class="gd-bgroup"><p class="gd-btog">Search &amp; live citations</p><ul><li><code>Googlebot</code><span>Google Search &amp; AI Overviews</span></li><li><code>OAI-SearchBot</code><span>ChatGPT search answers</span></li><li><code>Claude-SearchBot</code><span>Claude web search</span></li><li><code>PerplexityBot</code><span>Perplexity search links (no model training)</span></li></ul></div><div class="gd-bgroup gd-bgroup--mute"><p class="gd-btog">AI model training</p><ul><li><code>Google-Extended</code><span>Gemini training &amp; grounding control</span></li><li><code>GPTBot</code><span>OpenAI model training</span></li><li><code>ClaudeBot</code><span>Anthropic model training</span></li><li><code>__usage_ai-training</code><span>Google early-2027 shared preference token</span></li></ul></div><figcaption>Live search bots read pages so buyers can find you. Training bots collect copy to build future models.</figcaption></figure>
     </section>
     <section id="google-bing" aria-labelledby="google-bing-h">
@@ -143,33 +143,21 @@
     <section id="check" aria-labelledby="check-h">
       <h2 id="check-h">Check your live file and firewall before blaming SEO</h2>
 <p>Open your browser and add <b>/robots.txt</b> to your domain. Watch for <code>User-agent: *</code> with <code>Disallow: /</code>, or a direct block on <b>OAI-SearchBot</b>.</p>
-<p>Firewall rules at your host can block bots even when your text file allows them. <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI notes<span class="vh"> (opens in a new tab)</span></a> owners should verify security rules and allow roughly 24 hours for crawler updates to adjust. See <a href="rank-in-chatgpt.html">our guide to showing up in ChatGPT</a> for the next steps.</p>
+<p>Your host or security service can block bots even when your text file allows them. <a href="https://help.openai.com/en/articles/9237897-chatgpt-search" target="_blank" rel="noopener">OpenAI says<span class="vh"> (opens in a new tab)</span></a> they also need to let its search bot's IP addresses through. After you change robots.txt, <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">give OpenAI about 24 hours<span class="vh"> (opens in a new tab)</span></a> to catch up. See <a href="rank-in-chatgpt.html">our guide to showing up in ChatGPT</a> for the next steps.</p>
     </section>
     <section id="maker" aria-labelledby="maker-h">
       <h2 id="maker-h">Build your robots.txt rules by goal</h2>
 <p>Pick the policy matching how you want search and AI tools to treat your site, following <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro?hl=en" target="_blank" rel="noopener">Google's syntax rules<span class="vh"> (opens in a new tab)</span></a>. Copy the result and save it at the root of your site as <b>robots.txt</b>.</p>
 <figure class="gd-fig gd-try gd-builder gd-robots"><div class="gd-ask gd-build-in"><fieldset><legend>Pick your policy</legend><label><input type="radio" name="rb-mode" value="hybrid" checked><span>Allow AI search, block training</span></label><label><input type="radio" name="rb-mode" value="open"><span>Allow all search and training</span></label><label><input type="radio" name="rb-mode" value="strict"><span>Search engines only</span></label></fieldset><label class="gd-field" for="rb-hide"><span>Folder to keep out of crawl (optional)</span><input id="rb-hide" type="text" value="/admin/"></label><label class="gd-field" for="rb-map"><span>Your sitemap link</span><input id="rb-map" type="url" value="https://example.com/sitemap.xml"></label></div><div class="gd-ans gd-build-out"><div class="gd-out-top"><span>/robots.txt file</span><button type="button" class="gd-copy" data-copy="rb-code">Copy robots.txt</button></div><pre><code id="rb-code">User-agent: *
-Allow: /
-Disallow: /admin/
-
 User-agent: Googlebot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: Claude-SearchBot
-Allow: /
-
 User-agent: PerplexityBot
+Disallow: /admin/
 Allow: /
 
 User-agent: GPTBot
-Disallow: /
-
 User-agent: ClaudeBot
-Disallow: /
-
 User-agent: Google-Extended
 Disallow: /
 
@@ -184,7 +172,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre></div><figcaption>Pick one 
       <h2 id="gd-faq-h">Questions people ask next</h2>
       <div class="asks">
         <details><summary>Does blocking GPTBot or ClaudeBot hurt my Google ranking?<span aria-hidden="true"></span></summary><p>No. Googlebot runs separately from OpenAI and Anthropic crawlers. Blocking GPTBot or ClaudeBot stops model training fetches from those companies without touching your Google Search visibility.</p></details>
-        <details><summary>What happens if a customer clicks or pastes my link into ChatGPT or Claude?<span aria-hidden="true"></span></summary><p>User-initiated fetches such as ChatGPT-User and Claude-User happen when a real person asks about your page. Both <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI<span class="vh"> (opens in a new tab)</span></a> and <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">Anthropic<span class="vh"> (opens in a new tab)</span></a> note those user-triggered actions behave differently from background training crawlers.</p></details>
+        <details><summary>What happens if a customer clicks or pastes my link into ChatGPT or Claude?<span aria-hidden="true"></span></summary><p>That visit is made for a person, and the companies treat it differently. <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI<span class="vh"> (opens in a new tab)</span></a> says robots.txt rules may not apply to ChatGPT-User. <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">Anthropic<span class="vh"> (opens in a new tab)</span></a> says its bots, Claude-User included, follow robots.txt. <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers" target="_blank" rel="noopener">Perplexity<span class="vh"> (opens in a new tab)</span></a> says Perplexity-User generally ignores it.</p></details>
         <details><summary>How long after updating robots.txt do crawlers re-check?<span aria-hidden="true"></span></summary><p>According to <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI's bot documentation<span class="vh"> (opens in a new tab)</span></a>, it takes approximately 24 hours for OpenAI systems to adjust to a robots.txt update once cached.</p></details>
         <details><summary>Can I use Crawl-delay in robots.txt for Googlebot?<span aria-hidden="true"></span></summary><p>No. Google ignores Crawl-delay directives, though <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">Anthropic<span class="vh"> (opens in a new tab)</span></a> states its bots respect Crawl-delay settings if crawler traffic needs slowing down.</p></details>
       </div>
@@ -195,7 +183,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre></div><figcaption>Pick one 
   <aside class="gd-next on-white" aria-label="Next guide">
     <div class="gd-words">
       <p class="gd-by">Next guide</p>
-      <p class="gd-title"><a href="diy-website-seo-audit.html">How do I run a sample SEO audit on my own website?</a></p>
+      <p class="gd-title"><a href="diy-website-seo-audit.html">How do I do a DIY website SEO audit?</a></p>
       <p>Run a free six-part website audit yourself: indexing, canonical tags, mobile speed, broken links and booking forms.</p>
     </div>
     <div class="cv"><img src="assets/guides/diy-website-seo-audit-1400.webp" width="1400" height="975" alt="A hand marking checkboxes in an open notebook beside glasses and a laptop" srcset="assets/guides/diy-website-seo-audit-720.webp 720w, assets/guides/diy-website-seo-audit-1400.webp 1400w" sizes="(max-width: 680px) 94vw, 55vw" style="object-position:50% 45%" loading="lazy" decoding="async"></div>
@@ -325,9 +313,11 @@ Sitemap: https://example.com/sitemap.xml</code></pre></div><figcaption>Pick one 
       if (kind === "shop") {
         obj.address = { "@type": "PostalAddress", addressLocality: loc || "Fremont", addressRegion: reg || "CA", addressCountry: "US" };
       } else {
+        obj.address = { "@type": "PostalAddress", addressLocality: loc || "Fremont", addressRegion: reg || "CA", addressCountry: "US" };
         obj.areaServed = cityRaw;
       }
-      schemaBox.querySelector("#sc-code").textContent = JSON.stringify(obj, null, 2);
+      // the whole tag, so it is safe to paste. "<" is escaped so typed text cannot close the tag early
+      schemaBox.querySelector("#sc-code").textContent = `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2).replace(/</g, "\\u003c")}\n<\/script>`;
     };
     schemaBox.addEventListener("input", updateSchema);
     updateSchema();
@@ -340,15 +330,16 @@ Sitemap: https://example.com/sitemap.xml</code></pre></div><figcaption>Pick one 
       const mode = robotsBox.querySelector("[name=rb-mode]:checked")?.value || "hybrid";
       const hide = robotsBox.querySelector("#rb-hide").value.trim();
       const map = robotsBox.querySelector("#rb-map").value.trim() || "https://example.com/sitemap.xml";
-      const lines = ["User-agent: *", "Allow: /"];
+      // A bot with its own group ignores the * group, so every allowed bot shares one group with the hidden folder
+      const search = ["*", "Googlebot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"];
+      const training = ["GPTBot", "ClaudeBot", "Google-Extended"];
+      const allowed = mode === "open" ? [...search, ...training] : mode === "strict" ? ["*", "Googlebot"] : search;
+      const blocked = mode === "open" ? [] : mode === "strict" ? [...search.slice(2), ...training] : training;
+      const agents = (list) => list.map((bot) => `User-agent: ${bot}`);
+      const lines = agents(allowed);
       if (hide) lines.push(`Disallow: ${hide.startsWith("/") ? hide : "/" + hide}`);
-      if (mode === "open") {
-        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: GPTBot", "Allow: /", "", "User-agent: ClaudeBot", "Allow: /");
-      } else if (mode === "strict") {
-        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: Google-Extended", "Disallow: /", "", "User-agent: OAI-SearchBot", "Disallow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: Claude-SearchBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: PerplexityBot", "Disallow: /");
-      } else {
-        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: Claude-SearchBot", "Allow: /", "", "User-agent: PerplexityBot", "Allow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: Google-Extended", "Disallow: /");
-      }
+      lines.push("Allow: /");
+      if (blocked.length) lines.push("", ...agents(blocked), "Disallow: /");
       lines.push("", `Sitemap: ${map}`);
       robotsBox.querySelector("#rb-code").textContent = lines.join("\n");
     };

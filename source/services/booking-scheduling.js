@@ -17,13 +17,13 @@ const PAGE_JS = () => {
   const res = document.getElementById("bk2-out");
   if (f && res) {
     const calc = () => {
-      const visits = Math.max(1, Number(f.visits.value) || 0);
-      const ticket = Math.max(1, Number(f.ticket.value) || 0);
+      const visits = Math.max(0, Number(f.visits.value) || 0);
+      const ticket = Math.max(0, Number(f.ticket.value) || 0);
       const noshow = Math.max(0, Math.min(80, Number(f.noshow.value) || 0));
-      const lostPerMonth = Math.round(visits * (noshow / 100));
-      const lostDollars = lostPerMonth * ticket;
-      const savedDollars = Math.round(lostDollars * 0.7);
-      res.innerHTML = `<h3>About ${lostPerMonth} missed slots a month</h3><p>At $${ticket.toLocaleString("en-US")} per job, ${noshow}% no-shows or drop-offs cost roughly $${lostDollars.toLocaleString("en-US")} a month. Automated confirmations, calendar holds and deposits keep more of those trucks full (for example, saving 70% recovers about $${savedDollars.toLocaleString("en-US")}).</p>`;
+      const lostPerMonth = Math.round(visits * noshow / 10) / 10;
+      const lostDollars = Math.round(visits * noshow / 100 * ticket);
+      const savedDollars = Math.round(lostDollars * 0.5);
+      res.innerHTML = `<h3>About ${lostPerMonth} missed slots a month</h3><p>At $${ticket.toLocaleString("en-US")} per job, ${noshow}% no-shows or drop-offs cost roughly $${lostDollars.toLocaleString("en-US")} a month. Reminders and deposits can win some of that back. If you saved half, that would be about $${savedDollars.toLocaleString("en-US")}. Half is only an example, not a promise.</p>`;
     };
     f.addEventListener("input", calc);
     f.addEventListener("submit", (e) => e.preventDefault());
@@ -43,7 +43,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     ["Which MarcoSEO plans include online booking and reminders?", `Our Growth ($${mid} a month) and Dominate ($${high} a month) plans include online booking with optional deposits, automated confirmations, maintenance reminders and win-back texts.`],
     ["Can visitors see only open calendar times?", `Yes. Like the live booking card on our own <a href="book.html">consultation page</a>, busy slots in your Google Calendar are hidden automatically so two customers never double-book.`],
     ["Should we take a deposit on every job?", `No. Emergency repairs often book faster with a phone hold and clear dispatch fee, while planned installs or detailed shop work benefit from a refundable diagnostic deposit.`],
-    ["Can our booking link appear right on Google Maps?", `Yes. Google Business Profile lets eligible businesses connect booking URLs directly so searchers can pick a slot from Maps.`],
+    ["Can our booking link appear right on Google Maps?", `Often, yes. Google lets you ${out("https://support.google.com/business/answer/6218037", "add booking links")} to many Business Profiles, so people can tap through to your calendar. Whether you see the option depends on your business type.`],
     ["What happens if a customer needs to reschedule?", `Every confirmation email and reminder text includes a clean move-or-cancel link so customers adjust times without calling your office twice.`]
   ];
 
@@ -105,7 +105,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       <div>
         <h2 id="bk2-what-h" class="rise"><span>Where scheduling breaks for local crews</span></h2>
         <p style="margin-top:1rem;color:var(--muted);">Most contact forms only send an email into your inbox. By the time you reply after hours, the homeowner already called two other companies.</p>
-        <p style="margin-top:.85rem;color:var(--muted);">Real scheduling ties your <a href="web-design.html">website design</a> straight to your live calendar, confirms the appointment immediately, collects a deposit when appropriate, feeds your <a href="seo-dashboard.html">lead dashboard</a>, and sends polite reminders before you roll a truck. For recurring work, keep cancellation and renewal terms clear in plain text per ${out("https://www.ftc.gov/news-events/topics/truth-advertising", "FTC advertising standards")}.</p>
+        <p style="margin-top:.85rem;color:var(--muted);">Real scheduling ties your <a href="web-design.html">website design</a> straight to your live calendar, confirms the appointment immediately, collects a deposit when appropriate, feeds your <a href="seo-dashboard.html">lead dashboard</a>, and sends polite reminders before you roll a truck. If you take a deposit, say in plain words next to the button when it is refunded.</p>
       </div>
     </div>
   </section>

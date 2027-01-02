@@ -15,8 +15,8 @@ const PAGE_JS = () => {
   const outBox = document.getElementById("ls-plan-out");
   if (f && outBox) {
     const update = () => {
-      const svcs = Math.max(1, Math.min(20, Number(f.svcs.value) || 1));
-      const towns = Math.max(1, Math.min(15, Number(f.towns.value) || 1));
+      const svcs = Math.max(1, Math.min(20, Math.round(Number(f.svcs.value)) || 1));
+      const towns = Math.max(1, Math.min(15, Math.round(Number(f.towns.value)) || 1));
       const kind = f.kind.value;
       const servicePages = Math.min(svcs, 6);
       const areaPages = towns > 1 && kind === "sab" ? Math.min(towns, 4) : towns > 1 ? Math.min(towns, 3) : 1;
@@ -26,14 +26,14 @@ const PAGE_JS = () => {
         `${servicePages} dedicated service ${servicePages === 1 ? "page" : "pages"} (one per job people search for separately)`
       ];
       if (areaPages > 1) {
-        rows.push(`${areaPages} distinct city pages only where local rules, permits or housing stock actually differ`);
+        rows.push(`Up to ${areaPages} city pages, only where local rules, permits or housing stock actually differ`);
       } else {
         rows.push(`One honest service-area section instead of duplicate town pages`);
       }
       if (svcs > 6) {
         rows.push(`Merge ${svcs - 6} minor variations onto the closest main service page so nothing overlaps`);
       }
-      outBox.innerHTML = `<h3>Recommended starter map: ${total} core ${total === 1 ? "page" : "pages"}</h3><p>Do not spin up ${svcs * towns} swap-word pages. Build only the pages Google treats as separate searches.</p><ul>${rows.map((r) => `<li>${r}</li>`).join("")}</ul>`;
+      outBox.innerHTML = `<h3>Suggested starter map: ${areaPages > 1 ? "up to " : ""}${total} core ${total === 1 ? "page" : "pages"}</h3><p>${svcs * towns > total ? `Do not make ${svcs * towns} pages that only swap words. ` : ""}Build only the pages that answer a separate search.</p><ul>${rows.map((r) => `<li>${r}</li>`).join("")}</ul>`;
     };
     f.addEventListener("input", update);
     f.addEventListener("submit", (e) => e.preventDefault());
@@ -55,7 +55,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
     ["How long until local SEO brings calls?", `Plan on three to six months for new service pages to settle on Google. Profile fixes and category cleanups can help sooner, while brand-new websites in crowded cities take longest.`],
     ["Do I need a separate page for every town I drive to?", `No. Making twenty copies of one page with different city names falls under ${out("https://developers.google.com/search/docs/essentials/spam-policies", "Google's doorway and scaled content rules")}. Only give a city its own page when local permits, weather or job mix change the advice.`],
     ["Can you guarantee first place on Google?", `No. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo", "Google states nobody can guarantee rankings")}. Our Dominate plan carries a billing guarantee: top 3 on Google Maps in 90 days or the next month is free.`],
-    ["Have you done local SEO for my trade already?", `Check our <a href="industries.html">industries directory</a> to see what is live. Where a page shows an example business like Oakridge Roofing Co., that name and rating are made up to show layout.`]
+    ["Do you have a page for my trade?", `Our <a href="industries.html">industries list</a> shows the trades we have written pages for. Example businesses on those pages, such as Oakridge Roofing Co., are made up to show layout.`]
   ];
 
   const url = "https://marcoseo.com/local-seo.html";
@@ -79,7 +79,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
   <section class="ls-hero">
     <div class="wrap ls-hero__grid">
       <div>
-        <h1>Local SEO that puts your crews on the map.</h1>
+        <h1>Local SEO services for small businesses.</h1>
         <p class="ls-hero__sub">Someone nearby searches for the job you do. MarcoSEO works on your Google profile, reviews and service pages so you have a better chance to show on the map and in the results below it.</p>
         <div class="ls-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=local-seo">${CTA}</a>
@@ -115,8 +115,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
       </div>
       <div class="ls-banner__copy">
         <h2 id="ls-what-h" class="rise"><span>What local SEO actually fixes</span></h2>
-        <p>Local SEO aligns your website pages, your Google Business Profile and your reviews with the exact jobs people search for nearby. Most local sites fail because twenty different services sit in one bulleted list on the home page.</p>
-        <p>Google ranks local results using three signals documented in its ${out("https://support.google.com/business/answer/7091?hl=en", "local ranking guide")}: relevance, distance and prominence. You cannot move your shop closer to every caller, so relevance and prominence decide who wins the call.</p>
+        <p>Local SEO aligns your website pages, your Google Business Profile and your reviews with the exact jobs people search for nearby. A common problem is twenty different services sitting in one bulleted list on the home page.</p>
+        <p>Google ranks local results using three signals documented in its ${out("https://support.google.com/business/answer/7091?hl=en", "local ranking guide")}: relevance, distance and prominence. You cannot move your shop closer to every caller, so relevance and prominence are what you can work on.</p>
         <p class="ls-banner__note">Photo shows a typical residential service area, not a MarcoSEO client.</p>
       </div>
     </div>
@@ -127,7 +127,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
       <h2 id="ls-sig-h" class="rise"><span>The three signals Google checks before showing you</span></h2>
       <div class="ls-pillars">
         <article class="ls-pillar"><span>Signal 1</span><h3>Relevance</h3><p>Your primary category, secondary categories and dedicated service pages tell Google which jobs you actually perform.</p></article>
-        <article class="ls-pillar"><span>Signal 2</span><h3>Distance</h3><p>Searchers see crews near them or near the city they typed. Clear service-area settings keep hidden-address rules intact.</p></article>
+        <article class="ls-pillar"><span>Signal 2</span><h3>Distance</h3><p>Searchers see businesses near them or near the city they typed. If customers do not visit you, set a service area and hide your address.</p></article>
         <article class="ls-pillar"><span>Signal 3</span><h3>Prominence</h3><p>Steady Google reviews, clean local directories and pages that answer real buyer questions build trust across the web.</p></article>
       </div>
     </div>
@@ -194,7 +194,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
         <div>
           <h3>Wait if</h3>
           <ul>
-            <li>You need work tomorrow morning. Run search ads or <a href="guides.html">fix a suspended profile</a> first.</li>
+            <li>You need work tomorrow morning. Run search ads, or <a href="google-business-profile-suspended.html">fix a suspended profile</a> if that is what stopped the calls.</li>
             <li>Your crew is already booked out six weeks and turning down quotes.</li>
             <li>You sell national software or ship products with no local service area.</li>
           </ul>

@@ -316,9 +316,11 @@
       if (kind === "shop") {
         obj.address = { "@type": "PostalAddress", addressLocality: loc || "Fremont", addressRegion: reg || "CA", addressCountry: "US" };
       } else {
+        obj.address = { "@type": "PostalAddress", addressLocality: loc || "Fremont", addressRegion: reg || "CA", addressCountry: "US" };
         obj.areaServed = cityRaw;
       }
-      schemaBox.querySelector("#sc-code").textContent = JSON.stringify(obj, null, 2);
+      // the whole tag, so it is safe to paste. "<" is escaped so typed text cannot close the tag early
+      schemaBox.querySelector("#sc-code").textContent = `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2).replace(/</g, "\\u003c")}\n<\/script>`;
     };
     schemaBox.addEventListener("input", updateSchema);
     updateSchema();
@@ -331,15 +333,16 @@
       const mode = robotsBox.querySelector("[name=rb-mode]:checked")?.value || "hybrid";
       const hide = robotsBox.querySelector("#rb-hide").value.trim();
       const map = robotsBox.querySelector("#rb-map").value.trim() || "https://example.com/sitemap.xml";
-      const lines = ["User-agent: *", "Allow: /"];
+      // A bot with its own group ignores the * group, so every allowed bot shares one group with the hidden folder
+      const search = ["*", "Googlebot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"];
+      const training = ["GPTBot", "ClaudeBot", "Google-Extended"];
+      const allowed = mode === "open" ? [...search, ...training] : mode === "strict" ? ["*", "Googlebot"] : search;
+      const blocked = mode === "open" ? [] : mode === "strict" ? [...search.slice(2), ...training] : training;
+      const agents = (list) => list.map((bot) => `User-agent: ${bot}`);
+      const lines = agents(allowed);
       if (hide) lines.push(`Disallow: ${hide.startsWith("/") ? hide : "/" + hide}`);
-      if (mode === "open") {
-        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: GPTBot", "Allow: /", "", "User-agent: ClaudeBot", "Allow: /");
-      } else if (mode === "strict") {
-        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: Google-Extended", "Disallow: /", "", "User-agent: OAI-SearchBot", "Disallow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: Claude-SearchBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: PerplexityBot", "Disallow: /");
-      } else {
-        lines.push("", "User-agent: Googlebot", "Allow: /", "", "User-agent: OAI-SearchBot", "Allow: /", "", "User-agent: Claude-SearchBot", "Allow: /", "", "User-agent: PerplexityBot", "Allow: /", "", "User-agent: GPTBot", "Disallow: /", "", "User-agent: ClaudeBot", "Disallow: /", "", "User-agent: Google-Extended", "Disallow: /");
-      }
+      lines.push("Allow: /");
+      if (blocked.length) lines.push("", ...agents(blocked), "Disallow: /");
       lines.push("", `Sitemap: ${map}`);
       robotsBox.querySelector("#rb-code").textContent = lines.join("\n");
     };

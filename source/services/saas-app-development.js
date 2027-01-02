@@ -8,17 +8,17 @@ const SCOPES = {
   quote: {
     title: "Instant quote & job estimator tool",
     summary: "Interactive pricing calculator embedded directly on your service pages so homeowners self-qualify before calling.",
-    stack: ["Client-side pricing math in plain JS", "Direct lead handoff into your booking calendar", "Zero monthly per-seat form fees"]
+    stack: ["Your sizes, tiers and prices built into the page", "Leads go straight into your booking calendar", "No monthly fee for each person who uses it"]
   },
   portal: {
     title: "Customer portal & job status app",
     summary: "Simple web app where repeat clients check invoices, warranty history, service photos and upcoming maintenance dates.",
-    stack: ["Authenticated login with strict access rules", "Clean PostgreSQL or SQLite-backed API", "Mobile-ready installable web app"]
+    stack: ["Authenticated login with strict access rules", "A real database behind it", "Works on phones and can be added to the home screen"]
   },
   internal: {
     title: "Internal crew dispatch or SEO workflow tool",
     summary: "Custom internal software built when off-the-shelf CRMs force your crew through ten extra clicks.",
-    stack: ["Role-based permissions and audit logs", "Calendar, SMS and webhook integrations", "Full source code repository owned by you"]
+    stack: ["Each person sees only what their job needs, and changes are logged", "Connects to your calendar and text messages", "Full source code repository owned by you"]
   }
 };
 
@@ -96,7 +96,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       </figure>
       <div>
         <h2 id="sa-how-h" class="rise"><span>When to build custom vs. buy off the shelf</span></h2>
-        <p style="margin-top:1rem;color:var(--muted);">Never rebuild Google Calendar or QuickBooks from scratch. Custom code pays off when it links your field data, pricing math or ${out("https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps", "installable web workflows")} directly to <a href="booking-scheduling.html">online booking</a> and <a href="landing-page-design.html">conversion landing pages</a>.</p>
+        <p style="margin-top:1rem;color:var(--muted);">A CRM is the list that tracks each customer and job. SaaS means software people use online, often for a monthly fee. Never rebuild Google Calendar or QuickBooks from scratch. Custom code pays off when it links your field data, pricing math or ${out("https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps", "installable web workflows")} directly to <a href="booking-scheduling.html">online booking</a> and <a href="landing-page-design.html">conversion landing pages</a>.</p>
       </div>
     </div>
 

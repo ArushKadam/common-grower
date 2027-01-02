@@ -19,9 +19,9 @@ const PAGE_JS = () => {
     const done = boxes.filter((b) => b.checked).length;
     const total = boxes.length;
     if (done === total) {
-      score.textContent = `${done} of ${total} ready. Your redesign protects existing Google traffic before switching DNS.`;
+      score.textContent = `${done} of ${total} checked. Your plan covers all five. Rankings can still move for a few weeks after launch, so watch Search Console.`;
     } else {
-      score.textContent = `${done} of ${total} checked. Finish the remaining ${total - done} steps before pushing the new site live so rankings do not drop.`;
+      score.textContent = `${done} of ${total} checked. Finish the other ${total - done} before the new site goes live, so you do not lose Google traffic.`;
     }
   };
   boxes.forEach((b) => b.addEventListener("change", update));
@@ -34,6 +34,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     ["How does MarcoSEO protect existing traffic during a redesign?", `We pull your top pages from Search Console first, keep working page addresses intact wherever possible, map one-to-one 301 redirects for anything that moves, and follow ${out("https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes", "Google's site move guide")}.`],
     ["Should we redesign everything at once or rewrite one page at a time?", `If your layout works on phones and loads fast, improving your highest-earning pages one by one is safer and faster than tearing down the whole site.`],
     ["Do you handle DNS and launch checks?", `Yes. We verify HTTPS, redirects, forms, mobile breakpoints and sitemap indexing on launch day rather than leaving you with broken links.`],
+    ["How long should the old addresses keep redirecting?", `At least a year. ${out("https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes", "Google says")} to keep them as long as possible, and to expect rankings to move for a while after a big change.`],
     ["How is a redesign priced?", `Redesigns are scoped after reviewing your current page count, Search Console footprint and whether you want ongoing SEO or a standalone rebuild.`]
   ];
 
@@ -74,7 +75,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
         <article class="wr-box wr-box--safe">
           <small>MarcoSEO launch</small>
           <h2>Keep winning addresses and map 301 redirects</h2>
-          <p>Every ranking URL is preserved or forwarded 1-to-1 per ${out("https://developers.google.com/search/docs/crawling-indexing/301-redirects", "Google's redirect rules")}, while layout and booking flow get faster.</p>
+          <p>Every ranking URL is preserved or forwarded 1-to-1 per ${out("https://developers.google.com/search/docs/crawling-indexing/301-redirects", "Google's redirect rules")}, while the layout and booking steps get simpler.</p>
         </article>
       </div>
     </div>
@@ -86,7 +87,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       <p class="lead">Tick off what your current launch plan already covers before touching DNS.</p>
       <div class="wr-check-box">
         <div class="wr-list">
-          ${CHECKS.map((c, i) => `<label class="wr-item"><input type="checkbox"${i < 2 ? " checked" : ""}><span>${c}</span></label>`).join("")}
+          ${CHECKS.map((c, i) => `<label class="wr-item"><input type="checkbox"><span>${c}</span></label>`).join("")}
         </div>
         <div class="wr-score" id="wr-score" aria-live="polite"></div>
       </div>

@@ -6,22 +6,22 @@ const out = (url, words) => `<a href="${url}" target="_blank" rel="noopener">${w
 const SCENARIOS = {
   ask: {
     tag: "Post-job SMS ask (compliant)",
-    text: (biz) => `Hi, thanks for trusting ${biz} with your job today. If you have 30 seconds, would you share an honest Google review here? https://g.page/r/example-review-link`,
-    rule: "Ask every customer neutrally without filtering unhappy customers out or offering discounts for stars."
+    text: (biz) => `Hi, thanks for trusting ${biz} with your job today. If you have 30 seconds, would you share an honest Google review here? [paste your Google review link]`,
+    rule: "Paste your own review link before sending. Ask every customer, happy or not, with no reward."
   },
   five: {
     tag: "Calm 5-star reply",
-    text: (biz) => `Thank you for the feedback and for having our crew at ${biz} out. We appreciate your trust and are here anytime you need help again.`,
+    text: (biz) => `Thank you for the feedback and for choosing ${biz}. We appreciate your trust and are here anytime you need help again.`,
     rule: "Keep medical or sensitive details out of public replies, especially for clinics and home visits."
   },
   mixed: {
     tag: "3-star mixed review reply",
     text: (biz) => `Thank you for letting us know what felt rushed on scheduling. At ${biz}, we want the whole visit to feel straightforward. Please call our shop manager so we can look at your ticket.`,
-    rule: "Future buyers read how you handle an imperfect score. Stay polite, specific and brief."
+    rule: "Change the complaint to what they really said. Stay polite and brief."
   },
   one: {
     tag: "1-star unfair or upset review",
-    text: (biz) => `We take every concern at ${biz} seriously, and we do not have a matching job under this name. Please call our office with your invoice number so we can review what happened.`,
+    text: (biz) => `We take every concern at ${biz} seriously. Please call our office with your invoice number or job address so we can look at what happened.`,
     rule: "Never argue online. Check whether the review violates Google's spam or off-topic rules before flagging."
   }
 };
@@ -35,18 +35,18 @@ const PAGE_JS = () => {
   if (!f || !tagEl || !txtEl || !ruleEl || !copyBtn) return;
 
   const templates = {
-    ask: { tag: "Post-job SMS ask (compliant)", tpl: "Hi, thanks for trusting {BIZ} with your job today. If you have 30 seconds, would you share an honest Google review here? https://g.page/r/example-review-link", rule: "Ask every customer neutrally without filtering unhappy customers out or offering discounts for stars." },
-    five: { tag: "Calm 5-star reply", tpl: "Thank you for the feedback and for having our crew at {BIZ} out. We appreciate your trust and are here anytime you need help again.", rule: "Keep medical or sensitive details out of public replies, especially for clinics and home visits." },
-    mixed: { tag: "3-star mixed review reply", tpl: "Thank you for letting us know what felt rushed on scheduling. At {BIZ}, we want the whole visit to feel straightforward. Please call our shop manager so we can look at your ticket.", rule: "Future buyers read how you handle an imperfect score. Stay polite, specific and brief." },
-    one: { tag: "1-star unfair or upset review", tpl: "We take every concern at {BIZ} seriously, and we do not have a matching job under this name. Please call our office with your invoice number so we can review what happened.", rule: "Never argue online. Check whether the review violates Google's spam or off-topic rules before flagging." }
+    ask: { tag: "Post-job SMS ask (compliant)", tpl: "Hi, thanks for trusting {BIZ} with your job today. If you have 30 seconds, would you share an honest Google review here? [paste your Google review link]", rule: "Paste your own review link before sending. Ask every customer, happy or not, with no reward." },
+    five: { tag: "Calm 5-star reply", tpl: "Thank you for the feedback and for choosing {BIZ}. We appreciate your trust and are here anytime you need help again.", rule: "Keep medical or sensitive details out of public replies, especially for clinics and home visits." },
+    mixed: { tag: "3-star mixed review reply", tpl: "Thank you for letting us know what felt rushed on scheduling. At {BIZ}, we want the whole visit to feel straightforward. Please call our shop manager so we can look at your ticket.", rule: "Change the complaint to what they really said. Stay polite and brief." },
+    one: { tag: "1-star unfair or upset review", tpl: "We take every concern at {BIZ} seriously. Please call our office with your invoice number or job address so we can look at what happened.", rule: "Never argue online. Check whether the review violates Google's spam or off-topic rules before flagging." }
   };
 
   const render = () => {
     const key = f.kind.value;
-    const biz = f.biz.value.trim() || "Oakridge Service Co.";
+    const biz = f.biz.value.trim() || "[your business name]";
     const item = templates[key];
     tagEl.textContent = item.tag;
-    txtEl.textContent = item.tpl.replace("{BIZ}", biz);
+    txtEl.textContent = item.tpl.replace("{BIZ}", () => biz);
     ruleEl.textContent = item.rule;
     copyBtn.textContent = "Copy wording";
   };
@@ -74,9 +74,9 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   }
 
   const FAQ = [
-    ["What does review management cost at MarcoSEO?", `Our automated Google review engine and Yelp badge tracking come inside our Growth ($${mid} a month) and Dominate ($${high} a month) plans. <a href="index.html#pricing">See full plan features</a>.`],
-    ["Can I filter unhappy customers away from Google before asking?", `No. That is called review gating, and both Google's policies and ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms", "FTC review guidance")} prohibit suppressing negative reviews or selectively blocking unhappy buyers.`],
-    ["Can I offer a $25 gift card for a five-star review?", `No. ${out("https://support.google.com/business/answer/3474122?hl=en", "Google prohibits offering discounts or gifts for reviews")}, and ${out("https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465", "FTC Rule 16 CFR Part 465")} bans fake or deceptive review incentives.`],
+    ["What does review management cost at MarcoSEO?", `Our review engine for Google, plus a Yelp badge, comes with our Growth ($${mid} a month) and Dominate ($${high} a month) plans. <a href="index.html#pricing">See full plan features</a>.`],
+    ["Can I filter unhappy customers away from Google before asking?", `No. That is called review gating. ${out("https://support.google.com/contributionpolicy/answer/7400114?hl=en", "Google bans asking only happy customers")}, and ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms", "FTC review guidance")} says not to do it.`],
+    ["Can I offer a $25 gift card for a five-star review?", `No. ${out("https://support.google.com/business/answer/3474122?hl=en", "Google prohibits offering discounts or gifts for reviews")}, and an ${out("https://www.law.cornell.edu/cfr/text/16/465.4", "FTC rule")} bans rewards that depend on the review being positive or negative.`],
     ["Can you remove an unfair 1-star review for me?", `Only Google removes reviews, and only when they break ${out("https://support.google.com/contributionpolicy/answer/7400114?hl=en", "Google's prohibited content rules")} such as spam, hate speech or fake impersonation. See our <a href="remove-google-review.html">bad review removal guide</a>.`],
     ["Do you write replies for us?", `Yes, we draft calm replies you can approve, or post them under agreed rules without making claims about private client details.`]
   ];
@@ -103,8 +103,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap">
       <div class="rv-banner">
         <div>
-          <h1>Ask every customer for a review without awkward follow-ups or rule traps.</h1>
-          <p>Happy customers often forget to leave a review. MarcoSEO sets up a text that asks after each job, and writes calm replies on <a href="google-business-profile.html">Google and Yelp</a>. Everyone gets the same ask, happy or not.</p>
+          <h1>Google review management for local businesses.</h1>
+          <p>Happy customers often forget to leave a review. MarcoSEO sets up a text that asks for a Google review after each job, and writes calm replies on <a href="google-business-profile.html">Google and Yelp</a>. Everyone gets the same ask, happy or not.</p>
           <div class="rv-banner__acts">
             <a class="btn btn--primary btn--big" href="book.html?service=reviews">${CTA}</a>
             <a href="google-reviews-not-showing.html">Why are reviews missing?</a>
@@ -112,14 +112,14 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
         </div>
         <figure class="rv-photo">
           <img src="assets/services/review-management.jpg" width="1200" height="675" alt="Small shop team member speaking warmly with a customer holding a phone at the counter" loading="eager">
-          <figcaption>Asking right while the job is fresh gets more honest reviews. Editorial photo, not a MarcoSEO client.</figcaption>
+          <figcaption>Ask while the job is still fresh. Editorial photo, not a MarcoSEO client.</figcaption>
         </figure>
       </div>
 
       <div class="rv-flow" aria-label="Three steps after every finished job">
         <article class="rv-node"><span>Step 1</span><h2>Job closes cleanly</h2><p>Pair review texts with <a href="missed-call-text-back.html">fast lead follow-up</a> and send the short review link while the repair or install is still top of mind, not three weeks later.</p></article>
-        <article class="rv-node"><span>Step 2</span><h2>One tap straight to Google</h2><p>Your text opens your exact Google review box in one tap with zero login hurdles or gating surveys.</p></article>
-        <article class="rv-node"><span>Step 3</span><h2>Calm reply in 48 hours</h2><p>Thank happy customers briefly and answer tough feedback calmly so future callers trust how you run work.</p></article>
+        <article class="rv-node"><span>Step 2</span><h2>One tap straight to Google</h2><p>The link in your text opens your Google review box with no survey in the way. The customer needs a Google account to post.</p></article>
+        <article class="rv-node"><span>Step 3</span><h2>Reply calmly</h2><p>Thank happy customers briefly and answer tough feedback calmly so future callers trust how you run work.</p></article>
       </div>
     </div>
   </section>
@@ -138,11 +138,11 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
             <option value="one">Reply to an unfair 1-star review</option>
           </select>
           <label for="rv-biz">Your business name</label>
-          <input id="rv-biz" name="biz" type="text" maxlength="60" placeholder="Oakridge Service Co.">
+          <input id="rv-biz" name="biz" type="text" maxlength="60" placeholder="Your business name">
         </form>
         <div class="rv-out" aria-live="polite">
           <span class="rv-out__tag" id="rv-tag">${SCENARIOS.ask.tag}</span>
-          <p class="rv-out__txt" id="rv-txt">${SCENARIOS.ask.text("Oakridge Service Co.")}</p>
+          <p class="rv-out__txt" id="rv-txt">${SCENARIOS.ask.text("[your business name]")}</p>
           <p class="rv-out__rule" id="rv-rule">${SCENARIOS.ask.rule}</p>
           <button id="rv-copy" type="button" class="btn btn--primary">Copy wording</button>
         </div>
@@ -174,9 +174,9 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap">
       <h2 id="rv-safe-h" class="rise"><span>Four rules that protect your Google profile</span></h2>
       <div class="rv-rules">
-        <article class="rv-rule"><h3>Never buy or swap reviews</h3><p>Bought reviews get swept in batch removals and can suspend your entire listing under ${out("https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465", "FTC 16 CFR Part 465")}.</p></article>
-        <article class="rv-rule"><h3>Steady weekly pace beats bursts</h3><p>Asking two customers every week builds natural trust without looking like an overnight campaign.</p></article>
-        <article class="rv-rule"><h3>Skip in-shop review kiosks</h3><p>Multiple reviews submitted from your office Wi-Fi often trigger Google's automated spam filters.</p></article>
+        <article class="rv-rule"><h3>Never buy or swap reviews</h3><p>Buying reviews breaks ${out("https://support.google.com/business/answer/3474122?hl=en", "Google's rules")}, and an ${out("https://www.law.cornell.edu/cfr/text/16/465.4", "FTC rule")} covers it too. Google can remove the reviews and restrict your profile.</p></article>
+        <article class="rv-rule"><h3>Ask after each job, not in bursts</h3><p>Send the text as each job ends, so reviews arrive over time instead of all at once.</p></article>
+        <article class="rv-rule"><h3>Do not press people on the spot</h3><p>Google's ${out("https://support.google.com/contributionpolicy/answer/7400114?hl=en", "review rules")} say not to pressure customers to post while they are still at your business.</p></article>
         <article class="rv-rule"><h3>Leave out incentives</h3><p>No discounts, raffle entries or free upgrades for stars. Ask plainly because honest feedback helps neighbors choose.</p></article>
       </div>
     </div>

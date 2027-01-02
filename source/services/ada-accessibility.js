@@ -14,14 +14,14 @@ const PAIRS = {
   tangerine: {
     bg: "#FF9254",
     fg: "#1B1E22",
-    sample: "Book a free consultation (7.7:1 contrast)",
-    verdict: "Pass (WCAG AA). Dark graphite text on warm tangerine clears contrast rules, whereas white text on light orange fails."
+    sample: "Book a free consultation (7.6:1 contrast)",
+    verdict: "Pass (WCAG AA). Dark graphite text on warm tangerine clears contrast rules, while white text on the same tangerine fails."
   },
   fail: {
     bg: "#FF9254",
     fg: "#FFFFFF",
-    sample: "Book a free consultation (2.1:1 contrast)",
-    verdict: "Fail. White text on light orange drops below 4.5:1 and turns invisible for low-vision visitors and phone screens outdoors."
+    sample: "Book a free consultation (2.2:1 contrast)",
+    verdict: "Fail. White text on tangerine is far below 4.5:1. It is hard to read for people with low vision, and for anyone on a phone in the sun."
   }
 };
 
@@ -45,7 +45,7 @@ const PAGE_JS = () => {
 module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const FAQ = [
     ["Do one-line accessibility overlay widgets make a site compliant?", `No. Automated toolbar overlays leave missing form labels, keyboard traps and broken heading order untouched in your underlying HTML.`],
-    ["What standard should a business website follow?", `Most US businesses target ${out("https://www.w3.org/TR/WCAG21/", "WCAG 2.1 Level AA")}, which is the benchmark referenced in ${out("https://www.ada.gov/resources/web-guidance/", "DOJ ADA web guidance")}.`],
+    ["What standard should a business website follow?", `${out("https://www.w3.org/TR/WCAG21/", "WCAG 2.1 Level AA")} is a sound target. The Justice Department made it ${out("https://www.ada.gov/resources/2024-03-08-web-rule/", "the rule for state and local government websites")} in 2024. Its ${out("https://www.ada.gov/resources/web-guidance/", "web guidance")} for businesses sets no detailed technical standard, and points to WCAG as helpful.`],
     ["Is MarcoSEO a law firm giving legal advice?", `No. We fix technical HTML, contrast, keyboard focus and alt text in your website code. Have an attorney review legal compliance questions for your industry.`],
     ["Does fixing accessibility help SEO too?", `Yes. Clean heading order, descriptive link text, labeled inputs and clear alt text make pages easier for both screen readers and search engines to understand, especially during a <a href="website-redesign.html">website redesign</a> or alongside <a href="website-maintenance.html">monthly maintenance</a>.`],
     ["How is accessibility work priced?", `Audits and code remediation are scoped by page count and template complexity after checking your live site.`]
@@ -63,7 +63,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
 
   return head(
     "ADA Website Accessibility & WCAG 2.1 AA Cleanup | MarcoSEO",
-    "Fix real HTML, keyboard focus, contrast and form labels instead of relying on broken overlay widgets. Test contrast ratios live.",
+    "Fix real HTML, keyboard focus, contrast and form labels instead of adding an overlay widget. See which color pairs pass contrast.",
     "ADA Website Accessibility | MarcoSEO",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS,
     "services/ada-accessibility.jpg"
@@ -72,8 +72,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   <section class="ada-hero">
     <div class="wrap ada-hero__grid">
       <div>
-        <h1>Website accessibility fixed in your real code, not with a bolt-on widget.</h1>
-        <p class="ada-hero__sub">Some visitors cannot use a mouse. Some cannot read faint text. MarcoSEO fixes your website's code, to the WCAG 2.1 AA standard, so they can still read your hours and send a booking form.</p>
+        <h1>ADA website accessibility fixed in your real code, not with a bolt-on widget.</h1>
+        <p class="ada-hero__sub">Some visitors cannot use a mouse. Some cannot read faint text. MarcoSEO fixes your website's code, to the WCAG 2.1 AA standard (the Web Content Accessibility Guidelines), so they can still read your hours and send a booking form.</p>
         <div class="ada-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=accessibility">${CTA}</a>
           <a href="web-design.html">See how we build accessible sites</a>
@@ -88,7 +88,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
 
   <section class="ruled" aria-labelledby="ada-chk-h">
     <div class="wrap">
-      <h2 id="ada-chk-h" class="rise"><span>Test color contrast in real time</span></h2>
+      <h2 id="ada-chk-h" class="rise"><span>See which color pairs pass contrast</span></h2>
       <p class="lead">Pick a button pairing to see why dark ink on tangerine passes while white on orange fails.</p>
       <div class="ada-chk">
         <div class="ada-ctrl">
@@ -96,7 +96,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
           <select id="ada-pair" data-pairs='${escAttr(PAIRS)}'>
             <option value="good">White text on Graphite (#1B1E22)</option>
             <option value="tangerine">Graphite text on Tangerine (#FF9254)</option>
-            <option value="fail">White text on Light Orange (#FF9254)</option>
+            <option value="fail">White text on Tangerine (#FF9254)</option>
           </select>
         </div>
         <div class="ada-preview" aria-live="polite">

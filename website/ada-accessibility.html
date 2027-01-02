@@ -5,11 +5,11 @@
 <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADA Website Accessibility & WCAG 2.1 AA Cleanup | MarcoSEO</title>
-<meta name="description" content="Fix real HTML, keyboard focus, contrast and form labels instead of relying on broken overlay widgets. Test contrast ratios live.">
+<meta name="description" content="Fix real HTML, keyboard focus, contrast and form labels instead of adding an overlay widget. See which color pairs pass contrast.">
 <meta name="theme-color" content="#E9EBED">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ADA Website Accessibility | MarcoSEO">
-<meta property="og:description" content="Fix real HTML, keyboard focus, contrast and form labels instead of relying on broken overlay widgets. Test contrast ratios live.">
+<meta property="og:description" content="Fix real HTML, keyboard focus, contrast and form labels instead of adding an overlay widget. See which color pairs pass contrast.">
 <meta property="og:image" content="https://marcoseo.com/assets/services/ada-accessibility.jpg">
 <link rel="canonical" href="https://marcoseo.com/ada-accessibility.html">
 <meta property="og:url" content="https://marcoseo.com/ada-accessibility.html">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="style.css?v=555bf5f9">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"ADA Website Accessibility","serviceType":"WCAG 2.1 AA HTML, contrast, keyboard and form accessibility cleanup","url":"https://marcoseo.com/ada-accessibility.html","areaServed":"US","provider":{"@type":"Organization","@id":"https://marcoseo.com/#organization","name":"MarcoSEO","url":"https://marcoseo.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do one-line accessibility overlay widgets make a site compliant?","acceptedAnswer":{"@type":"Answer","text":"No. Automated toolbar overlays leave missing form labels, keyboard traps and broken heading order untouched in your underlying HTML."}},{"@type":"Question","name":"What standard should a business website follow?","acceptedAnswer":{"@type":"Answer","text":"Most US businesses target WCAG 2.1 Level AA, which is the benchmark referenced in DOJ ADA web guidance."}},{"@type":"Question","name":"Is MarcoSEO a law firm giving legal advice?","acceptedAnswer":{"@type":"Answer","text":"No. We fix technical HTML, contrast, keyboard focus and alt text in your website code. Have an attorney review legal compliance questions for your industry."}},{"@type":"Question","name":"Does fixing accessibility help SEO too?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clean heading order, descriptive link text, labeled inputs and clear alt text make pages easier for both screen readers and search engines to understand, especially during a website redesign or alongside monthly maintenance."}},{"@type":"Question","name":"How is accessibility work priced?","acceptedAnswer":{"@type":"Answer","text":"Audits and code remediation are scoped by page count and template complexity after checking your live site."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"ADA Website Accessibility","serviceType":"WCAG 2.1 AA HTML, contrast, keyboard and form accessibility cleanup","url":"https://marcoseo.com/ada-accessibility.html","areaServed":"US","provider":{"@type":"Organization","@id":"https://marcoseo.com/#organization","name":"MarcoSEO","url":"https://marcoseo.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do one-line accessibility overlay widgets make a site compliant?","acceptedAnswer":{"@type":"Answer","text":"No. Automated toolbar overlays leave missing form labels, keyboard traps and broken heading order untouched in your underlying HTML."}},{"@type":"Question","name":"What standard should a business website follow?","acceptedAnswer":{"@type":"Answer","text":"WCAG 2.1 Level AA is a sound target. The Justice Department made it the rule for state and local government websites in 2024. Its web guidance for businesses sets no detailed technical standard, and points to WCAG as helpful."}},{"@type":"Question","name":"Is MarcoSEO a law firm giving legal advice?","acceptedAnswer":{"@type":"Answer","text":"No. We fix technical HTML, contrast, keyboard focus and alt text in your website code. Have an attorney review legal compliance questions for your industry."}},{"@type":"Question","name":"Does fixing accessibility help SEO too?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clean heading order, descriptive link text, labeled inputs and clear alt text make pages easier for both screen readers and search engines to understand, especially during a website redesign or alongside monthly maintenance."}},{"@type":"Question","name":"How is accessibility work priced?","acceptedAnswer":{"@type":"Answer","text":"Audits and code remediation are scoped by page count and template complexity after checking your live site."}}]}]}</script>
 <link rel="prefetch" href="book.html">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"*/book.html*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -103,8 +103,8 @@
   <section class="ada-hero">
     <div class="wrap ada-hero__grid">
       <div>
-        <h1>Website accessibility fixed in your real code, not with a bolt-on widget.</h1>
-        <p class="ada-hero__sub">Some visitors cannot use a mouse. Some cannot read faint text. MarcoSEO fixes your website's code, to the WCAG 2.1 AA standard, so they can still read your hours and send a booking form.</p>
+        <h1>ADA website accessibility fixed in your real code, not with a bolt-on widget.</h1>
+        <p class="ada-hero__sub">Some visitors cannot use a mouse. Some cannot read faint text. MarcoSEO fixes your website's code, to the WCAG 2.1 AA standard (the Web Content Accessibility Guidelines), so they can still read your hours and send a booking form.</p>
         <div class="ada-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=accessibility">Book a free consultation</a>
           <a href="web-design.html">See how we build accessible sites</a>
@@ -119,15 +119,15 @@
 
   <section class="ruled" aria-labelledby="ada-chk-h">
     <div class="wrap">
-      <h2 id="ada-chk-h" class="rise"><span>Test color contrast in real time</span></h2>
+      <h2 id="ada-chk-h" class="rise"><span>See which color pairs pass contrast</span></h2>
       <p class="lead">Pick a button pairing to see why dark ink on tangerine passes while white on orange fails.</p>
       <div class="ada-chk">
         <div class="ada-ctrl">
           <label for="ada-pair">Button foreground and background</label>
-          <select id="ada-pair" data-pairs='{"good":{"bg":"#1B1E22","fg":"#FFFFFF","sample":"Book a free consultation (16.7:1 contrast)","verdict":"Pass (WCAG AA requires 4.5:1 for normal text). Crisp graphite and white stays readable in bright sunlight and on low-vision screens."},"tangerine":{"bg":"#FF9254","fg":"#1B1E22","sample":"Book a free consultation (7.7:1 contrast)","verdict":"Pass (WCAG AA). Dark graphite text on warm tangerine clears contrast rules, whereas white text on light orange fails."},"fail":{"bg":"#FF9254","fg":"#FFFFFF","sample":"Book a free consultation (2.1:1 contrast)","verdict":"Fail. White text on light orange drops below 4.5:1 and turns invisible for low-vision visitors and phone screens outdoors."}}'>
+          <select id="ada-pair" data-pairs='{"good":{"bg":"#1B1E22","fg":"#FFFFFF","sample":"Book a free consultation (16.7:1 contrast)","verdict":"Pass (WCAG AA requires 4.5:1 for normal text). Crisp graphite and white stays readable in bright sunlight and on low-vision screens."},"tangerine":{"bg":"#FF9254","fg":"#1B1E22","sample":"Book a free consultation (7.6:1 contrast)","verdict":"Pass (WCAG AA). Dark graphite text on warm tangerine clears contrast rules, while white text on the same tangerine fails."},"fail":{"bg":"#FF9254","fg":"#FFFFFF","sample":"Book a free consultation (2.2:1 contrast)","verdict":"Fail. White text on tangerine is far below 4.5:1. It is hard to read for people with low vision, and for anyone on a phone in the sun."}}'>
             <option value="good">White text on Graphite (#1B1E22)</option>
             <option value="tangerine">Graphite text on Tangerine (#FF9254)</option>
-            <option value="fail">White text on Light Orange (#FF9254)</option>
+            <option value="fail">White text on Tangerine (#FF9254)</option>
           </select>
         </div>
         <div class="ada-preview" aria-live="polite">
@@ -155,7 +155,7 @@
       <h2 id="quick-h" class="rise"><span>Accessibility questions</span></h2>
       <div class="asks">
         <details><summary>Do one-line accessibility overlay widgets make a site compliant?<span aria-hidden="true"></span></summary><p>No. Automated toolbar overlays leave missing form labels, keyboard traps and broken heading order untouched in your underlying HTML.</p></details>
-        <details><summary>What standard should a business website follow?<span aria-hidden="true"></span></summary><p>Most US businesses target <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener">WCAG 2.1 Level AA<span class="vh"> (opens in a new tab)</span></a>, which is the benchmark referenced in <a href="https://www.ada.gov/resources/web-guidance/" target="_blank" rel="noopener">DOJ ADA web guidance<span class="vh"> (opens in a new tab)</span></a>.</p></details>
+        <details><summary>What standard should a business website follow?<span aria-hidden="true"></span></summary><p><a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener">WCAG 2.1 Level AA<span class="vh"> (opens in a new tab)</span></a> is a sound target. The Justice Department made it <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener">the rule for state and local government websites<span class="vh"> (opens in a new tab)</span></a> in 2024. Its <a href="https://www.ada.gov/resources/web-guidance/" target="_blank" rel="noopener">web guidance<span class="vh"> (opens in a new tab)</span></a> for businesses sets no detailed technical standard, and points to WCAG as helpful.</p></details>
         <details><summary>Is MarcoSEO a law firm giving legal advice?<span aria-hidden="true"></span></summary><p>No. We fix technical HTML, contrast, keyboard focus and alt text in your website code. Have an attorney review legal compliance questions for your industry.</p></details>
         <details><summary>Does fixing accessibility help SEO too?<span aria-hidden="true"></span></summary><p>Yes. Clean heading order, descriptive link text, labeled inputs and clear alt text make pages easier for both screen readers and search engines to understand, especially during a <a href="website-redesign.html">website redesign</a> or alongside <a href="website-maintenance.html">monthly maintenance</a>.</p></details>
         <details><summary>How is accessibility work priced?<span aria-hidden="true"></span></summary><p>Audits and code remediation are scoped by page count and template complexity after checking your live site.</p></details>
