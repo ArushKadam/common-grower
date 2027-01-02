@@ -155,10 +155,13 @@
   .nav-drop__trig { justify-content: space-between; }
   .nav-drop__link { flex: 1; }
   .nav-drop__tgl { width: 48px; min-height: 50px; border-radius: 10px; }
-  .mega { position: static; margin: .25rem 0 .65rem; padding: .9rem; border-radius: 14px; background: var(--raised); box-shadow: none; }
-  .mega__grid { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
-  .mega__links a { min-height: 40px; margin-left: 0; padding-inline: .5rem; }
-  .mega__foot { flex-direction: column; align-items: flex-start; gap: .6rem; margin-top: 1rem; }
+  .mega { position: static; margin: .25rem 0 .65rem; border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; background: var(--raised); }
+  .mega__grid { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding: 1.1rem 1.1rem 1.1rem 1.5rem; }
+  .mega__links { margin-top: .5rem; }
+  .mega__links a { min-height: 44px; }
+  .mega__foot { flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1.1rem 1.1rem 1.1rem 1.5rem; }
+  .mega__cta { margin-block: .2rem; min-height: 44px; }
+  .mega__all { margin-left: 0; }
   .menu .btn { min-height: 54px; margin: .5rem 0 0; }
   html:not(.js) .bar { position: static; }
   html:not(.js) .bar__in, html:not(.js) .menu { flex-wrap: wrap; }
@@ -308,3 +311,8 @@
 @keyframes halo { from { opacity: 0; transform: scale(.3); } 65% { opacity: 1; transform: scale(1.22); } to { opacity: 1; transform: none; } }
 @keyframes lines-out { from { opacity: 0; transform: scale(.15); } to { opacity: 1; transform: none; } }
 @keyframes map-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+
+/* Menus and footer: fit fixes for small screens */
+@media (min-width: 901px) and (max-width: 1080px) { .mega__head { font-size: 1.0625rem; } }
+@media (max-width: 900px) { .nav-drop__trig { display: flex; } }
+@media (max-width: 560px) { .foot__list a::before { left: -10px; width: 8px; height: 5px; } }

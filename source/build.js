@@ -127,97 +127,79 @@ ${extra}</head>
 `;
 const di=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const DI={
-  search:di('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/>'),
-  bot:di('<path d="M12 3v3M7 9h10a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3z"/><circle cx="9.5" cy="14" r=".9"/><circle cx="14.5" cy="14" r=".9"/>'),
-  pin:di('<path d="M12 21c-4.5-5-7-8.3-7-11.5a7 7 0 0 1 14 0C19 12.7 16.5 16 12 21z"/><circle cx="12" cy="9.5" r="2.3"/>'),
-  doc:di('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h4M10 16h4"/>'),
-  star:di('<path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>'),
-  phone:di('<path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A14 14 0 0 1 3 6a3 3 0 0 1 3-3z"/>'),
-  cal:di('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
-  chart:di('<path d="M4 19V5M4 19h16M8 15v-4M13 15V8M18 15v-6"/>'),
-  target:di('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>'),
-  window:di('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/>'),
-  bag:di('<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
-  shield:di('<path d="M12 3l7.5 3v5.5c0 4.7-3.2 8-7.5 9.5-4.3-1.5-7.5-4.8-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/>'),
-  bolt:di('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
-  layers:di('<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/>'),
-  sign:di('<rect x="4" y="4" width="16" height="10" rx="2"/><path d="M8 14v6M16 14v6"/>'),
-  code:di('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'),
-  heart:di('<path d="M12 20s-7-4.5-7-10a4.2 4.2 0 0 1 7-3.1A4.2 4.2 0 0 1 19 10c0 5.5-7 10-7 10z"/>'),
-  car:di('<path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3.5" y="14" width="17" height="5" rx="2"/>'),
-  brief:di('<rect x="3.5" y="7" width="17" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>'),
-  store:di('<path d="M4 9l1.5-4h13L20 9a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0"/><path d="M5 11v9h14v-9"/>'),
-  arr:di('<path d="M9 6l6 6-6 6"/>'),
-  down:di('<path d="M6 9l6 6 6-6"/>')
+  down:di('<path d="M6 9l6 6 6-6"/>'),
 };
 
 const nav=(page)=>{
   const home=page=="home",h=home?"":"index.html",cur=p=>page==p?' aria-current="page"':"";
   const slug=u=>u.replace(/\.html$/,"");
   const SVC_MENU=[
-    {icon:"search",title:"Get found online",href:"local-seo.html",sub:"Show up where customers search",items:[
-      ["search","local-seo.html","Local SEO"],
-      ["bot","aeo-services.html","AEO &amp; AI Search"],
-      ["pin","google-business-profile.html","Google &amp; Yelp Profiles"],
-      ["doc","seo-content-writing.html","Blog &amp; Content Writing"],
-      ["star","review-management.html","Google Review Management"]]},
-    {icon:"phone",title:"Leads &amp; booking",href:"missed-call-text-back.html",sub:"Turn searches into booked calls",items:[
-      ["phone","missed-call-text-back.html","Missed Call Text Back"],
-      ["cal","booking-scheduling.html","Online Booking &amp; Scheduling"],
-      ["chart","seo-dashboard.html","Live Lead &amp; Revenue Dashboard"],
-      ["target","landing-page-design.html","Landing Page Design"]]},
-    {icon:"window",title:"Websites &amp; performance",href:"web-design.html",sub:"Fast pages built for phone callers",items:[
-      ["window","web-design.html","Web Design &amp; Development"],
-      ["layers","website-redesign.html","Website Redesign"],
-      ["bag","shopify-development.html","Shopify Development"],
-      ["shield","website-maintenance.html","Website Maintenance &amp; Hosting"],
-      ["bolt","website-speed-optimization.html","Website Speed Optimization"],
-      ["target","ada-accessibility.html","ADA Website Accessibility"]]},
-    {icon:"code",title:"Brand, print &amp; apps",href:"brand-identity-design.html",sub:"Look sharp on trucks and tools",items:[
-      ["layers","brand-identity-design.html","Brand Identity &amp; Logo Design"],
-      ["sign","print-signage-design.html","Print &amp; Signage Design"],
-      ["code","saas-app-development.html","SaaS &amp; App Development"]]}
+    {title:"Get found online",href:"local-seo.html",sub:"Show up where customers search",items:[
+      ["local-seo.html","Local SEO"],
+      ["aeo-services.html","AEO &amp; AI Search"],
+      ["google-business-profile.html","Google &amp; Yelp Profiles"],
+      ["seo-content-writing.html","Blog &amp; Content Writing"],
+      ["review-management.html","Google Review Management"]]},
+    {title:"Leads &amp; booking",href:"missed-call-text-back.html",sub:"Turn searches into booked calls",items:[
+      ["missed-call-text-back.html","Missed Call Text Back"],
+      ["booking-scheduling.html","Online Booking &amp; Scheduling"],
+      ["seo-dashboard.html","Live Lead &amp; Revenue Dashboard"],
+      ["landing-page-design.html","Landing Page Design"]]},
+    {title:"Websites &amp; performance",href:"web-design.html",sub:"Fast pages built for phone callers",items:[
+      ["web-design.html","Web Design &amp; Development"],
+      ["website-redesign.html","Website Redesign"],
+      ["shopify-development.html","Shopify Development"],
+      ["website-maintenance.html","Website Maintenance &amp; Hosting"],
+      ["website-speed-optimization.html","Website Speed Optimization"],
+      ["ada-accessibility.html","ADA Website Accessibility"]]},
+    {title:"Brand, print &amp; apps",href:"brand-identity-design.html",sub:"Look sharp on trucks and tools",items:[
+      ["brand-identity-design.html","Brand Identity &amp; Logo Design"],
+      ["print-signage-design.html","Print &amp; Signage Design"],
+      ["saas-app-development.html","SaaS &amp; App Development"]]}
   ];
   const IND_MENU=[
-    {icon:"search",title:"Home &amp; trades",href:"home-service-seo.html",sub:"Urgent, planned and seasonal work",items:[
-      ["search","home-service-seo.html","Home Service SEO Hub"],
-      ["bolt","hvac-seo.html","HVAC SEO"],
-      ["shield","roofing-seo.html","Roofing SEO"],
-      ["pin","plumber-seo.html","Plumber SEO"],
-      ["bolt","electrician-seo.html","Electrician SEO"],
-      ["window","remodeling-seo.html","Kitchen, Bath &amp; Remodeling"]]},
-    {icon:"heart",title:"Healthcare &amp; wellness",href:"dental-seo.html",sub:"Clinics, care plans and trust",items:[
-      ["heart","dental-seo.html","Dental SEO"],
-      ["star","med-spa-seo.html","Med Spa &amp; Beauty SEO"],
-      ["heart","chiropractor-pt-seo.html","Chiropractor &amp; PT SEO"],
-      ["shield","senior-care-seo.html","Senior Care SEO"],
-      ["heart","veterinary-seo.html","Veterinary &amp; Pet Care SEO"]]},
-    {icon:"car",title:"Auto &amp; towing",href:"auto-detailing-seo.html",sub:"Bays, protection film and dispatch",items:[
-      ["car","auto-detailing-seo.html","Auto Detailing SEO"],
-      ["shield","ppf-marketing.html","PPF Marketing"],
-      ["star","ceramic-coating-marketing.html","Ceramic Coating Marketing"],
-      ["car","auto-repair-seo.html","Auto Repair SEO"],
-      ["phone","towing-seo.html","Towing &amp; Roadside SEO"]]},
-    {icon:"brief",title:"Legal, B2B &amp; community",href:"industries.html",sub:"Offices, food and local programs",items:[
-      ["brief","law-firm-seo.html","Law Firm SEO"],
-      ["chart","accountant-cpa-seo.html","CPA &amp; Accountant SEO"],
-      ["pin","real-estate-seo.html","Real Estate &amp; Property SEO"],
-      ["code","it-msp-seo.html","IT Services &amp; MSP SEO"],
-      ["store","restaurant-seo.html","Restaurant, Cafe &amp; Bakery SEO"],
-      ["cal","daycare-preschool-seo.html","Daycare &amp; Preschool SEO"]]}
+    {title:"Home &amp; trades",href:"home-service-seo.html",sub:"Urgent, planned and seasonal work",items:[
+      ["home-service-seo.html","Home Service SEO Hub"],
+      ["hvac-seo.html","HVAC SEO"],
+      ["roofing-seo.html","Roofing SEO"],
+      ["plumber-seo.html","Plumber SEO"],
+      ["electrician-seo.html","Electrician SEO"],
+      ["remodeling-seo.html","Kitchen, Bath &amp; Remodeling"]]},
+    {title:"Healthcare &amp; wellness",href:"dental-seo.html",sub:"Clinics, care plans and trust",items:[
+      ["dental-seo.html","Dental SEO"],
+      ["med-spa-seo.html","Med Spa &amp; Beauty SEO"],
+      ["chiropractor-pt-seo.html","Chiropractor &amp; PT SEO"],
+      ["senior-care-seo.html","Senior Care SEO"],
+      ["veterinary-seo.html","Veterinary &amp; Pet Care SEO"]]},
+    {title:"Auto &amp; towing",href:"auto-detailing-seo.html",sub:"Bays, protection film and dispatch",items:[
+      ["auto-detailing-seo.html","Auto Detailing SEO"],
+      ["ppf-marketing.html","PPF Marketing"],
+      ["ceramic-coating-marketing.html","Ceramic Coating Marketing"],
+      ["auto-repair-seo.html","Auto Repair SEO"],
+      ["towing-seo.html","Towing &amp; Roadside SEO"]]},
+    {title:"Legal, B2B &amp; community",href:"industries.html",sub:"Offices, food and local programs",items:[
+      ["law-firm-seo.html","Law Firm SEO"],
+      ["accountant-cpa-seo.html","CPA &amp; Accountant SEO"],
+      ["real-estate-seo.html","Real Estate &amp; Property SEO"],
+      ["it-msp-seo.html","IT Services &amp; MSP SEO"],
+      ["restaurant-seo.html","Restaurant, Cafe &amp; Bakery SEO"],
+      ["daycare-preschool-seo.html","Daycare &amp; Preschool SEO"]]}
   ];
   const mega=(id,cols,allHref,allLabel)=>`<div class="mega" id="${id}" hidden>
       <div class="mega__grid">${cols.map(c=>`<div class="mega__col">
-        <a class="mega__head" href="${c.href}"><span class="mega__ico">${DI[c.icon]}</span><span>${c.title}</span><span class="mega__arr">${DI.arr}</span></a>
+        <a class="mega__head" href="${c.href}">${c.title}</a>
         <p class="mega__sub">${c.sub}</p>
-        <div class="mega__links">${c.items.map(([ic,u,l])=>`<a href="${u}"${page===slug(u)?' aria-current="page"':""}>${DI[ic]}<span>${l}</span></a>`).join("")}</div>
+        <div class="mega__links">${c.items.map(([u,l])=>`<a href="${u}"${page===slug(u)?' aria-current="page"':""}>${l}</a>`).join("")}</div>
       </div>`).join("")}</div>
       <div class="mega__foot">
-        <div class="mega__foot-left"><span>Not sure where to start?</span><a class="mega__cta" href="book.html">${CTA}</a><a class="mega__tel" href="tel:+19254131735">(925) 413-1735</a></div>
-        <a class="mega__all" href="${allHref}">${allLabel} &rarr;</a>
+        <svg class="mega__mark" viewBox="${MARK_VB}" aria-hidden="true">${mark("currentColor")}</svg>
+        <span class="mega__ask">Not sure where to start?</span>
+        <a class="mega__cta" href="book.html">${CTA}</a>
+        <a class="mega__tel" href="tel:+19254131735">(925) 413-1735</a>
+        <a class="mega__all" href="${allHref}">${allLabel}</a>
       </div>
     </div>`;
-  const svcActive=SVC_MENU.some(c=>c.items.some(([,u])=>slug(u)===page));
+  const svcActive=SVC_MENU.some(c=>c.items.some(([u])=>slug(u)===page));
   const indActive=page=="industries"||/(-seo|ppf-marketing|ceramic-coating-marketing)$/.test(page);
   return `<header class="bar">
   <div class="bar__in">
@@ -246,33 +228,33 @@ const foot=(page)=>{
   const home=page=="home",h=home?"":"index.html";
   const slug=href=>href.replace(/\.html$/,"");
   const flink=(href,label)=>`<a href="${href}"${page===slug(href)?' aria-current="page"':""}>${label}</a>`;
-  const fgrp=(ic,title,items)=>`<div class="foot__group"><h3><span class="foot__ico">${DI[ic]}</span><span>${title}</span></h3><div class="foot__list">${items.map(([u,l])=>flink(u,l)).join("")}</div></div>`;
+  const fgrp=(title,items)=>`<div class="foot__group"><h3>${title}</h3><div class="foot__list">${items.map(([u,l])=>flink(u,l)).join("")}</div></div>`;
   const SVC_COLS=[
-    [["search","Get found online",[
+    [["Get found online",[
       ["local-seo.html","Local SEO"],
       ["aeo-services.html","Answer Engine Optimization (AEO)"],
       ["google-business-profile.html","Google &amp; Yelp Profiles"],
       ["seo-content-writing.html","Blog &amp; Content Writing"],
       ["review-management.html","Google Review Management"]]]],
-    [["phone","Leads &amp; booking",[
+    [["Leads &amp; booking",[
       ["missed-call-text-back.html","Missed Call Text Back"],
       ["booking-scheduling.html","Online Booking &amp; Scheduling"],
       ["seo-dashboard.html","Live Lead &amp; Revenue Dashboard"],
       ["landing-page-design.html","Landing Page Design"]]]],
-    [["window","Websites &amp; performance",[
+    [["Websites &amp; performance",[
       ["web-design.html","Web Design &amp; Development"],
       ["website-redesign.html","Website Redesign"],
       ["shopify-development.html","Shopify Development"],
       ["website-maintenance.html","Website Maintenance &amp; Hosting"],
       ["website-speed-optimization.html","Website Speed Optimization"],
       ["ada-accessibility.html","ADA Website Accessibility"]]]],
-    [["code","Brand, print &amp; apps",[
+    [["Brand, print &amp; apps",[
       ["brand-identity-design.html","Brand Identity &amp; Logo Design"],
       ["print-signage-design.html","Print &amp; Signage Design"],
       ["saas-app-development.html","SaaS &amp; App Development"]]]]
   ];
   const IND_COLS=[
-    [["search","Home &amp; trades",[
+    [["Home &amp; trades",[
       ["home-service-seo.html","Home Service SEO Hub"],
       ["hvac-seo.html","HVAC SEO"],
       ["roofing-seo.html","Roofing SEO"],
@@ -284,54 +266,59 @@ const foot=(page)=>{
       ["landscaping-seo.html","Landscaping &amp; Lawn Care SEO"],
       ["pest-control-seo.html","Pest Control SEO"],
       ["remodeling-seo.html","Kitchen, Bath &amp; Remodeling SEO"]]]],
-    [["heart","Healthcare &amp; wellness",[
+    [["Healthcare &amp; wellness",[
       ["dental-seo.html","Dental SEO"],
       ["med-spa-seo.html","Med Spa &amp; Beauty SEO"],
       ["chiropractor-pt-seo.html","Chiropractor &amp; PT SEO"],
       ["senior-care-seo.html","Senior Care SEO"]]],
-     ["brief","Legal, CPA &amp; B2B",[
+     ["Legal, CPA &amp; B2B",[
       ["law-firm-seo.html","Law Firm SEO"],
       ["accountant-cpa-seo.html","CPA &amp; Accountant SEO"],
       ["real-estate-seo.html","Real Estate &amp; Property SEO"],
       ["it-msp-seo.html","IT Services &amp; MSP SEO"]]]],
-    [["car","Auto &amp; towing",[
+    [["Auto &amp; towing",[
       ["auto-detailing-seo.html","Auto Detailing SEO"],
       ["ppf-marketing.html","PPF Marketing"],
       ["ceramic-coating-marketing.html","Ceramic Coating Marketing"],
       ["auto-repair-seo.html","Auto Repair SEO"],
       ["towing-seo.html","Towing &amp; Roadside SEO"]]],
-     ["store","Food, fitness &amp; community",[
+     ["Food, fitness &amp; community",[
       ["restaurant-seo.html","Restaurant, Cafe &amp; Bakery SEO"],
       ["fitness-studio-seo.html","Fitness, Martial Arts &amp; Yoga SEO"],
       ["daycare-preschool-seo.html","Daycare &amp; Preschool SEO"],
       ["veterinary-seo.html","Veterinary &amp; Pet Care SEO"]]]],
-    [["doc","Directory &amp; guides",[
+    [["Directory &amp; guides",[
       ["industries.html","All Industries Directory"],
       ["guides.html","Owner Guides"],
       ["answers.html","Straight Answers (FAQ)"],
       ["seo-cost-small-business.html","What SEO Costs"],
       ["how-to-choose-an-seo-company.html","How to Choose an SEO Company"],
-      ["rank-in-chatgpt.html","Show Up in ChatGPT"]]],
-     ["pin","MarcoSEO",[
+      ["rank-in-chatgpt.html","Show Up in ChatGPT"]]]]
+  ];
+  const COMPANY=[
       [home?"#top":"index.html","Home"],
       [h+"#pricing","Pricing"],
       [h+"#free-check","Free Search Check"],
       [h+"#about","About"],
       [page=="book"?"#contact":"book.html","Book a Free Consultation"],
       ["privacy.html","Privacy"],
-      ["terms.html","Terms"]]]]
-  ];
-  const band=(heading,cols)=>`<div class="foot__band"><p class="foot__eyebrow">${heading}</p><div class="foot__cols">${cols.map(c=>`<div class="foot__col">${c.map(([ic,t,items])=>fgrp(ic,t,items)).join("")}</div>`).join("")}</div></div>`;
+      ["terms.html","Terms"]];
+  const band=(heading,cols)=>`<div class="foot__band"><h2 class="foot__title">${heading}</h2><div class="foot__cols">${cols.map(c=>`<div class="foot__col">${c.map(([t,items])=>fgrp(t,items)).join("")}</div>`).join("")}</div></div>`;
   return `
 <footer class="foot">
   <div class="wrap">
+    <div class="foot__top">
+      <div><a class="wordmark foot__brand" href="${home?"#top":"index.html"}"><svg viewBox="${MARK_VB}" aria-hidden="true">${mark("currentColor")}</svg>MarcoSEO</a>
+      <p class="foot__line">From found to booked.</p></div>
+      <div class="foot__reach"><a class="foot__tel" href="tel:+19254131735">(925) 413-1735</a><a class="foot__book" href="${page=="book"?"#contact":"book.html"}">${CTA}</a></div>
+    </div>
     <nav aria-label="Footer">
       ${band("Services",SVC_COLS)}
       ${band("Industries",IND_COLS)}
+      <div class="foot__company">${COMPANY.map(([u,l])=>flink(u,l)).join("")}</div>
     </nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
-  <p class="foot__name" aria-hidden="true">MarcoSEO</p>
 </footer>
 
 <script src="main.js"></script>
