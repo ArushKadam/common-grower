@@ -47,17 +47,17 @@ const TRADES=[
 ];
 
 const CALLS=[
- ["Emergency dispatch","They have water, smoke, or no power right now","Do not bury the phone number under 1,200 words of background text. Put your dispatch hours, service area, and a tap-to-call button above the fold, and back up missed calls with a fast SMS reply."],
- ["Planned replacement or install","They are reading three contractors before picking two estimates","One vague services page loses to the shop that explains scope, permits, material differences, and what pushes a quote up or down."],
- ["Recurring routes and plans","They want predictable visits without chasing anyone","Recurring buyers search differently than emergency callers. Give routine maintenance, quarterly visits, and cleaning checklists their own pages and send reminders automatically."]];
+ ["Emergency","Water, smoke or no power","They call first and read later. Put your hours, area and a call button at the top, and text back what you miss."],
+ ["Planned work","A replacement or an install","They read several companies before asking two to visit. Explain scope, permits, materials and what moves the price."],
+ ["Repeat visits","Routes, plans and cleaning","They want someone who turns up. Give upkeep its own page and say what each visit covers."]];
 
 const FIRST=[
- ["Separate your trades and job types on your site",`Do not lump emergency repairs, multi-day installs, and recurring routes onto one page. Give each job homeowners search for its own clear page.`],
- ["Read Google's plain guide to hiring an SEO",`Google Search Central explains ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","how to evaluate an SEO")} and warns against anyone promising first place on Google.`],
- ["Keep customer reviews honest and unfiltered",`Ask every finished customer for a review, and never offer discounts or filter out critical feedback. The ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms","FTC review guidance")} spells out what businesses must avoid when collecting and displaying reviews.`],
- ["Match your Google Business Profile categories to real work","Pick the primary category that matches your main revenue trade, then add accurate secondary categories and real job photos from towns you actually serve."],
- ["Turn on missed-call text-back before buying more traffic","Sending more calls to a voicemail box wastes ad and SEO spend. Answer missed calls by text within seconds so the caller stops dialing down the map."],
- ["Show license numbers and local permit notes","Put your contractor license and real town names in plain text where homeowners check before booking an estimate."]];
+ ["Sort your jobs into those three piles","Urgent, planned and repeat. Your site needs at least a page for each pile you sell."],
+ ["Check what your profile calls you","The main Google category should be the trade that earns most. Add the others after it, with photos from towns you serve."],
+ ["Find the hole in your phone","Count the calls missed in one week. More traffic into voicemail is money lost."],
+ ["Put your license in words","Text, not a picture of a badge, with the towns you work in."],
+ ["Ask all your customers for reviews",`No filtering and no discounts. The ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms","FTC review guidance")} says what to avoid.`],
+ ["Learn what to ask an agency",`${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google's page on hiring an SEO")} warns against anyone who promises first place.`]];
 
 const PAGE_JS=()=>{
  const tabs=[...document.querySelectorAll(".hsx-tab")];
@@ -97,24 +97,19 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("home-service-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
-  ["How much does home service SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and covers Google and Yelp cleanup, five service pages, two articles a month, and missed-call text-back. Ad spend on Dominate is extra.`],
-  ["Does one SEO plan fit emergency and planned trades?",`The tools stay the same, while the pages and response speed change. Emergency trades need tap-to-call visibility and fast missed-call text-back first. Planned trades need detailed scope, license, and cost pages.`],
-  ["How long does local SEO take for a contractor?",`Plan on months, not days. Google Business Profile fixes can move Map visibility sooner, while competitive city and replacement pages often take several months.`],
-  ["Why split services onto separate pages instead of one list?",`Homeowners search for the specific problem or project they have today. Separate pages match those searches and answer the exact questions for that job.`],
-  ["Do you lock out competing trades in my town?",`City exclusivity comes with our Dominate plan only. Starter and Growth do not lock out competitors in your area, so check before choosing a plan.`],
-  ["Can you guarantee first place on Google?",`No. Nobody controls Google rankings. Our Dominate plan includes a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`]];
+  ["What does home service SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}, for your profiles, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Full plan lists</a>.`],
+  ["Have you done this for trades like mine?","Check your trade's page, which says so plainly. Oakridge Roofing Co. and Nathan Miller here are made up."],
+  ["Is it the same work for every trade?",`The tools are. What the pages say, and how fast the phone has to be answered, are not.`],
+  ["How long before it shows?",`Plan on months. Profile fixes can move sooner than new pages.`],
+  ["Why not one services page?",`A person searches for the problem in front of them. A list of twenty services answers none of them.`],
+  ["Will you take another company in my town?",`City exclusivity comes with Dominate only.`],
+  ["Can you promise first place?","No. Nobody controls Google. Dominate has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free."],
+  ["What do I keep if I leave?","Your website, domain, pages and primary ownership of your Google Business Profile."]];
 
  const url="https://marcoseo.com/home-service-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
   {"@type":"Service",name:"Home Service SEO",serviceType:"Local search engine optimization and missed-call follow-up for home service trades",url,areaServed:"US",provider:{"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"}},
   {"@type":"FAQPage",mainEntity:FAQ.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
-
- const ANSWERS=[
-  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on Dominate. <a href="index.html#pricing">Every plan and full feature list</a> is posted openly on our home page.`],
-  ["Which home service companies have you done this for?","None yet. You would be our first home service client. Oakridge Roofing Co., Nathan Miller, and every screen on this page are made-up examples. On the call, we check your live Maps and search visibility."],
-  ["Will you guarantee top rankings on Google?",`No. Google Search Central advises business owners to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","avoid SEOs who guarantee #1 rankings")}. Dominate waives your next month if you are not in the Maps top 3 in 90 days.`],
-  ["Do you handle multiple trades for one company?",`Yes, if you actually operate those trades under clear Google Business Profile categories and dedicated service pages, such as HVAC plus plumbing or roofing plus gutters.`],
-  ["What do I keep if we stop working together?",`Your domain, website pages, articles, and primary ownership of your Google Business Profile stay with you.`]];
 
  const e0=INTENTS.emergency;
  const explorer=`<aside class="hsx-exp" aria-labelledby="hsx-exp-h">
@@ -141,14 +136,14 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
         <p class="hsx-exp__note">Example search phrases are made-up samples to illustrate buyer urgency.</p>
       </aside>`;
 
- return head("Home Service SEO for Local Trades | MarcoSEO","Home service SEO built for emergency dispatch, planned installs and recurring routes across 10 local trades. See trade comparisons, real plan prices and free checks.","Home service SEO for local contractors",
+ return head("Home Service SEO for Local Trades | MarcoSEO","Home service SEO compared across ten trades: urgent, planned and repeat work need different pages. Find yours and see what to fix free.","Home service SEO for local contractors",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("home-service")+`
 <main id="main" class="homesvc">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Home service SEO built for how your trade actually books.</h1>
-        <p>MarcoSEO helps local contractors show up on Google Maps, local search and ChatGPT, then texts missed calls back while your trucks are in the field.</p>
+        <h1>Home service SEO, sorted by how your customers book.</h1>
+        <p>We help contractors get found on Google and answer missed calls by text. Find your trade below.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
         <p class="hsx-from">Plans from $${low} a month. <a href="#hsx-cost">See what it has to earn</a></p>
       </div>
@@ -156,33 +151,12 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="hsx-what ruled" aria-labelledby="hsx-what-h">
-    <div class="wrap">
-      <h2 id="hsx-what-h" class="rise"><span>What is home service SEO?</span></h2>
-      <p class="hsx-big">Home service SEO puts your crew in front of local homeowners when something breaks, when they price a replacement, or when they want regular maintenance, without paying per lead on a shared directory.</p>
-      <div class="hsx-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You want direct phone calls and estimate forms instead of bought shared leads","You have photos and real job notes from towns in your service area","You have truck or bay capacity open over the next few months"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="hsx-wait">
-            <li>Calls already hit voicemail during normal business hours. Fix pickup first</li>
-            <li>You need jobs tomorrow morning. Start with ads while SEO builds</li>
-            <li>You have fewer than 10 Google reviews. Ask recent customers first, it is free</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="hsx-trades ruled" aria-labelledby="hsx-trades-h">
     <div class="wrap">
       <div class="hsx-trades__head">
         <div>
-          <h2 id="hsx-trades-h" class="rise"><span>Compare SEO across ten home service trades</span></h2>
-          <p class="lead">Every trade balances urgency, ticket size and repeat visits differently. Open your trade page for its exact checklist and calculator.</p>
+          <h2 id="hsx-trades-h" class="rise"><span>Find your trade</span></h2>
+          <p class="lead">Ten trades, side by side. Each has its own page.</p>
         </div>
         <div class="hsx-filters" role="group" aria-label="Filter trades by buyer intent">
           <button type="button" class="hsx-fbtn" aria-pressed="true" data-filter="all">All 10 trades</button>
@@ -205,37 +179,37 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
   <section class="hsx-calls ruled" aria-labelledby="hsx-calls-h">
     <div class="wrap">
-      <h2 id="hsx-calls-h" class="rise"><span>Three buyer speeds, three website jobs</span></h2>
-      <p class="lead">Treat an emergency caller like a bathroom remodel shopper and they will call the next truck on Google Maps.</p>
+      <h2 id="hsx-calls-h" class="rise"><span>How fast is your customer deciding?</span></h2>
+      <p class="lead">A flooded kitchen and a planned remodel need different pages.</p>
       <div class="hsx-grid3">
         ${CALLS.map(([t,sub,d],i)=>`<article class="hsx-card"><span>0${i+1}</span><h3>${t}</h3><p class="hsx-card__sub">${sub}</p><p>${d}</p></article>`).join("\n        ")}
       </div>
     </div>
   </section>
 
+  <section class="hsx-first ruled" aria-labelledby="hsx-first-h">
+    <div class="wrap hsx-split">
+      <div><h2 id="hsx-first-h" class="rise"><span>What any trade can fix this week</span></h2><p class="lead">Free. Sources opened on January 1, 2027.</p></div>
+      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
+    </div>
+  </section>
+
   <section class="hsx-proof ruled" aria-labelledby="hsx-proof-h">
     <div class="wrap">
-      <h2 id="hsx-proof-h" class="rise"><span>Show up on the map, then catch the call</span></h2>
-      <p class="lead">Getting ranked on Google Maps is half the job. Answering by text when your hands are full keeps the lead yours.</p>
+      <h2 id="hsx-proof-h" class="rise"><span>Two things every trade needs</span></h2>
+      <p class="lead">A profile people can trust, and an answer when you cannot pick up.</p>
       <div class="hsx-screens">
-        <figure><div aria-hidden="true">${shots.profiles}</div><figcaption><h3>Verified Google and Yelp profiles</h3><p>Accurate categories, service areas, hours and steady reviews keep your pin visible.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${shots.follow.replace("Thank you!","Thank you.")}</div><figcaption><h3>Instant missed-call text-back</h3><p>When a homeowner calls while your crew is busy, a reply goes out right away to lock in a time.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${shots.profiles}</div><figcaption><h3>Verified Google and Yelp profiles</h3><p>Right categories, area and hours, and reviews that keep arriving. None of it guarantees a position.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${shots.follow.replace("Thank you!","Thank you.")}</div><figcaption><h3>Instant missed-call text-back</h3><p>The crew is busy, so a text goes out. You settle the time.</p></figcaption></figure>
       </div>
       <p class="hsx-src">Oakridge Roofing Co. and Nathan Miller are made-up examples showing how our system works.</p>
     </div>
   </section>
 
-  <section class="hsx-first ruled" aria-labelledby="hsx-first-h">
-    <div class="wrap hsx-split">
-      <div><h2 id="hsx-first-h" class="rise"><span>Do these six things before you pay anyone</span></h2><p class="lead">All free. External sources verified on January 1, 2027.</p></div>
-      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
-    </div>
-  </section>
-
   <section class="hsx-cost ruled" id="hsx-cost" aria-labelledby="hsx-cost-h">
     <div class="wrap">
-      <h2 id="hsx-cost-h" class="rise"><span>What home service SEO costs, and what it has to earn</span></h2>
-      <p class="lead">Our plans run from $${low} to $${high} a month, plus setup. Judge marketing against job profit after parts and crew pay, never top-line invoice totals.</p>
+      <h2 id="hsx-cost-h" class="rise"><span>Does one job a month cover it?</span></h2>
+      <p class="lead">Type your profit after parts and pay. Plans run $${low} to $${high} a month, plus setup.</p>
       <div class="hsx-cost__in">
         <form id="hsx-sum" class="hsx-sum" novalidate>
           <h3>Would it pay for your trade?</h3>
@@ -260,20 +234,34 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="hsx-ask ruled" aria-labelledby="hsx-ask-h">
+  <section class="hsx-what ruled" aria-labelledby="hsx-what-h">
     <div class="wrap">
-      <h2 id="hsx-ask-h" class="rise"><span>Ask every home service SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="hsx-what-h" class="rise"><span>Before you hire anyone</span></h2>
+      <p class="hsx-big">Home service SEO is the work of showing up on Google when a homeowner nearby needs your trade.</p>
+      <div class="hsx-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You want calls that are yours, not shared","You have photos and job notes from your towns","You have room for more work in a few months"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="hsx-wait">
+            <li>Daytime calls hit voicemail. Fix that first</li>
+            <li>You need work tomorrow. Buy ads</li>
+            <li>Recent customers were never asked for a review</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from trade owners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Owners ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("home-service").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};

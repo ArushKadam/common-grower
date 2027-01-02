@@ -38,23 +38,23 @@ const SEASONS=[
   sideList:["Keep dedicated pages for termite inspections, treatments and WDI reports","Explain annual renewal inspections and damage warranty differences","Make booking a crawlspace inspection easy by text or web"]}];
 
 const CALLS=[
- ["pest control near me","Something moved across the floor","They want a licensed tech nearby, not a national call center.",["A phone number they can tap at the top","Proof you are locally owned and state-licensed","Clear explanation of your initial visit and quarterly plan"]],
- ["termite inspection cost","They spotted swarmers or mud tubes","They are worried about structural damage or a closing deadline.",["Photos comparing flying ants versus termites","Whether inspections cover crawlspaces, slabs and WDI forms","How liquid barriers versus bait stations work"]],
- ["rodent exclusion near me","They hear scratching in the attic","Bait alone leaves entry holes open and causes odor issues.",["Your seal-up process: galvanized mesh, flashing and sweeps","How trapping and crawlspace sanitation work","Warranty terms when new holes are chewed vs sealed points"]],
- ["wasp nest removal today","A nest is right beside the front door","Stinging insects feel urgent, especially with kids or pets.",["How quickly a tech can remove active nests","Why homeowners should not plug siding voids on their own","Whether follow-up removal is covered if a satellite nest stays"]]];
+ ["pest control near me","Something ran across the floor","They want a person from nearby.",["A number to tap","Your license, and that you are local","What the first visit does and what the quarterly plan adds"]],
+ ["termite inspection cost","Swarmers on the windowsill","Or a house is in escrow. Either way there is money at stake.",["Flying ant against termite, in photos","Crawlspace, slab, and whether you write the WDI report (wood-destroying insects)","Liquid barrier against bait stations"]],
+ ["rodent exclusion near me","Scratching in the ceiling","Bait has not stopped it, because the holes are still there.",["What you seal with, and where you look","How you trap and clean up","What your warranty covers if they chew a new hole"]],
+ ["wasp nest removal today","A nest by the front door","With children or a dog, this cannot wait a week.",["How soon you can come","Why not to plug the hole yourself","Whether a return visit is included"]]];
 
 const MONTHS=[
- ["Month 1","Google profile, tracking and core pages","We clean up your Google Business Profile, verify your service area, turn on missed-call text-back, and build or rewrite five core pages around general pests, termites, rodents and stinging insects."],
- ["Month 2","Seasonal pest, exclusion and city pages","We publish detailed pages for ants, wasps, rodent exclusion and termite inspections, add city pages only where techs already run routes, and write two local articles."],
- ["Month 3","Retention, reviews and search fixes","We check which searches turn into quarterly agreements and termite treatments, tune review text timing after exclusion sign-offs, and strengthen pages below page one."]];
+ ["Month 1","The next season first","Profiles, missed-call text-back and five services, starting with whatever pest is coming next in your area."],
+ ["Month 2","One season ahead","We work on those pages and publish two articles timed before the pests arrive, not after."],
+ ["Month 3","One-time or quarterly?","We look at the dashboard together and ask which callers signed a plan."]];
 
 const FIRST=[
- ["Run the two core searches yourself",`Use our <a href="index.html#free-check">free check</a> twice: once for pest control and once for termite inspection in your town. See whether you appear in Google Maps for general pests and miss termites.`],
- ["Ground prevention pages in EPA Safe Pest Control guidance",`Cite primary prevention standards instead of scary sales copy. Link your exclusion and prevention tips to the ${out("https://www.epa.gov/safepestcontrol","US EPA Safe Pest Control")} portal on Integrated Pest Management (identifying the pest, sealing cracks and entry points, removing food and water, and using targeted controls).`],
- ["Show your state pest applicator license clearly",`Put your business and applicator license numbers in plain text on every service page, along with clear pet and re-entry guidance.`],
- ["Keep termites, rodents and general quarterly plans separate","Set Pest control service as your main Google profile category, then build separate pages for termites, rodent exclusion, mosquitoes and quarterly general pest."],
- ["Request reviews right after the quiet follow-up","Send a direct Google review link once the ant trail stops or rodent entry points pass the follow-up check. Never offer a free spray or gift card for a review."],
- ["Text missed calls back while techs are in crawlspaces","You cannot answer a cell phone under a house or in an attic. Set an instant text reply asking what pest they saw, where it is, and their zip code."]];
+ ["Write down your own pest calendar","Which month the ants start, and termites, and mice. Your job book knows better than any guide."],
+ ["Link prevention advice to a public source",`The ${out("https://www.epa.gov/safepestcontrol","EPA's Safe Pest Control pages")} cover finding the pest, sealing entry points, removing food and water, and targeted control.`],
+ ["Show both license numbers","The business license and the applicator license, with pet and re-entry advice beside them."],
+ ["Give termites their own page","They are a different buyer from someone with ants. Keep your main Google category as Pest control service."],
+ ["Check what you show for","Our <a href=\"index.html#free-check\">free check</a>, once for pest control and once for termite inspection."],
+ ["Ask for the review when the trail is gone","After the follow-up, with no free spray attached."]];
 
 const PAGE_JS=()=>{
  const tabs=[...document.querySelectorAll(".ps-tabs button")],panels=[...document.querySelectorAll(".ps-season")];
@@ -90,24 +90,20 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("pest-control-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
-  ["How much does pest control SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and includes Google and Yelp profile cleanup, five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra.`],
-  ["How long does pest control SEO take?",`Plan on months, not days. Google Business Profile fixes can help Map visibility sooner, while new termite, rodent and city pages often take several months.`],
-  ["Do ants, rodents and termites need separate pages?",`Yes. A homeowner looking for mud tubes around a foundation and a homeowner hearing mice in the attic type completely different searches.`],
-  ["Should local pest companies advertise quarterly plans on the website?",`Yes. Show what each seasonal visit checks, how re-service callbacks work between visits, and plain cancellation terms so prospects trust signing up.`],
-  ["How do local pest pros compete with big national brands on Google?",`National chains lean on huge call centers and generic city pages. Local reviews, real technician photos, state license details and specific town pages help you stand out.`],
-  ["Can you guarantee first place on Google for pest searches?",`No. Nobody controls Google rankings. Our Dominate plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your invoice, not a claim that we control Google.`]];
+  ["What does pest control SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra. <a href="index.html#pricing">Plans and what is in them</a>.`],
+  ["Do you already have pest control clients?","No. You would be our first. Oakridge Pest and Termite and its messages are made up."],
+  ["When should a termite page go live?",`Well before swarm season. New pages often take several months, so a page published in April may miss April.`],
+  ["Can I compete with the national chains?",`Not on their budget. Your own reviews, technicians' photos, license and town pages are things they cannot copy.`],
+  ["Should the site sell the quarterly plan?",`Yes. Say what each visit checks, what happens between visits and how to cancel.`],
+  ["Do ants and rodents need separate pages?",`They do. The searches have nothing in common.`],
+  ["Can you guarantee first place?",`No. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google warns against that promise")}. Dominate has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`],
+  ["Will you work with my competitor too?","City exclusivity belongs to Dominate only."],
+  ["What do I keep?","Your website, domain, pages and primary ownership of your Google Business Profile."]];
 
  const url="https://marcoseo.com/pest-control-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
   {"@type":"Service",name:"Pest Control SEO",serviceType:"Search engine optimization and local lead follow-up for pest control, termite and rodent removal companies",url,areaServed:"US",provider:{"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"}},
   {"@type":"FAQPage",mainEntity:FAQ.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
-
- const ANSWERS=[
-  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on Dominate. <a href="index.html#pricing">Every plan and full feature list</a> sits in the open on our home page.`],
-  ["Which pest control companies have you done this for?","None yet. You would be our first pest control client. Oakridge Pest and Termite and every screen on this page are made-up examples. On the call, we inspect your live rankings and show what we would fix first."],
-  ["Will you guarantee top rankings on Google?",`No. Google Search Central says plainly to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","be wary of guarantees of #1 rankings")}. Dominate covers your next month if you are not in the Maps top 3 in 90 days.`],
-  ["Will you also work with another exterminator in my town?","City exclusivity comes with our Dominate plan only. Starter and Growth do not lock out a competitor across town, so ask before choosing a tier."],
-  ["What do I own if I ever leave?",`Your website, your domain, your pages and primary ownership of your Google Business Profile stay yours.`]];
 
  const swap=(t,list)=>list.reduce((x,[a,b])=>{if(!x.includes(a))throw Error("pest-control-seo.js: shared screen missing: "+a);return x.split(a).join(b)},t);
  const fav='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2F6B52"/><path d="M16 7l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9v-6z" fill="#fff"/></svg>';
@@ -139,16 +135,16 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   ['<div class="i-turn"><p class="i-type"><i></i><i></i><i></i></p><p class="bub-out">Yes, we can help. Is everyone safe? We have 8:00 AM tomorrow open.</p></div><p class="i-sent">Delivered</p>','<div class="i-turn"><p class="i-type"><i></i><i></i><i></i></p><p class="bub-out">Sorry we missed your call in a crawlspace. We inspect attics and seal entry points. Can we stop by tomorrow at 9:00 AM?</p></div><p class="i-sent">Delivered</p>'],
   ["8 works. Thank you!","9 AM works. Thank you."],["Booked for 8:00 AM","Booked: Tomorrow 9:00 AM"]]);
 
- return head("Pest Control SEO for Termite, Rodent & Route Pros | MarcoSEO","Pest control SEO built around the four pest seasons, quarterly retention math, and instant text replies while techs work in crawlspaces.","Pest control SEO that fills quarterly routes year-round",
+ return head("Pest Control SEO for Termite, Rodent & Route Pros | MarcoSEO","Pest control SEO timed to the seasons: publish before the rush, write a page for each pest and count what a quarterly client is worth.","Pest control SEO, one season ahead",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("pest")+`
 <main id="main" class="pest">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Pest control SEO that fills quarterly routes year-round.</h1>
-        <p>MarcoSEO helps pest control, termite and rodent pros show up on Google Maps, local search and ChatGPT across all four pest seasons, then texts missed calls back while technicians are in a crawlspace or attic.</p>
+        <h1>Pest control SEO, timed to the season your phone rings.</h1>
+        <p>We help homeowners find your pest control company on Google, and text back a missed call while your technician is under a house.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="ps-from">Plans from $${low} a month. <a href="#ps-cost">See what a quarterly plan earns</a></p>
+        <p class="ps-from">Plans from $${low} a month. <a href="#ps-cost">Count what a quarterly client is worth</a></p>
       </div>
       ${serpScreen}
     </div>
@@ -156,8 +152,8 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
   <section class="ps-seasons ruled" aria-labelledby="ps-seasons-h">
     <div class="wrap">
-      <h2 id="ps-seasons-h" class="rise"><span>Interactive 4-season pest selector</span></h2>
-      <p class="lead">Homeowners search by the pest showing up that week. Publish each page a month ahead of the rush so it ranks when phones start ringing.</p>
+      <h2 id="ps-seasons-h" class="rise"><span>Which pest comes next where you work?</span></h2>
+      <p class="lead">People search for what they saw this week. Your page has to be there already.</p>
       <div class="ps-tabs" role="tablist" aria-label="Four pest seasons">
         ${SEASONS.map((x,i)=>`<button type="button" role="tab" id="ps-tab-${x.id}" aria-selected="${i===0?"true":"false"}" aria-controls="ps-panel-${x.id}" data-season="${x.id}"><small>${x.step}</small><strong>${x.name}</strong></button>`).join("")}
       </div>
@@ -177,68 +173,25 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="ps-what ruled" aria-labelledby="ps-what-h">
-    <div class="wrap">
-      <h2 id="ps-what-h" class="rise"><span>What is pest control SEO?</span></h2>
-      <p class="ps-big">Pest control SEO (search engine optimization) puts your local trucks ahead of national lead brokers when a homeowner spots ants, mice or mud tubes. AEO (answer engine optimization) helps AI tools like ChatGPT name your company when someone asks who to call.</p>
-      <div class="ps-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You want direct recurring quarterly customers instead of buying shared leads","Your techs are state-licensed and you can share real field photos","You have route room and can plan one pest season ahead"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="ps-wait">
-            <li>Calls already go unanswered during afternoon routes. Fix call pickup first</li>
-            <li>You need new routes filled by next Monday. Start with ads, not SEO alone</li>
-            <li>Your Google profile has fewer than 10 reviews. Ask happy homeowners first, it is free</li>
-          </ul>
-        </div>
-      </div>
+  <section class="ps-first ruled" aria-labelledby="ps-first-h">
+    <div class="wrap ps-split">
+      <div><h2 id="ps-first-h" class="rise"><span>Do this before the next season starts</span></h2><p class="lead">Free. Sources opened on January 1, 2027.</p></div>
+      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
     </div>
   </section>
 
   <section class="ps-calls ruled" aria-labelledby="ps-calls-h">
     <div class="wrap">
-      <h2 id="ps-calls-h" class="rise"><span>Four searches, four different pages</span></h2>
-      <p class="lead">One general pest page cannot win a termite inspection and a rodent exclusion job. Give each core problem its own page.</p>
+      <h2 id="ps-calls-h" class="rise"><span>Four calls that start very differently</span></h2>
+      <p class="lead">A termite inspection and a rodent job should not share a page.</p>
       <ol>${CALLS.map(([q,t,w,a])=>`<li><p class="ps-q">${I("search")}<span>${q}</span></p><div><h3>${t}</h3><p>${w}</p></div><ul class="ticks">${a.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></li>`).join("")}</ol>
-    </div>
-  </section>
-
-  <section class="ps-months ruled" aria-labelledby="ps-months-h">
-    <div class="wrap">
-      <h2 id="ps-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">No vague retainers. Here is the exact order we work through once you start.</p>
-      <div class="ps-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="ps-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
-    </div>
-  </section>
-
-  <section class="ps-proof ruled" aria-labelledby="ps-proof-h">
-    <div class="wrap">
-      <h2 id="ps-proof-h" class="rise"><span>Built to earn AI recommendations and fast bookings</span></h2>
-      <p class="lead">Clear pest guides help AI tools recommend you. Instant text replies keep worried homeowners from dialing the next company.</p>
-      <div class="ps-screens">
-        <figure><div aria-hidden="true">${aeoShot}</div><figcaption><h3>Answer-first termite and pest guides</h3><p>Written so ChatGPT and Google understand your license, service area and exact inspection steps.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${phoneShot}</div><figcaption><h3>Instant missed-call text-back</h3><p>When a homeowner hears attic noises while your tech is under a house, a text books the check right away.</p></figcaption></figure>
-      </div>
-      <p class="ps-src">Oakridge Pest and Termite and the messages above are made-up examples showing how our system works.</p>
-    </div>
-  </section>
-
-  <section class="ps-first ruled" aria-labelledby="ps-first-h">
-    <div class="wrap ps-split">
-      <div><h2 id="ps-first-h" class="rise"><span>Do these six things before you pay anyone</span></h2><p class="lead">All free. External source verified on January 1, 2027.</p></div>
-      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
     </div>
   </section>
 
   <section class="ps-cost ruled" id="ps-cost" aria-labelledby="ps-cost-h">
     <div class="wrap">
-      <h2 id="ps-cost-h" class="rise"><span>Quarterly plan retention calculator</span></h2>
-      <p class="lead">Our pest control SEO plans run from $${low} to $${high} a month, plus setup. Measure against lifetime profit per quarterly account, not a single spray fee.</p>
+      <h2 id="ps-cost-h" class="rise"><span>The first visit is the small part</span></h2>
+      <p class="lead">Count profit over the whole time a client stays. Plans are $${low} to $${high} a month, plus setup.</p>
       <div class="ps-cost__in">
         <form id="ps-sum" class="ps-sum" novalidate>
           <h3>Would it pay for you?</h3>
@@ -267,20 +220,56 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="ps-ask ruled" aria-labelledby="ps-ask-h">
+  <section class="ps-months ruled" aria-labelledby="ps-months-h">
     <div class="wrap">
-      <h2 id="ps-ask-h" class="rise"><span>Ask every pest control SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="ps-months-h" class="rise"><span>Our first three months together</span></h2>
+      <p class="lead">They follow a free 30-minute call.</p>
+      <div class="ps-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="ps-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-proof ruled" aria-labelledby="ps-proof-h">
+    <div class="wrap">
+      <h2 id="ps-proof-h" class="rise"><span>A guide people can quote, and a text they get</span></h2>
+      <p class="lead">Work aimed at ChatGPT and other AI tools comes with Growth. The missed-call text is in every plan. Neither promises a mention or a booking.</p>
+      <div class="ps-screens">
+        <figure><div aria-hidden="true">${aeoShot}</div><figcaption><h3>Answer-first termite and pest guides</h3><p>States your license, service area and inspection steps in plain words.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${phoneShot}</div><figcaption><h3>Instant missed-call text-back</h3><p>Noises in the attic, and your tech cannot pick up. A text goes out and you set the time.</p></figcaption></figure>
+      </div>
+      <p class="ps-src">Oakridge Pest and Termite and the messages above are made-up examples showing how our system works.</p>
+    </div>
+  </section>
+
+  <section class="ps-what ruled" aria-labelledby="ps-what-h">
+    <div class="wrap">
+      <h2 id="ps-what-h" class="rise"><span>Should you start now?</span></h2>
+      <p class="ps-big">SEO (search engine optimization) is the work of showing up on Google when someone nearby sees ants, mice or mud tubes. AEO (answer engine optimization) is the same work aimed at ChatGPT and similar tools.</p>
+      <div class="ps-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You want quarterly clients of your own","Your technicians are licensed and take photos","You can plan a season ahead"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="ps-wait">
+            <li>Afternoon calls go unanswered. Fix that first</li>
+            <li>Routes are empty next week. Buy ads</li>
+            <li>Homeowners you helped were never asked for a review</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from pest control owners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Pest control owners ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("pest").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};

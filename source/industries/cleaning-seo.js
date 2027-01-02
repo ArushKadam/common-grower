@@ -4,23 +4,23 @@
 const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}<span class="vh"> (opens in a new tab)</span></a>`;
 
 const CALLS=[
- ["house cleaning service near me","They want a trustworthy recurring crew","They are inviting someone inside their home every two weeks.",["Clear checklist of what is cleaned in kitchens, baths and bedrooms","Whether you send the same insured, background-checked team","How keys, alarm codes and pets are handled"]],
- ["commercial janitorial services","An office manager needs a walk-through","They are replacing a crew that missed trash or restrooms.",["Night or after-hours schedule options and COI insurance proof","Checklist for restrooms, breakrooms, glass and floors","How you inspect buildings and handle supply restocks"]],
- ["carpet cleaning near me","A spill, pet odor or move-out deadline","They need dry times and stain honesty before booking.",["Truck-mounted or low-moisture method and realistic dry times","Whether pet enzyme treatment and stairs are priced separately","Clear note on which old dye stains may lighten rather than vanish"]],
- ["window cleaning service near me","Streaks, hard water spots or high glass","They want clean glass and screens without ladder damage.",["Interior and exterior glass, screen washing and track wiping","Safety setup for second-story windows and skylights","Clear note on hard-water mineral removal versus standard wash"]]];
+ ["house cleaning service near me","Someone will have a key","They are choosing who walks through their home every other week.",["What gets done in the kitchen, baths and bedrooms","Who comes: same team, insured, background-checked, if that is true","What you do with keys, alarm codes and pets"]],
+ ["commercial janitorial services","The last crew missed the restrooms","An office manager wants proof before a walk-through.",["Nights or after hours, and your certificate of insurance","A checklist for restrooms, break room, glass and floors","Who inspects the work and reorders supplies"]],
+ ["carpet cleaning near me","A stain, a pet or a move-out date","They have a deadline.",["Your method and how long it stays wet","Whether pet treatment and stairs cost extra","Which stains may only lighten"]],
+ ["window cleaning service near me","Spots on high glass","They do not want to climb.",["Inside, outside, screens and tracks","How you reach second floors and skylights","What hard-water spots cost compared with a plain wash"]]];
 
 const MONTHS=[
- ["Month 1","Google profile, tracking and first pages","We clean up your Google Business Profile, verify your service area, turn on missed-call text-back, and build or rewrite five core pages around house cleaning, janitorial, carpet and windows."],
- ["Month 2","Scope guides, reviews and city pages","We publish clear scope and home-size estimate guides, add town pages only where your crews actually run routes, and publish two local articles a month."],
- ["Month 3","Route density, reviews and search fixes","We inspect which pages bring recurring bi-weekly homes and commercial walk-throughs, tune review request timing, and improve pages below page one."]];
+ ["Month 1","What you clean, and where","Google and Yelp profiles, your service area, missed-call text-back and five services picked from homes, offices, carpet and windows."],
+ ["Month 2","A checklist on each page","We work your real checklists into those five pages and start two articles a month."],
+ ["Month 3","Did anyone stay?","We read the dashboard with you and ask which callers became repeat clients, then lean toward the pages that brought them."]];
 
 const FIRST=[
- ["Run the two core searches yourself",`Use our <a href="index.html#free-check">free check</a> twice: once for house cleaning and once for commercial janitorial or carpet cleaning in your town. See which services show on Google Maps and which vanish.`],
- ["Back eco-friendly claims with Safer Choice",`Skip vague "green" buzzwords. If you use low-odor products, point to cleaners meeting the ${out("https://www.epa.gov/saferchoice","US EPA Safer Choice")} standard, where EPA scientists evaluate every ingredient for safety while checking cleaning performance.`],
- ["Follow FTC rules on collecting customer reviews",`Ask every finished home or facility for an honest review without filtering out unhappy customers or trading discounts for stars, following ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms","FTC guidance on featuring online customer reviews")}.`],
- ["Put recurring and one-time jobs on separate pages","Do not bury move-out cleans, commercial janitorial, carpet extraction and window washing on one short list. Each buyer asks different questions."],
- ["Show clear scope expectations up front","Explain what a first-time deep clean adds over a bi-weekly visit: baseboards, cabinet fronts, heavy soap scum and inside ovens or fridges."],
- ["Text missed calls back while teams are on site","A cleaner carrying vacuums or working in an office cannot stop to quote a 4-bedroom home. An automatic text reply captures home size and preferred day right away."]];
+ ["Type your checklist out","Room by room. Say what a first deep clean adds: baseboards, cabinet fronts, soap scum, inside the oven or fridge."],
+ ["Say who gets in the door","Insurance, background checks and whether the team changes. Print only what is true."],
+ ["Back up the word green",`Name the product. The ${out("https://www.epa.gov/saferchoice","EPA's Safer Choice program")} labels cleaners whose ingredients it has reviewed.`],
+ ["Ask every client for a review",`Not only the happy ones, and with no discount attached. The ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms","FTC's guide on customer reviews")} is worth ten minutes.`],
+ ["Look for yourself on Google","Run our <a href=\"index.html#free-check\">free check</a> for house cleaning, then for the other service you most want."],
+ ["Text back from inside the house","You will not answer mid-vacuum. Ask for bedrooms, baths and a preferred day."]];
 
 const PAGE_JS=()=>{
  const DATA={
@@ -64,7 +64,7 @@ const PAGE_JS=()=>{
    outPrice.textContent=scale(sz[2],fq[1]);
    outTime.textContent=sz[1];
    outList.innerHTML=sz[3].map(x=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${x}</li>`).join("");
-   outNote.textContent=fq[2]+" All numbers above are made-up template figures to replace with your crew's real rates.";
+   outNote.textContent=fq[2]+" Every figure here is made up. Yours go in their place.";
   };
   typeBtns.forEach(b=>b.addEventListener("click",()=>{state.type=b.dataset.clType;state.size=1;state.freq=state.type==="house"?1:0;renderControls();renderCard()}));
   renderControls();renderCard();
@@ -100,24 +100,20 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("cleaning-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
-  ["How much does cleaning company SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and includes Google and Yelp profile cleanup, five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra.`],
-  ["How long does SEO take for a house cleaning or janitorial business?",`Plan on months, not days. Google Business Profile updates can help Maps visibility sooner, while competitive city and recurring cleaning pages often take several months.`],
-  ["Should residential cleaning and commercial janitorial share one page?",`No. A homeowner booking bi-weekly house cleaning and a property manager hiring a night janitorial crew look for different checklists, insurance proof and schedules.`],
-  ["Should a cleaning website show prices or a scope estimator?",`Showing starting ranges and what changes the number (bedrooms, bathrooms, pets, first-time deep clean) filters out bargain hunters and brings better quote requests.`],
-  ["Can mobile house cleaners rank on Google Maps without a storefront?",`Yes. Hide your home address on your Google Business Profile and set your service area towns instead. Your reviews, photos and service pages still count.`],
-  ["Can you guarantee first place on Google for cleaning searches?",`No. Nobody controls Google rankings. Our Dominate plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your invoice, not a claim that we control Google.`]];
+  ["What does cleaning company SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}, covering your profiles, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Read every plan</a>.`],
+  ["Which cleaning companies do you work with?","None yet. You would be our first. Oakridge Home Cleaning, Sam and the prices in the form are made up."],
+  ["I clean from home. Can I still show on Maps?",`Yes. Hide your address on your Google Business Profile and list the towns you serve.`],
+  ["Should my site show prices?",`A starting range, and what moves it, such as bedrooms, baths, pets and a first deep clean. It turns away some bargain hunters.`],
+  ["Do houses and offices belong on one page?",`No. A family and a property manager are checking different things.`],
+  ["How soon will the route fill?",`We cannot say. Plan on months. Profile fixes can show before new pages do.`],
+  ["Can you promise first place?",`No. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says no one can")}. Dominate has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`],
+  ["Will you work with the company that cleans my neighbor's?","City exclusivity is on Dominate only."],
+  ["What do I keep if I cancel?","Your website, domain, pages and primary ownership of your Google Business Profile."]];
 
  const url="https://marcoseo.com/cleaning-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
   {"@type":"Service",name:"Cleaning Company SEO",serviceType:"Search engine optimization and local lead follow-up for house cleaning, commercial janitorial, carpet and window cleaning businesses",url,areaServed:"US",provider:{"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"}},
   {"@type":"FAQPage",mainEntity:FAQ.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
-
- const ANSWERS=[
-  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on Dominate. <a href="index.html#pricing">Every plan and full feature list</a> sits openly on our home page.`],
-  ["Which cleaning companies have you done this for?","None yet. You would be our first cleaning client. Oakridge Home Cleaning and every screen on this page are made-up examples. On the call, we inspect your live rankings and show what we would fix first."],
-  ["Will you guarantee top rankings on Google?",`No. Google Search Central says plainly to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","be wary of guarantees of #1 rankings")}. Dominate covers your next month if you are not in the Maps top 3 in 90 days.`],
-  ["Will you also work with another cleaning company in my town?","City exclusivity comes with our Dominate plan only. Starter and Growth do not lock out a competitor across town, so ask before choosing a tier."],
-  ["What do I own if I ever leave?",`Your website, your domain, your pages and primary ownership of your Google Business Profile stay yours.`]];
 
  const swap=(t,list)=>list.reduce((x,[a,b])=>{if(!x.includes(a))throw Error("cleaning-seo.js: shared screen missing: "+a);return x.split(a).join(b)},t);
  const fav='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2F6B52"/><path d="M16 6l2.4 7.6L26 16l-7.6 2.4L16 26l-2.4-7.6L6 16l7.6-2.4z" fill="#fff"/></svg>';
@@ -147,16 +143,16 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   ['<div class="i-turn"><p class="i-type"><i></i><i></i><i></i></p><p class="bub-out">Yes, we can help. Is everyone safe? We have 8:00 AM tomorrow open.</p></div><p class="i-sent">Delivered</p>','<div class="i-turn"><p class="i-type"><i></i><i></i><i></i></p><p class="bub-in">3 bed 2.5 bath home, looking for bi-weekly starting next week.</p></div><p class="i-sent">Delivered</p><p class="bub-out">Great, we have Thursday at 9:00 AM open for your first deep clean and bi-weekly route slot.</p>'],
   ["8 works. Thank you!","Thursday at 9 works. Thanks."],["Booked for 8:00 AM","Booked: Thu 9:00 AM"]]);
 
- return head("Cleaning SEO for House, Janitorial, Carpet & Window Pros | MarcoSEO","Cleaning SEO that brings recurring bi-weekly homes and commercial janitorial walk-throughs, plus a scope estimator template and route compounding math.","Cleaning SEO for crews that want recurring homes and offices",
+ return head("Cleaning SEO for House, Janitorial, Carpet & Window Pros | MarcoSEO","Cleaning SEO for house, janitorial, carpet and window companies: say what a visit covers, earn trust and count what a repeat client is worth.","Cleaning SEO for homes, offices, carpets and windows",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("cleaning")+`
 <main id="main" class="cleaning">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Cleaning SEO for crews that want recurring homes and offices.</h1>
-        <p>MarcoSEO helps house cleaning, janitorial, carpet and window cleaning companies show up on Google Maps, local search and ChatGPT, then texts missed calls back while teams are inside a home or building.</p>
+        <h1>Cleaning SEO for homes, offices, carpets and windows.</h1>
+        <p>We help people nearby find your cleaning company on Google, and text back the calls you miss while you are working.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="cl-from">Plans from $${low} a month. <a href="#cl-cost">Calculate bi-weekly route value</a></p>
+        <p class="cl-from">Plans from $${low} a month. <a href="#cl-cost">See what a repeat client is worth</a></p>
       </div>
       ${serpScreen}
     </div>
@@ -164,8 +160,8 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
   <section class="cl-scope ruled" aria-labelledby="cl-scope-h">
     <div class="wrap">
-      <h2 id="cl-scope-h" class="rise"><span>Interactive scope and home-size estimator template</span></h2>
-      <p class="lead">Prospects hesitate when a cleaning site says "call for price" with zero clue what a visit costs or covers. Here is the template we put on your service pages.</p>
+      <h2 id="cl-scope-h" class="rise"><span>Say what a visit covers before they ask</span></h2>
+      <p class="lead">"Call for price" tells a family nothing. Try an example that shows what is included.</p>
       <div class="cl-est__in">
         <div class="cl-est__form">
           <div class="cl-est__group">
@@ -194,58 +190,27 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
           </div>
           <h4>Included in this visit</h4>
           <ul class="ticks" id="cl-est-list"></ul>
-          <p class="cl-est__note" id="cl-est-note">Standard recurring upkeep once the home starts from a clean baseline. All numbers above are made-up template figures to replace with your crew's real rates.</p>
+          <p class="cl-est__note" id="cl-est-note">Standard recurring upkeep once the home starts from a clean baseline. Every figure here is made up. Yours go in their place.</p>
         </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="cl-what ruled" aria-labelledby="cl-what-h">
-    <div class="wrap">
-      <h2 id="cl-what-h" class="rise"><span>What is cleaning company SEO?</span></h2>
-      <p class="cl-big">Cleaning SEO (search engine optimization) helps local families and facility managers find your company on Google before they ever open a directory. AEO (answer engine optimization) helps AI tools like ChatGPT suggest you when someone asks who cleans homes or offices nearby.</p>
-      <div class="cl-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You want direct recurring routes instead of paying per shared directory lead","You carry insurance, train reliable crews and show real checklists","You have capacity on weekly or bi-weekly routes and can plan months ahead"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="cl-wait">
-            <li>Calls go unanswered while crews clean and nobody follows up. Fix missed-call pickup first</li>
-            <li>You need ten new cleans by next Friday. Start with ads, not SEO alone</li>
-            <li>Your Google profile has fewer than 10 reviews. Ask happy clients first, it is free</li>
-          </ul>
-        </div>
       </div>
     </div>
   </section>
 
   <section class="cl-calls ruled" aria-labelledby="cl-calls-h">
     <div class="wrap">
-      <h2 id="cl-calls-h" class="rise"><span>Four searches, four different pages</span></h2>
-      <p class="lead">Residential deep cleans, night janitorial, carpet extraction and glass washing need separate pages with real checklists.</p>
+      <h2 id="cl-calls-h" class="rise"><span>Four kinds of client, four kinds of doubt</span></h2>
+      <p class="lead">Answer each doubt on its own page.</p>
       <ol>${CALLS.map(([q,t,w,a])=>`<li><p class="cl-q">${I("search")}<span>${q}</span></p><div><h3>${t}</h3><p>${w}</p></div><ul class="ticks">${a.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></li>`).join("")}</ol>
-    </div>
-  </section>
-
-  <section class="cl-months ruled" aria-labelledby="cl-months-h">
-    <div class="wrap">
-      <h2 id="cl-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">No vague retainers. Here is the exact order we work through once you start.</p>
-      <div class="cl-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="cl-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
     </div>
   </section>
 
   <section class="cl-proof ruled" aria-labelledby="cl-proof-h">
     <div class="wrap">
-      <h2 id="cl-proof-h" class="rise"><span>Built to collect reviews and book while crews clean</span></h2>
-      <p class="lead">Fresh reviews build trust for home access. Instant text replies capture home size before callers move down the Maps list.</p>
+      <h2 id="cl-proof-h" class="rise"><span>Reviews open doors, and so does a quick reply</span></h2>
+      <p class="lead">Review texts come with Growth. The missed-call text comes with every plan.</p>
       <div class="cl-screens">
-        <figure><div aria-hidden="true">${reviewShot}</div><figcaption><h3>Same-day Google review texts</h3><p>Sent while the home smells fresh and floors are spotless, with one direct tap to Google.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${phoneShot}</div><figcaption><h3>Instant missed-call text-back</h3><p>While a crew is running vacuums, an automatic text asks for bedrooms, baths and clean frequency.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${reviewShot}</div><figcaption><h3>Same-day Google review texts</h3><p>Growth can send one after the visit, with a direct link to Google.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${phoneShot}</div><figcaption><h3>Instant missed-call text-back</h3><p>The crew keeps cleaning. The caller is asked for size and how often.</p></figcaption></figure>
       </div>
       <p class="cl-src">Oakridge Home Cleaning and Sam are made-up examples showing how our system works.</p>
     </div>
@@ -253,15 +218,15 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
   <section class="cl-first ruled" aria-labelledby="cl-first-h">
     <div class="wrap cl-split">
-      <div><h2 id="cl-first-h" class="rise"><span>Do these six things before you pay anyone</span></h2><p class="lead">All free. External sources verified on January 1, 2027.</p></div>
+      <div><h2 id="cl-first-h" class="rise"><span>Earn the key first. It costs nothing</span></h2><p class="lead">Sources opened on January 1, 2027.</p></div>
       <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
     </div>
   </section>
 
   <section class="cl-cost ruled" id="cl-cost" aria-labelledby="cl-cost-h">
     <div class="wrap">
-      <h2 id="cl-cost-h" class="rise"><span>Bi-weekly route compounding calculator</span></h2>
-      <p class="lead">Our cleaning SEO plans run from $${low} to $${high} a month, plus setup. Unlike one-off trades, recurring bi-weekly homes stack month after month.</p>
+      <h2 id="cl-cost-h" class="rise"><span>A client who stays pays many times</span></h2>
+      <p class="lead">Each home you keep adds to next month. Set that against $${low} to $${high} a month, plus setup.</p>
       <div class="cl-cost__in">
         <form id="cl-sum" class="cl-sum" novalidate>
           <h3>See how bi-weekly accounts stack</h3>
@@ -288,20 +253,44 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="cl-ask ruled" aria-labelledby="cl-ask-h">
+  <section class="cl-months ruled" aria-labelledby="cl-months-h">
     <div class="wrap">
-      <h2 id="cl-ask-h" class="rise"><span>Ask every cleaning SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="cl-months-h" class="rise"><span>How we would start</span></h2>
+      <p class="lead">With a free 30-minute call, then this.</p>
+      <div class="cl-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="cl-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-what ruled" aria-labelledby="cl-what-h">
+    <div class="wrap">
+      <h2 id="cl-what-h" class="rise"><span>Do you need this yet?</span></h2>
+      <p class="cl-big">SEO (search engine optimization) is the work of showing up when families and office managers search Google for a cleaner. AEO (answer engine optimization) does that for ChatGPT and similar tools, and comes with Growth.</p>
+      <div class="cl-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You want repeat clients of your own, not bought leads","You are insured and your crews work from a checklist","Your schedule has open slots to fill over months"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="cl-wait">
+            <li>Missed calls are never returned. Fix that first</li>
+            <li>You want ten new cleans by Friday. Use ads</li>
+            <li>Current clients have not been asked for reviews</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from cleaning owners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Cleaning owners ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("cleaning").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};
