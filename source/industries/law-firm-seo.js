@@ -36,9 +36,9 @@ const CHECKLIST=[
 ];
 
 const MONTHS=[
- ["Month 1","Google profile, categories and intake text-back","We verify your primary law category, confirm real office details, turn on respectful missed-call text-back when intake is in court, and rewrite your five core practice pages."],
- ["Month 2","Practice-area silos and local jurisdiction pages","We build structured parent and child pages for your top practice silos, plus county or city pages grounded in real local courts and filing procedures."],
- ["Month 3","Intake call logs, compliant reviews and page fixes","We review which searches brought retained clients, refine ethical post-closing review requests, and strengthen pages sitting just off page one."]];
+ ["Month 1","Office facts and five practice pages","We check your primary category and real office details, turn on a plain missed-call text, and agree the five practice pages that matter most."],
+ ["Month 2","Attorney review before anything runs","We draft those pages and two articles, and your attorneys check each against your state bar's rules."],
+ ["Month 3","Which matters walked in","We go through the dashboard with you and ask which calls became clients, by practice area."]];
 
 const PAGE_JS=()=>{
  const tabs=[...document.querySelectorAll(".lw-tabs button")];
@@ -81,24 +81,20 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("law-firm-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
-  ["How much does law firm SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and covers Google and Yelp profile cleanup, five core practice pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra.`],
-  ["How long does law firm SEO take to bring signed cases?",`Plan on months, especially in personal injury or competitive metro family law. Estate, employment and niche business pages often gain traction sooner when paired with a complete Google profile.`],
-  ["Does every practice area need its own silo of pages?",`Yes. A parent searching for child custody modification and a founder reviewing a commercial lease have different questions. Grouping child pages under each practice hub keeps both clear.`],
-  ["Can SEO copy violate state bar advertising rules?",`It can if an agency writes hype, promises outcomes or mimics testimonials improperly. All pages should stay factual, plain-spoken and include any disclaimer your state bar requires.`],
-  ["Should a law firm run Google Ads or SEO first?",`If your firm needs consults this month, pair Google Local Services Ads (Google Screened) or Search Ads with quick intake response. Build organic practice silos alongside ads so every inquiry does not depend on ad bids.`],
-  ["Can you guarantee first place on Google for attorney keywords?",`No. Nobody controls Google rankings. Our Dominate plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your bill, not about controlling Google.`]];
+  ["What does law firm SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five practice pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
+  ["Which firms have you worked for?","None yet. You would be our first law firm."],
+  ["Who makes sure the copy follows bar rules?",`Your firm does. We write plainly, promise no outcomes and add the disclaimers you give us, but we do not give legal advice.`],
+  ["How long until signed cases?",`Plan on months, longest in injury and big-city family law. Estate, employment and niche business pages can move sooner.`],
+  ["Does each practice area need its own pages?",`Yes. A parent asking about custody and a founder reading a lease are not looking for the same firm page.`],
+  ["We need consults this month.","Run Google Local Services Ads, which show a Google Screened badge, or search ads, and answer fast. Pages come later."],
+  ["Can you guarantee first place?",`No. Nobody controls Google. Dominate has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free. Check that your bar allows how you describe it.`],
+  ["Do you work for the firm down the hall?","City exclusivity is part of Dominate only."],
+  ["What does the firm keep?","Your website, domain, pages and primary ownership of your Google Business Profile."]];
 
  const url="https://marcoseo.com/law-firm-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
   {"@type":"Service",name:"Law Firm SEO",serviceType:"Search engine optimization and intake follow-up for family, estate, employment, business and personal injury law firms",url,areaServed:"US",provider:{"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"}},
   {"@type":"FAQPage",mainEntity:FAQ.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
-
- const ANSWERS=[
-  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on Dominate. <a href="index.html#pricing">Every plan and full feature list</a> sits in the open on our home page.`],
-  ["Which law firms have you done this for?","None yet. You would be our first law firm client. Oakridge Family &amp; Estate Law and every screen on this page are made-up examples. On the call, we review your live rankings and show what to fix first."],
-  ["Will you guarantee top rankings on Google?",`No. Google Search Central says directly to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","be wary of anyone guaranteeing #1 rankings")}. Dominate covers your next month if you are not in the Maps top 3 in 90 days.`],
-  ["Will you also work with another law firm in my city?","City exclusivity comes with our Dominate plan only. Starter and Growth do not lock out competing firms nearby, so confirm before picking a tier."],
-  ["What do we own if we ever part ways?",`Your website, your domain, your practice-area pages and primary ownership of your Google Business Profile stay yours.`]];
 
  const swap=(t,list)=>list.reduce((x,[a,b])=>{if(!x.includes(a))throw Error("law-firm-seo.js: shared screen missing: "+a);return x.split(a).join(b)},t);
  const fav1='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1B1E22"/><path d="M10 22h12M16 9v13M10 13h12" fill="none" stroke="#FF9254" stroke-width="2.2" stroke-linecap="round"/></svg>';
@@ -118,46 +114,25 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const firstSilo=SILOS[0];
 
- return head("Law Firm SEO for Family, Estate, Business & Injury Firms | MarcoSEO","Law firm SEO built around practice-area silos, bar-compliant copy and retainer math. Explore silos, check Google verification rules and run break-even numbers.","Law firm SEO built around real practice areas",
+ return head("Law Firm SEO for Family, Estate, Business & Injury Firms | MarcoSEO","Law firm SEO by practice area: which pages each one needs, what to verify with Google first and how many retainers cover the fee.","Law firm SEO, one practice area at a time",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("lawfirm")+`
 <main id="main" class="lawfirm">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Law firm SEO built around real practice areas.</h1>
-        <p>MarcoSEO helps family, estate, employment, business and personal injury law firms rank on Google, Google Maps and ChatGPT, then replies cleanly to missed intake calls while you are in court or with a client.</p>
+        <h1>Law firm SEO, one practice area at a time.</h1>
+        <p>We help people with a family, estate, work, business or injury problem find your firm on Google, and text back calls you miss while in court.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="lw-from">Plans from $${low} a month. <a href="#lw-cost">See retainer break-even math</a></p>
+        <p class="lw-from">Plans from $${low} a month. <a href="#lw-cost">See how many retainers cover it</a></p>
       </div>
       ${serpScreen}
     </div>
   </section>
 
-  <section class="lw-what ruled" aria-labelledby="lw-what-h">
-    <div class="wrap">
-      <h2 id="lw-what-h" class="rise"><span>What is law firm SEO?</span></h2>
-      <p class="lw-big">Law firm SEO organizes your website around the exact legal problems clients type into Google and AI tools, paired with verified local office signals and honest attorney bios, without buying spam links or exaggerated promises.</p>
-      <div class="lw-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You want direct consult requests for specific practice areas instead of shared directory leads","You have licensed attorneys ready to review page copy for bar compliance","You can plan months ahead for competitive local terms"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="lw-wait">
-            <li>Intake calls sit unanswered for days. Fix call handling first</li>
-            <li>You need new consults next Monday. Start with Google Screened ads alongside SEO</li>
-            <li>You want guaranteed rankings or case-outcome hype in your copy</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="lw-silo ruled" aria-labelledby="lw-silo-h">
     <div class="wrap">
-      <h2 id="lw-silo-h" class="rise"><span>Practice-area page silo explorer</span></h2>
-      <p class="lead">One broad "Areas of Practice" page cannot rank against focused competitors. Pick a practice area to see how its hub and supporting pages work together.</p>
+      <h2 id="lw-silo-h" class="rise"><span>Which practice do you want to grow?</span></h2>
+      <p class="lead">One "Areas of Practice" page is thin beside a firm with a page for each matter. Pick an area.</p>
       <div class="lw-tabs" role="group" aria-label="Practice areas">
         ${SILOS.map((s,i)=>`<button type="button" aria-pressed="${!i}" data-hub="${s.hub}" data-query="${s.query}" data-intent="${s.intent}" data-trust="${s.trust}" data-pages='${JSON.stringify(s.pages).replace(/'/g,"&#39;")}'>${s.label}</button>`).join("")}
       </div>
@@ -181,8 +156,8 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   <section class="lw-rules ruled" aria-labelledby="lw-rules-h">
     <div class="wrap lw-split">
       <div>
-        <h2 id="lw-rules-h" class="rise"><span>Google verification and ad-rule checklist</span></h2>
-        <p class="lead">Before spending a dollar on ads or SEO, check off these six basics. External source verified on January 1, 2027.</p>
+        <h2 id="lw-rules-h" class="rise"><span>Before you spend on ads or pages</span></h2>
+        <p class="lead">Six basics to tick. Source opened on January 1, 2027.</p>
         <p class="lw-chkscore" id="lw-chk-score" aria-live="polite">0 of 6 verified on your firm today</p>
         <p class="lw-src">Google Search Central states plainly to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","be cautious of agencies that guarantee #1 rankings")} or claim special search partnerships.</p>
       </div>
@@ -192,20 +167,10 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="lw-months ruled" aria-labelledby="lw-months-h">
-    <div class="wrap">
-      <h2 id="lw-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">Clear steps you can review with your managing partner before anything goes live.</p>
-      <div class="lw-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="lw-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
-    </div>
-  </section>
-
   <section class="lw-cost ruled" id="lw-cost" aria-labelledby="lw-cost-h">
     <div class="wrap">
-      <h2 id="lw-cost-h" class="rise"><span>What law firm SEO costs, and signed retainers to break even</span></h2>
-      <p class="lead">Plans run from $${low} to $${high} a month, plus setup. Measure the fee against net fees per signed retainer, not raw traffic.</p>
+      <h2 id="lw-cost-h" class="rise"><span>One signed client against a month of fees</span></h2>
+      <p class="lead">Traffic does not pay rent. Use your net fee per client. Plans are $${low} to $${high} a month, plus setup.</p>
       <div class="lw-cost__in">
         <form id="lw-sum" class="lw-sum" novalidate>
           <h3>Signed-retainer break-even</h3>
@@ -230,20 +195,44 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="lw-ask ruled" aria-labelledby="lw-ask-h">
+  <section class="lw-what ruled" aria-labelledby="lw-what-h">
     <div class="wrap">
-      <h2 id="lw-ask-h" class="rise"><span>Ask every law firm SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="lw-what-h" class="rise"><span>What this work is, and what it is not</span></h2>
+      <p class="lw-big">Law firm SEO arranges your site around the problems people type into Google, with a real office and honest attorney biographies. It is not bought links or promised outcomes.</p>
+      <div class="lw-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You want consult requests of your own, by practice area","An attorney will read every page before it goes up","You can wait months on hard terms"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="lw-wait">
+            <li>Intake calls wait for days. Fix that first</li>
+            <li>You need consults Monday. Use ads</li>
+            <li>You want promises about outcomes in the copy. We will not write them</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lw-months ruled" aria-labelledby="lw-months-h">
+    <div class="wrap">
+      <h2 id="lw-months-h" class="rise"><span>What your managing partner can expect</span></h2>
+      <p class="lead">A free 30-minute call, then three months you can check.</p>
+      <div class="lw-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="lw-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from managing partners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Partners ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("lawfirm").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};

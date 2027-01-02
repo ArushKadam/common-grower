@@ -4,23 +4,23 @@
 const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}<span class="vh"> (opens in a new tab)</span></a>`;
 
 const CALLS=[
- ["small business cpa near me","Outgrown DIY spreadsheets or a seasonal preparer","They want year-round tax planning and clean books, not just an April form.",["Whether you handle monthly close, payroll and S-Corp planning","Industries you know well, such as trades, clinics or contractors","How onboarding and fixed monthly pricing work"]],
- ["monthly bookkeeping service near me","Months behind on bank reconciliations","They are stressed before a bank loan or quarterly estimate.",["Cleanup vs ongoing monthly bookkeeping scope","Software you work in, such as QuickBooks Online or Xero","Who reconciles accounts and answers questions each week"]],
- ["s corp tax preparation near me","Just formed an LLC or hit higher net profit","They heard an S-Corp election could change self-employment tax.",["Reasonable compensation review and payroll filings","Deadlines for elections and quarterly estimates","Difference between tax prep only and year-round advisory"]],
- ["irs tax notice help near me","Got a CP2000 or balance-due letter","They want a credentialed CPA or EA to read it calmly.",["Whether you hold CPA or Enrolled Agent representation rights","What the first notice review includes and costs","How quickly your office responds during busy months"]]];
+ ["small business cpa near me","Outgrew the spreadsheet","An owner wants someone all year, not just in April.",["Whether you do monthly close, payroll and entity planning","The trades you know","How onboarding works and what is fixed monthly"]],
+ ["monthly bookkeeping service near me","Months of unreconciled accounts","A loan application or a quarterly estimate is coming.",["Catch-up work priced apart from monthly work","QuickBooks Online, Xero or what you use","Who answers their questions"]],
+ ["s corp tax preparation near me","A new LLC, or a better year","Someone told them an S-Corp election might cut self-employment tax.",["A reasonable salary review and payroll filings","Election and estimate deadlines","Return preparation against year-round advice"]],
+ ["irs tax notice help near me","A letter from the IRS","A CP2000 or a balance due. They want calm.",["Whether a CPA or Enrolled Agent can represent them","What the first review costs","How fast you reply in March"]]];
 
 const MONTHS=[
- ["Month 1","Google profile, credentials and lead follow-up","We set your Google Business Profile categories (Certified public accountant, Bookkeeping service or Tax preparation service), verify year-round hours, turn on missed-call text-back, and rewrite your top five service pages."],
- ["Month 2","Advisory, entity and industry-niche pages","We build separate pages for monthly advisory, S-Corp tax planning, catch-up bookkeeping and the client industries you want more of, written months ahead of filing season."],
- ["Month 3","Consultation tracking, reviews and page fixes","We review which searches brought monthly retainers versus one-off 1040 inquiries, build clean post-filing review requests, and improve pages near page one."]];
+ ["Month 1","Credentials and five services","The right category on Google, Yelp matched, missed-call text-back on, and five services chosen by the clients you want."],
+ ["Month 2","Ahead of the next deadline","We work those pages and publish two articles aimed at whatever your clients must file or decide next."],
+ ["Month 3","Retainers or returns?","We read the dashboard with you and ask which calls became monthly clients."]];
 
 const FIRST=[
- ["Search for your advisory work, not just tax prep",`Use our <a href="index.html#free-check">free check</a> for small business CPA and monthly bookkeeping in your town. See whether seasonal chains sit above your year-round practice.`],
- ["Show verifiable CPA, EA or PTIN credentials clearly",`Prospective clients follow official checks before trusting someone with tax filings. Link or reference ${out("https://www.irs.gov/tax-professionals/choosing-a-tax-professional","IRS guidance on choosing a tax professional")} and state clearly whether you are a CPA, Enrolled Agent or attorney with PTIN registration.`],
- ["Separate monthly advisory from 1040 tax prep","If you want $800-a-month business retainers instead of $350 April returns, give monthly bookkeeping, CFO advisory and S-Corp planning their own pages with clear client minimums."],
- ["Publish your intake calendar before February","Say plainly when you stop taking new seasonal 1040 clients and when business advisory onboarding stays open year-round."],
- ["Ask for reviews right after delivering clarity","Send a direct Google review link after a smooth tax projection meeting or clean year-end close. Never offer fee discounts or mention private financial numbers in replies."],
- ["Send an instant text when tax season locks the desk","You cannot pick up every call in March and early April. An automatic text asking whether they need ongoing business accounting or personal filing keeps high-value prospects from dialing the next firm."]];
+ ["Put your deadline for new clients in writing","When you stop taking seasonal returns, and whether business onboarding stays open."],
+ ["Show credentials a client can check",`CPA, Enrolled Agent or attorney, and your PTIN registration. The ${out("https://www.irs.gov/tax-professionals/choosing-a-tax-professional","IRS guide to choosing a tax professional")} is what careful clients read.`],
+ ["Separate a $350 return from an $800 retainer","Different buyers. Give monthly work its own pages and state your minimum."],
+ ["Search for the work you want","Run our <a href=\"index.html#free-check\">free check</a> for small business CPA and monthly bookkeeping, not just tax prep."],
+ ["Reply to reviews without confirming work","A short thank you. No figures, no service names."],
+ ["Write the March text now","Ask whether it is business accounting or a personal return, before you are buried."]];
 
 const PAGE_JS=()=>{
  const tabs=[...document.querySelectorAll(".cp-modes button")];
@@ -59,24 +59,19 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("accountant-cpa-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
-  ["How much does CPA and accountant SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and covers Google and Yelp profile cleanup, five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra.`],
-  ["When should an accounting firm start SEO before tax season?",`Start at least six months before the rush you want to fill. Pages published in summer and early fall have time to get indexed before business owners search for year-end tax planning in November through March.`],
-  ["Can SEO attract monthly bookkeeping clients instead of once-a-year 1040 filers?",`Yes, if you structure pages around business accounting problems: monthly close, payroll, S-Corp planning and industry niches. Stop putting Personal Tax Return as your main headline if advisory is what you want.`],
-  ["Do I need separate pages for bookkeeping, tax prep and CPA advisory?",`Yes. A founder comparing monthly accounting retainers and an individual with two W-2s type different searches and expect different pricing.`],
-  ["How do we handle reviews without risking client privacy?",`Send a simple Google review link without mentioning any service details, and keep replies brief and grateful so you never confirm confidential return or audit matters publicly.`],
-  ["Can you guarantee first place on Google for CPA searches?",`No. Nobody controls Google rankings. Our Dominate plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your bill, not about controlling Google.`]];
+  ["What does CPA and accountant SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
+  ["Which firms are your clients?","None yet. You would be our first accounting firm. Oakridge Tax &amp; Advisory CPA and Devon Kim are made up."],
+  ["When should we start, if we want next season's clients?",`About six months ahead. Pages need time to be found before owners search for year-end planning.`],
+  ["Can this bring monthly clients instead of April ones?",`It can help if the pages are about monthly problems: close, payroll, entity choice and your industries. It cannot choose who calls.`],
+  ["Do bookkeeping and tax need separate pages?",`Yes. A founder comparing retainers and a household with two W-2s want different things.`],
+  ["Can you promise first place?",`No. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says no one can")}. Dominate has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`],
+  ["Will you work with another firm in town?","City exclusivity is part of Dominate only."],
+  ["What stays with the firm?","Your website, domain, pages and primary ownership of your Google Business Profile."]];
 
  const url="https://marcoseo.com/accountant-cpa-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
   {"@type":"Service",name:"Accountant and CPA SEO",serviceType:"Search engine optimization and intake follow-up for accountants, CPAs and bookkeepers",url,areaServed:"US",provider:{"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"}},
   {"@type":"FAQPage",mainEntity:FAQ.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
-
- const ANSWERS=[
-  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on Dominate. <a href="index.html#pricing">Every plan and full feature list</a> sits in the open on our home page.`],
-  ["Which CPA or bookkeeping firms have you done this for?","None yet. You would be our first accounting client. Oakridge Tax &amp; Advisory CPA and every screen on this page are made-up examples. On our call, we review your live rankings and show what to fix first."],
-  ["Will you guarantee top rankings on Google?",`No. Nobody controls Google rankings, and search engines warn against #1 promises. Dominate covers your next month if you are not in the Maps top 3 in 90 days.`],
-  ["Will you also work with another accounting firm in my town?","City exclusivity comes with our Dominate plan only. Starter and Growth do not lock out nearby firms, so confirm before picking a tier."],
-  ["What stays ours if we leave?",`Your website, your domain, your pages and primary ownership of your Google Business Profile remain yours.`]];
 
  const swap=(t,list)=>list.reduce((x,[a,b])=>{if(!x.includes(a))throw Error("accountant-cpa-seo.js: shared screen missing: "+a);return x.split(a).join(b)},t);
  const fav1='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1B1E22"/><path d="M10 21v-5M16 21v-9M22 21v-12" fill="none" stroke="#FF9254" stroke-width="2.6" stroke-linecap="round"/></svg>';
@@ -108,86 +103,28 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   ["Yes, we can help. Is everyone safe? We have 8:00 AM tomorrow open.","Sorry we missed your call during client meetings. We handle monthly close and S-Corp planning. Want Thursday at 10:00 AM for a 20-minute review?"],
   ["8 works. Thank you!","Thursday at 10 works."],["Booked for 8:00 AM","Booked: Thu 10:00 AM"]]);
 
- return head("Accountant & CPA SEO for Accounting Firms | MarcoSEO","Accountant, CPA and bookkeeper SEO focused on year-round monthly retainers rather than one-off tax season rushes. Compare tax sprint vs monthly advisory math.","CPA and accountant SEO for year-round advisory clients",
+ return head("Accountant & CPA SEO for Accounting Firms | MarcoSEO","Accountant and CPA SEO timed to the tax calendar: pages for bookkeeping, entity and notice questions, and what a monthly client is worth.","CPA and accountant SEO, built before tax season",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("cpa")+`
 <main id="main" class="cpa">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>CPA and accountant SEO for year-round advisory clients.</h1>
-        <p>MarcoSEO helps CPAs, tax practices and bookkeepers rank on Google Maps, local search and ChatGPT for business accounting and tax planning, then texts missed calls back during busy filing weeks.</p>
+        <h1>CPA and accountant SEO, built before tax season arrives.</h1>
+        <p>We help business owners find your firm on Google when they need books, planning or help with a notice, and text back calls you miss in March.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="cp-from">Plans from $${low} a month. <a href="#cp-cost">Compare tax sprint vs advisory math</a></p>
+        <p class="cp-from">Plans from $${low} a month. <a href="#cp-cost">Set a retainer against a return</a></p>
       </div>
       ${serpScreen}
     </div>
   </section>
 
-  <section class="cp-what ruled" aria-labelledby="cp-what-h">
-    <div class="wrap">
-      <h2 id="cp-what-h" class="rise"><span>What is accountant and CPA SEO?</span></h2>
-      <p class="cp-big">Accountant SEO connects your firm with local business owners and families searching for a steady CPA, catch-up bookkeeping or year-round tax planning, instead of competing on cheap tax-prep coupons.</p>
-      <div class="cp-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You want more recurring monthly bookkeeping, payroll and advisory retainers","You have licensed CPAs, EAs or senior bookkeepers ready for growth","You can start building pages six months before the next filing peak"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="cp-wait">
-            <li>Your team is already buried in tax season backlog with no capacity for new clients</li>
-            <li>You only want walk-in April W-2 filings at discount rates</li>
-            <li>Your Google profile has fewer than 10 reviews. Ask happy ongoing clients first, it is free</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cp-calls ruled" aria-labelledby="cp-calls-h">
-    <div class="wrap">
-      <h2 id="cp-calls-h" class="rise"><span>Four searches, four different clients</span></h2>
-      <p class="lead">One "Accounting Services" list blurs personal returns into business retainers. Put each high-value service on its own page.</p>
-      <ol>${CALLS.map(([q,t,w,a])=>`<li><p class="cp-q">${I("search")}<span>${q}</span></p><div><h3>${t}</h3><p>${w}</p></div><ul class="ticks">${a.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></li>`).join("")}</ol>
-    </div>
-  </section>
-
-  <section class="cp-months ruled" aria-labelledby="cp-months-h">
-    <div class="wrap">
-      <h2 id="cp-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">Clear monthly work timed ahead of tax extensions, Q3 planning and January onboarding.</p>
-      <div class="cp-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="cp-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
-    </div>
-  </section>
-
-  <section class="cp-proof ruled" aria-labelledby="cp-proof-h">
-    <div class="wrap">
-      <h2 id="cp-proof-h" class="rise"><span>Show up in AI answers and catch March calls cleanly</span></h2>
-      <p class="lead">Business owners ask ChatGPT for a local CPA who knows their trade, then book with the first firm that replies smoothly.</p>
-      <div class="cp-screens">
-        <figure><div aria-hidden="true">${aeoScreen}</div><figcaption><h3>Clear niche and service answers for AI</h3><p>Saying which industries and entity types you serve helps AI assistants recommend your firm.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${followScreen}</div><figcaption><h3>Respectful missed-call text-back</h3><p>When tax deadlines tie up the front desk, an instant reply books an intro review cleanly.</p></figcaption></figure>
-      </div>
-      <p class="cp-src">Oakridge Tax &amp; Advisory CPA and Devon Kim are made-up examples showing how our system works.</p>
-    </div>
-  </section>
-
-  <section class="cp-first ruled" aria-labelledby="cp-first-h">
-    <div class="wrap cp-split">
-      <div><h2 id="cp-first-h" class="rise"><span>Do these six things before you pay anyone</span></h2><p class="lead">All free. External sources verified on January 1, 2027.</p></div>
-      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
-    </div>
-  </section>
-
   <section class="cp-cost ruled" id="cp-cost" aria-labelledby="cp-cost-h">
     <div class="wrap">
-      <h2 id="cp-cost-h" class="rise"><span>Tax-season sprint vs year-round monthly advisory math</span></h2>
-      <p class="lead">Plans run from $${low} to $${high} a month, plus setup. Compare how many recurring advisory clients pay for the plan versus one-off returns.</p>
+      <h2 id="cp-cost-h" class="rise"><span>What is a monthly client worth beside an April one?</span></h2>
+      <p class="lead">Enter your fees and margin. Our plans are $${low} to $${high} a month, plus setup.</p>
       <div class="cp-cost__in">
         <form id="cp-sum" class="cp-sum" novalidate>
-          <h3>Compare recurring advisory vs tax returns</h3>
+          <h3>Your firm's fees</h3>
           <div class="cp-modes" role="group" aria-label="Calculator view">
             <button type="button" data-mode="both" aria-pressed="true">Compare both</button>
             <button type="button" data-mode="advisory" aria-pressed="false">Monthly advisory</button>
@@ -216,20 +153,71 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="cp-ask ruled" aria-labelledby="cp-ask-h">
+  <section class="cp-calls ruled" aria-labelledby="cp-calls-h">
     <div class="wrap">
-      <h2 id="cp-ask-h" class="rise"><span>Ask every CPA SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="cp-calls-h" class="rise"><span>Four reasons someone goes looking for a CPA</span></h2>
+      <p class="lead">One services list hides all four.</p>
+      <ol>${CALLS.map(([q,t,w,a])=>`<li><p class="cp-q">${I("search")}<span>${q}</span></p><div><h3>${t}</h3><p>${w}</p></div><ul class="ticks">${a.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></li>`).join("")}</ol>
+    </div>
+  </section>
+
+  <section class="cp-first ruled" aria-labelledby="cp-first-h">
+    <div class="wrap cp-split">
+      <div><h2 id="cp-first-h" class="rise"><span>Get the firm ready before the rush</span></h2><p class="lead">Free. Sources opened on January 1, 2027.</p></div>
+      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
+    </div>
+  </section>
+
+  <section class="cp-proof ruled" aria-labelledby="cp-proof-h">
+    <div class="wrap">
+      <h2 id="cp-proof-h" class="rise"><span>Asked an AI tool, then rang in March</span></h2>
+      <p class="lead">Some owners ask ChatGPT first. Work aimed at that comes with Growth. The missed-call text is in every plan.</p>
+      <div class="cp-screens">
+        <figure><div aria-hidden="true">${aeoScreen}</div><figcaption><h3>Clear niche and service answers for AI</h3><p>Naming your industries and entity types gives an AI tool something to quote. It may still not name you.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${followScreen}</div><figcaption><h3>Respectful missed-call text-back</h3><p>The desk is tied up, so a text goes out. You set the meeting.</p></figcaption></figure>
+      </div>
+      <p class="cp-src">Oakridge Tax &amp; Advisory CPA and Devon Kim are made-up examples showing how our system works.</p>
+    </div>
+  </section>
+
+  <section class="cp-months ruled" aria-labelledby="cp-months-h">
+    <div class="wrap">
+      <h2 id="cp-months-h" class="rise"><span>Three months against the calendar</span></h2>
+      <p class="lead">After a free 30-minute call.</p>
+      <div class="cp-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="cp-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
+    </div>
+  </section>
+
+  <section class="cp-what ruled" aria-labelledby="cp-what-h">
+    <div class="wrap">
+      <h2 id="cp-what-h" class="rise"><span>Should your firm take this on?</span></h2>
+      <p class="cp-big">Accountant SEO is the work of being found by owners and households searching for bookkeeping, planning or tax help near them.</p>
+      <div class="cp-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You want more monthly clients","Your licensed people have room for them","You can start half a year before the peak"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="cp-wait">
+            <li>The team cannot take another client</li>
+            <li>You only want cheap April walk-ins</li>
+            <li>Long-time clients were never asked for a review</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from firm partners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Firm partners ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("cpa").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};

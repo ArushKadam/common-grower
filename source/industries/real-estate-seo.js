@@ -11,17 +11,17 @@ const IDX_CMP=[
 ];
 
 const MONTHS=[
- ["Month 1","Google profile, categories and instant lead text-back","We clean up your Google Business Profile (Real estate agency or Property management company), verify office or service rules, turn on 24/7 missed-call text-back, and rewrite your five main seller, buyer or landlord pages."],
- ["Month 2","Neighborhood guides and owner management pages","We publish original neighborhood and subdivision guides plus dedicated pages for seller representation, investment rental management and HOA leasing without relying on thin IDX feeds."],
- ["Month 3","Lead-source tracking, closing reviews and search fixes","We track which pages bring signed listing agreements or management doors, automate closing-day Google review links, and tighten pages near page one."]];
+ ["Month 1","Sales, management or both","The right category on Google, Yelp matched, missed-call text-back on, and five pages split by the side you want to grow."],
+ ["Month 2","Words only you could write","We work your neighborhood and owner pages from what you know about the streets, plus two articles."],
+ ["Month 3","Sellers and owners, counted","We go through the dashboard with you and ask which inquiries became listings or managed doors."]];
 
 const FIRST=[
- ["Search the two sides separately",`Use our <a href="index.html#free-check">free check</a> for seller agent and property management in your town. Check whether national portals fill page one while local Maps packs still show independent firms.`],
- ["Cite official buyer-readiness resources",`Do not pad buyer pages with thin copied mortgage blurbs. Link directly to ${out("https://www.hud.gov/helping-americans/buying-a-home","HUD homebuying guidance")} for FHA programs, housing counseling and step-by-step readiness.`],
- ["Stop relying on generic IDX pages to rank","Your MLS feed helps visitors browse listings once they arrive, but search engines rarely rank duplicated listing grids over Zillow. Build original neighborhood and selling-process pages around it."],
- ["Keep Fair Housing language factual","Describe homes, commute routes, property features, zoning and architecture neutrally without steering or demographic claims."],
- ["Ask for reviews at closing or lease-up","Send your direct Google review link the day keys change hands or a new tenant moves in cleanly. Never pay for reviews or trade closing gifts for ratings."],
- ["Text back incoming property inquiries right away","Showings, listing appointments and inspections keep you away from your phone. An automatic reply asking whether they are buying, selling or looking for property management saves the lead."]];
+ ["Write one neighborhood from memory","Streets, home styles, commute, what has been selling. If a feed could have written it, start again."],
+ ["Keep Fair Housing in mind","Describe the home and the place. Do not describe who should live there."],
+ ["Link buyers to a public source",`${out("https://www.hud.gov/helping-americans/buying-a-home","HUD's homebuying pages")} cover FHA programs and housing counseling better than a copied mortgage blurb.`],
+ ["Search both sides of your business","Run our <a href=\"index.html#free-check\">free check</a> for seller agent, then property management."],
+ ["Ask at the key handover","At closing or move-in, send the review link. Pay nothing for it."],
+ ["Reply from the showing","Ask whether they are buying, selling or have a rental to manage."]];
 
 const PAGE_JS=()=>{
  const idxBtns=[...document.querySelectorAll(".re-idxtabs button")],idxPanels=[...document.querySelectorAll(".re-idxpanel")];
@@ -73,24 +73,20 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("real-estate-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
-  ["How much does real estate SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and covers Google and Yelp profile cleanup, five core pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra.`],
-  ["Why do generic IDX home-search pages rarely rank on Google?",`Every brokerage in town pulls the same MLS listing descriptions and photos. Google already has Zillow, Redfin and Realtor.com for raw map search, so an independent team wins with original neighborhood guides, seller cost breakdowns and property management pages.`],
-  ["Can SEO help property managers find rental owners, not tenants?",`Yes. Most property managers already fill vacancies quickly. By writing pages aimed at accidental landlords, out-of-state owners and management fee comparisons, search brings owner doors rather than renter calls.`],
-  ["How long does real estate SEO take?",`Plan on months, not days. Google Business Profile updates and Maps reviews can move sooner, while competitive neighborhood guides and seller pages take several months to build authority.`],
-  ["Do sales teams and property management divisions need separate pages?",`Yes. A homeowner interviewing listing agents asks about staging, pricing and closing timelines. A landlord comparing management firms asks about tenant screening, maintenance markups and eviction handling.`],
-  ["Can you guarantee page-one rankings over Zillow?",`No. Nobody controls Google rankings. Our Dominate plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your bill, not about controlling Google.`]];
+  ["What does real estate SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
+  ["Do you have real estate clients?","No. You would be our first. Oakridge Realty &amp; Management, Casey Rivera and Oakridge Park are made up."],
+  ["Why do our listing pages never rank?",`Many brokerages show the same MLS remarks and photos, and Zillow, Redfin and Realtor.com already own the map search. Your own neighborhood and selling pages are what differ.`],
+  ["We manage rentals. Can this find owners, not tenants?",`That is the aim: pages for accidental landlords, out-of-state owners and fee questions. Some renters will still call.`],
+  ["How long does it take?",`Plan on months. Profile and review changes can show first.`],
+  ["Should sales and management have separate pages?",`Yes. A seller asks about pricing and timing. A landlord asks about screening, maintenance markups and evictions.`],
+  ["Can you get us above Zillow?",`No promise like that is possible. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says nobody can guarantee rank")}. Dominate has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`],
+  ["Will you work with another brokerage here?","City exclusivity is part of Dominate only."],
+  ["What do we own?","Your website, domain, pages and primary ownership of your Google Business Profile."]];
 
  const url="https://marcoseo.com/real-estate-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
   {"@type":"Service",name:"Real Estate SEO",serviceType:"Search engine optimization and lead follow-up for real estate agents, teams and property managers",url,areaServed:"US",provider:{"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"}},
   {"@type":"FAQPage",mainEntity:FAQ.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
-
- const ANSWERS=[
-  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on Dominate. <a href="index.html#pricing">Every plan and full feature list</a> sits in the open on our home page.`],
-  ["Which real estate teams or property managers have you done this for?","None yet. You would be our first real estate or property management client. Oakridge Realty &amp; Management and every screen on this page are made-up examples. On our call, we check your live Maps spots and show what to fix first."],
-  ["Will you guarantee top rankings on Google?",`No. Nobody controls Google rankings, and Google warns against #1 promises. Dominate covers your next month if you are not in the Maps top 3 in 90 days.`],
-  ["Will you also work with another brokerage in my town?","City exclusivity comes with our Dominate plan only. Starter and Growth do not lock out competing agents or managers nearby, so check before choosing a tier."],
-  ["What stays mine if we stop?",`Your website, your domain, your neighborhood guides and primary ownership of your Google Business Profile remain yours.`]];
 
  const swap=(t,list)=>list.reduce((x,[a,b])=>{if(!x.includes(a))throw Error("real-estate-seo.js: shared screen missing: "+a);return x.split(a).join(b)},t);
  const fav1='<svg class="fav" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1B1E22"/><path d="M9 17l7-6 7 6v6H9z" fill="none" stroke="#FF9254" stroke-width="2.2" stroke-linejoin="round"/></svg>';
@@ -114,49 +110,28 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   ["Yes, we can help. Is everyone safe? We have 8:00 AM tomorrow open.","Sorry we missed your call during a showing. We handle full-service leasing and maintenance. Want tomorrow at 11:00 AM for a rental estimate?"],
   ["8 works. Thank you!","11 works, thank you."],["Booked for 8:00 AM","Booked: Tomorrow 11:00 AM"]]);
 
- return head("Real Estate & Property Management SEO | MarcoSEO","Real estate SEO for agents, teams and property managers. See why neighborhood guides beat generic IDX feeds and run commission or managed-door math.","Real estate SEO without portal fees",
+ return head("Real Estate & Property Management SEO | MarcoSEO","Real estate SEO for agents and property managers: write what your MLS feed cannot, find sellers and owners, and check the break-even.","Real estate SEO for sellers and rental owners",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("realestate")+`
 <main id="main" class="realestate">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Real estate SEO that earns seller and owner leads without portal fees.</h1>
-        <p>MarcoSEO helps independent real estate agents, teams and property managers rank for local neighborhood guides, home-selling searches and rental management on Google and ChatGPT, then replies to every inquiry in seconds.</p>
+        <h1>Real estate SEO for finding sellers and rental owners.</h1>
+        <p>We help agents, teams and property managers get found on Google for the places they know, and text back calls missed during a showing.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="re-from">Plans from $${low} a month. <a href="#re-cost">Calculate commission and door math</a></p>
+        <p class="re-from">Plans from $${low} a month. <a href="#re-cost">See what one closing or door covers</a></p>
       </div>
       ${serpScreen}
     </div>
   </section>
 
-  <section class="re-what ruled" aria-labelledby="re-what-h">
-    <div class="wrap">
-      <h2 id="re-what-h" class="rise"><span>What is real estate SEO?</span></h2>
-      <p class="re-big">Real estate SEO builds owned local pages, Google Business Profile authority and client reviews so sellers, relocating buyers and rental owners call your team directly instead of paying recurring referral splits to national portals.</p>
-      <div class="re-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You want direct seller listings or rental owner doors without 35% portal referral fees","You know local neighborhoods well enough to write real area guides","You can build steady organic pages over months alongside your sphere"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="re-wait">
-            <li>Showings keep calls going to voicemail with zero follow-up. Fix response speed first</li>
-            <li>You need buyer closings next month from zero pipeline. Ads move faster than SEO</li>
-            <li>Your entire website is only an off-the-shelf brokerage template with an IDX widget</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="re-idx ruled" aria-labelledby="re-idx-h">
     <div class="wrap">
-      <h2 id="re-idx-h" class="rise"><span>Neighborhood guide vs the generic IDX trap</span></h2>
-      <p class="lead">Installing an MLS feed does not give you SEO. Toggle between the two approaches to see why template IDX sites stall while local guides win.</p>
+      <h2 id="re-idx-h" class="rise"><span>Could your page have come from the MLS feed?</span></h2>
+      <p class="lead">Every brokerage has the feed. Switch views to see a page only a local agent could write.</p>
       <div class="re-idxtabs" role="group" aria-label="Compare IDX vs Neighborhood Guide">
-        <button type="button" data-view="guide" aria-pressed="true">What ranks: Neighborhood guide</button>
-        <button type="button" data-view="trap" aria-pressed="false">Why it stalls: Generic IDX trap</button>
+        <button type="button" data-view="guide" aria-pressed="true">Your neighborhood guide</button>
+        <button type="button" data-view="trap" aria-pressed="false">The shared IDX page</button>
       </div>
       <div class="re-idxpanel" data-view="guide">
         <div class="re-idxpreview re-idxpreview--good">
@@ -180,42 +155,10 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="re-months ruled" aria-labelledby="re-months-h">
-    <div class="wrap">
-      <h2 id="re-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">No vague promises. Here is what we put in place across your first 90 days.</p>
-      <div class="re-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="re-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
-    </div>
-  </section>
-
-  <section class="re-proof ruled" aria-labelledby="re-proof-h">
-    <div class="wrap">
-      <h2 id="re-proof-h" class="rise"><span>Never lose a listing or owner call during a showing</span></h2>
-      <p class="lead">When a relocating seller or rental owner calls while you are walking a property, an instant reply books the review before they call another firm.</p>
-      <div class="re-proof__in">
-        <div class="re-stage" aria-hidden="true">${followScreen}</div>
-        <div>
-          <h3>Built for both sales teams and property managers</h3>
-          <p class="lead">Starter sends a missed-call text back so you reply after the showing. Growth adds a 24/7 AI receptionist that separates tenant maintenance calls from new owner management leads and seller appointments.</p>
-          <p class="re-src">Oakridge Realty &amp; Management and Casey Rivera are made-up examples showing how our system works.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="re-first ruled" aria-labelledby="re-first-h">
-    <div class="wrap re-split">
-      <div><h2 id="re-first-h" class="rise"><span>Do these six things before you pay anyone</span></h2><p class="lead">All free. External sources verified on January 1, 2027.</p></div>
-      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
-    </div>
-  </section>
-
   <section class="re-cost ruled" id="re-cost" aria-labelledby="re-cost-h">
     <div class="wrap">
-      <h2 id="re-cost-h" class="rise"><span>Commission and managed-door break-even math</span></h2>
-      <p class="lead">Plans run from $${low} to $${high} a month, plus setup. Switch between residential closings and property management doors to see what pays for it.</p>
+      <h2 id="re-cost-h" class="rise"><span>One closing, or a door that pays monthly</span></h2>
+      <p class="lead">Pick your side of the business. Our plans are $${low} to $${high} a month, plus setup.</p>
       <div class="re-cost__in">
         <form id="re-sum" class="re-sum" novalidate>
           <h3>Run the math for your side of the business</h3>
@@ -249,20 +192,66 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="re-ask ruled" aria-labelledby="re-ask-h">
+  <section class="re-first ruled" aria-labelledby="re-first-h">
+    <div class="wrap re-split">
+      <div><h2 id="re-first-h" class="rise"><span>What you know that a portal does not</span></h2><p class="lead">Free. Sources opened on January 1, 2027.</p></div>
+      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
+    </div>
+  </section>
+
+  <section class="re-proof ruled" aria-labelledby="re-proof-h">
     <div class="wrap">
-      <h2 id="re-ask-h" class="rise"><span>Ask every real estate SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="re-proof-h" class="rise"><span>The owner who calls mid-showing</span></h2>
+      <p class="lead">You cannot step out. A text goes, and you call back.</p>
+      <div class="re-proof__in">
+        <div class="re-stage" aria-hidden="true">${followScreen}</div>
+        <div>
+          <h3>Built for both sales teams and property managers</h3>
+          <p class="lead">Starter sends a missed-call text back so you reply after the showing. Growth adds a 24/7 AI receptionist that separates tenant maintenance calls from new owner management leads and seller appointments.</p>
+          <p class="re-src">Oakridge Realty &amp; Management and Casey Rivera are made-up examples showing how our system works.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="re-what ruled" aria-labelledby="re-what-h">
+    <div class="wrap">
+      <h2 id="re-what-h" class="rise"><span>Is now the time?</span></h2>
+      <p class="re-big">Real estate SEO is the work of being found for your own local pages, profile and reviews, so some sellers and owners reach you without a portal in between.</p>
+      <div class="re-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You want listings or owners without a 35% portal referral fee","You can write about your neighborhoods firsthand","You can build for months while your sphere keeps working"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="re-wait">
+            <li>Missed calls are never returned. Fix that first</li>
+            <li>You need a closing next month. Ads or your sphere are faster</li>
+            <li>You cannot add pages to your brokerage's template</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="re-months ruled" aria-labelledby="re-months-h">
+    <div class="wrap">
+      <h2 id="re-months-h" class="rise"><span>Your first ninety days</span></h2>
+      <p class="lead">They start with a free 30-minute call.</p>
+      <div class="re-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="re-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from brokers and property managers</span></h2>
+      <h2 id="quick-h" class="rise"><span>Brokers and managers ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("realestate").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};
