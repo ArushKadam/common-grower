@@ -82,7 +82,6 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does law firm SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five practice pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Which firms have you worked for?","None yet. You would be our first law firm."],
   ["Who makes sure the copy follows bar rules?",`Your firm does. We write plainly, promise no outcomes and add the disclaimers you give us, but we do not give legal advice.`],
   ["How long until signed cases?",`Plan on months, longest in injury and big-city family law. Estate, employment and niche business pages can move sooner.`],
   ["Does each practice area need its own pages?",`Yes. A parent asking about custody and a founder reading a lease are not looking for the same firm page.`],

@@ -105,7 +105,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const FAQ=[
   ["Can I see where we stand first?","Yes. Run the <a href=\"index.html#free-check\">free check</a> for water damage or fire cleanup in your town before you call anyone."],
   ["What does restoration SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: your profiles, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Full plan list</a>.`],
-  ["Have you done this for a restoration company?","No. You would be our first. The timer, the texts and the job figures are made-up examples."],
+  ["Are the examples on this page real clients?","No. The timer, the texts and the job figures are made-up examples."],
   ["Can this get us off TPA work?",`Not quickly. Your own homeowner and property manager calls build over months. Keep the program work until they do.`],
   ["Is a text-back enough at night?",`It holds some callers. It does not dispatch anyone. A person still has to read it, or you need the AI receptionist on Growth.`],
   ["Do you write for property managers too?",`Yes. A facility manager or an HOA board gets its own page, apart from the homeowner with a wet kitchen.`],

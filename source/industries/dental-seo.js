@@ -131,7 +131,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does dental SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: Google and Yelp profiles, five service pages, two articles a month and missed-call text-back. Ad spend on the top plan is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Which practices have you worked with?","None yet. You would be our first dental client. Oakridge Dental Care and the patients shown are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Dental Care and the patients shown are made up."],
   ["Is texting missed callers safe under HIPAA?",`Keep names of conditions, teeth and procedures out of it, and move health history to your intake portal or the phone. Have your own privacy officer approve the wording. We do not give legal advice.`],
   ["How long until new patients arrive?",`Plan on months. Profile fixes can show sooner than implant or cosmetic pages.`],
   ["Empty chairs next week?","Run ads and answer the phone. Pages will not be ready in a week."],
@@ -148,7 +148,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const ANSWERS=[
   ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on our top tier. <a href="index.html#pricing">Every plan and full feature list</a> is posted openly on our home page.`],
-  ["Which dental practices have you done this for?","None yet. You would be our first dental client. Oakridge Dental Care and every screen on this page are made-up examples. On our call, we audit your live Map pack and show what we would fix first."],
+  ["Are the examples on this page real clients?","No. Oakridge Dental Care and every screen on this page are made-up examples. On our call, we audit your live Map pack and show what we would fix first."],
   ["Will you guarantee top rankings on Google?",`No. Google Search Central advises clinics to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","be wary of anyone promising #1 rankings")}. Our top plan covers your next month if you are not in the Maps top 3 in 90 days.`],
   ["Will you also work with another dentist in my town?","City exclusivity comes with our top plan only. Starter and Growth do not lock out another practice across town, so ask before picking a plan."],
   ["What do I own if I leave?",`Your website, your domain, your service pages, and primary ownership of your Google Business Profile stay with your practice.`]

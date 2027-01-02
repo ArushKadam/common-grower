@@ -67,7 +67,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const FAQ=[
   ["How do we know if diners can find us?","Start with the <a href=\"index.html#free-check\">free check</a> for your food and neighborhood. It costs nothing."],
   ["What does restaurant SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: Google and Yelp profiles, five pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Do you have restaurant clients?","Not yet. You would be our first. Oakridge Bistro & Bakery, Karen Lin and the order figures are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Bistro & Bakery, Karen Lin and the order figures are made up."],
   ["Will this get us off the delivery apps?",`Not all the way. A direct link first on Google and a readable menu can move some regulars. A 25% to 30% app commission is why it is worth trying.`],
   ["What is wrong with our PDF menu?",`It is slow on a phone, and search tools read it poorly. A diner looking for one dish may never reach it.`],
   ["Do we need photos all the time?",`A few honest daylight photos each month beat one old set.`],

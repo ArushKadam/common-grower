@@ -74,7 +74,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does real estate SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Do you have real estate clients?","No. You would be our first. Oakridge Realty & Management, Casey Rivera and Oakridge Park are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Realty & Management, Casey Rivera and Oakridge Park are made up."],
   ["Why do our listing pages never rank?",`Many brokerages show the same MLS remarks and photos, and Zillow, Redfin and Realtor.com already own the map search. Your own neighborhood and selling pages are what differ.`],
   ["We manage rentals. Can this find owners, not tenants?",`That is the aim: pages for accidental landlords, out-of-state owners and fee questions. Some renters will still call.`],
   ["How long does it take?",`Plan on months. Profile and review changes can show first.`],

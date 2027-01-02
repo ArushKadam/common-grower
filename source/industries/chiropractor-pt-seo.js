@@ -131,7 +131,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does chiropractor and physical therapy SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five service pages, two articles a month and missed-call text-back. Ad spend on the top tier is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Which clinics have you worked with?","None yet. You would be our first. Oakridge Spine and PT, Devon Brooks and Nadia Cruz are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Spine and PT, Devon Brooks and Nadia Cruz are made up."],
   ["When will new evaluations arrive?",`Plan on months. Profile fixes can show before condition pages do.`],
   ["One page for both disciplines?",`Give each complaint and service its own. A sciatica searcher and an ACL rehab patient want different things.`],
   ["Do we need a blog of posture tips?",`One clear page on the first visit, referrals and insurance is worth more than dozens of thin posts.`],
@@ -148,7 +148,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const ANSWERS=[
   ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Paid ad spend on our top plan is extra. <a href="index.html#pricing">Every plan and full feature list</a> is posted openly on our home page.`],
-  ["Which chiropractic or PT clinics have you done this for?","None yet. You would be our first chiropractic or physical therapy client. Oakridge Spine and PT and every screen on this page are made-up examples. On the call, we review your live rankings and show what we would fix first."],
+  ["Are the examples on this page real clients?","No. Oakridge Spine and PT and every screen on this page are made-up examples. On the call, we review your live rankings and show what we would fix first."],
   ["Will you guarantee top rankings on Google?",`No. Google Search Central says plainly to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","be wary of anyone promising #1 rankings")}. Our top plan covers your next month if you are not in the Maps top 3 in 90 days.`],
   ["Will you also work with another chiro or PT clinic in my town?","City exclusivity comes with our top plan only. Starter and Growth do not exclude nearby clinics, so ask before selecting a plan."],
   ["What do I own if I leave?",`Your website, your domain, your condition pages, and primary ownership of your Google Business Profile remain yours.`]

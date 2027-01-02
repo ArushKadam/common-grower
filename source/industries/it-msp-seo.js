@@ -55,7 +55,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does MSP and IT service SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five business pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan</a>.`],
-  ["Which MSPs are your clients?","None yet. You would be our first. Oakridge Managed IT and Taylor Brooks are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Managed IT and Taylor Brooks are made up."],
   ["How do we stop home PC repair calls?",`Use Computer support and services or Computer security service as the main category, drop screen-repair wording and print your seat minimum.`],
   ["How long until contract leads?",`Plan on months. Buyers compare a few providers slowly, and these pages take time.`],
   ["Engineers are free now. What is faster?","Search ads aimed at businesses, with home repair terms blocked, while pages build."],

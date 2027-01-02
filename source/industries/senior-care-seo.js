@@ -133,7 +133,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does senior care SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five care pages, two articles a month and missed-call text-back. The around-the-clock receptionist and city pages come with Growth. <a href="index.html#pricing">Every plan</a>.`],
-  ["Have you worked with a care agency?","Not yet. You would be our first. Oakridge Home Care, Rachel Moore and David Lin are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Home Care, Rachel Moore and David Lin are made up."],
   ["Why do this if a broker already sends families?",`A broker may send the same family to several providers and charges for it. A family that finds your own site calls only you.`],
   ["What may a text or review reply say?",`Scheduling, not conditions or care. Ask your own compliance person to approve the wording. We do not give legal advice.`],
   ["How long before families call directly?",`Plan on months. Fixing your profile and categories can help sooner than new city or memory-care pages.`],
@@ -150,7 +150,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const ANSWERS=[
   ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Paid ad spend on our top plan is extra. <a href="index.html#pricing">Every plan and full feature list</a> is posted openly on our home page.`],
-  ["Which home care agencies or senior communities have you done this for?","None yet. You would be our first senior care client. Oakridge Home Care and every screen on this page are made-up examples. On the call, we inspect your live rankings against lead directories and show what we would fix first."],
+  ["Are the examples on this page real clients?","No. Oakridge Home Care and every screen on this page are made-up examples. On the call, we inspect your live rankings against lead directories and show what we would fix first."],
   ["Will you guarantee top rankings on Google?",`No. Google Search Central says plainly to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","be wary of promises of #1 rankings")}. Our top plan covers your next month if you are not in the Maps top 3 in 90 days.`],
   ["Will you also work with another agency in my city?","City exclusivity comes with our top plan only. Starter and Growth do not exclude competing agencies nearby, so ask before choosing a plan."],
   ["What do I own if I leave?",`Your website, your domain, your care-guide pages, and primary ownership of your Google Business Profile remain yours.`]

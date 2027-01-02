@@ -93,7 +93,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does electrician SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: your Google and Yelp profiles, SEO for five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra. <a href="index.html#pricing">See every plan</a>.`],
-  ["Have you worked with electricians before?","No. You would be our first electrical client, and every name, text and dollar figure in the examples here is made up."],
+  ["Are the examples on this page real clients?","No. Every name, text and dollar figure in the examples here is made up."],
   ["Can it bring panel and charger jobs instead of small repairs?",`It can help, if each of those jobs has a page that covers permits, load checks and what the price depends on. Nobody can promise which call comes in.`],
   ["How long before it does anything?",`Plan on months. Profile fixes can show first. Panel pages in a big metro take longest.`],
   ["Do you work on commercial electrical too?","Yes. Commercial work gets its own page, so a facility manager is not reading about kitchen breakers."],

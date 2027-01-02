@@ -101,7 +101,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does cleaning company SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}, covering your profiles, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Read every plan</a>.`],
-  ["Which cleaning companies do you work with?","None yet. You would be our first. Oakridge Home Cleaning, Sam and the prices in the form are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Home Cleaning, Sam and the prices in the form are made up."],
   ["I clean from home. Can I still show on Maps?",`Yes. Hide your address on your Google Business Profile and list the towns you serve.`],
   ["Should my site show prices?",`A starting range, and what moves it, such as bedrooms, baths, pets and a first deep clean. It turns away some bargain hunters.`],
   ["Do houses and offices belong on one page?",`No. A family and a property manager are checking different things.`],

@@ -40,7 +40,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const FAQ=[
   ["What does a roofing SEO agency charge?",`We charge $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}, with Google and Yelp profiles, five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra. <a href="index.html#pricing">All plans are here</a>.`],
-  ["Do you have roofing clients?","Not yet. You would be our first. Oakridge Roofing Co. and the screens on this page are made up."],
+  ["Are the examples on this page real clients?","No. Oakridge Roofing Co. and the screens on this page are made up."],
   ["When will the phone ring more?",`Nobody can give you a date. Profile fixes can show early. Replacement pages in a crowded town often take several months.`],
   ["A storm hit yesterday. Is SEO the answer?","No. Run ads this week and answer every call. Build your own pages for the storms after this one."],
   ["Will you make me a page for every town?",`City pages come with Growth, and only for towns where you have roofs to show. Ten copies with the town name changed help no one.`],
