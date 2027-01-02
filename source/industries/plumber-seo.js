@@ -9,9 +9,9 @@ const TRIAGE=[
   label:"Burst pipe",
   time:"7:14 AM",
   caller:"Water pouring under kitchen sink. Shutoff stuck.",
-  reply:"Got it. Try turning the main house shutoff clockwise near the meter or basement wall. A truck can arrive between 8:00 and 9:30 AM. Reply YES to hold that window.",
+  reply:"Turn the main shutoff clockwise, near the meter or the basement wall. We can be there between 8:00 and 9:30. Reply YES to hold it.",
   load:"Load: 1/2-inch copper and PEX couplings, ball valve, wet vac",
-  slot:"Priority dispatch: 8:00 to 9:30 AM"
+  slot:"Held: 8:00 to 9:30 AM"
  },
  {
   id:"heater",
@@ -20,7 +20,7 @@ const TRIAGE=[
   caller:"Garage tank is 11 years old and dripping onto the pan.",
   reply:"Shut off the cold supply valve above the tank and turn the gas control or breaker off. Share a photo of the label so we can price a tank or tankless swap before arriving.",
   load:"Load: 50-gallon gas/electric quote sheet, expansion tank, pan",
-  slot:"Same-day quote window: 2:30 to 4:00 PM"
+  slot:"Held: today, 2:30 to 4:00 PM"
  },
  {
   id:"sewer",
@@ -29,7 +29,7 @@ const TRIAGE=[
   caller:"Both downstairs toilets gurgled and tub backed up.",
   reply:"Hold off on running laundry or showers for now. Do you see a white or black cleanout cap outside near the foundation? We have an evening camera truck open at 7:30 PM.",
   load:"Load: Drain cable machine, sewer camera, hydro-jetting rig",
-  slot:"Evening camera dispatch: 7:30 PM"
+  slot:"Held: tonight, 7:30 PM"
  },
  {
   id:"slow",
@@ -38,28 +38,28 @@ const TRIAGE=[
   caller:"Guest bathroom sink drains slowly, no overflow.",
   reply:"Thanks for letting us know. Since water is not backing up, we can keep your cost at our standard weekday rate tomorrow between 10:00 AM and noon. Does that work?",
   load:"Load: Standard hand snake, P-trap kit",
-  slot:"Fill-in route: tomorrow 10:00 AM to 12:00 PM"
+  slot:"Held: tomorrow, 10:00 AM to noon"
  }
 ];
 
 const CALLS=[
- ["emergency plumber near me","Active water leak","They want a truck rolling today, not a history of copper piping.",["A tap-to-call button at the top of the screen","Clear emergency dispatch hours and service radius","Your trip fee and how after-hours billing works"]],
- ["water heater replacement cost","The tank is leaking or cold","They are comparing tank versus tankless and checking total installed price.",["What is included: permit, haul-away, pan, expansion tank and haul-out","Gas, electric and heat-pump recovery differences","Photos of real garage and closet installs you completed"]],
- ["main sewer line cleaning","Multiple drains are backing up","They are worried about root intrusion or a collapsed line.",["When a camera inspection comes before hydro-jetting","Cleanout access and clear pricing for locate work","How you document pipe condition before quoting a dig"]],
- ["slab leak detection","A warm spot on the floor or spike on the meter","Homeowners want proof before anyone breaks concrete.",["How electronic acoustic or thermal locating works","Direct spot repair versus partial PEX repipe options","What EPA WaterSense notes about household leaks wasting water"]]];
+ ["emergency plumber near me","Water is on the floor","They want a person on the phone, not the story of your company.",["A phone number they can tap at the top","Whether you can come today","Your trip fee, and what it is after hours"]],
+ ["water heater replacement cost","The tank is leaking","They are comparing tank and tankless, and what it costs installed.",["What is included: permit, haul-away, pan and expansion tank","What changes between gas, electric and heat pump","Photos of heaters you installed, in garages and closets"]],
+ ["main sewer line cleaning","Two drains back up at once","They are afraid someone will want to dig.",["When you run a camera before you jet","Whether there is a cleanout, and what it costs if there is none","That they see the footage before you quote a dig"]],
+ ["slab leak detection","A warm spot on the floor","They want proof before anyone breaks concrete.",["How you find the leak before you open the floor","A spot repair or a repipe, and when you would pick each","What they can check before you arrive, such as the water meter"]]];
 
 const MONTHS=[
- ["Month 1","Google profile, dispatch text-back and core pages","We clean up your Google Business Profile categories (Plumber, Drainage service, Water heater installation), turn on missed-call text-back, and tune five core service pages."],
- ["Month 2","Water heater, sewer and city proof pages","We publish clear pages for tank vs tankless swaps, camera/hydro-jetting work, and city pages built around local plumbing permit steps and home ages you serve."],
- ["Month 3","Call audits, reviews and map tightening","We review recorded calls and booked truck rolls, expand post-job review texts sent when water is back on, and push pages sitting just off page one."]];
+ ["Month 1","Your profiles and your phone","We set up your Google and Yelp profiles, turn on missed-call text-back and pick the five services you want more of."],
+ ["Month 2","A page for each service","We work on the page for each of those services and start two articles a month."],
+ ["Month 3","What is not moving","We go through your calls, reviews and rankings with you, then fix what is not moving."]];
 
 const FIRST=[
- ["Run two searches from a phone","Use our <a href=\"index.html#free-check\">free check</a> for emergency plumber and water heater installation in your town. Notice whether you show on Maps for one and miss the other."],
- ["Check your WaterSense leak facts",`Do not invent leak numbers on your website. Cite primary data, such as the ${out("https://www.epa.gov/watersense/fix-leak-week","EPA WaterSense Fix a Leak Week")} report noting that household leaks waste nearly 1 trillion gallons of water annually nationwide.`],
- ["Show your state plumbing license and permit steps",`Put your contractor license number (such as California's ${out("https://www.cslb.ca.gov/About_Us/Library/Licensing_Classifications/","CSLB C-36 Plumbing Contractor")} classification) in plain text and explain when water heater or sewer permits apply locally.`],
- ["Keep drain clearing separate from sewer replacement","Give hydro-jetting, camera inspections, and trenchless or excavation replacement their own pages so homeowners find the right crew."],
- ["Text the review link before the truck pulls away","Send your direct Google review link once the pressure test holds and the workspace is clean. Never trade a discount for a review."],
- ["Answer missed calls by text while under a sink","You cannot grab a ringing phone with solder or a wrench in hand. Set an instant text asking whether water is shut off and asking for a photo."]];
+ ["Search for your two best jobs","Use our <a href=\"index.html#free-check\">free check</a> for emergency plumber and water heater installation in your town. See if you show up for one and not the other."],
+ ["Say where your leak numbers come from",`If your page says leaks waste water, say who says so. ${out("https://www.epa.gov/watersense/fix-leak-week","EPA puts household leaks")} at nearly 1 trillion gallons a year across the country.`],
+ ["Show your license number",`Put it where a homeowner can see it. In California a plumbing contractor holds a ${out("https://www.cslb.ca.gov/About_Us/Library/Licensing_Classifications/","C-36 license")}. Say which jobs need a permit in your town.`],
+ ["Split drain cleaning from sewer replacement","A slow sink and a dug-up yard are not the same caller. Give each its own page."],
+ ["Ask for the review before you leave",`Send the link once the leak is fixed and the floor is dry. Do not offer money off. ${out("https://support.google.com/business/answer/3474122","Google does not allow that")}.`],
+ ["Set up a missed-call text","Many phones can send a quick reply when you cannot pick up. Ask if the water is off, and ask for a photo."]];
 
 const PAGE_JS=()=>{
  const tabs=[...document.querySelectorAll(".pl-tbtn")];
@@ -89,12 +89,12 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("plumber-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
-  ["How much does plumbing SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and covers profile optimization, five core service pages, two articles a month, and missed-call text-back. Ad spend on Dominate is extra.`],
-  ["How fast can SEO bring emergency drain and leak calls?",`Plan on months for organic pages, while Google Business Profile improvements can lift Map visibility earlier. If a slow week means you need trucks rolling Monday, pair SEO with Local Services or search ads.`],
-  ["Should water heaters, drains and slab leaks have separate pages?",`Yes. A homeowner looking up a leaking garage tank and a homeowner with a backed-up sewer line type different searches and check different qualifications.`],
-  ["How do you stop low-margin nuisance calls from filling the schedule?",`Clear service pages state trip fees, service boundaries, and minimum scopes upfront, while text triage separates urgent shutoffs from routine weekday visits.`],
-  ["Do you work with another plumber in my city?",`City exclusivity is part of our Dominate plan only. Starter and Growth do not lock out competitors in your service area.`],
-  ["Can you guarantee first place on Google Maps?",`No. Nobody controls Google's algorithm. Our Dominate plan carries a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`]];
+  ["How much does plumber SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and covers your Google and Yelp profiles, SEO for five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra.`],
+  ["How long does it take?",`Often months. Fixes to your Google profile can show sooner than new pages. If you need calls this week, buy ads, and make sure someone picks up.`],
+  ["Do water heaters, drains and slab leaks need separate pages?",`Yes. Someone with a leaking tank and someone with a backed-up sewer line ask different things. One shared page answers neither well.`],
+  ["How do I get fewer calls for tiny jobs?",`Put your trip fee, your service area and your smallest job on the page. Some of those callers will read it and not call.`],
+  ["Do you also work with the plumber across town?",`City exclusivity comes with Dominate only. On Starter and Growth we do not promise it, so ask us before you sign.`],
+  ["Can I do this myself?",`A lot of it. Your Google profile, your photos and your reviews cost nothing but time. Start with the six jobs on this page.`]];
 
  const url="https://marcoseo.com/plumber-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
@@ -102,11 +102,11 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   {"@type":"FAQPage",mainEntity:FAQ.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
 
  const ANSWERS=[
-  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on Dominate. <a href="index.html#pricing">Every plan and full feature list</a> is visible on our home page.`],
-  ["Which plumbing companies have you done this for?","None yet. You would be our first plumbing client. The triage conversations, phone threads, and break-even numbers on this page are made-up examples. On our call, we check your live rankings and Maps presence."],
-  ["Will you guarantee top rankings on Google?",`No. Google Search Central advises avoiding agencies that promise #1 rankings. Dominate covers your next month if you are not in the Maps top 3 in 90 days.`],
-  ["Do you help with both residential service and repipe or sewer jobs?","Yes. We build pages around the jobs with real margin for your trucks, from water heater installs and hydro-jetting to whole-house repipes."],
-  ["What do I own if I leave?",`Your website, domain, written pages, and primary ownership of your Google Business Profile remain yours.`]];
+  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra. <a href="index.html#pricing">Every plan and its full list</a> is on our home page.`],
+  ["Which plumbing companies have you done this for?","None yet. You would be our first plumbing client. The names and messages on this page are made up. On the call, we show you what we would fix first for your company, and why."],
+  ["Will you guarantee first place on Google?",`${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says nobody can")}. Our Dominate plan has a results guarantee: top 3 on Google Maps in 90 days, or the next month is free. That is a promise about your bill, not about what Google will do.`],
+  ["Which jobs will you write about first?","The ones you want more of. If repipes pay you better than drain calls, say so on the call and that page comes first."],
+  ["What do I keep if I leave?",`Your website, your domain, the pages we write and primary ownership of your Google Business Profile.`]];
 
  const top=shots.follow.match(/^[\s\S]*?(?=<p class="i-when)/)[0].replace("shot--night","pl-phone"),bottom=shots.follow.match(/<div class="i-bar[\s\S]*$/)[0].replace("iMessage","Text message");
  const phone=(clock,who,when,lines,done)=>{
@@ -119,8 +119,8 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const t0=TRIAGE[0];
  const simulator=`<aside class="pl-sim" aria-labelledby="pl-sim-h">
         <div class="pl-sim__head">
-          <h2 id="pl-sim-h">Emergency Dispatch Triage Simulator</h2>
-          <p>Tap a missed call to see how automated text triage sorts urgent shutoffs from routine jobs.</p>
+          <h2 id="pl-sim-h">Four missed calls, four replies</h2>
+          <p>Tap a call to see what a good reply asks first.</p>
         </div>
         <div class="pl-tabs" role="group" aria-label="Pick a plumbing call scenario">
           ${TRIAGE.map((t,i)=>`<button type="button" class="pl-tbtn" aria-pressed="${i===0?"true":"false"}" data-time="${t.time}" data-caller="${t.caller}" data-reply="${t.reply}" data-load="${t.load}" data-slot="${t.slot}">${t.label}</button>`).join("")}
@@ -134,19 +134,19 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
             <p class="pl-sim__slot">${I("check")}<span id="pl-t-slot">${t0.slot}</span></p>
           </div>
         </div>
-        <p class="pl-sim__note">All four dispatch scenarios are made-up examples showing how missed-call triage works.</p>
+        <p class="pl-sim__note">Made-up examples. Starter sends the first text when you miss a call, and you take it from there. An AI receptionist comes with Growth.</p>
       </aside>`;
 
- return head("Plumber SEO for Plumbing, Drain & Water Heater Contractors | MarcoSEO","Plumbing SEO built around burst pipes, sewer backups and water heater replacements. See dispatch triage, truck-margin math and free checks.","Plumber SEO that fills trucks with the right jobs",
+ return head("Plumber SEO for Plumbing, Drain & Water Heater Contractors | MarcoSEO","Plumber SEO for drain, water heater and emergency work: what each page needs, what it costs, what it has to earn and what to do free first.","Plumber SEO for drain, water heater and emergency calls",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("plumber")+`
 <main id="main" class="plumber">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Plumbing SEO that turns leaks and swaps into booked trucks.</h1>
-        <p>MarcoSEO helps plumbers, drain cleaners and water heater contractors show up on Google Maps, local search and ChatGPT, then answers missed calls by text while you are under a sink or pulling a sewer cable.</p>
+        <h1>Plumber SEO for drain, water heater and emergency calls.</h1>
+        <p>We help homeowners nearby find your plumbing company on Google, then text back the calls you miss while you are under a sink.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="pl-from">Plans from $${low} a month. <a href="#pl-cost">See truck break-even math</a></p>
+        <p class="pl-from">Plans from $${low} a month. <a href="#pl-cost">See if it pays for you</a></p>
       </div>
       ${simulator}
     </div>
@@ -154,19 +154,19 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
   <section class="pl-what ruled" aria-labelledby="pl-what-h">
     <div class="wrap">
-      <h2 id="pl-what-h" class="rise"><span>What is plumbing SEO?</span></h2>
-      <p class="pl-big">Plumbing SEO puts your business at the top of local search and Google Maps when a homeowner searches for a burst pipe, backed-up main line, or failing water heater, without paying per shared lead.</p>
+      <h2 id="pl-what-h" class="rise"><span>What is plumber SEO?</span></h2>
+      <p class="pl-big">Plumber SEO helps homeowners nearby find your company on Google when a pipe bursts, a drain backs up or a water heater fails. Most of it is local SEO for plumbers: your Google profile, your reviews and a page for each job. You do not pay Google for these spots.</p>
       <div class="pl-fit">
         <div>
           <h3>It fits you if</h3>
-          <ul class="ticks">${["You want direct calls for drains, water heaters, and repipes instead of shared lead lists","You have real photos of clean copper, PEX, or tank installs from your service area","You have open truck slots over the coming months"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+          <ul class="ticks">${["You want more drain, water heater or repipe work, and have room for it","You have photos of your own installs","You can give it months, not days"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
         </div>
         <div>
           <h3>Wait if</h3>
           <ul class="pl-wait">
-            <li>Calls already hit voicemail during weekday hours. Fix pickup first</li>
-            <li>You need trucks busy next Monday. Run search or Local Services ads first</li>
-            <li>Your Google profile has fewer than 10 reviews. Ask recent customers first, it is free</li>
+            <li>Calls already go to voicemail. Fix the phone first</li>
+            <li>You need trucks busy next Monday. Run ads instead</li>
+            <li>You have only a few reviews. Start with those, they are free</li>
           </ul>
         </div>
       </div>
@@ -175,16 +175,16 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
   <section class="pl-calls ruled" aria-labelledby="pl-calls-h">
     <div class="wrap">
-      <h2 id="pl-calls-h" class="rise"><span>Four plumbing searches, four separate pages</span></h2>
-      <p class="lead">One catch-all "Plumbing Services" page misses the specific details homeowners check before they dial.</p>
+      <h2 id="pl-calls-h" class="rise"><span>Four searches, four different homeowners</span></h2>
+      <p class="lead">One "Plumbing Services" page cannot answer all four. Give each its own page, and put these first.</p>
       <ol>${CALLS.map(([q,t,w,a])=>`<li><p class="pl-q">${I("search")}<span>${q}</span></p><div><h3>${t}</h3><p>${w}</p></div><ul class="ticks">${a.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></li>`).join("")}</ol>
     </div>
   </section>
 
   <section class="pl-months ruled" aria-labelledby="pl-months-h">
     <div class="wrap">
-      <h2 id="pl-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">Clear steps in order, built around the jobs that pay your plumbers well.</p>
+      <h2 id="pl-months-h" class="rise"><span>Your first three months</span></h2>
+      <p class="lead">It starts with a free 30-minute call, where we tell you what to fix first.</p>
       <div class="pl-grid3">
         ${MONTHS.map(([m,t,d])=>`<article class="pl-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
       </div>
@@ -193,11 +193,11 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
   <section class="pl-proof ruled" aria-labelledby="pl-proof-h">
     <div class="wrap">
-      <h2 id="pl-proof-h" class="rise"><span>Keep the caller while your hands are on the wrench</span></h2>
-      <p class="lead">A homeowner with water on the floor calls the next name on Google Maps if nobody replies within minutes.</p>
+      <h2 id="pl-proof-h" class="rise"><span>Answer by text before they call the next plumber</span></h2>
+      <p class="lead">Someone with water on the floor may not leave a voicemail. They call the next name on the list.</p>
       <div class="pl-phones">
-        <figure><div aria-hidden="true">${burstSms}</div><figcaption><h3>Active leak triage</h3><p>First text confirms the main shutoff is closed and locks in the morning dispatch window.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${heaterSms}</div><figcaption><h3>Water heater photo check</h3><p>Asking for the tank rating sticker lets your truck load the right replacement before rolling.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${burstSms}</div><figcaption><h3>A leak under the sink</h3><p>The first question is whether the water is off. Then a time.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${heaterSms}</div><figcaption><h3>A leaking water heater</h3><p>A photo of the rating sticker tells you which tank to bring.</p></figcaption></figure>
       </div>
       <p class="pl-src">Caleb Ortiz and Hannah Cho are made-up examples showing how missed-call text-back works.</p>
     </div>
@@ -205,18 +205,18 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
   <section class="pl-first ruled" aria-labelledby="pl-first-h">
     <div class="wrap pl-split">
-      <div><h2 id="pl-first-h" class="rise"><span>Do these six things before you pay anyone</span></h2><p class="lead">All free. External sources verified on January 1, 2027.</p></div>
+      <div><h2 id="pl-first-h" class="rise"><span>Do these six things before you pay anyone</span></h2><p class="lead">All free. Sources opened on January 1, 2027.</p></div>
       <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
     </div>
   </section>
 
   <section class="pl-cost ruled" id="pl-cost" aria-labelledby="pl-cost-h">
     <div class="wrap">
-      <h2 id="pl-cost-h" class="rise"><span>Truck-margin break-even calculator</span></h2>
-      <p class="lead">Our plumbing SEO plans run from $${low} to $${high} a month, plus setup. Measure against truck gross profit after materials and plumber pay.</p>
+      <h2 id="pl-cost-h" class="rise"><span>What plumber SEO costs, and what it has to earn</span></h2>
+      <p class="lead">Our plans run from $${low} to $${high} a month, plus setup. Use your profit on a job, after parts and pay, not the invoice total.</p>
       <div class="pl-cost__in">
         <form id="pl-sum" class="pl-sum" novalidate>
-          <h3>How many extra truck rolls pay for it?</h3>
+          <h3>How many extra jobs pay for it?</h3>
           <label for="pl-p">Plan</label>
           <select id="pl-p" name="plan">${plans.map(p=>`<option data-month="${p.price-SALE}" data-setup="${setup(p)}">${p.name}, $${now(p)}</option>`).join("")}</select>
           <div class="pl-pair">
@@ -224,7 +224,7 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
             <div><label for="pl-r">Inbound calls you book</label><span class="pl-in"><input id="pl-r" name="rate" type="number" inputmode="numeric" min="1" max="100" value="65"><i>%</i></span></div>
           </div>
           <div class="pl-out" id="pl-out" aria-live="polite"></div>
-          <p class="pl-src">$420 truck profit and 65% booking rate are made-up examples. Enter your own dispatch numbers. Today's price is shown with setup spread over 12 months. Ad spend is extra.</p>
+          <p class="pl-src">$420 profit and a 65% booking rate are made-up examples. Type your own. Today's price is shown with setup spread over 12 months. Ad spend is extra.</p>
         </form>
         <aside class="pl-price" aria-labelledby="pl-price-h">
           <h3 id="pl-price-h">Starter plan</h3>
@@ -240,15 +240,15 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
   <section class="pl-ask ruled" aria-labelledby="pl-ask-h">
     <div class="wrap">
-      <h2 id="pl-ask-h" class="rise"><span>Ask every plumbing SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
+      <h2 id="pl-ask-h" class="rise"><span>Ask any agency these five questions</span></h2>
+      <p class="lead">Ask us too. Here is what we would say.</p>
       <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from plumbing owners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Questions from plumbers</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
