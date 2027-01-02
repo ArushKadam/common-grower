@@ -34,18 +34,18 @@ const INTENTS=[
 ];
 
 const MONTHS=[
- ["Month 1","Google profile, tracking and core pages","We clean up your Google Business Profile, verify Dentist and Cosmetic Dentist categories, turn on missed-call text-back, and tune your top five service pages around cleanings, emergencies, crowns, and implants."],
- ["Month 2","Treatment, insurance and city pages","We build clear pages for high-value treatments, list accepted insurance and payment options plainly, and add local proof for nearby neighborhoods where patients drive from."],
- ["Month 3","Calls, hygiene recall and review fixes","We review recorded inquiries, tighten pages sitting near page one, and set up HIPAA-safe post-visit review and six-month hygiene recall workflows."]
+ ["Month 1","Profile and front desk","Dentist and any accurate second categories on your Google profile, Yelp matched, missed-call text-back on, and five services chosen with you."],
+ ["Month 2","Treatments and insurance in plain words","We work those five pages, list the plans you take, and start two articles a month."],
+ ["Month 3","Which chairs filled","We go through the dashboard's calls, reviews and rankings with you and change the pages that are not helping."]
 ];
 
 const FIRST=[
- ["Run all three patient searches yourself",`Use our <a href="index.html#free-check">free check</a> three times: once for new patient cleanings, once for emergency toothache care, and once for dental implants in your town.`],
- ["Keep Protected Health Information out of reviews",`Under the ${out("https://www.hhs.gov/hipaa/for-professionals/privacy/index.html","HHS HIPAA Privacy Rule")}, never mention a patient visit, tooth, or treatment when replying to a public review. Thank them generally or invite them to call the front desk.`],
- ["Follow FTC rules on online patient reviews",`Never buy reviews, gate negative feedback, or trade free whitening for a five-star rating. The ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms","FTC review guide")} bars misleading or incentivized review practices.`],
- ["Separate emergency care from routine cleanings","Put emergency dentistry, routine hygiene, and dental implants on their own pages so each patient lands on the answers they need."],
- ["List accepted insurance and financing in plain text","Patients search by carrier name and payment plan. Put your in-network PPO list and membership plan terms where Google and patients can read them."],
- ["Text back missed calls during lunch and hygiene hours","Your front desk cannot always catch two lines at once. An immediate text keeps a toothache caller from dialing the next office on Google Maps."]
+ ["Write a review reply that confirms nothing",`Under the ${out("https://www.hhs.gov/hipaa/for-professionals/privacy/index.html","HHS HIPAA Privacy Rule")}, do not mention a visit, a tooth or a treatment. Thank them in general, or ask them to phone.`],
+ ["Ask for reviews the honest way",`No buying, no filtering out unhappy patients and no free whitening for stars. Read the ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms","FTC review guide")}.`],
+ ["List your insurance plans as text","Patients search by carrier name. Add your membership plan terms too."],
+ ["Give the toothache its own page","Emergencies, cleanings and implants are three different visitors."],
+ ["Search as all three","Use our <a href=\"index.html#free-check\">free check</a> for cleanings, emergency toothache care and implants in your town."],
+ ["Cover the lunch hour","If two lines ring at once, a short text with no health details keeps the second caller."]
 ];
 
 const PAGE_JS=()=>{
@@ -130,12 +130,15 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const recallSms=phone("4:18","Maya Patel","4:15 PM",[[1,"Hi Maya, thank you for visiting Oakridge Dental Care today. If you have a moment, would you share a quick Google review about our office?"],[0,"Happy to. Everyone at the front desk was kind."],[1,"Thank you. Remember you can reply here anytime if you need to reschedule your 6-month visit."],[0,"Sounds good."]], "HIPAA-safe review request");
 
  const FAQ=[
-  ["How much does dental SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and covers Google and Yelp profile cleanup, five service pages, two articles a month, and missed-call text-back. Ad spend on our top plan is extra.`],
-  ["How long does dental SEO take to bring new patients?",`Plan on months, not days. Google Business Profile fixes can lift Maps calls sooner, while competitive implant, cosmetic, and family dentist pages often take several months.`],
-  ["How do you handle patient reviews and missed-call texts without risking HIPAA rules?",`Public review invites and missed-call texts never name a diagnosis, tooth, or procedure. Review replies thank the reviewer generally, and detailed health history goes through your secure patient intake portal or phone line.`],
-  ["Do emergency dentistry, cleanings, and dental implants need separate pages?",`Yes. A patient searching for an urgent toothache, a family looking for a PPO dentist, and someone comparing implant costs ask completely different questions.`],
-  ["Should a dental clinic run Google Ads or SEO first?",`If your hygiene schedule has open chairs next week, run targeted ads with fast phone follow-up. Build SEO at the same time so you stop paying for every routine patient click.`],
-  ["Can you guarantee first place on Google for dentist searches?",`No. Nobody controls Google rankings. Our top plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your invoice, not a claim that we control Google.`]
+  ["What does dental SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: Google and Yelp profiles, five service pages, two articles a month and missed-call text-back. Ad spend on the top plan is extra. <a href="index.html#pricing">Every plan</a>.`],
+  ["Which practices have you worked with?","None yet. You would be our first dental client. Oakridge Dental Care and the patients shown are made up."],
+  ["Is texting missed callers safe under HIPAA?",`Keep names of conditions, teeth and procedures out of it, and move health history to your intake portal or the phone. Have your own privacy officer approve the wording. We do not give legal advice.`],
+  ["How long until new patients arrive?",`Plan on months. Profile fixes can show sooner than implant or cosmetic pages.`],
+  ["Empty chairs next week?","Run ads and answer the phone. Pages will not be ready in a week."],
+  ["Can one services page cover it all?",`It is a weak choice. A person in pain and a person comparing implant prices are not reading for the same thing.`],
+  ["Can you promise first place?",`No. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says no one can")}. The top plan has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`],
+  ["Do you also work for the dentist down the street?","City exclusivity is part of Dominate only."],
+  ["What do we keep if we leave?","Your website, domain, pages and primary ownership of your Google Business Profile."]
  ];
 
  const url="https://marcoseo.com/dental-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
@@ -151,46 +154,25 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   ["What do I own if I leave?",`Your website, your domain, your service pages, and primary ownership of your Google Business Profile stay with your practice.`]
  ];
 
- return head("Dental SEO Agency for Dentists | MarcoSEO","Dental SEO that turns new patient, toothache emergency and implant searches into booked chairs. See HIPAA-safe review steps, chair-value math and real plan prices.","Dental SEO for practices that want booked chairs",
+ return head("Dental SEO Agency for Dentists | MarcoSEO","Dental SEO for cleanings, toothaches and implants: what each patient needs to read, how to reply to reviews safely and what a patient is worth.","Dental SEO for cleanings, toothaches and implants",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("ind")+`
 <main id="main" class="dental">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Dental SEO for practices that want booked chairs.</h1>
-        <p>MarcoSEO helps general, family and cosmetic dental practices show up on Google Maps, local search and ChatGPT when a patient needs a cleaning, breaks a tooth or prices implants, then answers missed calls by text while your front desk is busy.</p>
+        <h1>Dental SEO for cleanings, toothaches and implants.</h1>
+        <p>We help nearby patients find your practice on Google, and text back the calls your front desk cannot take.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="dn-from">Plans from $${low} a month. <a href="#dn-cost">See what it has to earn</a></p>
+        <p class="dn-from">Plans from $${low} a month. <a href="#dn-cost">Work out what a patient is worth</a></p>
       </div>
       ${serpScreen}
     </div>
   </section>
 
-  <section class="dn-what ruled" aria-labelledby="dn-what-h">
-    <div class="wrap">
-      <h2 id="dn-what-h" class="rise"><span>What is dental SEO?</span></h2>
-      <p class="dn-big">Dental SEO is the work that puts your practice in front of nearby patients when they search for a family dentist, same-day toothache relief, or dental implants, without paying an aggregator for shared leads.</p>
-      <div class="dn-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You have open hygiene or doctor chairs you want filled directly","Your front desk can follow up on text and call inquiries the same day","You can plan a few months ahead for steady local growth"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="dn-wait">
-            <li>Calls already ring out during check-in hours. Fix phone pickup first</li>
-            <li>You need chairs filled next Tuesday. Start with search ads, not SEO alone</li>
-            <li>Your Google profile has under 15 reviews. Ask recent patients safely first, it is free</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="dn-intent ruled" aria-labelledby="dn-intent-h">
     <div class="wrap">
-      <h2 id="dn-intent-h" class="rise"><span>Three patient intents, three different pages</span></h2>
-      <p class="lead">A single Services page cannot convert a toothache caller and an implant shopper at once. Pick an intent below to see what each patient needs.</p>
+      <h2 id="dn-intent-h" class="rise"><span>Who is looking for a dentist today?</span></h2>
+      <p class="lead">Pain, a check-up or an implant. Pick one.</p>
       <div class="dn-tabs" role="group" aria-label="Patient intent splitter">
         ${INTENTS.map((x,i)=>`<button type="button" aria-pressed="${i==0?"true":"false"}" data-query="${x.query}" data-mind="${x.mindset}" data-page="${x.page}" data-reply="${x.reply}" data-list='${JSON.stringify(x.checklist)}'>${x.label}</button>`).join("")}
       </div>
@@ -216,39 +198,29 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="dn-months ruled" aria-labelledby="dn-months-h">
-    <div class="wrap">
-      <h2 id="dn-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">Clear steps from day one, built around dental schedules and front-desk handoffs.</p>
-      <div class="dn-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="dn-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
+  <section class="dn-first ruled" aria-labelledby="dn-first-h">
+    <div class="wrap dn-split">
+      <div><h2 id="dn-first-h" class="rise"><span>Get privacy and reviews right first</span></h2><p class="lead">Free. HHS and FTC pages opened on January 1, 2027.</p></div>
+      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
     </div>
   </section>
 
   <section class="dn-proof ruled" aria-labelledby="dn-proof-h">
     <div class="wrap">
-      <h2 id="dn-proof-h" class="rise"><span>HIPAA-safe reviews and fast front-desk follow-up</span></h2>
-      <p class="lead">Keep Protected Health Information out of public review replies and initial text messages. Confirm availability first, then move clinical details to your secure portal or phone call.</p>
+      <h2 id="dn-proof-h" class="rise"><span>What a text should leave out</span></h2>
+      <p class="lead">Offer a time. Keep the health details for the portal or the phone. The review and recall text comes with Growth.</p>
       <div class="dn-screens">
         <figure><div aria-hidden="true">${emergencySms}</div><figcaption><h3>Emergency call caught at 6:40 PM</h3><p>Offers an 8:30 AM triage spot and directs health intake to your secure portal instead of SMS.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${recallSms}</div><figcaption><h3>HIPAA-safe review and recall text</h3><p>Never names the visit type or tooth, and keeps the six-month checkup top of mind.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${recallSms}</div><figcaption><h3>A review and recall text</h3><p>Never names the visit type or tooth, and keeps the six-month checkup top of mind.</p></figcaption></figure>
       </div>
       <p class="dn-src">Oakridge Dental Care, Chris Taylor, and Maya Patel are made-up examples showing how the workflow looks.</p>
     </div>
   </section>
 
-  <section class="dn-first ruled" aria-labelledby="dn-first-h">
-    <div class="wrap dn-split">
-      <div><h2 id="dn-first-h" class="rise"><span>Six free things before you pay anyone</span></h2><p class="lead">All free. External HHS and FTC guidance verified on January 1, 2027.</p></div>
-      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
-    </div>
-  </section>
-
   <section class="dn-cost ruled" id="dn-cost" aria-labelledby="dn-cost-h">
     <div class="wrap">
-      <h2 id="dn-cost-h" class="rise"><span>Hygiene recall and chair-value break-even</span></h2>
-      <p class="lead">Our dental SEO plans run from $${low} to $${high} a month, plus setup. Measure against first-year chair value and six-month hygiene retention, not one cleaning fee.</p>
+      <h2 id="dn-cost-h" class="rise"><span>A patient who comes back is worth more</span></h2>
+      <p class="lead">Count the first year and who stays on six-month recall. Plans are $${low} to $${high} a month, plus setup.</p>
       <div class="dn-cost__in">
         <form id="dn-sum" class="dn-sum" novalidate>
           <h3>Would it pay for your chairs?</h3>
@@ -275,20 +247,44 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="dn-ask ruled" aria-labelledby="dn-ask-h">
+  <section class="dn-months ruled" aria-labelledby="dn-months-h">
     <div class="wrap">
-      <h2 id="dn-ask-h" class="rise"><span>Ask every dental SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="dn-months-h" class="rise"><span>Your first quarter</span></h2>
+      <p class="lead">After a free 30-minute call.</p>
+      <div class="dn-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="dn-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
+    </div>
+  </section>
+
+  <section class="dn-what ruled" aria-labelledby="dn-what-h">
+    <div class="wrap">
+      <h2 id="dn-what-h" class="rise"><span>Should your practice start now?</span></h2>
+      <p class="dn-big">Dental SEO is the work of showing up when someone nearby searches for a dentist, help with a toothache or an implant.</p>
+      <div class="dn-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You have open chairs","Someone calls people back the same day","You can give it a few months"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="dn-wait">
+            <li>Phones ring out at check-in. Fix that first</li>
+            <li>Tuesday is empty. Use ads</li>
+            <li>You have hardly any reviews. Ask patients first</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from dental practice owners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Practice owners ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("ind").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};

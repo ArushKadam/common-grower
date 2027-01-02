@@ -13,18 +13,18 @@ const TRACKS=[
 ];
 
 const MONTHS=[
- ["Month 1","Google profile, tracking and top pages","We verify your Medical Spa profile categories, enable missed-call text-back for treatment room hours, and rewrite your top five service pages around injectables, laser skin treatments, and body contouring."],
- ["Month 2","Treatment, safety and local proof pages","We publish dedicated pages for each core device and filler service, add clear pre-care and downtime answers, and build local proof for the neighborhoods your clients drive from."],
- ["Month 3","Deposits, rebooking and review fixes","We audit consultation inquiries, tighten pages near page one, and build compliant post-visit review and 4-month rebooking reminders."]
+ ["Month 1","Category and five treatments","Your Google profile set to the right categories, Yelp matched, missed-call text-back for treatment hours, and five treatments you want to grow."],
+ ["Month 2","Careful claims, real photos","We work those five pages with your providers' wording on downtime and side effects, and start two articles a month."],
+ ["Month 3","Consultations that showed up","We read the dashboard with you, ask which inquiries became consultations and rewrite the pages that drew the wrong ones."]
 ];
 
 const FIRST=[
- ["Test your three core treatment searches",`Use our <a href="index.html#free-check">free check</a> for lip filler, laser skin treatments, and body contouring in your city. See where directories outrank your own clinic site.`],
- ["Name your dermal fillers and keep claims within FDA rules",`List the exact product names and cleared areas, and state common side effects plainly. Review the ${out("https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/dermal-fillers-soft-tissue-fillers","FDA dermal fillers guide")} so your page avoids exaggerated or off-label claims.`],
- ["Keep reviews honest under FTC rules",`Never trade free tox units, peels, or gift cards for a five-star review, and never filter out lower ratings. Follow the ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms","FTC online customer reviews guide")}.`],
- ["Standardize your before and after photos","Use the same wall, distance, expression, and lighting before and after treatment. Unretouched photos build trust faster than heavy filters."],
- ["Put consultation deposits in plain sight","Say clearly whether the consultation fee applies toward same-day treatment and how rescheduling works."],
- ["Text back calls missed inside treatment rooms","An injector with gloves on cannot pick up the desk phone. Send an immediate text asking which treatment they want and whether they are booking a consultation."]
+ ["Check each claim against the FDA",`Name the product and the areas it is approved for, and say the common side effects. Start with the ${out("https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/dermal-fillers-soft-tissue-fillers","FDA's dermal filler guide")}.`],
+ ["Have your medical director read the pages","Before anything about a treatment goes live, someone licensed should sign off."],
+ ["Shoot photos the same way twice","Same wall, distance, light and face. No smoothing filter. Get written consent."],
+ ["Leave reviews unbought",`No free units or peels for stars, and no hiding low ones. The ${out("https://www.ftc.gov/business-guidance/resources/featuring-online-customer-reviews-guide-platforms","FTC review guide")} is the place to check.`],
+ ["Write the deposit rule in one line","Say whether it comes off the treatment price and what happens if someone reschedules."],
+ ["Search your three treatments","Run our <a href=\"index.html#free-check\">free check</a> for lip filler, laser skin treatment and body contouring. See which directories sit above you."]
 ];
 
 const PAGE_JS=()=>{
@@ -96,12 +96,15 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const rebookSms=phone("11:20","Jordan Kim","11:18 AM",[[1,"Hi Jordan, it has been 14 weeks since your last neurotoxin visit at Oakridge Aesthetic Studio. Ready to reserve a quick touch-up this month?"],[0,"Yes, do you have Thursday afternoons?"],[1,"Thursday at 3:30 PM is open with your same provider. Want me to hold it?"],[0,"Hold 3:30 PM please."]], "Rebooked: Thu 3:30 PM");
 
  const FAQ=[
-  ["How much does med spa SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} for profile optimization, five core treatment pages, two articles a month, and missed-call text-back. Online booking with deposits and rebooking texts come with Growth.`],
-  ["How long does med spa SEO take to bring consultations?",`Plan on months. Updates to your Google Business Profile can lift local Map visibility sooner, while competitive injectable and laser keywords often take several months.`],
-  ["Do injectables, laser treatments, and body contouring need separate pages?",`Yes. A client checking filler safety, a client checking laser skin-tone suitability, and a client pricing body contouring ask different questions and expect different proof.`],
-  ["How should a med spa show before and after photos and FDA filler details?",`Name the specific FDA-approved filler and cleared areas, disclose common swelling or bruising risks plainly, and shoot before and after photos in matching lighting without smoothing filters.`],
-  ["Can we collect consultation deposits when clients book online?",`Yes. Our Growth plan includes online booking with deposits, so late-night inquiries lock in a real consultation slot instead of leaving no-shows on your calendar.`],
-  ["Can you guarantee first place on Google for med spa searches?",`No. Nobody controls Google rankings. Our top plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your invoice, not a claim that we control Google.`]
+  ["What does med spa SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: your profiles, five treatment pages, two articles a month and missed-call text-back. Booking with deposits and rebooking texts start on Growth. <a href="index.html#pricing">Every plan</a>.`],
+  ["Do you have med spa clients?","No. You would be our first. Oakridge Aesthetic Studio, Elena Vance and Jordan Kim are made up."],
+  ["Who checks the medical wording?",`You do. We draft, and your licensed provider approves. We do not give medical or legal advice.`],
+  ["How long until consultations pick up?",`Plan on months. Injectable and laser searches are crowded, and profile fixes tend to show first.`],
+  ["Why not one Aesthetics page?",`Someone worried about filler safety and someone asking if a laser suits their skin tone need different answers.`],
+  ["Can clients pay a deposit online?","Yes, with Growth, which includes online booking with deposits."],
+  ["Can you promise first place?",`No. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says no one can")}. The top plan has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`],
+  ["Will you work with the clinic next door?","City exclusivity is part of Dominate only."],
+  ["What is ours if we cancel?","Your website, domain, pages and primary ownership of your Google Business Profile."]
  ];
 
  const url="https://marcoseo.com/med-spa-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
@@ -117,85 +120,42 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   ["What do I own if I ever leave?",`Your website, your domain, your treatment pages, your photo galleries, and primary ownership of your Google Business Profile stay yours.`]
  ];
 
- return head("Med Spa SEO Agency for Aesthetic Clinics | MarcoSEO","Med spa SEO that turns injectable, laser and body contouring searches into deposited consultations. See page comparisons, FDA filler guidance and rebooking math.","Med spa SEO for clinics that want booked consultations",
+ return head("Med Spa SEO Agency for Aesthetic Clinics | MarcoSEO","Med spa SEO with careful claims: what injectable, laser and contouring pages should say, how to show photos and what a returning client is worth.","Med spa SEO for injectables, laser and contouring",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("ind")+`
 <main id="main" class="medspa">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Med spa SEO for clinics that want booked consultations.</h1>
-        <p>MarcoSEO helps medical spas and aesthetic clinics show up on Google Maps, local search and ChatGPT when clients compare injectables, laser treatments or body contouring, then replies by text while your providers are in treatment rooms.</p>
+        <h1>Med spa SEO for injectables, laser and body contouring.</h1>
+        <p>We help people comparing treatments find your clinic on Google, and text back calls that ring while your providers have gloves on.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="ms-from">Plans from $${low} a month. <a href="#ms-cost">See what it has to earn</a></p>
+        <p class="ms-from">Plans from $${low} a month. <a href="#ms-cost">See what a returning client is worth</a></p>
       </div>
       ${serpScreen}
     </div>
   </section>
 
-  <section class="ms-what ruled" aria-labelledby="ms-what-h">
-    <div class="wrap">
-      <h2 id="ms-what-h" class="rise"><span>What is med spa SEO?</span></h2>
-      <p class="ms-big">Med spa SEO is the work that puts your clinic in front of nearby clients comparing dermal fillers, laser skin treatments, and body contouring, without paying third-party deal sites a cut of your margin.</p>
-      <div class="ms-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You want repeat consultation clients instead of discount-voucher shoppers","You have unretouched before and after photos from real patients","Your team collects deposits and follows up within minutes"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="ms-wait">
-            <li>Missed consultation calls sit unreturned until the next day. Fix follow-up first</li>
-            <li>You need new rooms filled this Friday. Start with paid ads, not SEO alone</li>
-            <li>Your Google profile has fewer than 15 genuine reviews. Ask happy rebooking clients first</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="ms-compare ruled" aria-labelledby="ms-compare-h">
     <div class="wrap">
-      <h2 id="ms-compare-h" class="rise"><span>Injectables vs laser vs body contouring pages</span></h2>
-      <p class="lead">Do not lump three distinct buyer mindsets onto one Aesthetics page. Give each track its own page with the facts clients check before paying a deposit.</p>
+      <h2 id="ms-compare-h" class="rise"><span>What does each client check before paying a deposit?</span></h2>
+      <p class="lead">Three treatments, three different doubts.</p>
       <div class="ms-grid3">
         ${TRACKS.map(([name,q,why,items])=>`<article class="ms-track"><h3>${name}</h3><p class="ms-q">${I("search")}<span>${q}</span></p><p class="ms-why">${why}</p><ul class="ticks">${items.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></article>`).join("\n        ")}
       </div>
     </div>
   </section>
 
-  <section class="ms-months ruled" aria-labelledby="ms-months-h">
-    <div class="wrap">
-      <h2 id="ms-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">Steady work focused on clinical trust, clear consultation deposits, and repeat visits.</p>
-      <div class="ms-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="ms-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
-    </div>
-  </section>
-
-  <section class="ms-proof ruled" aria-labelledby="ms-proof-h">
-    <div class="wrap">
-      <h2 id="ms-proof-h" class="rise"><span>Safe claims, honest photos, and deposit follow-up</span></h2>
-      <p class="lead">Clear FDA filler disclosures and unretouched photos earn more consultations than hype, and fast text replies lock in the deposit before a client messages another clinic.</p>
-      <div class="ms-screens">
-        <figure><div aria-hidden="true">${consultSms}</div><figcaption><h3>Consultation inquiry while injecting</h3><p>Shares realistic downtime timing and sends the deposit link right away.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${rebookSms}</div><figcaption><h3>Four-month rebooking reminder</h3><p>Brings returning injectable clients back onto the calendar without new ad spend.</p></figcaption></figure>
-      </div>
-      <p class="ms-src">Oakridge Aesthetic Studio, Elena Vance, and Jordan Kim are made-up examples showing how our follow-up works.</p>
-    </div>
-  </section>
-
   <section class="ms-first ruled" aria-labelledby="ms-first-h">
     <div class="wrap ms-split">
-      <div><h2 id="ms-first-h" class="rise"><span>Six free things before you pay anyone</span></h2><p class="lead">All free. FDA dermal filler and FTC review links verified on January 1, 2027.</p></div>
+      <div><h2 id="ms-first-h" class="rise"><span>Get the claims right before the traffic</span></h2><p class="lead">Free. FDA and FTC pages opened on January 1, 2027.</p></div>
       <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
     </div>
   </section>
 
   <section class="ms-cost ruled" id="ms-cost" aria-labelledby="ms-cost-h">
     <div class="wrap">
-      <h2 id="ms-cost-h" class="rise"><span>Consultation-deposit and rebooking calculator</span></h2>
-      <p class="lead">Our med spa SEO plans run from $${low} to $${high} a month, plus setup. Calculate break-even using your gross margin after product and provider pay, not top-line ticket price.</p>
+      <h2 id="ms-cost-h" class="rise"><span>The second visit changes the sum</span></h2>
+      <p class="lead">Use margin after product and provider pay. Plans are $${low} to $${high} a month, plus setup.</p>
       <div class="ms-cost__in">
         <form id="ms-sum" class="ms-sum" novalidate>
           <h3>Would it pay for your clinic?</h3>
@@ -224,20 +184,56 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="ms-ask ruled" aria-labelledby="ms-ask-h">
+  <section class="ms-proof ruled" aria-labelledby="ms-proof-h">
     <div class="wrap">
-      <h2 id="ms-ask-h" class="rise"><span>Ask every med spa SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="ms-proof-h" class="rise"><span>A reply mid-treatment, and a nudge months later</span></h2>
+      <p class="lead">The missed-call text is in every plan. Deposit links and rebooking texts come with Growth.</p>
+      <div class="ms-screens">
+        <figure><div aria-hidden="true">${consultSms}</div><figcaption><h3>Consultation inquiry while injecting</h3><p>Gives honest downtime and, on Growth, sends the deposit link.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${rebookSms}</div><figcaption><h3>Four-month rebooking reminder</h3><p>Reminds a past client when it may be time. Comes with Growth.</p></figcaption></figure>
+      </div>
+      <p class="ms-src">Oakridge Aesthetic Studio, Elena Vance, and Jordan Kim are made-up examples showing how our follow-up works.</p>
+    </div>
+  </section>
+
+  <section class="ms-what ruled" aria-labelledby="ms-what-h">
+    <div class="wrap">
+      <h2 id="ms-what-h" class="rise"><span>Is your clinic ready?</span></h2>
+      <p class="ms-big">Med spa SEO is the work of showing up when someone nearby searches for a treatment you offer.</p>
+      <div class="ms-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You would take repeat clients over voucher buyers","You have your own before and after photos, with consent","Someone follows up the same day"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="ms-wait">
+            <li>Missed calls wait until tomorrow. Fix that first</li>
+            <li>Rooms are empty Friday. Use ads</li>
+            <li>Returning clients were never asked for a review</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ms-months ruled" aria-labelledby="ms-months-h">
+    <div class="wrap">
+      <h2 id="ms-months-h" class="rise"><span>The first three months</span></h2>
+      <p class="lead">It starts with a free 30-minute call.</p>
+      <div class="ms-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="ms-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from med spa owners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Clinic owners ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("ind").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};

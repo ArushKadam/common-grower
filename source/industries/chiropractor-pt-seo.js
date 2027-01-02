@@ -34,18 +34,18 @@ const VISITS=[
 ];
 
 const MONTHS=[
- ["Month 1","Google profile, tracking and core pages","We verify Chiropractor and Physical Therapy Clinic categories, enable missed-call text-back while providers are in rooms, and tune your top five condition and evaluation pages."],
- ["Month 2","Condition, rehab and direct-access pages","We build separate pages for sciatica, post-op rehab, sports injuries, and maintenance care, written in plain, evidence-grounded language."],
- ["Month 3","Evaluations, care-plan tracking and reviews","We review which searches turned into completed multi-visit care plans, refine pages near page one, and build compliant review requests."]
+ ["Month 1","Both categories, one phone","Chiropractor and physical therapy clinic categories where they are true, Yelp matched, missed-call text-back on, and five services agreed."],
+ ["Month 2","A page per complaint","We work pages such as sciatica, post-surgical rehab and sports injuries, checked by your clinicians, plus two articles."],
+ ["Month 3","Did they finish the plan?","We go through the dashboard with you, ask which callers started and kept a care plan, and shift the pages toward those."]
 ];
 
 const FIRST=[
- ["Run the three visit searches yourself",`Use our <a href="index.html#free-check">free check</a> for acute back pain, post-op physical therapy, and sports mobility in your town. See where hospital directories sit above your clinic.`],
- ["Keep clinical claims aligned with NIH evidence",`Avoid promising cures for unrelated systemic diseases. Stick to what clinical evidence supports, as outlined in the ${out("https://www.nccih.nih.gov/health/chiropractic-in-depth","NIH NCCIH overview of chiropractic care")}.`],
- ["Check Google guidance before hiring any agency",`Read ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google Search Central")} so you know how search rankings work and why you should avoid any company promising guaranteed #1 placement.`],
- ["Explain direct access and insurance on every page","Patients often delay booking because they think they need a physician referral first. State your state direct-access rules and accepted plans near the top."],
- ["Separate acute relief from long-term rehab","Put urgent back and neck pain, post-surgical physical therapy, and recurring wellness visits on separate pages with distinct calls to action."],
- ["Send an automatic text when providers are hands-on","You cannot step out of an adjustment or manual therapy session to answer the front desk. A quick text holds the patient until you call back."]
+ ["Answer the referral question out loud","Many people wait because they think a doctor must send them. State your state's direct-access rule and the plans you take, near the top."],
+ ["Claim only what the evidence supports",`No cures for unrelated disease. The ${out("https://www.nccih.nih.gov/health/chiropractic-in-depth","NIH's overview of chiropractic care")} is a sober place to check.`],
+ ["Write down the first visit","What you examine, how long it takes, what to wear and what it costs."],
+ ["Split today's pain from eight weeks of rehab","They are different searches and different buttons."],
+ ["Search your town three ways","Use our <a href=\"index.html#free-check\">free check</a> for back pain, post-surgery physical therapy and sports mobility."],
+ ["Read before you hire",`${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google's page on hiring an SEO")} warns you off anyone promising first place.`]
 ];
 
 const PAGE_JS=()=>{
@@ -130,12 +130,15 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
  const rehabSms=phone("3:05","Nadia Cruz","3:02 PM",[[1,"Hi Nadia, checking in after week 3 of shoulder rehab. Ready to lock in next week's two sessions?"],[0,"Yes, Tuesday and Friday mornings work best."],[1,"Both 9:00 AM spots are saved for you. See you Tuesday."],[0,"Thank you."]], "Confirmed: Tue &amp; Fri 9 AM");
 
  const FAQ=[
-  ["How much does chiropractor and physical therapy SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} for Google and Yelp profile cleanup, five core service pages, two articles a month, and missed-call text-back. Ad spend on our top tier is extra.`],
-  ["How long does chiro and PT SEO take to bring new evaluations?",`Plan on months, not days. Google Business Profile fixes can lift Map visibility sooner, while condition and post-op rehab pages often take several months in crowded metro areas.`],
-  ["Should chiropractic care and physical therapy share one page or have separate pages?",`Give each condition and service track its own page. A patient searching for sciatica relief today and a patient searching for post-ACL physical therapy want very different answers.`],
-  ["Does my clinic need a blog full of generic posture tips?",`No. One clear page explaining your first-visit exam, direct-access rules, insurance acceptance, and condition roadmap outperforms dozens of thin blog posts.`],
-  ["Should we run Google Ads or SEO first?",`If treatment rooms have open hours next week, run targeted search ads alongside fast missed-call text-back. Build SEO alongside ads so organic Map and search calls reduce your cost per care plan.`],
-  ["Can you guarantee first place on Google for chiropractor or PT searches?",`No. Nobody controls Google rankings. Our top plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your invoice, not a claim that we control Google.`]
+  ["What does chiropractor and physical therapy SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}: profiles, five service pages, two articles a month and missed-call text-back. Ad spend on the top tier is extra. <a href="index.html#pricing">Every plan</a>.`],
+  ["Which clinics have you worked with?","None yet. You would be our first. Oakridge Spine and PT, Devon Brooks and Nadia Cruz are made up."],
+  ["When will new evaluations arrive?",`Plan on months. Profile fixes can show before condition pages do.`],
+  ["One page for both disciplines?",`Give each complaint and service its own. A sciatica searcher and an ACL rehab patient want different things.`],
+  ["Do we need a blog of posture tips?",`One clear page on the first visit, referrals and insurance is worth more than dozens of thin posts.`],
+  ["Open hours next week. Ads or SEO?","Ads for next week, with a text on missed calls. SEO for later months."],
+  ["Can you promise first place?","No. Nobody controls Google. The top plan has a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free."],
+  ["Will you help the clinic across town too?","City exclusivity comes only with Dominate."],
+  ["What do we keep?","Your website, domain, pages and primary ownership of your Google Business Profile."]
  ];
 
  const url="https://marcoseo.com/chiropractor-pt-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
@@ -151,46 +154,25 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   ["What do I own if I leave?",`Your website, your domain, your condition pages, and primary ownership of your Google Business Profile remain yours.`]
  ];
 
- return head("Chiropractor & Physical Therapy SEO | MarcoSEO","Chiropractor and physical therapy SEO that turns acute pain, post-op rehab and mobility searches into booked care plans. See visit toggles, care-plan math and free checks.","Chiropractor and PT SEO for booked care plans",
+ return head("Chiropractor & Physical Therapy SEO | MarcoSEO","Chiropractor and physical therapy SEO: pages for pain, rehab and maintenance visits, clear referral rules and what a full care plan is worth.","Chiropractor and PT SEO for pain and rehab",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("ind")+`
 <main id="main" class="chiro">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Chiropractor and PT SEO for clinics that want booked care plans.</h1>
-        <p>MarcoSEO helps chiropractic clinics and physical therapy practices show up on Google Maps, local search and ChatGPT when someone wakes up with back pain, starts post-op rehab or wants ongoing mobility care, then answers missed calls while providers are with patients.</p>
+        <h1>Chiropractor and PT SEO for pain, rehab and upkeep visits.</h1>
+        <p>We help people with a sore back or a new knee find your clinic on Google, and text back calls that ring while you are with a patient.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="ch-from">Plans from $${low} a month. <a href="#ch-cost">See what it has to earn</a></p>
+        <p class="ch-from">Plans from $${low} a month. <a href="#ch-cost">Work out what a care plan is worth</a></p>
       </div>
       ${serpScreen}
     </div>
   </section>
 
-  <section class="ch-what ruled" aria-labelledby="ch-what-h">
-    <div class="wrap">
-      <h2 id="ch-what-h" class="rise"><span>What is chiropractor and PT SEO?</span></h2>
-      <p class="ch-big">It is the work that puts your clinic in front of local patients searching for acute pain relief, post-surgical rehab, and ongoing mobility care, without relying solely on physician referrals or ad clicks.</p>
-      <div class="ch-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You have evaluation slots open each week for new care plans","Your clinic clearly states insurance, cash rates, and referral rules","You can build momentum over months rather than expecting instant clicks"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="ch-wait">
-            <li>Front-desk voicemails wait until the next morning. Fix phone follow-up first</li>
-            <li>You need new patients on the table this Thursday. Use paid ads, not SEO alone</li>
-            <li>Your Google profile has fewer than 15 patient reviews. Collect those first, they are free</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="ch-toggle ruled" aria-labelledby="ch-toggle-h">
     <div class="wrap">
-      <h2 id="ch-toggle-h" class="rise"><span>Acute pain vs rehab vs maintenance visits</span></h2>
-      <p class="lead">Switch between the three visit types below to see what patients search, what belongs on that page, and how to reply when your team misses their call.</p>
+      <h2 id="ch-toggle-h" class="rise"><span>Which patient is on the other end?</span></h2>
+      <p class="lead">Pick a visit type: the search, the page and the first text.</p>
       <div class="ch-tabs" role="group" aria-label="Visit type toggle">
         ${VISITS.map((v,i)=>`<button type="button" aria-pressed="${i==0?"true":"false"}" data-query="${v.query}" data-mind="${v.mindset}" data-page="${v.page}" data-reply="${v.reply}" data-list='${JSON.stringify(v.points)}'>${v.label}</button>`).join("")}
       </div>
@@ -216,39 +198,10 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="ch-months ruled" aria-labelledby="ch-months-h">
-    <div class="wrap">
-      <h2 id="ch-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">A plain sequence designed around clinic evaluations and multi-week patient recovery.</p>
-      <div class="ch-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="ch-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
-    </div>
-  </section>
-
-  <section class="ch-proof ruled" aria-labelledby="ch-proof-h">
-    <div class="wrap">
-      <h2 id="ch-proof-h" class="rise"><span>Hands-on providers cannot answer the desk phone</span></h2>
-      <p class="lead">Whether a patient has sudden lower-back pain or is booking week four of shoulder rehab, a quick text keeps them on your schedule instead of calling the clinic down the street.</p>
-      <div class="ch-screens">
-        <figure><div aria-hidden="true">${acuteSms}</div><figcaption><h3>Acute back pain caught between visits</h3><p>Holds a same-day evaluation slot and sends the intake form link right away.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${rehabSms}</div><figcaption><h3>Rehab care-plan check-in</h3><p>Keeps multi-week physical therapy patients from dropping off mid-plan.</p></figcaption></figure>
-      </div>
-      <p class="ch-src">Oakridge Spine and PT, Devon Brooks, and Nadia Cruz are made-up examples showing how our follow-up works.</p>
-    </div>
-  </section>
-
-  <section class="ch-first ruled" aria-labelledby="ch-first-h">
-    <div class="wrap ch-split">
-      <div><h2 id="ch-first-h" class="rise"><span>Six free things before you pay anyone</span></h2><p class="lead">All free. External NIH and Google Search Central links verified on January 1, 2027.</p></div>
-      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
-    </div>
-  </section>
-
   <section class="ch-cost ruled" id="ch-cost" aria-labelledby="ch-cost-h">
     <div class="wrap">
-      <h2 id="ch-cost-h" class="rise"><span>Care-plan break-even calculator</span></h2>
-      <p class="lead">Our chiropractor and PT SEO plans run from $${low} to $${high} a month, plus setup. Measure against your profit across a full care plan, not a single copay.</p>
+      <h2 id="ch-cost-h" class="rise"><span>Count the whole plan, not one copay</span></h2>
+      <p class="lead">Use profit per visit and visits per plan. Our plans are $${low} to $${high} a month, plus setup.</p>
       <div class="ch-cost__in">
         <form id="ch-sum" class="ch-sum" novalidate>
           <h3>Would it pay for your clinic?</h3>
@@ -275,20 +228,63 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="ch-ask ruled" aria-labelledby="ch-ask-h">
+  <section class="ch-first ruled" aria-labelledby="ch-first-h">
+    <div class="wrap ch-split">
+      <div><h2 id="ch-first-h" class="rise"><span>Fix what stops a patient from booking</span></h2><p class="lead">Free. NIH and Google pages opened on January 1, 2027.</p></div>
+      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
+    </div>
+  </section>
+
+  <section class="ch-proof ruled" aria-labelledby="ch-proof-h">
     <div class="wrap">
-      <h2 id="ch-ask-h" class="rise"><span>Ask every chiro and PT SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="ch-proof-h" class="rise"><span>Your hands are on a patient</span></h2>
+      <p class="lead">Starter sends a text when a call is missed. Care-plan reminders come with Growth.</p>
+      <div class="ch-screens">
+        <figure><div aria-hidden="true">${acuteSms}</div><figcaption><h3>Acute back pain caught between visits</h3><p>Offers a time. Booking links come with Growth.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${rehabSms}</div><figcaption><h3>Rehab care-plan check-in</h3><p>A nudge for a patient partway through. Comes with Growth.</p></figcaption></figure>
+      </div>
+      <p class="ch-src">Oakridge Spine and PT, Devon Brooks, and Nadia Cruz are made-up examples showing how our follow-up works.</p>
+    </div>
+  </section>
+
+  <section class="ch-months ruled" aria-labelledby="ch-months-h">
+    <div class="wrap">
+      <h2 id="ch-months-h" class="rise"><span>What we do first, second, third</span></h2>
+      <p class="lead">After a free 30-minute call.</p>
+      <div class="ch-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="ch-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
+    </div>
+  </section>
+
+  <section class="ch-what ruled" aria-labelledby="ch-what-h">
+    <div class="wrap">
+      <h2 id="ch-what-h" class="rise"><span>Should your clinic do this now?</span></h2>
+      <p class="ch-big">Chiropractor and PT SEO is the work of being found by people searching about their own pain or recovery, not only those a doctor sends.</p>
+      <div class="ch-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You have evaluation slots open","You can state insurance, cash rates and referral rules","You can wait months"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="ch-wait">
+            <li>Voicemails wait overnight. Fix that first</li>
+            <li>You need patients by Thursday. Use ads</li>
+            <li>Patients who got better were never asked for a review</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from clinic owners</span></h2>
+      <h2 id="quick-h" class="rise"><span>Clinic owners ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("ind").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};
