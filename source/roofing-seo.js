@@ -4,23 +4,23 @@
 const out=(url,words)=>`<a href="${url}" target="_blank" rel="noopener">${words}<span class="vh"> (opens in a new tab)</span></a>`;
 
 const CALLS=[
- ["roof leak repair near me","Water is coming in","They need a roofer today, not a brochure.",["A phone number they can tap at the top","Whether you cover active tarping and flashing repairs","Your inspection fee and how fast a truck can arrive"]],
- ["metal roof vs architectural shingles","They are planning a replacement","They are weighing lifespan, heat and total price.",["When standing seam makes sense over shingles","Rough installed range and what moves the number","Photos of both finishes on real homes you roofed"]],
- ["new roof replacement cost","They are getting three quotes","The cheapest quote often hides tear-off or decking costs.",["What is included: tear-off, underlayment, flashing and permit fees","How plywood replacement is priced per sheet if rot shows up","Roofing warranty terms on labor versus shingles"]],
- ["hail damage roof inspection","A storm just rolled through","They want an honest yes or no, not a storm chaser.",["Clear sign that you work in town year-round","Your state license number and local permit process","How an inspection works before anyone talks insurance"]]];
+ ["roof leak repair near me","Water is in the house","They will call whoever answers.",["A number to tap","Whether you tarp, and how soon","What the visit costs"]],
+ ["hail damage roof inspection","The morning after a storm","Strangers are already knocking on doors. They want a roofer who will still be in town next year.",["Your address and how long you have worked there","Your license number","What happens at the inspection before anyone mentions insurance"]],
+ ["new roof replacement cost","Three quotes on the table","The low one may leave things out.",["Tear-off, underlayment, flashing and permit, each named","What a sheet of rotten plywood adds","Your labor warranty, apart from the shingle maker's"]],
+ ["metal roof vs architectural shingles","Still choosing the roof","Weeks from calling anyone, and reading.",["Where standing seam is worth it and where it is not","A rough range, and what moves it","Both finishes on houses you roofed"]]];
 
 const MONTHS=[
- ["Month 1","Google profile, tracking and first pages","We claim or clean up your Google Business Profile, verify your service area, turn on missed-call text-back, and build or rewrite your top five service pages around roof repair, replacement, and materials."],
- ["Month 2","Material, replacement and city pages","We publish honest replacement cost and material pages (shingles, metal, flat roofs), build city pages only where you have real work to show, and add fresh roof photos from recent jobs."],
- ["Month 3","Calls, reviews and search fixes","We review call logs, check which searches brought actual roof estimates, expand post-job review requests, and tighten pages that sit just below page one."]];
+ ["Month 1","Profile, phone and your five","We fix your Google and Yelp profiles and service area, turn on missed-call text-back and agree the five services, most often repair, replacement and your main materials."],
+ ["Month 2","Pages with your own roofs on them","We work on those five pages using photos from your recent jobs, and publish the first of two articles a month."],
+ ["Month 3","Did estimates follow?","We look at calls, reviews and rankings on your dashboard, ask you which calls became estimates, and fix the pages that brought none."]];
 
 const FIRST=[
- ["Run the two core searches yourself",`Use our <a href="index.html#free-check">free check</a> twice: once for roof leak repair and once for roof replacement in your town. See whether you show up on Google Maps for one and miss the other.`],
- ["Show your state license and local permit steps",`Put your contractor license number (such as California's ${out("https://www.cslb.ca.gov/About_Us/Library/Licensing_Classifications/","CSLB C-39 Roofing Contractor")} license) in plain text and explain local permitting, like how ${out("https://www.sanramon.ca.gov/our_city/departments_and_divisions/community_development/building_and_safety_services","San Ramon handles building permits online")}. Local proof beats generic city pages.`],
- ["Back material claims with real sources",`If you install reflective or cool-roof systems, link claims to primary data instead of guessing. The ${out("https://www.epa.gov/heatislands/using-cool-roofs-reduce-heat-islands","US EPA notes")} that cool roofs can lower peak indoor temperatures by 2.2 to 5.9 degrees F in non-air-conditioned buildings.`],
- ["Separate repair, replacement and roof types","Your main Google profile category should be Roofing contractor, with separate website pages for leak repair, full replacement, metal roofing and flat roofs."],
- ["Ask for a review the day the yard is swept clean","Send a direct Google review link right after final cleanup and magnet sweep. Never trade a discount or gift card for a review."],
- ["Answer missed calls by text while crews are up high","You cannot pick up the phone on a steep pitch. Set an automatic text reply asking for their address and a photo of the leak or roof line."]];
+ ["Put your license where it can be checked",`Homeowners wary of storm chasers look for it. In California roofing is a ${out("https://www.cslb.ca.gov/About_Us/Library/Licensing_Classifications/","C-39 license")}.`],
+ ["Say how permits work in your towns",`One line per town you serve. Link the office, for example how ${out("https://www.sanramon.ca.gov/our_city/departments_and_divisions/community_development/building_and_safety_services","San Ramon handles building permits")}.`],
+ ["Photograph the next five roofs","Before, decking, after. No stock pictures."],
+ ["Check cool-roof claims before you print them",`The ${out("https://www.epa.gov/heatislands/using-cool-roofs-reduce-heat-islands","EPA says")} cool roofs can lower peak indoor temperatures by 2.2 to 5.9 degrees F in buildings without air conditioning. Say no more than your source does.`],
+ ["Search your town twice","Our <a href=\"index.html#free-check\">free check</a> works for roof leak repair and again for roof replacement. Repair and replacement can rank very differently."],
+ ["Ask for the review after the magnet sweep","The yard is clean and the roof is on. Send the link then, with nothing offered for it."]];
 
 const PAGE_JS=()=>{
  const f=document.getElementById("rf-sum"),say=document.getElementById("rf-out");
@@ -39,105 +39,70 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("roofing-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
-  ["How much does a roofing SEO agency cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and includes Google and Yelp profile cleanup, five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra.`],
-  ["How long does roofing SEO take to bring calls?",`Plan on months, not days. Google Business Profile fixes can help Map visibility sooner, while new roof replacement and city pages often take several months in competitive towns.`],
-  ["Should a roofer run Google Ads or SEO first?",`If storm damage or a slow week means you need calls right now, start with ads and pair them with fast lead response. Build SEO alongside ads so you own steady organic traffic without paying for every click.`],
-  ["Do leak repair and roof replacement need separate pages?",`Yes. A homeowner with water dripping around chimney flashing and a homeowner pricing a 20-year tear-off type different searches and ask different questions.`],
-  ["What should city pages include for roofers?",`Only build a town page where you have real proof to share: roof photos from that town, common roof styles or slopes there, license details and local permitting steps. Never duplicate ten pages with only the city name changed.`],
-  ["Can you guarantee first place on Google for roofing searches?",`No. Nobody controls Google rankings. Our Dominate plan includes a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your invoice, not a claim that we control Google.`]];
+  ["What does a roofing SEO agency charge?",`We charge $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}, with Google and Yelp profiles, five service pages, two articles a month and missed-call text-back. Ad spend on Dominate is extra. <a href="index.html#pricing">All plans are here</a>.`],
+  ["Do you have roofing clients?","Not yet. You would be our first. Oakridge Roofing Co. and the screens on this page are made up."],
+  ["When will the phone ring more?",`Nobody can give you a date. Profile fixes can show early. Replacement pages in a crowded town often take several months.`],
+  ["A storm hit yesterday. Is SEO the answer?","No. Run ads this week and answer every call. Build your own pages for the storms after this one."],
+  ["Will you make me a page for every town?",`City pages come with Growth, and only for towns where you have roofs to show. Ten copies with the town name changed help no one.`],
+  ["Can one page cover repairs and replacement?",`It is better not to. Someone with a drip at the chimney and someone planning a tear-off are asking different things.`],
+  ["Can you guarantee the top spot?",`No, and you should ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","be wary of anyone who does")}. Dominate has a billing guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free.`],
+  ["What about the roofer down the road?","Only Dominate includes city exclusivity. On Starter and Growth we do not promise it."],
+  ["What do I own if we part ways?","Your website, domain, pages and primary ownership of your Google Business Profile."]];
 
  const url="https://marcoseo.com/roofing-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
   {"@type":"Service",name:"Roofing SEO",serviceType:"Search engine optimization and local lead follow-up for roofing companies",url,areaServed:"US",provider:{"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"}},
   {"@type":"FAQPage",mainEntity:FAQ.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
 
- const ANSWERS=[
-  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on Dominate. <a href="index.html#pricing">Every plan and full feature list</a> sits in the open on our home page.`],
-  ["Which roofing companies have you done this for?","None yet. You would be our first roofing client. Oakridge Roofing Co. and every screen on this page are made-up examples. On the call, we inspect your live rankings and show what we would fix first."],
-  ["Will you guarantee top rankings on Google?",`No. Google Search Central says plainly to ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","be wary of guarantees of #1 rankings")}. Dominate covers your next month if you are not in the Maps top 3 in 90 days.`],
-  ["Will you also work with another roofer in my town?","City exclusivity comes with our Dominate plan only. Starter and Growth do not lock out a competitor across town, so check before choosing a tier."],
-  ["What do I own if I ever leave?",`Your website, your domain, your pages and primary ownership of your Google Business Profile stay yours.`]];
-
  // Reuse MarcoSEO's Oakridge Roofing screens on Home (SERP with Oakridge Roofing Co., Roof Repair Guide card, and Nathan Miller leak SMS)
  const serpScreen=serp.replace(/<source[^>]*>/,"");
 
- return head("Roofing SEO Agency for Roofers | MarcoSEO","Roofing SEO that turns roof leaks, storm inspections and full replacements into booked estimates. See real plan prices, months 1 to 3 work and free checks.","Roofing SEO for roofers who want booked jobs",
+ return head("Roofing SEO Agency for Roofers | MarcoSEO","Roofing SEO for leak, storm and replacement searches: what homeowners check before calling, six free fixes and what our plans cost.","Roofing SEO for leaks, storms and new roofs",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("roofing")+`
 <main id="main" class="roofing">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Roofing SEO for roofers who want booked jobs.</h1>
-        <p>MarcoSEO helps residential and commercial roofing companies show up on Google Maps, local search and ChatGPT when a roof leaks or a homeowner prices a replacement, then texts missed calls back while your crew is on the roof.</p>
+        <h1>Roofing SEO for leaks, storm damage and new roofs.</h1>
+        <p>We help homeowners and building owners near you find your roofing company on Google, and send a text when you miss their call.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="rf-from">Plans from $${low} a month. <a href="#rf-cost">See what it has to earn</a></p>
+        <p class="rf-from">Plans from $${low} a month. <a href="#rf-cost">Check if one job covers it</a></p>
       </div>
       ${serpScreen}
     </div>
   </section>
 
-  <section class="rf-what ruled" aria-labelledby="rf-what-h">
-    <div class="wrap">
-      <h2 id="rf-what-h" class="rise"><span>What is roofing SEO?</span></h2>
-      <p class="rf-big">Roofing SEO is the work that puts your company in front of local homeowners when they search for leak repair, storm damage inspections or a new roof, without buying shared leads from a directory.</p>
-      <div class="rf-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You want direct estimate calls instead of shared aggregator leads","You have photos from real roofs your crew installed or repaired","You have room on the schedule and can plan a few months ahead"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="rf-wait">
-            <li>Calls already go to voicemail during busy weeks. Fix call pickup first</li>
-            <li>You need trucks busy next Monday. Start with ads, not SEO alone</li>
-            <li>Your Google profile has fewer than 10 reviews. Collect those first, they are free</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="rf-calls ruled" aria-labelledby="rf-calls-h">
     <div class="wrap">
-      <h2 id="rf-calls-h" class="rise"><span>Four searches, four different pages</span></h2>
-      <p class="lead">One "Roofing Services" page cannot answer every homeowner well. Put each core job on its own page.</p>
+      <h2 id="rf-calls-h" class="rise"><span>What a homeowner is checking before they call you</span></h2>
+      <p class="lead">Four people, four worries. Give each a page.</p>
       <ol>${CALLS.map(([q,t,w,a])=>`<li><p class="rf-q">${I("search")}<span>${q}</span></p><div><h3>${t}</h3><p>${w}</p></div><ul class="ticks">${a.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></li>`).join("")}</ol>
-    </div>
-  </section>
-
-  <section class="rf-months ruled" aria-labelledby="rf-months-h">
-    <div class="wrap">
-      <h2 id="rf-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">No vague retainers. Here is the exact order we work through once you start.</p>
-      <div class="rf-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="rf-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
-    </div>
-  </section>
-
-  <section class="rf-proof ruled" aria-labelledby="rf-proof-h">
-    <div class="wrap">
-      <h2 id="rf-proof-h" class="rise"><span>Built to earn the click and keep the call</span></h2>
-      <p class="lead">Content brings the homeowner in. Fast text follow-up keeps them from dialing the next roofer on Google Maps.</p>
-      <div class="rf-screens">
-        <figure><div aria-hidden="true">${shots.content}</div><figcaption><h3>Local roof repair guides</h3><p>Clear answers and real photos of issues homeowners spot from the yard or ceiling.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${shots.follow}</div><figcaption><h3>Instant missed-call text-back</h3><p>When a leak call hits at night or while you are on a ladder, a reply goes out right away.</p></figcaption></figure>
-      </div>
-      <p class="rf-src">Oakridge Roofing Co., Roof Repair Guide and Nathan Miller are made-up examples showing how our system works.</p>
     </div>
   </section>
 
   <section class="rf-first ruled" aria-labelledby="rf-first-h">
     <div class="wrap rf-split">
-      <div><h2 id="rf-first-h" class="rise"><span>Do these six things before you pay anyone</span></h2><p class="lead">All free. External sources verified on January 1, 2027.</p></div>
+      <div><h2 id="rf-first-h" class="rise"><span>Prove you are a real local roofer, for free</span></h2><p class="lead">Sources opened on January 1, 2027.</p></div>
       <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
+    </div>
+  </section>
+
+  <section class="rf-proof ruled" aria-labelledby="rf-proof-h">
+    <div class="wrap">
+      <h2 id="rf-proof-h" class="rise"><span>A page that answers, and a text when you cannot</span></h2>
+      <p class="lead">The first shows a guide. The second shows Starter's missed-call text.</p>
+      <div class="rf-screens">
+        <figure><div aria-hidden="true">${shots.content}</div><figcaption><h3>Local roof repair guides</h3><p>What a homeowner can see from the yard or ceiling, and what it means.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${shots.follow}</div><figcaption><h3>Instant missed-call text-back</h3><p>You are on a ladder. The caller still gets a reply.</p></figcaption></figure>
+      </div>
+      <p class="rf-src">Oakridge Roofing Co., Roof Repair Guide and Nathan Miller are made-up examples showing how our system works.</p>
     </div>
   </section>
 
   <section class="rf-cost ruled" id="rf-cost" aria-labelledby="rf-cost-h">
     <div class="wrap">
-      <h2 id="rf-cost-h" class="rise"><span>What roofing SEO costs, and what it has to earn</span></h2>
-      <p class="lead">Our roofing SEO plans run from $${low} to $${high} a month, plus setup. Measure against your profit per job, not revenue.</p>
+      <h2 id="rf-cost-h" class="rise"><span>How many roofs pay for it?</span></h2>
+      <p class="lead">Use profit per job, not the contract price. Plans are $${low} to $${high} a month, plus setup.</p>
       <div class="rf-cost__in">
         <form id="rf-sum" class="rf-sum" novalidate>
           <h3>Would it pay for you?</h3>
@@ -162,20 +127,44 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="rf-ask ruled" aria-labelledby="rf-ask-h">
+  <section class="rf-months ruled" aria-labelledby="rf-months-h">
     <div class="wrap">
-      <h2 id="rf-ask-h" class="rise"><span>Ask every roofing SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="rf-months-h" class="rise"><span>The first 90 days with us</span></h2>
+      <p class="lead">It starts with a free 30-minute call.</p>
+      <div class="rf-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="rf-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
+    </div>
+  </section>
+
+  <section class="rf-what ruled" aria-labelledby="rf-what-h">
+    <div class="wrap">
+      <h2 id="rf-what-h" class="rise"><span>Is roofing SEO right for you now?</span></h2>
+      <p class="rf-big">Roofing SEO is the work of being found and believed when someone nearby searches about their roof: your Google profile, reviews, photos and pages.</p>
+      <div class="rf-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["You would sooner own your calls than buy them","Your crews can take photos on the job","You can wait a few months"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="rf-wait">
+            <li>Busy weeks mean missed calls. Sort out who answers</li>
+            <li>Next week's schedule is empty. Start with ads</li>
+            <li>Past customers were never asked for reviews. Ask them first</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from roofing owners</span></h2>
+      <h2 id="quick-h" class="rise"><span>What roofers ask us</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("roofing").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};

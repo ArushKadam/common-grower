@@ -11,23 +11,23 @@ const CHECKLIST=[
  ["rate","Utility net-billing or time-of-use tariff checked","Explains export rates and self-consumption math."]];
 
 const CALLS=[
- ["solar and battery backup cost","They want straight system math","They are sick of generic quote forms that sell their phone number to five call centers.",["What shifts price: kW size, kWh battery storage, main panel upgrade, and roof material","Honest explanation of cash vs loan dealer fees","Photos of real roof arrays and battery wall installs you wired"]],
- ["solar installer near me","They are checking who actually lives locally","Homeowners worry about out-of-state sales dealers shutting down.",["Your contractor license number and physical yard or office location","Proof that your own crew installs and handles warranty service","How interconnection with the local utility works step by step"]],
- ["home battery backup for outages","Grid outages pushed them to search","They want to keep fridges, AC, or medical devices running.",["Critical-load subpanel versus whole-home backup switch","How battery chemistry and inverter sizing behave during a multi-day outage","Clear answer on whether solar panels keep charging when the grid goes down"]],
- ["solar panel removal and reinstall","They need a new roof first","Roofers will not touch the array without a solar contractor.",["Flat or tiered per-panel detach and reset pricing factors","Coordination timeline with their roofing crew","Warranty inspection on racking, flashing, and roof penetrations"]]];
+ ["solar installer near me","Are you really local?","They have heard of sellers who vanished and left a roof with no one to call.",["Your license number and where your yard or office is","That your own crew installs and does warranty work","How the utility hookup goes, step by step"]],
+ ["solar and battery backup cost","What will it really cost?","They are tired of forms that hand their number to a string of sellers.",["What moves the price: system size, battery size, main panel and roof","Cash against a loan, including dealer fees","Photos of arrays and battery walls you wired"]],
+ ["home battery backup for outages","Will the fridge stay on?","An outage sent them looking.",["One backed-up subpanel against the whole house","What happens on day three of an outage","Whether the panels still charge when the grid is down"]],
+ ["solar panel removal and reinstall","Who moves my panels for the new roof?","The roofer will not touch the array, and the date is set.",["What you charge per panel, or by tier","How you work around the roofer's dates","What you check on racking, flashing and roof holes"]]];
 
 const MONTHS=[
- ["Month 1","Google profile, direct quote flow and five core pages","We verify your Google Business Profile categories (Solar energy company, Solar energy contractor), turn on missed-call text-back, and tune five core service pages around solar, battery storage, detach/reset, and service."],
- ["Month 2","Utility rate, battery and city pages","We publish honest pages answering net-billing questions, battery sizing trade-offs, and local permit timelines where your crew installs."],
- ["Month 3","Lead quality audit, reviews and search tuning","We compare direct website inquiries against bought leads, send review links after utility permission to operate, and lift pages hovering near page one."]];
+ ["Month 1","Calls stop slipping","Your Google and Yelp profiles are set up properly, missed-call text-back goes on, and you choose five services: perhaps solar, batteries, panel removal, repair and one more."],
+ ["Month 2","The questions homeowners argue about","We work on those five pages. The two articles a month can take on things like export rates and battery size."],
+ ["Month 3","Your own inquiries next to your bought ones","Put the dashboard's calls beside your lead invoice. We go through both with you and decide what to change."]];
 
 const FIRST=[
- ["Link solar education to federal guidance",`Instead of stretching payback promises, point homeowners to the ${out("https://www.energy.gov/cmei/systems/homeowners-guide-solar","U.S. Department of Energy Homeowner's Guide to Going Solar")} for clear shading, roof, and interconnection basics.`],
- ["Display your solar contractor license and local permits",`Show your license number in plain text (such as California's ${out("https://www.cslb.ca.gov/About_Us/Library/Licensing_Classifications/","CSLB C-46 Solar Contractor")} classification) and explain city inspection and utility interconnection timelines.`],
- ["Run the two core searches from an incognito window","Use our <a href=\"index.html#free-check\">free check</a> for solar installer and home battery installation in your town. Check whether lead-aggregator directories outrank your actual company."],
- ["Put battery readiness questions before the quote button","Adding roof age, utility name, and panel size questions filters out unqualified clicks so surveyors drive to real buyers."],
- ["Ask for reviews after utility permission to operate","Send a direct Google review link once the system is energized and the homeowner sees their monitoring app working. Never trade incentives for reviews."],
- ["Text missed callers instead of sending them to voicemail","If a homeowner calls directly from Google Maps and hits voicemail, they often click a lead-aggregator ad next. Send an instant text offering a direct site-survey callback."]];
+ ["Add up last month's lead bill","Count the leads you paid for and the installs that came from them. That one number tells you what a won job costs now."],
+ ["Point to a neutral guide",`Send homeowners to the ${out("https://www.energy.gov/cmei/systems/homeowners-guide-solar","Department of Energy guide to going solar")} on shade, roofs and hookup. It is more believable than your own payback chart.`],
+ ["Show your license",`Print the number. In California, solar work has its own ${out("https://www.cslb.ca.gov/About_Us/Library/Licensing_Classifications/","C-46 license")}. Say how long inspection and utility approval usually take you.`],
+ ["See who outranks you","Use our <a href=\"index.html#free-check\">free check</a> for solar installer and for home battery in your town. Note which results are lead sellers, not installers."],
+ ["Ask for the review once the system is on","Wait for permission to operate, when they can watch it produce. Offer nothing in return."],
+ ["Reply to missed calls by text","Someone who gets voicemail may tap an ad next. A short text with a callback time costs little."]];
 
 const PAGE_JS=()=>{
  const boxes=[...document.querySelectorAll(".so-chk input[type='checkbox']")];
@@ -70,24 +70,20 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
   if(!plan(id).list.some(x=>x.includes(w)))throw Error("solar-seo.js: the "+id+" plan no longer lists: "+w);
 
  const FAQ=[
-  ["How much does solar SEO cost?",`Our plans run from $${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee} and includes Google and Yelp optimization, five service pages, two articles a month, and missed-call text-back. Ad spend on Dominate is extra.`],
-  ["Can SEO replace bought shared solar leads?",`Not overnight. Plan on months for organic pages to climb while keeping existing channels running. Once your site and Google profile rank locally, direct homeowners call your office directly instead of being auctioned to competitors.`],
-  ["Should solar PV, battery storage and panel detach/reset have separate pages?",`Yes. A homeowner adding backup batteries or looking for solar removal before a roof tear-off searches very different phrases than a first-time solar buyer.`],
-  ["Do you help filter out renters or shaded roofs?",`Yes. Clear readiness questions on your quote pages explain roof age, shading, utility bills, and panel size before anyone books a site survey.`],
-  ["Do you work with another solar installer in my city?",`City exclusivity comes with our Dominate plan only. Starter and Growth do not lock out competing solar companies in your territory.`],
-  ["Can you guarantee first place on Google?",`No. Nobody controls Google rankings. Our Dominate plan includes a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`]];
+  ["What does solar SEO cost?",`$${low} to $${high} a month, plus setup. Starter is $${low} plus ${fee}, for profile setup, five service pages, two articles a month and missed-call text-back. Dominate's ad spend is extra. <a href="index.html#pricing">Every plan is listed here</a>.`],
+  ["Can I stop buying shared leads?",`Not at first. Keep buying while your own pages climb, which takes months. Cut back only when your own inquiries show it is safe.`],
+  ["Who in solar have you worked with?","Nobody yet. You would be our first solar client. The names, texts and lead figures here are made up."],
+  ["Do batteries and panel removal really need their own pages?",`Yes. A homeowner with a roofing date and one shopping for a first system have nothing in common but your panels.`],
+  ["Can the site screen out renters and shaded roofs?",`It can ask about roof age, shade, the power bill and the main panel before anyone books a survey. Some will still slip through.`],
+  ["We also do roofing or electrical. Does that work?","Yes. Each licensed trade gets its own set of pages, so a roofing search does not land on a battery page."],
+  ["Can you promise first place?",`No. ${out("https://developers.google.com/search/docs/fundamentals/do-i-need-seo","Google says no one can")}. Dominate carries a billing guarantee: top 3 on Google Maps in 90 days, or the next month is free.`],
+  ["Is my city mine alone?","Only on Dominate, which includes city exclusivity."],
+  ["If I stop, what do I keep?","The website, the domain, the written guides and primary ownership of your Google Business Profile."]];
 
  const url="https://marcoseo.com/solar-seo.html",plain=t=>t.replace(/<[^>]+>/g,"");
  const ld=JSON.stringify({"@context":"https://schema.org","@graph":[
   {"@type":"Service",name:"Solar SEO",serviceType:"Local SEO and direct lead generation for solar and battery storage installers",url,areaServed:"US",provider:{"@type":"Organization",name:"MarcoSEO",url:"https://marcoseo.com/"}},
   {"@type":"FAQPage",mainEntity:FAQ.map(([n,a])=>({"@type":"Question",name:n,acceptedAnswer:{"@type":"Answer",text:plain(a)}}))}]});
-
- const ANSWERS=[
-  ["What does it cost, and what is extra?",`$${low} to $${high} a month, plus setup. Ad spend is extra on Dominate. <a href="index.html#pricing">Every plan and full feature list</a> is posted on our home page.`],
-  ["Which solar companies have you done this for?","None yet. You would be our first solar client. Every example screen, readiness check, and lead-cost figure on this page is made up. On the call, we inspect your live rankings against lead directories in your market."],
-  ["Will you guarantee top rankings on Google?",`No. Google Search Central warns business owners away from agencies promising #1 rankings. Dominate covers your next month if you are not in the Maps top 3 in 90 days.`],
-  ["Do you work with installers who also do roofing or electrical?",`Yes. When one contractor holds solar, electrical, or roofing licenses, we build distinct service hubs so each trade ranks without confusing Google.`],
-  ["What do I keep if I stop?",`Your website, domain, written guides, and primary ownership of your Google Business Profile stay with you.`]];
 
  const top=shots.follow.match(/^[\s\S]*?(?=<p class="i-when)/)[0].replace("shot--night","so-phone"),bottom=shots.follow.match(/<div class="i-bar[\s\S]*$/)[0].replace("iMessage","Text message");
  const phone=(clock,who,when,lines,done)=>{
@@ -99,8 +95,8 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
 
  const checklist=`<aside class="so-chk" aria-labelledby="so-chk-h">
         <div class="so-chk__head">
-          <h2 id="so-chk-h">Buyer Battery Readiness Checklist</h2>
-          <p>Toggle what a homeowner has ready before requesting a quote to see how your page should respond.</p>
+          <h2 id="so-chk-h">Is this homeowner ready for a visit?</h2>
+          <p>Tick what they have. The note under the list changes.</p>
         </div>
         <div class="so-chk__list">
           ${CHECKLIST.map(([id,label,why],i)=>`<label class="so-chk__item" for="so-c-${id}"><input id="so-c-${id}" type="checkbox"${i<2?" checked":""}><span><b>${label}</b><small>${why}</small></span></label>`).join("\n          ")}
@@ -109,89 +105,31 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
           <p class="so-chk__count" id="so-chk-count">2 of 5 items checked</p>
           <p id="so-chk-status"></p>
         </div>
-        <p class="so-chk__note">Checklist stages are made-up qualification examples to reduce wasted site surveys.</p>
+        <p class="so-chk__note">The stages are made-up examples.</p>
       </aside>`;
 
- return head("Solar SEO for Solar & Battery Installers | MarcoSEO","Solar SEO that brings direct homeowners instead of bought shared leads. Compare direct organic vs shared lead math and see our battery readiness checklist.","Solar SEO for installers tired of shared leads",
+ return head("Solar SEO for Solar & Battery Installers | MarcoSEO","Solar SEO for installers who buy shared leads: compare the bill with your own inquiries, see what four pages need and check what to fix free.","Solar SEO for installers tired of shared leads",
   `<script type="application/ld+json">${ld}</script>\n`+END_FONTS)+nav("solar")+`
 <main id="main" class="solar">
   <section class="duo">
     <div class="duo__in">
       <div class="duo__copy">
-        <h1>Solar SEO that brings direct homeowners instead of shared lead auctions.</h1>
-        <p>MarcoSEO helps solar and battery storage installers rank on Google Maps, local search and ChatGPT, so local homeowners call your office directly instead of getting sold to five competing brokers.</p>
+        <h1>Solar SEO, so fewer of your jobs start as a bought lead.</h1>
+        <p>We help solar and battery installers get found on Google, so more homeowners come to you and not to a company that sells their number.</p>
         <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
-        <p class="so-from">Plans from $${low} a month. <a href="#so-cost">Compare direct vs shared lead math</a></p>
+        <p class="so-from">Plans from $${low} a month. <a href="#so-cost">Compare it with your lead bill</a></p>
       </div>
       ${checklist}
     </div>
   </section>
 
-  <section class="so-what ruled" aria-labelledby="so-what-h">
-    <div class="wrap">
-      <h2 id="so-what-h" class="rise"><span>What is solar and battery SEO?</span></h2>
-      <p class="so-big">Solar SEO puts your local installation company ahead of national lead-broker directories when homeowners research solar panels, battery backup, utility net billing, or panel detach and reset.</p>
-      <div class="so-fit">
-        <div>
-          <h3>It fits you if</h3>
-          <ul class="ticks">${["You install with your own local crew and want to cut reliance on shared leads","You have photos of real arrays, inverters, and battery walls in your service territory","You can plan several months ahead for steady organic inquiry growth"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h3>Wait if</h3>
-          <ul class="so-wait">
-            <li>Calls go unanswered during office hours. Fix phone pickup first</li>
-            <li>You need signed contracts this week. Pair paid search with SEO</li>
-            <li>Your Google profile has fewer than 10 reviews. Ask energized homeowners first, it is free</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="so-calls ruled" aria-labelledby="so-calls-h">
-    <div class="wrap">
-      <h2 id="so-calls-h" class="rise"><span>Four searches, four separate pages</span></h2>
-      <p class="lead">Homeowners buying backup batteries and homeowners replacing a roof under existing panels need very different answers.</p>
-      <ol>${CALLS.map(([q,t,w,a])=>`<li><p class="so-q">${I("search")}<span>${q}</span></p><div><h3>${t}</h3><p>${w}</p></div><ul class="ticks">${a.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></li>`).join("")}</ol>
-    </div>
-  </section>
-
-  <section class="so-months ruled" aria-labelledby="so-months-h">
-    <div class="wrap">
-      <h2 id="so-months-h" class="rise"><span>What happens in months 1 to 3</span></h2>
-      <p class="lead">Clear milestones built around direct homeowner trust and local utility rules.</p>
-      <div class="so-grid3">
-        ${MONTHS.map(([m,t,d])=>`<article class="so-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
-      </div>
-    </div>
-  </section>
-
-  <section class="so-proof ruled" aria-labelledby="so-proof-h">
-    <div class="wrap">
-      <h2 id="so-proof-h" class="rise"><span>Capture the inquiry before a broker resells it</span></h2>
-      <p class="lead">When a homeowner calls from Google Maps and nobody picks up, an instant text keeps them talking to your office.</p>
-      <div class="so-phones">
-        <figure><div aria-hidden="true">${batterySms}</div><figcaption><h3>Battery add-on triage</h3><p>Collects utility name and panel count over text before scheduling a designer.</p></figcaption></figure>
-        <figure><div aria-hidden="true">${detachSms}</div><figcaption><h3>Solar detach and reset booking</h3><p>Captures the roofer timeline and books the walk-through right away.</p></figcaption></figure>
-      </div>
-      <p class="so-src">Rachel Kim and Trevor Brooks are made-up examples showing how missed-call text-back works.</p>
-    </div>
-  </section>
-
-  <section class="so-first ruled" aria-labelledby="so-first-h">
-    <div class="wrap so-split">
-      <div><h2 id="so-first-h" class="rise"><span>Do these six things before you pay anyone</span></h2><p class="lead">All free. External sources verified on January 1, 2027.</p></div>
-      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
-    </div>
-  </section>
-
   <section class="so-cost ruled" id="so-cost" aria-labelledby="so-cost-h">
     <div class="wrap">
-      <h2 id="so-cost-h" class="rise"><span>Direct organic lead vs bought shared lead calculator</span></h2>
-      <p class="lead">Our solar SEO plans run from $${low} to $${high} a month, plus setup. Compare your monthly shared-lead invoice against what direct installs need to break even.</p>
+      <h2 id="so-cost-h" class="rise"><span>What do bought leads cost you per install?</span></h2>
+      <p class="lead">Put in your own lead bill. Then see how many installs a plan from $${low} to $${high} a month, plus setup, has to bring.</p>
       <div class="so-cost__in">
         <form id="so-sum" class="so-sum" novalidate>
-          <h3>Compare direct SEO against shared leads</h3>
+          <h3>Your leads and our plan</h3>
           <label for="so-p">MarcoSEO Plan</label>
           <select id="so-p" name="plan">${plans.map(p=>`<option data-month="${p.price-SALE}" data-setup="${setup(p)}">${p.name}, $${now(p)}</option>`).join("")}</select>
           <div class="so-pair">
@@ -219,20 +157,71 @@ module.exports=({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS
     </div>
   </section>
 
-  <section class="so-ask ruled" aria-labelledby="so-ask-h">
+  <section class="so-calls ruled" aria-labelledby="so-calls-h">
     <div class="wrap">
-      <h2 id="so-ask-h" class="rise"><span>Ask every solar SEO agency these five questions</span></h2>
-      <p class="lead">Ask us on the call too. Here are our answers before we meet.</p>
-      <dl>${ANSWERS.map(([q,a])=>`<div><dt>${q}</dt><dd>${a}</dd></div>`).join("")}</dl>
+      <h2 id="so-calls-h" class="rise"><span>What homeowners want to know before they call</span></h2>
+      <p class="lead">Each of these four deserves its own page.</p>
+      <ol>${CALLS.map(([q,t,w,a])=>`<li><p class="so-q">${I("search")}<span>${q}</span></p><div><h3>${t}</h3><p>${w}</p></div><ul class="ticks">${a.map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul></li>`).join("")}</ol>
+    </div>
+  </section>
+
+  <section class="so-proof ruled" aria-labelledby="so-proof-h">
+    <div class="wrap">
+      <h2 id="so-proof-h" class="rise"><span>The callers who found you themselves</span></h2>
+      <p class="lead">They were never for sale, so do not lose them to voicemail. Starter sends the first text and you take over.</p>
+      <div class="so-phones">
+        <figure><div aria-hidden="true">${batterySms}</div><figcaption><h3>Adding a battery</h3><p>Utility name and panel count, before a designer gives up an afternoon.</p></figcaption></figure>
+        <figure><div aria-hidden="true">${detachSms}</div><figcaption><h3>Panels off for a new roof</h3><p>The roofer's date is the first thing to learn.</p></figcaption></figure>
+      </div>
+      <p class="so-src">Rachel Kim and Trevor Brooks are made-up examples showing how missed-call text-back works.</p>
+    </div>
+  </section>
+
+  <section class="so-first ruled" aria-labelledby="so-first-h">
+    <div class="wrap so-split">
+      <div><h2 id="so-first-h" class="rise"><span>Before you sign with any agency, including us</span></h2><p class="lead">Six free jobs. Sources opened on January 1, 2027.</p></div>
+      <ol>${FIRST.map(([t,p])=>`<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ol>
+    </div>
+  </section>
+
+  <section class="so-what ruled" aria-labelledby="so-what-h">
+    <div class="wrap">
+      <h2 id="so-what-h" class="rise"><span>What solar SEO can and cannot do</span></h2>
+      <p class="so-big">Solar SEO is the work of showing up on Google when a homeowner looks for panels, a battery or a panel move. It cannot promise you will pass the big directories. It gives you your own way to be found.</p>
+      <div class="so-fit">
+        <div>
+          <h3>It fits you if</h3>
+          <ul class="ticks">${["Your own crew installs and you are tired of renting leads","You have photos of your arrays and battery walls","You can fund it for months before judging it"].map(x=>`<li>${I("check")}${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Wait if</h3>
+          <ul class="so-wait">
+            <li>The office phone rings out. Fix that first</li>
+            <li>You need contracts this week. This will not do that</li>
+            <li>Finished customers have not left reviews. Ask them before paying anyone</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="so-months ruled" aria-labelledby="so-months-h">
+    <div class="wrap">
+      <h2 id="so-months-h" class="rise"><span>Three months, in order</span></h2>
+      <p class="lead">First comes a free 30-minute call about your market.</p>
+      <div class="so-grid3">
+        ${MONTHS.map(([m,t,d])=>`<article class="so-card"><span>${m}</span><h3>${t}</h3><p>${d}</p></article>`).join("\n        ")}
+      </div>
     </div>
   </section>
 
   <section class="quick ruled" aria-labelledby="quick-h">
     <div class="wrap">
-      <h2 id="quick-h" class="rise"><span>Questions from solar installers</span></h2>
+      <h2 id="quick-h" class="rise"><span>Installers ask</span></h2>
       <div class="asks">
         ${FAQ.map(x=>ask(x)).join("\n        ")}
       </div>
     </div>
   </section>
+
 `+end()+foot("solar").replace("</body>",`<script>(${PAGE_JS.toString()})()</script>\n</body>`)};
