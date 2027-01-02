@@ -10,8 +10,8 @@ const PAGE_JS = () => {
     const hubs = Math.max(1, Math.min(8, Number(f.hubs.value) || 2));
     const mode = f.mode.value;
     outBox.innerHTML = mode === "single"
-      ? `<h4>1 Hub + ${Math.min(hubs, 3)} Anchor Metro Pages</h4><p>A single Central Valley branch cannot rank credibly in eighteen counties at once. Anchor your site in your real base city first, then add up to ${Math.min(hubs, 3)} distinct metro hubs where crews actually run daily trucks.</p>`
-      : `<h4>${hubs} Regional Yards = ${hubs} Distinct Location Hubs</h4><p>With physical yards or verified service territories across ${hubs} Valley metros, give each hub its own local compliance, air-district rebates, and project gallery.</p>`;
+      ? `<h4>Your home city page, then up to ${Math.min(hubs, 3)} area pages</h4><p>One yard is unlikely to show up across the whole Valley. Start with your real base city, then add only areas your crew visits often.</p>`
+      : `<h4>One page for each staffed area (${hubs} selected)</h4><p>Give each page its own local rules, any rebate that applies there, and photos of jobs done there.</p>`;
   };
   f.addEventListener("input", run);
   f.addEventListener("submit", (e) => e.preventDefault());
@@ -31,8 +31,8 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
   });
 
   return head(
-    "Central Valley SEO & Regional Corridor Strategy | MarcoSEO",
-    "Central Valley SEO built for multi-city corridors along I-5 and Highway 99: avoiding 18-county doorway traps, Valley Air incentives, and B2B agricultural intent.",
+    "Central Valley SEO | MarcoSEO",
+    "Central Valley SEO along I-5 and Highway 99: which city pages to build, Valley Air incentives and farm business buyers.",
     "Central Valley SEO across Highway 99 and I-5 corridors",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("central-valley-seo") + `
@@ -49,12 +49,12 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       </div>
       <aside class="lc-panel" aria-labelledby="cv-gate-h">
         <div class="lc-panel__head">
-          <h2 id="cv-gate-h">Hub-vs-City Gatekeeper</h2>
-          <p>See how many Central Valley pages your real operations justify.</p>
+          <h2 id="cv-gate-h">How many area pages?</h2>
+          <p>See how many Central Valley pages fit the way you work.</p>
         </div>
         <form class="lc-form" id="cv-form">
           <div class="lc-form__row">
-            <div><label for="cv-hubs">Active metro markets served</label><input id="cv-hubs" name="hubs" type="number" min="1" max="8" value="3"></div>
+            <div><label for="cv-hubs">City areas you serve now</label><input id="cv-hubs" name="hubs" type="number" min="1" max="8" value="3"></div>
             <div><label for="cv-mode">Office / fleet setup</label><select id="cv-mode" name="mode"><option value="single">One central yard</option><option value="multi">Multiple staffed branches</option></select></div>
           </div>
           <div class="lc-out lc-out--next" id="cv-out" aria-live="polite"></div>
@@ -65,14 +65,14 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="cv-tbl-h">
     <div class="wrap">
-      <h2 id="cv-tbl-h" class="rise"><span>Splitting the Valley's three distinct sub-markets</span></h2>
+      <h2 id="cv-tbl-h" class="rise"><span>Three parts of the Valley</span></h2>
       <div class="lc-table-wrap">
         <table class="lc-table">
-          <thead><tr><th>Valley Subregion</th><th>Anchor Metros</th><th>Search Intent Difference</th></tr></thead>
+          <thead><tr><th>Part of the Valley</th><th>Main cities</th><th>What your page might cover</th></tr></thead>
           <tbody>
-            <tr><td>Northern / Sacramento Valley</td><td><a href="sacramento-area-seo.html">Sacramento area</a>, Roseville, Yuba City</td><td>State government B2B, SMUD electrification rebates, fast metro growth</td></tr>
-            <tr><td>Northern San Joaquin &amp; Delta</td><td><a href="modesto-seo.html">Modesto</a>, Stockton, <a href="the-delta-seo.html">The Delta</a></td><td>Food processing, ag equipment, commuter trades, summer HVAC load</td></tr>
-            <tr><td>Southern San Joaquin &amp; Tulare</td><td>Fresno, Visalia, Bakersfield</td><td>Industrial fleet service, solar/irrigation pumping, high-heat cooling</td></tr>
+            <tr><td>Northern / Sacramento Valley</td><td><a href="sacramento-area-seo.html">Sacramento area</a>, Roseville, Yuba City</td><td>Your buyer's utility before any rebate, and whether you take commercial work</td></tr>
+            <tr><td>Northern San Joaquin &amp; Delta</td><td><a href="modesto-seo.html">Modesto</a>, Stockton, <a href="the-delta-seo.html">The Delta</a></td><td>Farm and food plant work, and summer cooling calls</td></tr>
+            <tr><td>Southern San Joaquin &amp; Tulare</td><td>Fresno, Visalia, Bakersfield</td><td>Fleet service, irrigation pumps and cooling repairs</td></tr>
           </tbody>
         </table>
       </div>
@@ -81,30 +81,30 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="cv-reg-h">
     <div class="wrap">
-      <h2 id="cv-reg-h" class="rise"><span>Air district and agricultural licensing signals</span></h2>
+      <h2 id="cv-reg-h" class="rise"><span>Air district incentives and state licensing</span></h2>
       <dl class="lc-dl">
         <div>
           <dt>San Joaquin Valley Air District programs</dt>
           <dd>Link directly to the ${out("https://ww2.valleyair.org/", "San Joaquin Valley Air Pollution Control District")}. Where you discuss an incentive, date the offer and direct readers to the program’s current eligibility rules.</dd>
         </div>
         <div>
-          <dt>CDFA licensing &amp; commercial compliance</dt>
-          <dd>B2B agricultural vendors gain buyer confidence when they link official ${out("https://www.cdfa.ca.gov/", "California Department of Food and Agriculture licensing and registration")} portals alongside county ag-commissioner contacts.</dd>
+          <dt>State agriculture licenses</dt>
+          <dd>If your farm service needs a state license, name it and link ${out("https://www.cdfa.ca.gov/licensing/", "California Department of Food and Agriculture licensing")} so a buyer can check.</dd>
         </div>
       </dl>
       <blockquote class="lc-quote">
         <p><strong>Sample regional B2B header (made-up example):</strong> "Serving commercial cold-storage, dairy, and packing houses from Stockton through Modesto to Fresno along Highway 99. Request a fleet or facility site walk."</p>
-        <cite>Made-up example showing clear regional B2B scope without fake local offices.</cite>
+        <cite>Made-up example. List only the towns and work you really cover.</cite>
       </blockquote>
     </div>
   </section>
 
   <section class="ruled" aria-labelledby="cv-prc-h">
     <div class="wrap">
-      <h2 id="cv-prc-h" class="rise"><span>Regional SEO investment at MarcoSEO</span></h2>
-      <p class="lead">Starter begins at $${low} a month (plus ${fee}), while Growth and Dominate scale up to $${high} a month with multi-city pages, AEO for ChatGPT answers, and 24/7 AI call and text booking.</p>
+      <h2 id="cv-prc-h" class="rise"><span>Central Valley SEO plans</span></h2>
+      <p class="lead">Starter begins at $${low} a month (plus ${fee}), and Dominate is $${high} a month plus setup and ad spend. Growth and Dominate add city pages, AEO (help getting named by tools like ChatGPT) and a 24/7 AI receptionist for calls and texts.</p>
     </div>
   </section>
 </main>
-` + end() + foot("central-valley-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("central-valley-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

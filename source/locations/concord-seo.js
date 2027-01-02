@@ -16,7 +16,7 @@ const PAGE_JS = () => {
     const monthly = +opt.month + (+opt.setup) / 12;
     const jobs = Math.ceil(monthly / profit);
     const leads = Math.ceil(jobs / (close / 100));
-    outBox.innerHTML = `<h4>${jobs} extra Concord ${jobs === 1 ? "job" : "jobs"} a month to break even</h4><p>At a ${close}% close rate, that requires about <strong>${leads} qualified inquiries</strong> a month across Concord and Todos Santos searches.</p>`;
+    outBox.innerHTML = `<h4>${jobs} extra Concord ${jobs === 1 ? "job" : "jobs"} a month to break even</h4><p>At a ${close}% close rate, that takes about <strong>${leads} good inquiries</strong> a month. The setup fee is spread over 12 months. Ad spend is not included.</p>`;
   };
   f.addEventListener("input", run);
   f.addEventListener("submit", (e) => e.preventDefault());
@@ -58,7 +58,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       <aside class="lc-panel" aria-labelledby="cc-calc-h">
         <div class="lc-panel__head">
           <h2 id="cc-calc-h">Concord Break-Even Estimator</h2>
-          <p>Test how many extra jobs cover a monthly MarcoSEO plan.</p>
+          <p>The profit and close rate below are made-up examples. Enter your own.</p>
         </div>
         <form class="lc-form" id="cc-sum">
           <div>
@@ -81,14 +81,14 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="cc-mat-h">
     <div class="wrap">
-      <h2 id="cc-mat-h" class="rise"><span>Splitting high-volume Concord searches cleanly</span></h2>
+      <h2 id="cc-mat-h" class="rise"><span>Example page plan for Concord areas</span></h2>
       <div class="lc-table-wrap">
         <table class="lc-table">
-          <thead><tr><th>Concord Neighborhood / District</th><th>Primary Buyer Demand</th><th>Dedicated Page Priority</th></tr></thead>
+          <thead><tr><th>Concord Neighborhood / District</th><th>Services people may need</th><th>What to do first</th></tr></thead>
           <tbody>
             <tr><td>Todos Santos &amp; Downtown</td><td>Dental, restaurants, auto repair bays, retail appointments</td><td><a href="google-business-profile.html">Maps optimization</a> + fast review links</td></tr>
             <tr><td>Clayton Valley &amp; Oak Grove</td><td>Residential HVAC, roofing, solar, water heaters, pest routes</td><td>One focused page per core job</td></tr>
-            <tr><td>North Concord / Highway 4 Corridor</td><td>Industrial services, fleet towing, commercial electrical</td><td>B2B quote intake + SLA hours</td></tr>
+            <tr><td>North Concord / Highway 4 Corridor</td><td>Industrial services, fleet towing, commercial electrical</td><td>A quote form and response hours for businesses</td></tr>
           </tbody>
         </table>
       </div>
@@ -97,19 +97,19 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="cc-tri-h">
     <div class="wrap">
-      <h2 id="cc-tri-h" class="rise"><span>Local portals, commuter stations, and review systems</span></h2>
+      <h2 id="cc-tri-h" class="rise"><span>Permits, BART and reviews</span></h2>
       <div class="lc-cols3">
         <article class="lc-card">
-          <h3>City portal links</h3>
+          <h3>Permits on commercial jobs</h3>
           <p>Collect a project address and a site contact on your commercial form so your estimator can check which office handles the permit.</p>
         </article>
         <article class="lc-card">
-          <h3>Two BART station commutes</h3>
+          <h3>Near BART</h3>
           <p>If your storefront is near ${out("https://www.bart.gov/stations/conc", "Concord BART")}, show the route from the station and leave a booking option for people who cannot make a call.</p>
         </article>
         <article class="lc-card">
-          <h3>Steady review velocity</h3>
-          <p>Consistent post-job review texts outperform burst campaigns in crowded Contra Costa Map Packs. See <a href="review-management.html">review management</a>.</p>
+          <h3>Steady reviews</h3>
+          <p>Ask each customer for a review after the job, not all at once. See <a href="review-management.html">review management</a>.</p>
         </article>
       </div>
     </div>
@@ -119,11 +119,11 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
     <div class="wrap">
       <h2 id="cc-faq-h" class="rise"><span>Frequently asked Concord SEO questions</span></h2>
       <ol class="lc-steps">
-        <li><h3>How many service pages should a Concord contractor launch first?</h3><p>Start with your five highest-margin jobs, matching Starter's five-page build, then expand as rankings and booked revenue confirm demand.</p></li>
-        <li><h3>How do neighboring pages fit alongside Concord?</h3><p>Link <a href="pleasant-hill-seo.html">Pleasant Hill</a> and <a href="walnut-creek-seo.html">Walnut Creek</a> only for distinct city expectations and never clone sentences across them.</p></li>
+        <li><h3>How many service pages should a Concord contractor launch first?</h3><p>Start with your five most profitable jobs. Starter covers SEO for five service pages. Add more when calls and bookings show a need.</p></li>
+        <li><h3>Should you also add pages for nearby cities?</h3><p>Only if you work there and the advice differs. Never copy the same sentences. See <a href="pleasant-hill-seo.html">Pleasant Hill</a> and <a href="walnut-creek-seo.html">Walnut Creek</a>.</p></li>
       </ol>
     </div>
   </section>
 </main>
-` + end() + foot("concord-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("concord-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

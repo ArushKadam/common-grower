@@ -44,7 +44,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
   const m0 = MAP.suburb;
   return head(
     "Brentwood CA SEO & East Contra Costa Marketing | MarcoSEO",
-    "Brentwood CA SEO built for East County's 287% population growth: splitting suburban HOA trades from orchard and irrigation services.",
+    "Brentwood CA SEO for home services and for orchard and irrigation work, with separate quote questions for each.",
     "Brentwood CA SEO for growing suburbs and East County ag",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("brentwood-seo") + `
@@ -53,8 +53,8 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
     <div class="wrap lc-hero__asym">
       <aside class="lc-panel" aria-labelledby="bw-map-h">
         <div class="lc-panel__head">
-          <h2 id="bw-map-h">Brentwood Page Architecture Mapper</h2>
-          <p>Choose your customer base to see which pages convert separately.</p>
+          <h2 id="bw-map-h">Which pages might you need?</h2>
+          <p>Pick your customers to see example page ideas.</p>
         </div>
         <div class="lc-pills" role="group" aria-label="Select Brentwood customer segment">
           <button type="button" class="lc-pill bw-btn" aria-pressed="true" data-head="${MAP.suburb.head}" data-pages='${JSON.stringify(MAP.suburb.pages)}' data-note="${MAP.suburb.note}">Suburban Homes</button>
@@ -79,10 +79,10 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="bw-acc-h">
     <div class="wrap">
-      <h2 id="bw-acc-h" class="rise"><span>Local municipal and irrigation context in Brentwood</span></h2>
+      <h2 id="bw-acc-h" class="rise"><span>Hauling and irrigation questions in Brentwood</span></h2>
       <div class="lc-details">
         <details open>
-          <summary>How do local green-waste rules affect Brentwood yard and tree companies?</summary>
+          <summary>What should a yard or tree company say about hauling?</summary>
           <p>Tell a Brentwood tree-care customer whether your quote includes hauling and where the trimmings go.</p>
         </details>
         <details>
@@ -98,10 +98,10 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       <h2 id="bw-tbl-h" class="rise"><span>Comparing residential and agricultural buyers in Brentwood</span></h2>
       <div class="lc-table-wrap">
         <table class="lc-table">
-          <thead><tr><th>Property Type</th><th>What Visitors Check Before Calling</th><th>Best Supporting MarcoSEO Tool</th></tr></thead>
+          <thead><tr><th>Property Type</th><th>What Visitors Check Before Calling</th><th>MarcoSEO page to read</th></tr></thead>
           <tbody>
-            <tr><td>Master-planned subdivisions</td><td>Recent Google reviews, HOA-clean job photos, upfront estimates</td><td><a href="review-management.html">Review engine</a> + <a href="landscaping-seo.html">trade playbooks</a></td></tr>
-            <tr><td>Orchards &amp; acreage lots</td><td>Pump specs, emergency downtime turnaround, clear trip fees</td><td>24/7 <a href="missed-call-text-back.html">missed-call text-back</a> + spec pages</td></tr>
+            <tr><td>Master-planned subdivisions</td><td>Recent Google reviews, HOA-clean job photos, upfront estimates</td><td><a href="review-management.html">Review management</a> + <a href="landscaping-seo.html">landscaping SEO</a></td></tr>
+            <tr><td>Orchards &amp; acreage lots</td><td>Pump details, how soon you can come, trip fees</td><td><a href="missed-call-text-back.html">Missed-call text-back</a> + pages with pump details</td></tr>
           </tbody>
         </table>
       </div>
@@ -110,13 +110,13 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="bw-stp-h">
     <div class="wrap">
-      <h2 id="bw-stp-h" class="rise"><span>Steps to launch a clean Brentwood search presence</span></h2>
+      <h2 id="bw-stp-h" class="rise"><span>Two first steps for a Brentwood business</span></h2>
       <ol class="lc-steps">
-        <li><h3>Audit your Google profile categories and town radius</h3><p>Confirm whether your crews cover Brentwood, Oakley, and Discovery Bay without spreading thin into unserved counties.</p></li>
-        <li><h3>Choose your MarcoSEO plan</h3><p>Plans start at $${low} a month (plus ${fee}) up to $${high} a month with AEO, 24/7 AI reception, and top-3 Maps billing protection on Dominate.</p></li>
+        <li><h3>Check your Google profile categories and service area</h3><p>Confirm whether your crews cover Brentwood, Oakley, and Discovery Bay and list only the places you really serve.</p></li>
+        <li><h3>Choose your MarcoSEO plan</h3><p>Plans start at $${low} a month (plus ${fee}). Growth adds AI search work and a 24/7 AI receptionist. Dominate is $${high} a month plus setup and ad spend, and if you are not in the top 3 on Google Maps in 90 days, the next month is free.</p></li>
       </ol>
     </div>
   </section>
 </main>
-` + end() + foot("brentwood-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("brentwood-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

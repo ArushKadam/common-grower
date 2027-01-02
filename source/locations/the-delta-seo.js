@@ -7,12 +7,12 @@ const TRACKS = {
   marine: {
     name: "Marinas, Docks & Marine Services",
     counties: "Contra Costa, Solano, Sacramento, San Joaquin, and Yolo riverfronts",
-    move: "Target slip owners and boaters by river mile, marina name, and bridge access rather than landlocked zip codes."
+    move: "Name the marinas you visit and how you reach them, not just ZIP codes."
   },
   ag: {
     name: "Levee, Pump & Rural Utility Trades",
-    counties: "57 reclaimed islands and Delta agricultural tracts",
-    move: "List exact load limits, pump specs, and multi-county license compliance directly on service pages."
+    counties: "Delta islands and farm land",
+    move: "List the pump types you service, your equipment size limits and your license."
   },
   res: {
     name: "Delta Town & Island Homes",
@@ -47,8 +47,8 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   const t0 = TRACKS.marine;
   return head(
-    "The Delta SEO & Multi-County Waterway Marketing | MarcoSEO",
-    "SEO for businesses serving the Sacramento-San Joaquin River Delta: 5-county dispatch planning, levee and marine intent, and transparent pricing.",
+    "The Delta SEO | MarcoSEO",
+    "SEO for businesses serving the Sacramento-San Joaquin River Delta: marina calls, farm repairs, river crossings and plan prices.",
     "The Delta SEO for marina calls, farm repairs and river crossings",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("the-delta-seo") + `
@@ -57,7 +57,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
     <div class="wrap lc-hero__stack">
       <div class="lc-hero__copy">
         <h1>The Delta SEO across five counties and river crossings.</h1>
-        <p>${out("https://delta.ca.gov/nha/", "The Delta Protection Commission describes riverside roads and bridges through the Delta’s farming interior")}. Ask for a bridge approach and a gate contact on rural repair quotes. Give marine customers a separate way to enter the marina and slip.</p>
+        <p>${out("https://www.nps.gov/places/sacramento-san-joaquin-delta-national-heritage-area.htm", "The Delta heritage area covers parts of five counties")}. Ask for a bridge approach and a gate contact on rural repair quotes. Give marine customers a separate way to enter the marina and slip.</p>
         <div class="lc-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
           <a class="btn btn--quiet" href="east-bay-and-delta-seo.html">East Bay &amp; Delta hub</a>
@@ -65,8 +65,8 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       </div>
       <div class="lc-panel" style="margin-top:1.8rem">
         <div class="lc-panel__head">
-          <h2>Delta Multi-County Dispatch Simulator</h2>
-          <p>Select your Delta specialty to set honest coverage boundaries.</p>
+          <h2>Delta coverage by type of work</h2>
+          <p>Pick your type of work to see what your page should cover.</p>
         </div>
         <div class="lc-pills" role="group" aria-label="Select Delta specialty">
           <button type="button" class="lc-pill dl-btn" aria-pressed="true" data-name="${TRACKS.marine.name}" data-counties="${TRACKS.marine.counties}" data-move="${TRACKS.marine.move}">Marine &amp; Docks</button>
@@ -84,13 +84,13 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="dl-svg-h">
     <div class="wrap">
-      <h2 id="dl-svg-h" class="rise"><span>Organizing pages by river corridor instead of island clones</span></h2>
+      <h2 id="dl-svg-h" class="rise"><span>Group pages by route, not by island</span></h2>
       <figure class="lc-fig">
-        <svg viewBox="0 0 760 185" role="img" aria-label="Schematic of Delta service corridors linking Western Delta ECCID/Antioch, Central River Highway 160, and San Joaquin Caltrans District 10">
+        <svg viewBox="0 0 760 185" role="img" aria-label="Schematic of Delta service corridors linking the Western Delta near Antioch, Central River Highway 160, and the eastern Delta near Stockton">
           <rect x="0" y="0" width="760" height="185" fill="#F0F2F3"/>
           <path d="M40 120 Q220 55 380 105 T720 80" fill="none" stroke="#1B1E22" stroke-width="5"/>
           <rect x="30" y="25" width="210" height="72" rx="10" fill="#FAFBFB" stroke="#CDD2D6"/>
-          <text x="46" y="54" font-size="14" font-weight="600" fill="#1B1E22">Western Delta &amp; ECCID</text>
+          <text x="46" y="54" font-size="14" font-weight="600" fill="#1B1E22">Western Delta</text>
           <text x="46" y="76" font-size="12" fill="#51575E">Bethel Island, Brentwood &amp; Antioch</text>
           <rect x="275" y="25" width="210" height="72" rx="10" fill="#FF9254"/>
           <text x="291" y="54" font-size="14" font-weight="600" fill="#1B1E22">Central River &amp; Hwy 160</text>
@@ -99,35 +99,35 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
           <text x="536" y="54" font-size="14" font-weight="600" fill="#1B1E22">Eastern Delta &amp; Hwy 4/12</text>
           <text x="536" y="76" font-size="12" fill="#51575E">Stockton edge &amp; San Joaquin routes</text>
         </svg>
-        <figcaption>Three clear Delta corridor buckets replace dozens of thin island pages.</figcaption>
+        <figcaption>A simple sketch, not a map: three route groups instead of a thin page for each island.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="ruled" aria-labelledby="dl-tbl-h">
     <div class="wrap">
-      <h2 id="dl-tbl-h" class="rise"><span>Delta highway and irrigation authorities to link cleanly</span></h2>
+      <h2 id="dl-tbl-h" class="rise"><span>Road and water sources to check</span></h2>
       <div class="lc-table-wrap">
         <table class="lc-table">
           <thead><tr><th>Agency / Corridor</th><th>Operational Impact</th><th>What Your Page Should Say</th></tr></thead>
           <tbody>
-            <tr><td>${out("https://dot.ca.gov/caltrans-near-me/district-10", "Caltrans District 10 maintenance and construction operations")}</td><td>Bridge closures and lane controls shift drive times between San Joaquin and Delta islands.</td><td>Explain scheduled dispatch days by highway route (SR-12, SR-160, SR-4).</td></tr>
-            <tr><td>${out("https://www.eccid.org/", "East Contra Costa Irrigation District public updates")}</td><td>Western Delta farms and rural lots use district water alongside municipal lines.</td><td>Keep agricultural pump and water-delivery pages separate from residential plumbing.</td></tr>
+            <tr><td>${out("https://dot.ca.gov/caltrans-near-me/district-10", "Caltrans District 10 maintenance and construction operations")}</td><td>Road work in San Joaquin County can change drive times. Other Delta counties are in other Caltrans districts.</td><td>Explain scheduled dispatch days by highway route (SR-12, SR-160, SR-4).</td></tr>
+            <tr><td>${out("https://www.eccid.org/", "East Contra Costa Irrigation District")}</td><td>An irrigation district based in Brentwood. Check whether a farm job is inside it.</td><td>Keep farm pump pages separate from home plumbing pages.</td></tr>
           </tbody>
         </table>
       </div>
       <div class="lc-cols2">
         <article class="lc-card">
           <h3>Connected Delta pages</h3>
-          <p>Explore neighboring hubs for <a href="rio-vista-seo.html">Rio Vista SEO</a> and <a href="brentwood-seo.html">Brentwood SEO</a> where local town details stand apart.</p>
+          <p>For town detail, see <a href="rio-vista-seo.html">Rio Vista SEO</a> and <a href="brentwood-seo.html">Brentwood SEO</a>.</p>
         </article>
         <article class="lc-card">
           <h3>MarcoSEO plans</h3>
-          <p>Monthly plans run from $${low} (plus ${fee}) up to $${high} with AEO, 24/7 AI lead response, and city exclusivity on Dominate.</p>
+          <p>Monthly plans run from $${low} (plus ${fee}) to $${high} on Dominate, plus setup and ad spend. Growth and Dominate add AEO and a 24/7 AI receptionist. Dominate adds city exclusivity.</p>
         </article>
       </div>
     </div>
   </section>
 </main>
-` + end() + foot("the-delta-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("the-delta-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

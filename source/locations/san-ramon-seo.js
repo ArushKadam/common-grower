@@ -9,7 +9,7 @@ const MODES = {
     query: "commercial hvac maintenance san ramon",
     audience: "Facilities managers, medical clinics near San Ramon Regional Medical Center, and corporate offices.",
     focus: "Publish clear service-level windows, COI insurance proof, and a direct office-estimate form rather than homeowner coupons.",
-    next: "Pair commercial service pages with LinkedIn-ready case summaries and Google Business Profile office hours."
+    next: "Add short examples of past commercial jobs and keep office hours current on your Google profile."
   },
   home: {
     label: "Crow Canyon & Bollinger Homes",
@@ -121,13 +121,13 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
           <text x="313" y="149" font-size="12" font-weight="600" fill="#FFFFFF">B2B &amp; Clinic Pages</text>
           <line x1="485" y1="105" x2="530" y2="105" stroke="#1B1E22" stroke-width="2"/>
           <rect x="530" y="24" width="210" height="162" rx="12" fill="#FAFBFB" stroke="#CDD2D6"/>
-          <text x="550" y="58" font-size="15" font-weight="600" fill="#1B1E22">East Gale Ranch &amp; Utility</text>
+          <text x="550" y="58" font-size="15" font-weight="600" fill="#1B1E22">East side &amp; utilities</text>
           <text x="550" y="84" font-size="13" fill="#51575E">City online permit portal</text>
-          <text x="550" y="106" font-size="13" fill="#51575E">EBMUD water &amp; lateral rules</text>
+          <text x="550" y="106" font-size="13" fill="#51575E">Water: DSRSD or EBMUD</text>
           <rect x="550" y="128" width="142" height="32" rx="16" fill="#E9EBED" stroke="#1B1E22"/>
-          <text x="564" y="149" font-size="12" font-weight="600" fill="#1B1E22">Verified Trust Proof</text>
+          <text x="564" y="149" font-size="12" font-weight="600" fill="#1B1E22">Check the address</text>
         </svg>
-        <figcaption>Diagram: organizing San Ramon search pages around real neighborhood corridors instead of duplicate keyword blocks.</figcaption>
+        <figcaption>A simple sketch, not a map, of areas a San Ramon page might speak to.</figcaption>
       </figure>
       <dl class="lc-dl">
         <div>
@@ -136,7 +136,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
         </div>
         <div>
           <dt>Water service &amp; shutoff clarity</dt>
-          <dd>Link customers to the relevant water district for their address. On a plumbing quote page, say which side of the meter your crew can inspect.</dd>
+          <dd>${out("https://www.ebmud.com/about-us/news/press-releases/dsrsd-and-ebmud-test-emergency-water-connections", "DSRSD provides water to Dougherty Valley and EBMUD to the rest of San Ramon")}. On a plumbing quote page, say which side of the meter your crew can inspect.</dd>
         </div>
       </dl>
     </div>
@@ -148,19 +148,19 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       <div class="lc-details">
         <details open>
           <summary>How much do San Ramon SEO plans cost at MarcoSEO?</summary>
-          <p>Monthly plans run from $${low} to $${high} plus setup, with Starter at $${low} plus ${fee} for Google and Yelp profiles, five service pages, two monthly articles, and missed-call text-back. Compare neighboring markets like <a href="danville-seo.html">Danville SEO</a> and <a href="dublin-seo.html">Dublin SEO</a>.</p>
+          <p>Monthly plans run from $${low} to $${high} plus setup (ad spend is extra on Dominate), with Starter at $${low} plus ${fee} for Google and Yelp profiles, five service pages, two monthly articles, and missed-call text-back. Compare neighboring markets like <a href="danville-seo.html">Danville SEO</a> and <a href="dublin-seo.html">Dublin SEO</a>.</p>
         </details>
         <details>
           <summary>Should San Ramon contractors build separate pages for every neighboring town?</summary>
-          <p>No. Under Google spam rules, swapping town names across identical templates can hurt visibility. Build separate pages only for markets with distinct permit portals and proof, starting with your core services in <a href="local-seo.html">Local SEO</a>.</p>
+          <p>No. Under Google spam rules, copying one page and swapping town names can hurt you. Build a separate page only where you work and have different advice and real examples, starting with your core services in <a href="local-seo.html">Local SEO</a>.</p>
         </details>
         <details>
           <summary>What happens when crews miss calls along Crow Canyon or I-680?</summary>
-          <p>With <a href="missed-call-text-back.html">missed-call text-back</a>, callers get an instant text reply while your crew is on a ladder or inside a mechanical room, saving estimates before they call the next listing.</p>
+          <p>With <a href="missed-call-text-back.html">missed-call text-back</a>, callers get an instant text reply while your crew is on a ladder or inside a mechanical room, so they have a reason to wait before calling someone else.</p>
         </details>
       </div>
     </div>
   </section>
 </main>
-` + end() + foot("san-ramon-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("san-ramon-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

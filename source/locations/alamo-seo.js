@@ -13,7 +13,7 @@ const PAGE_JS = () => {
     if (!scope) msgs.push("Add your minimum project scope and license number so estate inquiries fit your crew.");
     if (!county) msgs.push("Link Contra Costa County permitting rather than naming a nonexistent Alamo city hall.");
     if (!lat) msgs.push("Show customers how to locate the meter and what sections your crew can inspect.");
-    outBox.innerHTML = `<h4>Readiness score: ${score} of 3 Alamo trust signals</h4>` + (msgs.length ? `<ul>${msgs.map((m) => `<li>${m}</li>`).join("")}</ul>` : "<p>Your Alamo service page covers county jurisdiction, estate minimums, and private utility boundaries clearly.</p>");
+    outBox.innerHTML = `<h4>You ticked ${score} of 3 Alamo page checks</h4>` + (msgs.length ? `<ul>${msgs.map((m) => `<li>${m}</li>`).join("")}</ul>` : "<p>All three are ticked. Read the page once more as a customer would.</p>");
   };
   form.addEventListener("change", check);
   check();
@@ -33,7 +33,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   return head(
     "Alamo CA SEO & Unincorporated Estate Marketing | MarcoSEO",
-    "Alamo CA SEO built for unincorporated Contra Costa County properties: estate scope qualification, county permit accuracy, EBMUD lateral notes, and pricing.",
+    "Alamo CA SEO built for unincorporated Contra Costa County properties: estate scope qualification, county permit wording, quote questions and plan prices.",
     "Alamo CA SEO for high-trust local trades",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("alamo-seo") + `
@@ -42,7 +42,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
     <div class="wrap lc-hero__split">
       <div class="lc-hero__copy">
         <h1>Alamo SEO built for unincorporated estate properties.</h1>
-        <p>${out("https://www.contracosta.ca.gov/10395/Alamo", "Contra Costa County lists the Alamo Municipal Advisory Council and its role in county services")}. Ask for the parcel address, driveway access and the work area before quoting. Point property owners to the county when the job calls for a permit.</p>
+        <p>Alamo is not a city, so ${out("https://www.contracosta.ca.gov/10395/Alamo", "Contra Costa County handles its local government")}. Ask for the parcel address, driveway access and the work area before quoting. Point property owners to the county when the job calls for a permit.</p>
         <div class="lc-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
           <a class="lc-hero__sublink" href="walnut-creek-seo.html">See Walnut Creek SEO</a>
@@ -50,11 +50,11 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       </div>
       <aside class="lc-panel" aria-labelledby="al-grd-h">
         <div class="lc-panel__head">
-          <h2 id="al-grd-h">Alamo Page Trust Grader</h2>
-          <p>Check whether your current service page passes three local reality checks.</p>
+          <h2 id="al-grd-h">Alamo page checklist</h2>
+          <p>Tick what your current service page already does.</p>
         </div>
         <form class="lc-form" id="al-form">
-          <label><input type="checkbox" name="scope" checked> States minimum project budget &amp; CSLB license</label>
+          <label><input type="checkbox" name="scope"> States minimum project budget &amp; CSLB license</label>
           <label><input type="checkbox" name="county"> Names Contra Costa County (not an Alamo city hall)</label>
           <label><input type="checkbox" name="lat"> Explains where your crew can inspect a service line</label>
         </form>
@@ -65,7 +65,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="al-est-h">
     <div class="wrap">
-      <h2 id="al-est-h" class="rise"><span>Estate expectations and community planning in Alamo</span></h2>
+      <h2 id="al-est-h" class="rise"><span>What to ask before quoting in Alamo</span></h2>
       <div class="lc-quote">
         <p>Example: A customer needs to repair a water line under a long driveway. Ask where the meter is, what crosses the driveway and how wide the access is before you price the job.</p>
       </div>
@@ -88,15 +88,15 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       <div class="lc-details">
         <details open>
           <summary>Should an Alamo contractor run a standalone site just for Alamo?</summary>
-          <p>Usually no. Keep one strong brand domain covering <a href="san-ramon-seo.html">San Ramon</a>, <a href="danville-seo.html">Danville</a>, and Alamo with distinct local proof rather than splitting authority across tiny microsites.</p>
+          <p>Usually no. Keep one website that covers <a href="san-ramon-seo.html">San Ramon</a>, <a href="danville-seo.html">Danville</a>, and Alamo, with real job examples for each, instead of several tiny sites.</p>
         </details>
         <details>
           <summary>What do MarcoSEO plans cost for Alamo businesses?</summary>
-          <p>Plans run from $${low} a month (plus ${fee}) on Starter up to $${high} a month on Dominate with ad management and city exclusivity. See all features in <a href="local-seo.html">Local SEO</a>.</p>
+          <p>Plans run from $${low} a month (plus ${fee}) on Starter up to $${high} a month on Dominate with ad management and city exclusivity (ad spend is extra). See all features in <a href="local-seo.html">Local SEO</a>.</p>
         </details>
       </div>
     </div>
   </section>
 </main>
-` + end() + foot("alamo-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("alamo-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

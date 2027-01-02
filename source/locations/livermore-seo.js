@@ -6,17 +6,17 @@ const out = (url, words) => `<a href="${url}" target="_blank" rel="noopener">${w
 const CROWDS = {
   lab: {
     name: "Lab & Engineering Households",
-    detail: "Research staff around Lawrence Livermore National Laboratory and Sandia compare specs, licenses, and transparent line-item quotes.",
-    action: "Lead every service page with direct technical answers, warranty terms, and zero fluff."
+    detail: "People who work at Lawrence Livermore National Laboratory or Sandia may want clear specs and an itemized quote.",
+    action: "Put direct answers and warranty terms near the top of each service page."
   },
   wine: {
     name: "South Livermore Vineyards & Hospitality",
-    detail: "Event venues, tasting rooms, and rural estates along Tesla Road need seasonal refrigeration, landscaping, shuttle, and event searches.",
+    detail: "Tasting rooms, event venues and rural homes on roads such as Tesla Road may need refrigeration, landscaping or shuttle work.",
     action: "Build separate B2B hospitality and rural property pages with weekend availability clear."
   },
   trades: {
     name: "Vasco & Interstate Industrial Yards",
-    detail: "Warehouse, machine shop, and fleet operators off Vasco Road and I-580 search by turnaround speed and commercial compliance.",
+    detail: "Warehouses, machine shops and fleet owners near Vasco Road and I-580 may ask how fast you can come and what paperwork you carry.",
     action: "State commercial fleet capacity, dock hours, and invoice terms above the fold."
   }
 };
@@ -46,7 +46,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   return head(
     "Livermore SEO & Local Business Marketing | MarcoSEO",
-    "Livermore SEO for local trades, lab-corridor B2B teams, and South Livermore hospitality: city licensing details, crowd splits, and pricing.",
+    "Livermore SEO for local trades, lab-corridor B2B teams, and South Livermore hospitality: zoning and sign checks, customer groups and plan prices.",
     "Livermore SEO built for lab, industrial and winery buyers",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("livermore-seo") + `
@@ -63,12 +63,12 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       </div>
       <div class="lc-panel">
         <div class="lc-panel__head">
-          <h2>Livermore Crowd Splitter</h2>
-          <p>Choose which Livermore buyer segment drives your highest-margin calls.</p>
+          <h2>Who are your Livermore customers?</h2>
+          <p>Pick a customer group to see an example page change.</p>
         </div>
         <div class="lc-form">
           <div>
-            <label for="lv-crowd">Primary buyer segment</label>
+            <label for="lv-crowd">Main customer group</label>
             <select id="lv-crowd">
               <option value="lab" data-detail="${CROWDS.lab.detail}" data-action="${CROWDS.lab.action}">${CROWDS.lab.name}</option>
               <option value="wine" data-detail="${CROWDS.wine.detail}" data-action="${CROWDS.wine.action}">${CROWDS.wine.name}</option>
@@ -83,19 +83,19 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="lv-three-h">
     <div class="wrap">
-      <h2 id="lv-three-h" class="rise"><span>Three economies inside one city boundary</span></h2>
+      <h2 id="lv-three-h" class="rise"><span>Three kinds of Livermore customers</span></h2>
       <div class="lc-cols3">
         <article class="lc-card">
-          <h3>National lab precision</h3>
+          <h3>Lab and technical buyers</h3>
           <p>For a buyer near the lab corridor, show the specifications you can meet and the lead time you can quote. A winery buyer may need weekend or delivery access instead.</p>
         </article>
         <article class="lc-card">
           <h3>Wine country hospitality</h3>
-          <p>South Livermore tasting rooms, caterers, and rural estates rely on Google Maps photos, accurate weekend hours, and fast event inquiry replies.</p>
+          <p>South Livermore tasting rooms, caterers, and rural estates may check your Google photos and weekend hours, and want a quick reply about events.</p>
         </article>
         <article class="lc-card">
-          <h3>East-end trade &amp; fleet dispatch</h3>
-          <p>Service fleets near I-580 and Vasco Road reach Tracy and the Altamont corridor quickly, making clear drive-radius limits vital so low-margin windshield time stays off your schedule.</p>
+          <h3>Service fleets and driving distance</h3>
+          <p>I-580 runs from Livermore over the Altamont toward Tracy. Say how far you drive, so long trips with little profit stay off your schedule.</p>
         </article>
       </div>
     </div>
@@ -104,13 +104,13 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
   <section class="ruled" aria-labelledby="lv-ex-h">
     <div class="wrap lc-split">
       <div>
-        <h2 id="lv-ex-h" class="rise"><span>How a sample Livermore text-back saves the call</span></h2>
-        <p class="lead">Because busy lab commuters and winery managers rarely leave voicemails, immediate SMS follow-up turns missed rings into scoped leads.</p>
+        <h2 id="lv-ex-h" class="rise"><span>A sample Livermore text-back</span></h2>
+        <p class="lead">Not every caller leaves a voicemail. A quick text gives them a way to tell you what they need.</p>
       </div>
       <div>
         <blockquote class="lc-quote">
           <p><strong>Sample automated reply (made-up example):</strong> "Sorry we missed your call. Are you looking for help at a residence near downtown First Street or a commercial site off Vasco Road? Text a photo or preferred time and our estimator will confirm right away."</p>
-          <cite>Made-up example showing how local landmarks confirm genuine coverage without cheesy slogans.</cite>
+          <cite>Made-up example. Name only places you serve.</cite>
         </blockquote>
       </div>
     </div>
@@ -118,14 +118,14 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="lv-lic-h">
     <div class="wrap">
-      <h2 id="lv-lic-h" class="rise"><span>Livermore business license and SEO checks</span></h2>
+      <h2 id="lv-lic-h" class="rise"><span>Livermore license, nearby cities and price</span></h2>
       <ol class="lc-steps">
         <li><h3>Confirm city business license renewal rules</h3><p>Use ${out("https://www.livermoreca.gov/departments/administrative-services/finance/business-license", "Livermore’s business license page")} for renewal instructions. Put your own current registration and insurance details where a commercial buyer can find them.</p></li>
-        <li><h3>Keep Livermore distinct from Pleasanton and Dublin</h3><p>Because Google treats the Tri-Valley urban area as tightly connected, duplicate paragraphs across <a href="pleasanton-seo.html">Pleasanton</a> and Livermore weaken both pages.</p></li>
-        <li><h3>Budget transparently for steady calls</h3><p>Monthly retainers at MarcoSEO start at $${low} (plus ${fee}) for Starter, scale through Growth for AI visibility, and reach $${high} for Dominate.</p></li>
+        <li><h3>Do not copy your Pleasanton or Dublin page</h3><p>Near-identical city pages can break Google’s spam rules. Make your Livermore page differ from your <a href="pleasanton-seo.html">Pleasanton</a> one in what it tells the customer.</p></li>
+        <li><h3>Plan prices</h3><p>Monthly retainers at MarcoSEO start at $${low} (plus ${fee}) for Starter, add AI search work on Growth, and reach $${high} plus setup and ad spend on Dominate.</p></li>
       </ol>
     </div>
   </section>
 </main>
-` + end() + foot("livermore-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("livermore-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

@@ -6,13 +6,13 @@ const out = (url, words) => `<a href="${url}" target="_blank" rel="noopener">${w
 const AREAS = {
   town: {
     head: "Inside Incorporated Town Limits",
-    rule: "File directly through the Town of Danville Business License Portal before starting residential or storefront projects.",
-    seo: "Highlight Town of Danville inspection familiarity, Hartz Avenue parking, or neighborhood work along Sycamore Valley Road."
+    rule: "Businesses working inside Town limits apply for a Town of Danville business license.",
+    seo: "Show real jobs or parking details from the places you serve, such as Hartz Avenue or Sycamore Valley Road."
   },
   county: {
-    head: "Unincorporated Pockets Sharing a Danville Zip Code",
-    rule: "Properties outside Town limits, such as parts of Diablo, Blackhawk, or Alamo borders, fall under Contra Costa County jurisdiction.",
-    seo: "Clarify upfront on estimate pages that your crew handles both Town of Danville and Contra Costa County building counters."
+    head: "Unincorporated Addresses With a Danville Name",
+    rule: "Some Danville addresses, such as in Blackhawk, are outside Town limits and fall under Contra Costa County.",
+    seo: "If your crew works in both, say so on the estimate page."
   }
 };
 
@@ -43,7 +43,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
   const a0 = AREAS.town;
   return head(
     "Danville CA SEO & Local Marketing | MarcoSEO",
-    "Danville SEO tailored for Town of Danville contractors, Hartz Avenue retail, and medical practices: municipal license clarity, Iron Horse Trail reach, and pricing.",
+    "Danville SEO for contractors, Hartz Avenue shops and clinics: Town or County addresses, page checks and plan prices.",
     "Danville CA SEO built for the Town of Danville",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("danville-seo") + `
@@ -65,7 +65,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
         </div>
         <div class="lc-pills" role="group" aria-label="Select Danville address type">
           <button type="button" class="lc-pill dn-btn" aria-pressed="true" data-head="${AREAS.town.head}" data-rule="${AREAS.town.rule}" data-seo="${AREAS.town.seo}">Inside Town Limits</button>
-          <button type="button" class="lc-pill dn-btn" aria-pressed="false" data-head="${AREAS.county.head}" data-rule="${AREAS.county.rule}" data-seo="${AREAS.county.seo}">County Zip Borders</button>
+          <button type="button" class="lc-pill dn-btn" aria-pressed="false" data-head="${AREAS.county.head}" data-rule="${AREAS.county.rule}" data-seo="${AREAS.county.seo}">Outside Town Limits</button>
         </div>
         <div class="lc-out lc-out--next" aria-live="polite">
           <h4 id="dn-h">${a0.head}</h4>
@@ -78,18 +78,18 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="dn-facts-h">
     <div class="wrap">
-      <h2 id="dn-facts-h" class="rise"><span>Local operational facts that change what buyers ask</span></h2>
+      <h2 id="dn-facts-h" class="rise"><span>Local details to put on your pages</span></h2>
       <dl class="lc-dl">
         <div>
-          <dt>Online Town business licensing</dt>
-          <dd>The Town portal lets vendors ${out("https://bl.danville.ca.gov/", "Submit a business license application online")}, renew annually, and clear balances without counter waits.</dd>
+          <dt>Town business licenses online</dt>
+          <dd>On the Town portal you can ${out("https://bl.danville.ca.gov/", "apply for a business license online")}, renew it and pay a balance.</dd>
         </div>
         <div>
-          <dt>Winter office closure windows</dt>
+          <dt>When a job waits on a permit</dt>
           <dd>If a job depends on a town review, tell the customer when you will check the permit and when they can expect a callback.</dd>
         </div>
         <div>
-          <dt>Iron Horse Trail &amp; downtown visibility</dt>
+          <dt>Hartz Avenue visitors</dt>
           <dd>For a Hartz Avenue shop, use a door photo and the nearest cross street. Tell a pickup customer where they can stop.</dd>
         </div>
       </dl>
@@ -98,14 +98,14 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="dn-tbl-h">
     <div class="wrap">
-      <h2 id="dn-tbl-h" class="rise"><span>How Danville searchers evaluate local businesses</span></h2>
+      <h2 id="dn-tbl-h" class="rise"><span>What a Danville customer may check first</span></h2>
       <div class="lc-table-wrap">
         <table class="lc-table">
-          <thead><tr><th>Business Type</th><th>What Danville Buyers Check First</th><th>MarcoSEO Fix</th></tr></thead>
+          <thead><tr><th>Business Type</th><th>What to show first</th><th>MarcoSEO Fix</th></tr></thead>
           <tbody>
             <tr><td>Home Remodeling &amp; Roofing</td><td>Active CSLB license, Town vs County permit experience, real project photos</td><td>Dedicated scope pages plus <a href="remodeling-seo.html">remodeling SEO structure</a></td></tr>
-            <tr><td>Dental, Chiro &amp; Wellness</td><td>Review recency, insurance clarity, convenient Hartz Ave parking</td><td>Steady Google review requests plus <a href="google-business-profile.html">profile tuning</a></td></tr>
-            <tr><td>HVAC, Plumbing &amp; Electrical</td><td>Fast human text reply when crews are inside attics or crawlspaces</td><td>24/7 <a href="missed-call-text-back.html">missed-call text-back</a> and clean service pages</td></tr>
+            <tr><td>Dental, Chiro &amp; Wellness</td><td>Review recency, insurance clarity, where to park</td><td>Steady Google review requests plus <a href="google-business-profile.html">profile tuning</a></td></tr>
+            <tr><td>HVAC, Plumbing &amp; Electrical</td><td>A quick text back when the crew cannot answer</td><td><a href="missed-call-text-back.html">missed-call text-back</a> and clean service pages</td></tr>
           </tbody>
         </table>
       </div>
@@ -116,11 +116,11 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
     <div class="wrap">
       <h2 id="dn-faq-h" class="rise"><span>Danville SEO pricing and quick answers</span></h2>
       <ol class="lc-steps">
-        <li><h3>What do MarcoSEO plans cost in Danville?</h3><p>Starter is $${low} a month (plus ${fee}), Growth adds AEO and 24/7 AI call coverage, and Dominate is $${high} a month with ads management and city exclusivity.</p></li>
-        <li><h3>How quickly can a Danville Google profile improve?</h3><p>Primary category cleanup and verified review flows often show early movement, while competitive home-service pages typically settle over several months.</p></li>
+        <li><h3>What do MarcoSEO plans cost in Danville?</h3><p>Starter is $${low} a month (plus ${fee}), Growth adds AEO and 24/7 AI call coverage, and Dominate is $${high} a month plus setup and ad spend, with ad management and city exclusivity.</p></li>
+        <li><h3>How quickly can a Danville Google profile improve?</h3><p>SEO often takes months. Fixes to your Google profile can show sooner, and busy trades usually take longer.</p></li>
       </ol>
     </div>
   </section>
 </main>
-` + end() + foot("danville-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("danville-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

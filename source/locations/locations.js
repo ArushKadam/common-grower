@@ -80,8 +80,8 @@ const PAGE_JS = () => {
       const verdict = towns > 10 && samePermit
         ? "Build 1 regional hub and up to 3 core city pages"
         : hasPhotos && !samePermit
-          ? `Build ${Math.min(towns, 6)} distinct local pages backed by real permits and photos`
-          : `Start with ${Math.min(towns, 3)} priority markets and earn reviews there first`;
+          ? `Build up to ${Math.min(towns, 6)} local ${towns === 1 ? "page" : "pages"} backed by real permits and photos`
+          : `Start with up to ${Math.min(towns, 3)} main ${towns === 1 ? "town" : "towns"} and earn reviews there first`;
       res.innerHTML = `<h4>${verdict}</h4><p>${samePermit && hasPhotos ? "Use the job photos on one regional page if nearby customers need the same advice." : samePermit ? "Start with one regional page and collect examples from your next jobs." : hasPhotos ? "Different permits or utilities can justify a page if you have useful advice and real project proof." : "Collect job photos or customer questions before adding more city pages."}</p>`;
     };
     form.addEventListener("input", update);
@@ -163,9 +163,9 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
         <form class="lc-panel lc-form" id="lx-gate">
           <div class="lc-form__row">
             <div><label for="lx-towns">Towns your crew drives to</label><input id="lx-towns" name="towns" type="number" min="1" max="40" value="8"></div>
-            <div><label for="lx-permit">Do permit or utility rules differ?</label><select id="lx-permit" name="permit"><option value="diff">Yes, different cities or utilities</option><option value="same">Mostly the same</option></select></div>
+            <div><label for="lx-permit">Do permit or utility rules differ?</label><select id="lx-permit" name="permit"><option value="same">Mostly the same</option><option value="diff">Yes, different cities or utilities</option></select></div>
           </div>
-          <div><label for="lx-photos">Do you have real job photos and reviews in each town?</label><select id="lx-photos" name="photos"><option value="yes">Yes, real local projects</option><option value="no">Not yet</option></select></div>
+          <div><label for="lx-photos">Do you have real job photos and reviews in each town?</label><select id="lx-photos" name="photos"><option value="no">Not yet</option><option value="yes">Yes, real local projects</option></select></div>
         </form>
         <div class="lc-panel">
           <div class="lc-out lc-out--next" id="lx-gate-out" aria-live="polite"></div>
@@ -174,5 +174,5 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
     </div>
   </section>
 </main>
-` + end() + foot("locations").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("locations").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

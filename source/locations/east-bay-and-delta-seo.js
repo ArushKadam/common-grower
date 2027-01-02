@@ -7,12 +7,12 @@ const ZONES = {
   shore: {
     title: "Bayside Urban Strip (Oakland, Berkeley, Fremont)",
     copy: "High-density I-880 and Port of Oakland logistics, commercial fleets, older craftsman homes, and competitive Google Map Packs.",
-    link: "Focus on commercial freight/auto bays, older-home seismic/plumbing work, and fast phone pickup."
+    link: "On the page, name the work you take: fleet and shop jobs, or repairs in older homes."
   },
   inland: {
     title: "Inland Valleys & Delta Edge (I-680 to Antioch & Brentwood)",
     copy: "Hotter inland summers, newer master-planned subdivisions, BART commuters, and rural Delta margins.",
-    link: "Link dedicated guides like Concord SEO, San Ramon SEO, and The Delta SEO without repeating identical copy."
+    link: "Give each town page its own advice. Start with the towns you drive to most."
   }
 };
 
@@ -42,8 +42,8 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   const z0 = ZONES.shore;
   return head(
-    "East Bay and Delta SEO & Regional Dispatch Strategy | MarcoSEO",
-    "East Bay and Delta SEO across Alameda and Contra Costa counties: Port of Oakland commercial intent, East Bay Regional Parks wildfire margins, and valley splits.",
+    "East Bay and Delta SEO | MarcoSEO",
+    "East Bay and Delta SEO across Alameda and Contra Costa counties: Port of Oakland jobs, hillside properties and inland and Delta routes.",
     "East Bay and Delta SEO from Oakland to the river",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("east-bay-and-delta-seo") + `
@@ -78,7 +78,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="eb-svg-h">
     <div class="wrap">
-      <h2 id="eb-svg-h" class="rise"><span>East-west corridor architecture across two counties</span></h2>
+      <h2 id="eb-svg-h" class="rise"><span>Three areas that need different pages</span></h2>
       <figure class="lc-fig">
         <svg viewBox="0 0 760 180" role="img" aria-label="East Bay and Delta corridor map from Port of Oakland through I-680/I-580 valleys to Delta waterways">
           <rect x="0" y="0" width="760" height="180" fill="#F0F2F3"/>
@@ -96,25 +96,25 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
           <text x="532" y="78" font-size="12" fill="#51575E">Antioch, Brentwood, Rio Vista</text>
           <text x="532" y="100" font-size="12" fill="#51575E">Fast-growth tracts &amp; waterways</text>
         </svg>
-        <figcaption>Three distinct terrain and highway bands across the East Bay and Delta corridor.</figcaption>
+        <figcaption>A simple sketch, not a map: bayside, inland valleys, and Highway 4 and the Delta.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="ruled" aria-labelledby="eb-tri-h">
     <div class="wrap">
-      <h2 id="eb-tri-h" class="rise"><span>Port logistics, ridge wildfire zones, and county works</span></h2>
+      <h2 id="eb-tri-h" class="rise"><span>Port jobs, hillside jobs and unincorporated addresses</span></h2>
       <div class="lc-cols3">
         <article class="lc-card">
-          <h3>Port of Oakland commercial intent</h3>
+          <h3>Jobs near the Port of Oakland</h3>
           <p>For a towing or electrical inquiry near the Port of Oakland, have the buyer share the site gate and specify whether their crew needs to escort yours.</p>
         </article>
         <article class="lc-card">
-          <h3>Regional park wildfire edges</h3>
-          <p>Link to ${out("https://www.ebparks.org/", "East Bay Regional Park District") } when visitors need to verify park access. For a private hillside job, ask for a property entrance and a defensible-space scope.</p>
+          <h3>Hillside properties</h3>
+          <p>Ask for the property entrance and what clearing the owner wants around the house. If the job borders a park, check ${out("https://www.ebparks.org/", "East Bay Regional Park District")} closures first.</p>
         </article>
         <article class="lc-card">
-          <h3>County public works &amp; storm prep</h3>
+          <h3>Unincorporated addresses</h3>
           <p>For an unincorporated Alameda County job, check the address before sending customers to a city permit or storm resource.</p>
         </article>
       </div>
@@ -126,16 +126,16 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       <h2 id="eb-faq-h" class="rise"><span>East Bay and Delta SEO questions</span></h2>
       <div class="lc-details">
         <details open>
-          <summary>Which local guides connect under this East Bay corridor?</summary>
-          <p>Explore city-specific strategies in <a href="walnut-creek-seo.html">Walnut Creek SEO</a>, <a href="concord-seo.html">Concord SEO</a>, <a href="san-ramon-seo.html">San Ramon SEO</a>, and <a href="brentwood-seo.html">Brentwood SEO</a>.</p>
+          <summary>Which town guides cover the East Bay?</summary>
+          <p>Start with <a href="walnut-creek-seo.html">Walnut Creek SEO</a>, <a href="concord-seo.html">Concord SEO</a>, <a href="san-ramon-seo.html">San Ramon SEO</a>, and <a href="brentwood-seo.html">Brentwood SEO</a>.</p>
         </details>
         <details>
           <summary>What do MarcoSEO plans cost across the East Bay?</summary>
-          <p>Monthly plans run from $${low} (plus ${fee}) up to $${high} on Dominate with ads management and top-3 Maps billing protection.</p>
+          <p>Monthly plans run from $${low} (plus ${fee}) to $${high} a month on Dominate, plus setup and ad spend. Dominate has a guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free.</p>
         </details>
       </div>
     </div>
   </section>
 </main>
-` + end() + foot("east-bay-and-delta-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("east-bay-and-delta-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

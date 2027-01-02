@@ -11,7 +11,7 @@ const PAGE_JS = () => {
     const jobs = Math.max(1, Math.min(30, Number(f.jobs.value) || 4));
     const avg = track === "ag" ? 4200 : 850;
     const total = jobs * avg;
-    res.innerHTML = `<h4>Estimated pipeline from ${jobs} extra Modesto ${jobs === 1 ? "job" : "jobs"}/mo</h4><p>${track === "ag" ? "Commercial ag, cold-storage, and fleet contracts" : "Residential HVAC, plumbing, dental, and auto visits"} at ~$${avg.toLocaleString("en-US")} each add roughly <strong>$${total.toLocaleString("en-US")}/month</strong> in top-line revenue.</p>`;
+    res.innerHTML = `<h4>Example math for ${jobs} extra ${jobs === 1 ? "job" : "jobs"} a month</h4><p>${track === "ag" ? "Commercial farm, cold storage and fleet jobs" : "Home repair, dental and auto visits"} at a made-up average of $${avg.toLocaleString("en-US")} each would be <strong>$${total.toLocaleString("en-US")} a month</strong> in sales. Use your own average. This is not a forecast.</p>`;
   };
   f.addEventListener("input", run);
   f.addEventListener("submit", (e) => e.preventDefault());
@@ -41,19 +41,19 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
     <div class="wrap lc-hero__asym">
       <aside class="lc-panel" aria-labelledby="md-calc-h">
         <div class="lc-panel__head">
-          <h2 id="md-calc-h">Modesto Dual-Track Call Estimator</h2>
-          <p>Compare residential volume against Stanislaus commercial accounts.</p>
+          <h2 id="md-calc-h">Home or commercial job math</h2>
+          <p>Compare the two with made-up averages. This is not a forecast.</p>
         </div>
         <form class="lc-form" id="md-form">
           <div>
-            <label for="md-track">Primary Modesto buyer track</label>
+            <label for="md-track">Main buyer</label>
             <select id="md-track" name="track">
-              <option value="res">Residential Trades &amp; Clinics (~$850 avg)</option>
-              <option value="ag">Commercial Ag &amp; Industrial (~$4,200 avg)</option>
+              <option value="res">Home trades and clinics ($850 made-up average)</option>
+              <option value="ag">Farm and industrial ($4,200 made-up average)</option>
             </select>
           </div>
           <div>
-            <label for="md-jobs">Target extra booked jobs / month</label>
+            <label for="md-jobs">Extra booked jobs a month</label>
             <input id="md-jobs" name="jobs" type="number" min="1" max="30" value="5">
           </div>
           <div class="lc-out lc-out--next" id="md-res" aria-live="polite"></div>
@@ -61,7 +61,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       </aside>
       <div class="lc-hero__copy">
         <h1>Modesto SEO for home visits and commercial yards.</h1>
-        <p>${out("https://pubs.usgs.gov/publication/ofr20221116/full", "The USGS places the Modesto groundwater subbasin in the San Joaquin Valley")}. If you repair pumps, ask whether the site serves a home or irrigated land before routing the inquiry. A Highway 99 commercial buyer can send an equipment list to a separate estimator.</p>
+        <p>A homeowner and a plant manager need different pages. If you repair pumps, ask whether the site serves a home or irrigated land before routing the inquiry. A Highway 99 commercial buyer can send an equipment list to a separate estimator.</p>
         <div class="lc-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
           <a class="lc-hero__sublink" href="central-valley-seo.html">Central Valley hub</a>
@@ -72,19 +72,19 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="md-tri-h">
     <div class="wrap">
-      <h2 id="md-tri-h" class="rise"><span>Three Modesto search drivers that deserve separate pages</span></h2>
+      <h2 id="md-tri-h" class="rise"><span>Three kinds of Modesto buyers that deserve separate pages</span></h2>
       <div class="lc-cols3">
         <article class="lc-card">
-          <h3>High-summer cooling &amp; plumbing</h3>
-          <p>Hot Valley summers create intense emergency AC and water-line demand across Modesto neighborhoods from Village One to College Area.</p>
+          <h3>Summer cooling and plumbing</h3>
+          <p>Hot Valley summers bring urgent AC calls. Say which days you answer and how fast you reply.</p>
         </article>
         <article class="lc-card">
-          <h3>Farm &amp; processing plant B2B</h3>
+          <h3>Farm and processing plants</h3>
           <p>A food processor needs to know how long the refrigeration line will be down. A trucking yard wants a response window and room for a service vehicle. Give each buyer a quote page.</p>
         </article>
         <article class="lc-card">
-          <h3>Local irrigation-district utilities</h3>
-          <p>Before you advertise a rebate, ask the customer to confirm their provider. Link to ${out("https://www.tid.org/", "Turlock Irrigation District")} where it serves the site.</p>
+          <h3>Power and water providers</h3>
+          <p>Before you advertise a rebate, ask the customer to confirm their provider. Link to ${out("https://www.mid.org/", "Modesto Irrigation District")} or ${out("https://www.tid.org/", "Turlock Irrigation District")}, whichever serves the address.</p>
         </article>
       </div>
     </div>
@@ -95,8 +95,8 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       <h2 id="md-stp-h" class="rise"><span>Four practical steps for Modesto visibility</span></h2>
       <ol class="lc-steps">
         <li><h3>Separate emergency home calls from commercial RFQs</h3><p>Keep tap-to-call numbers at the top of repair pages while routing plant-maintenance inquiries to a dedicated specification form.</p></li>
-        <li><h3>Keep municipal links accurate</h3><p>Whether hiring locally through the ${out("https://www.modestogov.com/", "City of Modesto")} or registering contractor permits, cite real local offices rather than generic state filler.</p></li>
-        <li><h3>Speed up mobile load and Spanish-friendly clarity</h3><p>Test the page with a phone on mobile data near Highway 99. Put your hours near the call button.</p></li>
+        <li><h3>Link the right city pages</h3><p>For licenses and permits, link the City of Modesto's ${out("https://www.modestogov.com/235/Business-Licensing", "business licensing")} and ${out("https://www.modestogov.com/705/Permits-Zoning", "permits and zoning")} pages.</p></li>
+        <li><h3>Check the page on a phone</h3><p>Test the page with a phone on mobile data near Highway 99. Put your hours near the call button.</p></li>
         <li><h3>Pair Maps work with steady review requests</h3><p>Use <a href="review-management.html">review systems</a> and <a href="missed-call-text-back.html">missed-call text-back</a> so Modesto callers do not wait for a callback.</p></li>
       </ol>
     </div>
@@ -108,15 +108,15 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       <div class="lc-details">
         <details open>
           <summary>What do MarcoSEO plans cost for Modesto businesses?</summary>
-          <p>Starter is $${low} a month (plus ${fee}) for Google and Yelp profiles, five service pages, two articles a month, and missed-call text-back. Growth and Dominate scale up to $${high} a month with AEO, 24/7 AI reception, and top-3 Maps billing protection.</p>
+          <p>Starter is $${low} a month (plus ${fee}) for Google and Yelp profiles, five service pages, two articles a month, and missed-call text-back. Growth and Dominate scale up to $${high} a month on Dominate, plus setup and ad spend. Growth and Dominate add AEO and a 24/7 AI receptionist. Dominate has a guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free.</p>
         </details>
         <details>
           <summary>Should a Modesto contractor also build a separate page for nearby towns?</summary>
-          <p>Build distinct pages only where you have real job photos, utility distinctions, and drive coverage, or group smaller neighbors cleanly under <a href="central-valley-seo.html">Central Valley SEO</a>.</p>
+          <p>Only where you really work there and have something different to say, such as job photos or a different utility. Otherwise group nearby towns under <a href="central-valley-seo.html">Central Valley SEO</a>.</p>
         </details>
       </div>
     </div>
   </section>
 </main>
-` + end() + foot("modesto-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("modesto-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

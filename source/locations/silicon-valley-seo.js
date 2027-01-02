@@ -5,11 +5,11 @@ const out = (url, words) => `<a href="${url}" target="_blank" rel="noopener">${w
 
 const QUOTES = {
   b2b: {
-    head: "Enterprise & B2B Vendor SLA",
+    head: "Business buyer (made-up example)",
     copy: "Managed IT, commercial electrical, or lab-facility service around San Jose, Santa Clara, and Mountain View? Request our vendor COI, security checklist, and 4-hour SLA response rates."
   },
   home: {
-    head: "High-Value Home & Remodel Scope",
+    head: "Homeowner (made-up example)",
     copy: "Planning a kitchen remodel, solar battery, or full PPF wrap in Palo Alto, Cupertino, or Saratoga? View CSLB license details, permit steps, and book a direct estimator walkthrough."
   }
 };
@@ -40,8 +40,8 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
   const q0 = QUOTES.b2b;
   return head(
     "Silicon Valley SEO & South Bay B2B Marketing | MarcoSEO",
-    "Silicon Valley SEO for San Jose, Palo Alto, Mountain View, and Santa Clara businesses: B2B SLA pages, San Jose Business Tax rules, and Valley Water storm context.",
-    "Silicon Valley SEO built for technical B2B and high-value homes",
+    "Silicon Valley SEO for San Jose, Palo Alto, Mountain View, and Santa Clara businesses: business buyer pages, San Jose business tax rules and Valley Water flood information.",
+    "Silicon Valley SEO for business buyers and homeowners",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("silicon-valley-seo") + `
 <main id="main" class="loc">
@@ -49,12 +49,12 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
     <div class="wrap lc-hero__asym">
       <aside class="lc-panel" aria-labelledby="sv-bld-h">
         <div class="lc-panel__head">
-          <h2 id="sv-bld-h">Silicon Valley Opening Copy Switcher</h2>
-          <p>Toggle how your hero CTA speaks to corporate campuses versus South Bay homeowners.</p>
+          <h2 id="sv-bld-h">Two opening lines to compare</h2>
+          <p>See how the top of a page changes for a business buyer and a homeowner.</p>
         </div>
-        <div class="lc-pills" role="group" aria-label="Select Silicon Valley angle">
-          <button type="button" class="lc-pill sv-btn" aria-pressed="true" data-head="${QUOTES.b2b.head}" data-copy="${QUOTES.b2b.copy}">Fortune 1000 &amp; B2B</button>
-          <button type="button" class="lc-pill sv-btn" aria-pressed="false" data-head="${QUOTES.home.head}" data-copy="${QUOTES.home.copy}">$1M+ Residential Homes</button>
+        <div class="lc-pills" role="group" aria-label="Select buyer type">
+          <button type="button" class="lc-pill sv-btn" aria-pressed="true" data-head="${QUOTES.b2b.head}" data-copy="${QUOTES.b2b.copy}">Business buyers</button>
+          <button type="button" class="lc-pill sv-btn" aria-pressed="false" data-head="${QUOTES.home.head}" data-copy="${QUOTES.home.copy}">Homeowners</button>
         </div>
         <div class="lc-out lc-out--next" aria-live="polite">
           <h4 id="sv-h">${q0.head}</h4>
@@ -62,7 +62,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
         </div>
       </aside>
       <div class="lc-hero__copy">
-        <h1>Silicon Valley SEO for technical B2B and high-value homes.</h1>
+        <h1>Silicon Valley SEO for business buyers and homeowners.</h1>
         <p>${out("https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration/register-for-a-business-tax-certificate", "San José calls its local registration a Business Tax Certificate")}. Give commercial buyers a page where they can request compliance paperwork and an outage window. Let homeowners book an estimate without filling out that same form.</p>
         <div class="lc-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
@@ -74,25 +74,25 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="sv-ex-h">
     <div class="wrap">
-      <h2 id="sv-ex-h" class="rise"><span>How Silicon Valley copy cuts through skepticism</span></h2>
+      <h2 id="sv-ex-h" class="rise"><span>Say exactly what you are licensed to do</span></h2>
       <blockquote class="lc-quote">
         <p><strong>Sample Palo Alto / San Jose service header (made-up example):</strong> "State-licensed electrical and battery installers serving Santa Clara County. Full permit drawings, load calculations, and inspection scheduling included."</p>
-        <cite>Made-up example showing technical specificity suited to South Bay buyers.</cite>
+        <cite>Made-up example. Only claim licenses and services you really have.</cite>
       </blockquote>
     </div>
   </section>
 
   <section class="ruled" aria-labelledby="sv-dl-h">
     <div class="wrap">
-      <h2 id="sv-dl-h" class="rise"><span>San Jose tax registration and Santa Clara flood readiness</span></h2>
+      <h2 id="sv-dl-h" class="rise"><span>San Jose business tax and flood information</span></h2>
       <dl class="lc-dl">
         <div>
           <dt>San Jose Business Tax Certificate</dt>
-          <dd>Every company conducting business in San Jose must ${out("https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration", "register for a Business Tax Certificate")} rather than relying on an out-of-county city license. Naming that step accurately builds immediate B2B credibility.</dd>
+          <dd>Businesses that work in San José must ${out("https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration", "register for a Business Tax Certificate")}, even if their office is somewhere else. If a commercial buyer asks for it, have it ready.</dd>
         </div>
         <div>
-          <dt>Valley Water creek &amp; drain planning</dt>
-          <dd>Link to ${out("https://www.valleywater.org/", "Valley Water")} when a customer needs to look up flood information. On the service page, tell them which drainage photos to send with the address.</dd>
+          <dt>Valley Water flood information</dt>
+          <dd>Link to ${out("https://www.valleywater.org/floodready", "Valley Water")} when a customer needs to look up flood information. On the service page, tell them which drainage photos to send with the address.</dd>
         </div>
       </dl>
     </div>
@@ -100,15 +100,15 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="sv-stp-h">
     <div class="wrap">
-      <h2 id="sv-stp-h" class="rise"><span>Four moves that win Silicon Valley organic and AI search</span></h2>
+      <h2 id="sv-stp-h" class="rise"><span>Four steps for Google and AI search</span></h2>
       <ol class="lc-steps">
-        <li><h3>Structure pages for ChatGPT and Perplexity queries</h3><p>South Bay engineers and office managers routinely ask AI assistants who to call. Growth and Dominate include <a href="aeo-services.html">AEO services</a> and clean JSON-LD schema.</p></li>
-        <li><h3>Offer direct calendar booking on every service page</h3><p>Pair <a href="booking-scheduling.html">online scheduling</a> with mobile-first speed so buyers book an assessment without phone tag.</p></li>
-        <li><h3>Separate Peninsula and South Bay hubs cleanly</h3><p>Compare <a href="peninsula-and-south-bay-seo.html">Peninsula and South Bay SEO</a> when covering San Mateo County alongside Santa Clara County.</p></li>
-        <li><h3>Invest transparently</h3><p>Plans run from $${low} a month (plus ${fee}) up to $${high} a month with ads management and 90-day top-3 Maps billing protection.</p></li>
+        <li><h3>Write answers AI tools can quote</h3><p>Some buyers ask ChatGPT or Perplexity who to call. Put a plain answer at the top of each page. Growth and Dominate include <a href="aeo-services.html">AEO services</a>.</p></li>
+        <li><h3>Let buyers book from each service page</h3><p>Use <a href="booking-scheduling.html">online scheduling</a> on a page that loads fast on a phone.</p></li>
+        <li><h3>Keep Peninsula work on its own page</h3><p>Compare <a href="peninsula-and-south-bay-seo.html">Peninsula and South Bay SEO</a> when covering San Mateo County alongside Santa Clara County.</p></li>
+        <li><h3>Know the price</h3><p>Plans run from $${low} a month (plus ${fee}) to $${high} a month for Dominate, plus its setup and ad spend. Dominate has a guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free.</p></li>
       </ol>
     </div>
   </section>
 </main>
-` + end() + foot("silicon-valley-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("silicon-valley-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

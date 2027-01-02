@@ -8,9 +8,10 @@ const PAGE_JS = () => {
   if (!f || !outBox) return;
   const calc = () => {
     const stops = Math.max(2, Math.min(25, Number(f.stops.value) || 6));
-    const drive = f.zone.value === "core" ? 12 : 24;
-    const savedMin = stops * (24 - drive);
-    outBox.innerHTML = `<h4>Compact 7.1 sq mi routing</h4><p>Clustering ${stops} daily stops inside Pleasant Hill's ${drive}-minute average cross-town hops saves roughly <strong>${savedMin} minutes of windshield time per truck</strong> compared to sprawling across distant corridors.</p>`;
+    const now = Math.max(1, Math.min(120, Number(f.now.value) || 1));
+    const near = Math.max(1, Math.min(120, Number(f.near.value) || 1));
+    const savedMin = stops * Math.max(0, now - near);
+    outBox.innerHTML = `<h4>${savedMin} minutes of driving saved a day</h4><p>That is ${stops} stops times the difference between your two drive times, per truck. It uses your numbers, not local traffic data.</p>`;
   };
   f.addEventListener("input", calc);
   f.addEventListener("submit", (e) => e.preventDefault());
@@ -31,8 +32,8 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   return head(
     "Pleasant Hill CA SEO & Contra Costa Corridor Marketing | MarcoSEO",
-    "Pleasant Hill CA SEO built for compact 7.1-square-mile dispatch routes, Contra Costa Boulevard retail, DVC-area traffic, and transparent pricing.",
-    "Pleasant Hill CA SEO for dense routes and corridor shops",
+    "Pleasant Hill CA SEO for mobile crews and Contra Costa Boulevard shops, with a route time check and plan prices.",
+    "Pleasant Hill CA SEO for mobile crews and shops",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("pleasant-hill-seo") + `
 <main id="main" class="loc">
@@ -40,7 +41,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
     <div class="wrap lc-hero__split">
       <div class="lc-hero__copy">
         <h1>Pleasant Hill SEO for tight routes and Contra Costa Boulevard shops.</h1>
-        <p>${out("https://www.phillca.gov/1576/Downtown-Tree-Replacement-Project", "Pleasant Hill’s downtown streetscape covers Crescent Drive and Crescent Plaza")}. A Crescent Drive appointment page should show the correct entrance. A mobile crew should let customers book only the route windows it can keep.</p>
+        <p>${out("https://www.phillca.gov/1576/Downtown-Tree-Replacement-Project", "Pleasant Hill’s downtown includes Crescent Drive and Crescent Plaza")}. A Crescent Drive appointment page should show the correct entrance. A mobile crew should let customers book only the route windows it can keep.</p>
         <div class="lc-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html">${CTA}</a>
           <a class="lc-hero__sublink" href="concord-seo.html">Compare Concord SEO</a>
@@ -48,13 +49,14 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       </div>
       <aside class="lc-panel" aria-labelledby="ph-rt-h">
         <div class="lc-panel__head">
-          <h2 id="ph-rt-h">Pleasant Hill Route-Density Check</h2>
-          <p>Estimate daily drive-time savings inside a 7.1-square-mile market.</p>
+          <h2 id="ph-rt-h">Route time check</h2>
+          <p>See what keeping stops close together could save. The starting numbers are made up.</p>
         </div>
         <form class="lc-form" id="ph-form">
           <div class="lc-form__row">
             <div><label for="ph-stops">Daily stops per truck</label><input id="ph-stops" name="stops" type="number" min="2" max="25" value="7"></div>
-            <div><label for="ph-zone">Route footprint</label><select id="ph-zone" name="zone"><option value="core">Pleasant Hill &amp; border streets</option><option value="wide">Unfiltered multi-county spread</option></select></div>
+            <div><label for="ph-now">Drive between stops now (min)</label><input id="ph-now" name="now" type="number" min="1" max="120" value="20"></div>
+            <div><label for="ph-near">If stops were close together (min)</label><input id="ph-near" name="near" type="number" min="1" max="120" value="12"></div>
           </div>
           <div class="lc-out lc-out--next" id="ph-out" aria-live="polite"></div>
         </form>
@@ -64,7 +66,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="ph-map-h">
     <div class="wrap">
-      <h2 id="ph-map-h" class="rise"><span>Contra Costa Boulevard, Monument, and BART touchpoints</span></h2>
+      <h2 id="ph-map-h" class="rise"><span>Three areas to think about</span></h2>
       <figure class="lc-fig">
         <svg viewBox="0 0 760 185" role="img" aria-label="Schematic of Pleasant Hill showing DVC Golf Club Road north, Contra Costa Boulevard spine, and Monument Boulevard / BART corridor south">
           <rect x="0" y="0" width="760" height="185" fill="#F0F2F3"/>
@@ -77,24 +79,24 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
           <text x="295" y="54" font-size="14" font-weight="600" fill="#1B1E22">Gregory Gardens &amp; Downtown</text>
           <text x="295" y="138" font-size="12" fill="#51575E">Ranch home remodels, HVAC, pest routes</text>
           <text x="530" y="54" font-size="14" font-weight="600" fill="#1B1E22">Monument Blvd &amp; BART Edge</text>
-          <text x="530" y="138" font-size="12" fill="#51575E">Commuter parking &amp; quick drop-offs</text>
+          <text x="530" y="138" font-size="12" fill="#51575E">Commuters and quick drop-offs</text>
         </svg>
-        <figcaption>Three distinct Pleasant Hill corridors along Contra Costa Boulevard and the I-680 border.</figcaption>
+        <figcaption>A simple sketch, not a map. Pick the areas where your customers really are.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="ruled" aria-labelledby="ph-dl-h">
     <div class="wrap">
-      <h2 id="ph-dl-h" class="rise"><span>Local civic and transit facts behind your profile</span></h2>
+      <h2 id="ph-dl-h" class="rise"><span>Directions that help a visitor</span></h2>
       <dl class="lc-dl">
         <div>
-          <dt>City &amp; recreation alignment</dt>
+          <dt>Family appointments</dt>
           <dd>For a family appointment near Crescent Drive, show the hours when a parent can bring more than one child and name the lot you use.</dd>
         </div>
         <div>
-          <dt>BART station proximity</dt>
-          <dd>Link to ${out("https://www.bart.gov/stations/phil", "Pleasant Hill/Contra Costa Centre BART")} when it is useful for directions. Have someone walk the trip from station to door before you publish travel time.</dd>
+          <dt>Coming by BART</dt>
+          <dd>Link to ${out("https://www.bart.gov/stations/phil", "Pleasant Hill/Contra Costa Centre BART")} when it helps with directions. The station is on Treat Boulevard, with a Walnut Creek address. Have someone walk the trip from station to door before you publish travel time.</dd>
         </div>
       </dl>
     </div>
@@ -106,15 +108,15 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
       <div class="lc-details">
         <details open>
           <summary>How much does MarcoSEO cost for a Pleasant Hill business?</summary>
-          <p>Starter carries a $${low} monthly rate (plus ${fee}) covering Google and Yelp listings, five trade pages, two monthly guides, and missed-call text-back. Higher tiers add AI search optimization and round-the-clock call intake up to $${high}.</p>
+          <p>Starter carries a $${low} monthly rate (plus ${fee}) covering Google and Yelp profiles, SEO for five service pages, two articles a month and missed-call text-back. Higher plans add AI search work and a 24/7 AI receptionist, up to $${high} a month plus setup and ad spend.</p>
         </details>
         <details>
-          <summary>Should Pleasant Hill shops link to Walnut Creek or Martinez too?</summary>
-          <p>State your real driving radius clearly on your <a href="local-seo.html">Local SEO</a> service pages and link <a href="walnut-creek-seo.html">Walnut Creek SEO</a> only where service rules differ.</p>
+          <summary>Should a Pleasant Hill business add Walnut Creek or Martinez pages?</summary>
+          <p>Start by saying how far you drive on your service pages. Add a city page only where you work and the advice differs. See <a href="local-seo.html">Local SEO</a> and <a href="walnut-creek-seo.html">Walnut Creek SEO</a>.</p>
         </details>
       </div>
     </div>
   </section>
 </main>
-` + end() + foot("pleasant-hill-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("pleasant-hill-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };

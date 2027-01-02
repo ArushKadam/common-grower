@@ -6,8 +6,8 @@ const out = (url, words) => `<a href="${url}" target="_blank" rel="noopener">${w
 const TRACKS = {
   east: {
     title: "East Dublin Newer Tracts & Townhomes",
-    searches: "EV charger install, garage epoxy, whole-home water filtration, HOA patio covers",
-    advice: "Focus on builder-upgrade keywords, HOA architectural packet support, and clean photo galleries of modern 2-story garages and yards."
+    searches: "EV charger install, garage epoxy, water filtration, patio covers",
+    advice: "Show photos of your own work on newer homes. If a job needs HOA approval, say what paperwork you help with."
   },
   west: {
     title: "West Dublin & Boulevard Commercial Strip",
@@ -17,7 +17,7 @@ const TRACKS = {
   commute: {
     title: "I-580 / I-680 & BART Commuter Households",
     searches: "After-hours HVAC text, Saturday dental appointments, online estimate scheduling",
-    advice: "Enable mobile booking and SMS replies so commuters riding BART between Oakland and Dublin can book without a phone tag loop."
+    advice: "Offer booking on a phone and text replies, so a commuter on BART can book without calling."
   }
 };
 
@@ -28,7 +28,7 @@ const PAGE_JS = () => {
   btns.forEach((b) => b.addEventListener("click", () => {
     btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     h.textContent = b.dataset.title;
-    s.textContent = "High-intent queries: " + b.dataset.searches;
+    s.textContent = "Example searches: " + b.dataset.searches;
     a.textContent = b.dataset.advice;
   }));
 };
@@ -37,6 +37,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
   const plan = (id) => plans.find((p) => p.id === id);
   const low = usd(plan("starter").price - SALE), high = usd(plan("dominate").price - SALE), fee = plan("starter").fee.replace(/^Plus /, "");
   const url = "https://marcoseo.com/dublin-seo.html";
+  const mid = usd(plan("growth").price - SALE);
 
   const ld = JSON.stringify({
     "@context": "https://schema.org",
@@ -48,7 +49,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
   const t0 = TRACKS.east;
   return head(
     "Dublin CA SEO & Local Search Strategy | MarcoSEO",
-    "Dublin CA SEO built around rapid East Dublin residential growth, the I-580 and I-680 crossroads, BART commuters, and honest service-area boundaries.",
+    "Dublin CA SEO for shops and mobile crews near I-580, I-680 and BART, with example searches and plan prices.",
     "Dublin CA SEO for fast-growing Amador Valley neighborhoods",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
   ) + nav("dublin-seo") + `
@@ -96,7 +97,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
         </div>
         <div class="lc-out lc-out--next" aria-live="polite">
           <h4 id="db-h">${t0.title}</h4>
-          <p id="db-s">High-intent queries: ${t0.searches}</p>
+          <p id="db-s">Example searches: ${t0.searches}</p>
           <p id="db-a">${t0.advice}</p>
         </div>
       </div>
@@ -105,19 +106,19 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="db-ops-h">
     <div class="wrap">
-      <h2 id="db-ops-h" class="rise"><span>City forms, transit commuters, and honest service bounds</span></h2>
+      <h2 id="db-ops-h" class="rise"><span>Permits, BART riders and nearby cities</span></h2>
       <div class="lc-details">
         <details open>
-          <summary>How do local permits and business steps work in Dublin?</summary>
+          <summary>What should you say about permits?</summary>
           <p>For an electrical or remodeling job, tell the customer whether your quote includes the permit application and who schedules inspection.</p>
         </details>
         <details>
-          <summary>Why does transit access change phone conversion in Dublin?</summary>
-          <p>Link your office directions to ${out("https://www.bart.gov/stations", "BART’s station directory")}. Provide a short form so a customer on the train can book without a call.</p>
+          <summary>What helps a customer who rides BART?</summary>
+          <p>Link your office directions to ${out("https://www.bart.gov/stations", "BART’s station directory")}. Add a short form so a customer on the train can book without a call.</p>
         </details>
         <details>
-          <summary>Which neighboring pages pair cleanly without overlapping?</summary>
-          <p>Keep <a href="pleasanton-seo.html">Pleasanton SEO</a> and <a href="san-ramon-seo.html">San Ramon SEO</a> focused on their own city permits and commercial zones instead of duplicating Dublin wording.</p>
+          <summary>Can you copy your Dublin page for the next city?</summary>
+          <p>No. Give a second city its own page only when you work there and the advice differs. Compare <a href="pleasanton-seo.html">Pleasanton SEO</a> and <a href="san-ramon-seo.html">San Ramon SEO</a>.</p>
         </details>
       </div>
     </div>
@@ -125,19 +126,19 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   <section class="ruled" aria-labelledby="db-prc-h">
     <div class="wrap">
-      <h2 id="db-prc-h" class="rise"><span>Dublin SEO fits and investment</span></h2>
+      <h2 id="db-prc-h" class="rise"><span>Dublin SEO plans and prices</span></h2>
       <div class="lc-table-wrap">
         <table class="lc-table">
           <thead><tr><th>MarcoSEO Plan</th><th>Monthly Rate</th><th>Best Fit in Dublin</th></tr></thead>
           <tbody>
-            <tr><td>Starter</td><td>$${low} / mo (plus ${fee})</td><td>Shops and clinics needing clean Google Maps, five core pages, and instant missed-call text-back.</td></tr>
-            <tr><td>Growth</td><td>Included up to $${high} / mo</td><td>Growing crews wanting ChatGPT/AEO visibility, 24/7 AI reception, and distinct city pages.</td></tr>
-            <tr><td>Dominate</td><td>$${high} / mo + setup &amp; ads</td><td>Teams seeking city exclusivity and a top-3 Maps guarantee within 90 days.</td></tr>
+            <tr><td>Starter</td><td>$${low} / mo (plus ${fee})</td><td>Google and Yelp profiles, SEO for five service pages, two articles a month and missed-call text-back.</td></tr>
+            <tr><td>Growth</td><td>$${mid} / mo plus setup</td><td>AI search work, a 24/7 AI receptionist, online booking and pages for each city and service.</td></tr>
+            <tr><td>Dominate</td><td>$${high} / mo plus setup and ad spend</td><td>Ads and city exclusivity. If you are not in the top 3 on Google Maps in 90 days, the next month is free.</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
 </main>
-` + end() + foot("dublin-seo").replace("</body>", `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
+` + end() + foot("dublin-seo").replace("</body>", () => `<script>(${PAGE_JS.toString()})()</script>\n</body>`);
 };
