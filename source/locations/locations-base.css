@@ -53,6 +53,9 @@
 .lc-table th, .lc-table td { padding: .9rem 1.1rem; border-bottom: 1px solid var(--hair); vertical-align: top; }
 .lc-table th { font-weight: 600; background: var(--raised); color: var(--text); }
 .lc-table tr:last-child td { border-bottom: 0; }
+@media (max-width: 620px) {
+  .lc-table td a { display: inline-block; min-height: 24px; }
+}
 
 /* Ordered & numbered lists */
 .lc-steps { counter-reset: lcstep; display: grid; gap: 1.2rem; margin-top: 1.5rem; }

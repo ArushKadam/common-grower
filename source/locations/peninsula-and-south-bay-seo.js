@@ -42,7 +42,7 @@ module.exports = ({ head, nav, foot, end, CTA, plans, SALE, usd, END_FONTS }) =>
 
   const s0 = SPLITS.bay;
   return head(
-    "Peninsula and South Bay SEO & Caltrain Corridor Marketing | MarcoSEO",
+    "Peninsula and South Bay SEO | MarcoSEO",
     "SEO for Peninsula and South Bay businesses. Write directions for Caltrain riders and set a separate booking window for coastal routes.",
     "Peninsula and South Bay SEO from San Mateo to Palo Alto",
     `<script type="application/ld+json">${ld}</script>\n` + END_FONTS
