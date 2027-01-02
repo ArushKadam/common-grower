@@ -1,0 +1,29 @@
+/* ---------- shopify-development.html ---------- */
+.sh section[class^="sh-"] { padding-block: calc(var(--gap) * .78); }
+.sh-hero { padding-top: clamp(6.2rem, 11vh, 8.2rem); padding-bottom: clamp(2.8rem, 5vw, 4rem); }
+.sh-hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 4vw, 3.8rem); align-items: center; }
+.sh-hero h1 { font-size: clamp(2.5rem, 4.6vw, 4.3rem); }
+.sh-hero__sub { margin-top: 1rem; color: var(--muted); max-width: 35em; }
+.sh-hero__acts { display: flex; flex-wrap: wrap; gap: 1rem 1.3rem; align-items: center; margin-top: 1.5rem; }
+.sh-hero__acts a:not(.btn) { font-weight: 500; text-decoration-color: var(--leaf); }
+.sh-photo { overflow: hidden; border-radius: var(--round); border: 1px solid var(--hair); background: var(--stage); }
+.sh-photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.sh-photo figcaption { padding: .65rem 1rem; font-size: .85rem; color: var(--muted); background: var(--card); border-top: 1px solid var(--hair); }
+
+.sh-diag { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; margin-top: 2rem; align-items: start; }
+.sh-opts { padding: 1.5rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); display: grid; gap: .7rem; }
+.sh-opt { display: flex; align-items: center; gap: .7rem; padding: .75rem .9rem; border-radius: 10px; background: var(--raised); cursor: pointer; }
+.sh-opt input { width: 18px; height: 18px; flex: none; }
+.sh-res { padding: 1.65rem; border-radius: var(--round); background: var(--next); }
+.sh-res h3 { font-size: 1.35rem; }
+.sh-res ul { margin-top: .9rem; display: grid; gap: .5rem; }
+.sh-res li { padding: .55rem .8rem; border-radius: 10px; background: rgba(255,255,255,.8); font-size: .94rem; }
+
+.sh-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 2rem; }
+.sh-col { padding: 1.45rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.sh-col h3 { font-size: 1.18rem; }
+.sh-col p { margin-top: .5rem; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .sh-hero__grid, .sh-diag, .sh-cols { grid-template-columns: minmax(0, 1fr); }
+}

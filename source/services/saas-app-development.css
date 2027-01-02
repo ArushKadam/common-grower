@@ -1,0 +1,34 @@
+/* ---------- saas-app-development.html ---------- */
+.sa section[class^="sa-"] { padding-block: calc(var(--gap) * .78); }
+.sa-hero { padding-top: clamp(6.4rem, 11vh, 8.4rem); padding-bottom: clamp(2.8rem, 5vw, 4rem); }
+.sa-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 4vw, 3.8rem); align-items: center; }
+.sa-hero h1 { font-size: clamp(2.5rem, 4.6vw, 4.3rem); }
+.sa-hero__sub { margin-top: 1rem; color: var(--muted); max-width: 34em; }
+.sa-hero__acts { display: flex; flex-wrap: wrap; gap: 1rem 1.3rem; align-items: center; margin-top: 1.5rem; }
+.sa-hero__acts a:not(.btn) { font-weight: 500; text-decoration-color: var(--leaf); }
+
+.sa-scope { padding: 1.5rem; border-radius: var(--round); background: var(--stage); }
+.sa-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.sa-tabs button { min-height: 40px; padding: .35rem .9rem; border: 1px solid var(--hair); border-radius: 99px; background: var(--card); font: 500 .88rem/1 var(--font); color: var(--text); cursor: pointer; }
+.sa-tabs button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
+.sa-panel { padding: 1.45rem; border-radius: 14px; background: var(--card); border: 1px solid var(--hair); }
+.sa-panel h2 { font-size: 1.25rem; }
+.sa-panel p { margin-top: .5rem; color: var(--muted); }
+.sa-panel ul { margin-top: .9rem; display: grid; gap: .45rem; }
+.sa-panel li { padding: .5rem .75rem; border-radius: 8px; background: var(--raised); font-size: .92rem; }
+
+.sa-media { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2rem, 4vw, 3.6rem); align-items: center; }
+.sa-photo { overflow: hidden; border-radius: var(--round); border: 1px solid var(--hair); background: var(--stage); }
+.sa-photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.sa-photo figcaption { padding: .65rem 1rem; font-size: .85rem; color: var(--muted); background: var(--card); border-top: 1px solid var(--hair); }
+
+.sa-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 2rem; }
+.sa-box { padding: 1.5rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.sa-box h3 { font-size: 1.2rem; }
+.sa-box ul { margin-top: .8rem; display: grid; gap: .5rem; color: var(--muted); }
+.sa-box li { padding-left: 1.15rem; position: relative; }
+.sa-box li::before { content: ""; position: absolute; left: 0; top: .58em; width: 6px; height: 6px; border-radius: 50%; background: var(--leaf); }
+
+@media (max-width: 900px) {
+  .sa-hero__grid, .sa-media, .sa-two { grid-template-columns: minmax(0, 1fr); }
+}

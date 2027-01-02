@@ -1,0 +1,28 @@
+/* ---------- print-signage-design.html ---------- */
+.ps section[class^="ps-"] { padding-block: calc(var(--gap) * .78); }
+.ps-hero { padding-top: clamp(6.2rem, 11vh, 8.2rem); padding-bottom: clamp(2.8rem, 5vw, 4rem); }
+.ps-hero__grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2rem, 4vw, 3.8rem); align-items: center; }
+.ps-hero h1 { font-size: clamp(2.5rem, 4.6vw, 4.3rem); }
+.ps-hero__sub { margin-top: 1rem; color: var(--muted); max-width: 34em; }
+.ps-hero__acts { display: flex; flex-wrap: wrap; gap: 1rem 1.3rem; align-items: center; margin-top: 1.5rem; }
+.ps-hero__acts a:not(.btn) { font-weight: 500; text-decoration-color: var(--leaf); }
+.ps-photo { overflow: hidden; border-radius: var(--round); border: 1px solid var(--hair); background: var(--stage); }
+.ps-photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.ps-photo figcaption { padding: .65rem 1rem; font-size: .85rem; color: var(--muted); background: var(--card); border-top: 1px solid var(--hair); }
+
+.ps-dist { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; margin-top: 2rem; align-items: start; }
+.ps-ctrl { padding: 1.5rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.ps-ctrl label { display: block; font-weight: 500; }
+.ps-ctrl select { width: 100%; min-height: 48px; margin-top: .45rem; padding: 0 .85rem; border: 1px solid #868E96; border-radius: 10px; background: #fff; font: 400 1rem/1.3 var(--font); color: var(--text); }
+.ps-out { padding: 1.65rem; border-radius: var(--round); background: var(--next); }
+.ps-out h3 { font-size: 1.4rem; }
+.ps-out p { margin-top: .55rem; }
+
+.ps-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 2rem; }
+.ps-item { padding: 1.45rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.ps-item h3 { font-size: 1.18rem; }
+.ps-item p { margin-top: .5rem; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .ps-hero__grid, .ps-dist, .ps-three { grid-template-columns: minmax(0, 1fr); }
+}

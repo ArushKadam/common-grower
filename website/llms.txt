@@ -13,6 +13,18 @@ MarcoSEO works with owners of local service businesses who want more calls and b
 - [Blog and content writing](https://marcoseo.com/seo-content-writing.html): fresh service pages and blog posts that sound like the business.
 - [Review systems](https://marcoseo.com/review-management.html): asks every customer for a review cleanly.
 - [Live dashboard](https://marcoseo.com/seo-dashboard.html): shows every lead and booked job in one place.
+- [Booking and scheduling](https://marcoseo.com/booking-scheduling.html): calendar sync, deposits, reminders and win-back texts.
+- [Web design and development](https://marcoseo.com/web-design.html): fast, mobile-first local service websites.
+- [Website redesign](https://marcoseo.com/website-redesign.html): SEO-safe redesigns with 301 redirect mapping.
+- [Landing page design](https://marcoseo.com/landing-page-design.html): focused pages for campaigns and offers.
+- [Shopify development](https://marcoseo.com/shopify-development.html): lean Liquid storefronts with local pickup.
+- [Website maintenance and hosting](https://marcoseo.com/website-maintenance.html): SSL, backups, uptime and monthly form tests.
+- [Website speed optimization](https://marcoseo.com/website-speed-optimization.html): Core Web Vitals (LCP, INP, CLS) cleanup.
+- [ADA website accessibility](https://marcoseo.com/ada-accessibility.html): contrast, keyboard and label fixes in code.
+- [Brand identity and logo design](https://marcoseo.com/brand-identity-design.html): vector marks, color palettes and type rules.
+- [Print and signage design](https://marcoseo.com/print-signage-design.html): yard signs, truck doors and EDDM print files.
+- [Spanish and bilingual marketing](https://marcoseo.com/bilingual-marketing.html): dedicated /es/ SEO pages and bilingual follow-up.
+- [SaaS and app development](https://marcoseo.com/saas-app-development.html): custom quote calculators, client portals and internal tools.
 
 ## Pages
 

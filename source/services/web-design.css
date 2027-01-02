@@ -1,0 +1,38 @@
+/* ---------- web-design.html ---------- */
+.wd section[class^="wd-"] { padding-block: calc(var(--gap) * .78); }
+.wd-hero { padding-top: clamp(6.4rem, 11vh, 8.4rem); padding-bottom: clamp(2.8rem, 5vw, 4rem); text-align: center; }
+.wd-hero h1 { max-width: 15em; margin-inline: auto; font-size: clamp(2.5rem, 4.8vw, 4.5rem); }
+.wd-hero__sub { max-width: 36em; margin: 1.1rem auto 0; color: var(--muted); font-size: clamp(1.06rem, 1.3vw, 1.2rem); }
+.wd-hero__acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem 1.4rem; align-items: center; margin-top: 1.5rem; }
+.wd-hero__acts a:not(.btn) { font-weight: 500; text-decoration-color: var(--leaf); }
+
+.wd-anatomy { margin-top: 2.4rem; padding: clamp(16px, 2.5vw, 24px); border-radius: var(--round); background: var(--stage); text-align: left; display: grid; grid-template-columns: .9fr 1.1fr; gap: 16px; }
+.wd-parts { display: grid; gap: 8px; }
+.wd-parts button { text-align: left; padding: .95rem 1.1rem; border: 1px solid var(--hair); border-radius: 12px; background: var(--card); font: 500 .98rem/1.3 var(--font); color: var(--text); cursor: pointer; }
+.wd-parts button[aria-pressed="true"] { background: var(--next); border-color: var(--text); font-weight: 600; }
+.wd-detail { padding: 1.5rem; border-radius: 14px; background: var(--card); border: 1px solid var(--hair); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+.wd-detail h2 { font-size: 1.45rem; }
+.wd-detail p { color: var(--muted); }
+.wd-detail ul { display: grid; gap: .5rem; }
+.wd-detail li { padding-left: 1.15rem; position: relative; font-size: .95rem; }
+.wd-detail li::before { content: ""; position: absolute; left: 0; top: .58em; width: 6px; height: 6px; border-radius: 50%; background: var(--leaf); }
+
+.wd-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 4vw, 3.8rem); align-items: center; }
+.wd-photo { overflow: hidden; border-radius: var(--round); border: 1px solid var(--hair); background: var(--stage); }
+.wd-photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.wd-photo figcaption { padding: .65rem 1rem; font-size: .85rem; color: var(--muted); background: var(--card); border-top: 1px solid var(--hair); }
+
+.wd-table-wrap { margin-top: 1.8rem; overflow-x: auto; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.wd-table { width: 100%; border-collapse: collapse; text-align: left; }
+.wd-table th, .wd-table td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.wd-table tr:last-child td { border-bottom: 0; }
+.wd-table th { background: var(--raised); font-size: .9rem; font-weight: 600; }
+
+.wd-own { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 2rem; }
+.wd-own article { padding: 1.45rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.wd-own h3 { font-size: 1.15rem; }
+.wd-own p { margin-top: .5rem; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .wd-anatomy, .wd-split, .wd-own { grid-template-columns: minmax(0, 1fr); }
+}

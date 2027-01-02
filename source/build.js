@@ -145,7 +145,7 @@ const nav=(page)=>{const home=page=="home",h=home?"":"index.html",cur=p=>page==p
 const foot=(page)=>{const home=page=="home",h=home?"":"index.html";return `
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="local-seo.html"${page=="local-seo"?' aria-current="page"':""}>Local SEO</a><a href="aeo-services.html"${page=="aeo-services"?' aria-current="page"':""}>AEO</a><a href="google-business-profile.html"${page=="google-business-profile"?' aria-current="page"':""}>Google &amp; Yelp profiles</a><a href="seo-content-writing.html"${page=="seo-content-writing"?' aria-current="page"':""}>Blog &amp; content</a><a href="review-management.html"${page=="review-management"?' aria-current="page"':""}>Review management</a><a href="missed-call-text-back.html"${page=="missed-call-text-back"?' aria-current="page"':""}>Missed-call text-back</a><a href="seo-dashboard.html"${page=="seo-dashboard"?' aria-current="page"':""}>Live dashboard</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html"${page=="guides"?' aria-current="page"':""}>Guides</a><a href="industries.html">All industries</a><a href="home-service-seo.html">Home services SEO</a><a href="dental-seo.html">Dental SEO</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="roofing-seo.html">Roofing SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
+    <nav aria-label="Footer"><a href="${home?"#top":"index.html"}">Home</a><a href="${h}#services">Services</a><a href="local-seo.html"${page=="local-seo"?' aria-current="page"':""}>Local SEO</a><a href="aeo-services.html"${page=="aeo-services"?' aria-current="page"':""}>AEO</a><a href="google-business-profile.html"${page=="google-business-profile"?' aria-current="page"':""}>Google &amp; Yelp profiles</a><a href="seo-content-writing.html"${page=="seo-content-writing"?' aria-current="page"':""}>Blog &amp; content</a><a href="review-management.html"${page=="review-management"?' aria-current="page"':""}>Review management</a><a href="missed-call-text-back.html"${page=="missed-call-text-back"?' aria-current="page"':""}>Missed-call text-back</a><a href="booking-scheduling.html"${page=="booking-scheduling"?' aria-current="page"':""}>Booking &amp; scheduling</a><a href="seo-dashboard.html"${page=="seo-dashboard"?' aria-current="page"':""}>Live dashboard</a><a href="web-design.html"${page=="web-design"?' aria-current="page"':""}>Web design</a><a href="website-redesign.html"${page=="website-redesign"?' aria-current="page"':""}>Website redesign</a><a href="landing-page-design.html"${page=="landing-page-design"?' aria-current="page"':""}>Landing pages</a><a href="shopify-development.html"${page=="shopify-development"?' aria-current="page"':""}>Shopify</a><a href="website-maintenance.html"${page=="website-maintenance"?' aria-current="page"':""}>Maintenance &amp; hosting</a><a href="website-speed-optimization.html"${page=="website-speed-optimization"?' aria-current="page"':""}>Speed optimization</a><a href="ada-accessibility.html"${page=="ada-accessibility"?' aria-current="page"':""}>ADA accessibility</a><a href="brand-identity-design.html"${page=="brand-identity-design"?' aria-current="page"':""}>Brand &amp; logos</a><a href="print-signage-design.html"${page=="print-signage-design"?' aria-current="page"':""}>Print &amp; signage</a><a href="bilingual-marketing.html"${page=="bilingual-marketing"?' aria-current="page"':""}>Spanish &amp; bilingual</a><a href="saas-app-development.html"${page=="saas-app-development"?' aria-current="page"':""}>SaaS &amp; apps</a><a href="${h}#pricing">Pricing</a><a href="${h}#free-check">Free check</a><a href="answers.html">Answers</a><a href="guides.html"${page=="guides"?' aria-current="page"':""}>Guides</a><a href="industries.html">All industries</a><a href="home-service-seo.html">Home services SEO</a><a href="dental-seo.html">Dental SEO</a><a href="auto-detailing-seo.html">Auto detailing SEO</a><a href="ppf-marketing.html">PPF marketing</a><a href="ceramic-coating-marketing.html">Ceramic coating marketing</a><a href="hvac-seo.html">HVAC SEO</a><a href="roofing-seo.html">Roofing SEO</a><a href="${h}#about">About</a><a href="${page=="book"?"#contact":"book.html"}">Contact</a><a href="privacy.html"${page=="privacy"?' aria-current="page"':""}>Privacy</a><a href="terms.html"${page=="terms"?' aria-current="page"':""}>Terms</a></nav>
     <p class="foot__legal">&copy; <span id="year">2026</span> MarcoSEO. Google, Yelp and ChatGPT are trademarks of their owners, who are not affiliated with us. Businesses, ratings and messages shown on screens are made-up examples.</p>
   </div>
   <p class="foot__name" aria-hidden="true">MarcoSEO</p>
@@ -473,7 +473,9 @@ hasOfferCatalog:{"@type":"OfferCatalog",name:"Services",itemListElement:[
 ["24/7 lead follow-up","New leads hear back, day or night, and can book while you are on a job."],
 ["Blog and content writing","Fresh service pages and blog posts that sound like you."],
 ["Review systems","Asks every customer for a review."],
-["Live dashboard","Shows every lead and booked job in one place."]
+["Live dashboard","Shows every lead and booked job in one place."],
+["Online booking and scheduling","Lets customers book open calendar slots with optional deposits and reminders."],
+["Websites, brand and custom apps","Web design, redesigns, landing pages, Shopify, maintenance, speed, accessibility, branding, print, Spanish marketing and custom apps."]
 ].map(([name,description])=>({"@type":"Offer",itemOffered:{"@type":"Service",name,description,provider:{"@id":ORG}}}))}},
 {"@type":"WebSite","@id":HOME+"#website",name:"MarcoSEO",url:HOME,inLanguage:"en-US",publisher:{"@id":ORG}}
 ]});
@@ -513,6 +515,23 @@ const index=head("Local SEO for Service Businesses | MarcoSEO","MarcoSEO helps l
         ${card("content","card--tall")}
         ${card("reviews","card--tall")}
         ${card("dashboard","card--tall")}
+      </div>
+      <div class="work__more">
+        <h3>Booking, websites and brand services</h3>
+        <div class="work__pills">
+          <a href="booking-scheduling.html">Booking &amp; scheduling</a>
+          <a href="web-design.html">Web design &amp; development</a>
+          <a href="website-redesign.html">Website redesign</a>
+          <a href="landing-page-design.html">Landing page design</a>
+          <a href="shopify-development.html">Shopify development</a>
+          <a href="website-maintenance.html">Website maintenance &amp; hosting</a>
+          <a href="website-speed-optimization.html">Website speed optimization</a>
+          <a href="ada-accessibility.html">ADA website accessibility</a>
+          <a href="brand-identity-design.html">Brand identity &amp; logo design</a>
+          <a href="print-signage-design.html">Print &amp; signage design</a>
+          <a href="bilingual-marketing.html">Spanish &amp; bilingual marketing</a>
+          <a href="saas-app-development.html">SaaS &amp; app development</a>
+        </div>
       </div>
     </div>
   </section>
@@ -654,7 +673,7 @@ const INDUSTRIES=["industries","home-service-seo","dental-seo","med-spa-seo","ch
 const indPages=INDUSTRIES.map(f=>({file:f,html:require("./industries/"+f+".js")({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS})}));
 
 // ---------- All dedicated service pages ----------
-const SERVICES=["local-seo","aeo-services","google-business-profile","seo-content-writing","review-management","missed-call-text-back","seo-dashboard"];
+const SERVICES=["local-seo","aeo-services","google-business-profile","seo-content-writing","review-management","missed-call-text-back","seo-dashboard","booking-scheduling","web-design","website-redesign","landing-page-design","shopify-development","website-maintenance","website-speed-optimization","ada-accessibility","brand-identity-design","print-signage-design","bilingual-marketing","saas-app-development"];
 const svcPages=SERVICES.map(f=>({file:f,html:require("./services/"+f+".js")({head,nav,foot,end,ask,serp,shots,CTA,I,plans,SALE,usd,END_FONTS})}));
 
 // ---------- guides (one question each) ----------
