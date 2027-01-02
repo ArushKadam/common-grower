@@ -36,7 +36,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Website Maintenance & Hosting", serviceType: "Website uptime monitoring, SSL, backups, security patching and edge hosting", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Website Maintenance & Hosting", serviceType: "Website uptime monitoring, SSL, backups, security patching and edge hosting", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -53,7 +53,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap">
       <div class="wm-top">
         <h1>Website maintenance and hosting that keeps forms and phones working.</h1>
-        <p>Nothing costs more than paying for SEO or ads while an expired certificate or broken contact form silently turns buyers away. MarcoSEO monitors uptime, backups and clean hosting every week.</p>
+        <p>Nothing costs more than paying for SEO or ads while an expired certificate or broken contact form turns buyers away. MarcoSEO provides website maintenance and hosting for small business crews across the United States with managed small business website hosting, weekly backups and uptime checks.</p>
         <div class="wm-acts">
           <a class="btn btn--primary btn--big" href="book.html?service=maintenance">${CTA}</a>
           <a href="website-speed-optimization.html">Check speed optimization</a>
@@ -109,7 +109,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       <h2 id="wm-cad-h" class="rise"><span>Our maintenance schedule</span></h2>
       <div class="wm-cadence">
         <article class="wm-card"><span>Continuous</span><h3>Uptime &amp; DNS watch</h3><p>Catch SSL renewals, DNS drift and 500 server errors before customers see a warning screen.</p></article>
-        <article class="wm-card"><span>Monthly</span><h3>Form &amp; link tests</h3><p>Submit a test inquiry, verify tap-to-call buttons on phones and check Search Console crawl errors.</p></article>
+        <article class="wm-card"><span>Monthly</span><h3>Form &amp; link tests</h3><p>Submit a test inquiry across your <a href="web-design.html">website pages</a> and <a href="booking-scheduling.html">booking calendar</a>, verify tap-to-call buttons on phones and check Search Console crawl errors.</p></article>
         <article class="wm-card"><span>Quarterly</span><h3>Cleanup &amp; restores</h3><p>Remove obsolete tracking pixels, verify backup restores and audit third-party embed load times.</p></article>
       </div>
     </div>

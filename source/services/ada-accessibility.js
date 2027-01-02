@@ -47,7 +47,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     ["Do one-line accessibility overlay widgets make a site compliant?", `No. Automated toolbar overlays leave missing form labels, keyboard traps and broken heading order untouched in your underlying HTML.`],
     ["What standard should a business website follow?", `Most US businesses target ${out("https://www.w3.org/TR/WCAG21/", "WCAG 2.1 Level AA")}, which is the benchmark referenced in ${out("https://www.ada.gov/resources/web-guidance/", "DOJ ADA web guidance")}.`],
     ["Is MarcoSEO a law firm giving legal advice?", `No. We fix technical HTML, contrast, keyboard focus and alt text in your website code. Have an attorney review legal compliance questions for your industry.`],
-    ["Does fixing accessibility help SEO too?", `Yes. Clean heading order, descriptive link text, labeled inputs and clear alt text make pages easier for both screen readers and search engines to understand.`],
+    ["Does fixing accessibility help SEO too?", `Yes. Clean heading order, descriptive link text, labeled inputs and clear alt text make pages easier for both screen readers and search engines to understand, especially during a <a href="website-redesign.html">website redesign</a> or alongside <a href="website-maintenance.html">monthly maintenance</a>.`],
     ["How is accessibility work priced?", `Audits and code remediation are scoped by page count and template complexity after checking your live site.`]
   ];
 
@@ -56,7 +56,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "ADA Website Accessibility", serviceType: "WCAG 2.1 AA HTML, contrast, keyboard and form accessibility cleanup", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "ADA Website Accessibility", serviceType: "WCAG 2.1 AA HTML, contrast, keyboard and form accessibility cleanup", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -73,7 +73,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap ada-hero__grid">
       <div>
         <h1>Website accessibility fixed in your real code, not with a bolt-on widget.</h1>
-        <p class="ada-hero__sub">Every visitor should be able to read your hours, navigate by keyboard and submit a booking form cleanly. MarcoSEO repairs semantic HTML, contrast and focus states directly in your site.</p>
+        <p class="ada-hero__sub">Every visitor should be able to read your hours, navigate by keyboard and submit a booking form cleanly. MarcoSEO handles ADA website accessibility remediation for every WCAG 2.1 AA small business website across the United States directly in semantic HTML.</p>
         <div class="ada-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=accessibility">${CTA}</a>
           <a href="web-design.html">See how we build accessible sites</a>

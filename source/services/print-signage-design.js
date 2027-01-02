@@ -49,7 +49,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Print & Signage Design", serviceType: "Truck lettering, yard signs, door hangers and direct-mail print design", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Print & Signage Design", serviceType: "Truck lettering, yard signs, door hangers and direct-mail print design", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -70,7 +70,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       </figure>
       <div>
         <h1>Print and signage designed to be read from across the street.</h1>
-        <p class="ps-hero__sub">Yard signs, truck doors and neighborhood postcards fail when they cram a brochure onto a small card. MarcoSEO lays out bold print assets matched to your website and ${out("https://www.sba.gov/business-guide/manage-your-business/marketing-sales", "local marketing mix")}.</p>
+        <p class="ps-hero__sub">Yard signs, truck doors and neighborhood postcards fail when they cram a brochure onto a small card. MarcoSEO handles print and signage design for local businesses across the United States, from truck wrap and yard sign design to mailers matched to your <a href="brand-identity-design.html">brand identity</a> and ${out("https://www.sba.gov/business-guide/manage-your-business/marketing-sales", "local marketing mix")}.</p>
         <div class="ps-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=print">${CTA}</a>
           <a href="landing-page-design.html">Pair with a QR landing page</a>
@@ -102,7 +102,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       <div class="ps-three">
         <article class="ps-item"><h3>Short memorable URLs</h3><p>Use clean paths like <code>/check</code> or <code>/quote</code> instead of long tracking parameters nobody can type.</p></article>
         <article class="ps-item"><h3>Tracked QR codes</h3><p>Route door hangers and postcards to a dedicated landing page so you know which zip code replied.</p></article>
-        <article class="ps-item"><h3>Leave-behind review cards</h3><p>Hand every happy homeowner a card with your direct Google review QR code right at handoff.</p></article>
+        <article class="ps-item"><h3>Leave-behind review cards</h3><p>Hand every happy homeowner a card with your direct Google review QR code right at handoff, synced with <a href="review-management.html">review management</a> and <a href="local-seo.html">local SEO</a>.</p></article>
       </div>
     </div>
   </section>

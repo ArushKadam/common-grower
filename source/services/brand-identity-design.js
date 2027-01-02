@@ -41,7 +41,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Brand Identity & Logo Design", serviceType: "Vector logo design, color systems, typography and brand guidelines", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Brand Identity & Logo Design", serviceType: "Vector logo design, color systems, typography and brand guidelines", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -57,7 +57,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   <section class="bi-hero">
     <div class="wrap">
       <h1>Brand identity built to hold up on a favicon and a work truck.</h1>
-      <p class="bi-hero__sub">A good local logo does not rely on gradients or tiny slogans. MarcoSEO builds vector marks, color palettes and type rules that read cleanly on phones, shirts and trucks.</p>
+      <p class="bi-hero__sub">A good local logo does not rely on gradients or tiny slogans. MarcoSEO provides brand identity and logo design for small business owners and logo design for contractors across the United States, with vector marks that read cleanly on phones, shirts and trucks.</p>
       <div class="bi-hero__acts">
         <a class="btn btn--primary btn--big" href="book.html?service=brand">${CTA}</a>
         <a href="print-signage-design.html">See print and signage design</a>
@@ -93,7 +93,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       </figure>
       <div>
         <h2 id="bi-why-h" class="rise"><span>Why solid colors beat gradients for real businesses</span></h2>
-        <p style="margin-top:1rem;color:var(--muted);">A crisp two-color system prints cleanly on invoices, embroideries and yard signs, passes web contrast rules, and matches ${out("https://developer.mozilla.org/en-US/docs/Web/Manifest", "web app icon manifests")} automatically.</p>
+        <p style="margin-top:1rem;color:var(--muted);">A crisp two-color system prints cleanly on invoices, embroideries and yard signs, passes web contrast rules on your <a href="web-design.html">service website</a> or <a href="shopify-development.html">Shopify store</a>, and matches ${out("https://developer.mozilla.org/en-US/docs/Web/Manifest", "web app icon manifests")} automatically.</p>
       </div>
     </div>
   </section>

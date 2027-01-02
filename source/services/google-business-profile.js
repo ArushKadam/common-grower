@@ -74,7 +74,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Google Business Profile & Yelp Management", serviceType: "Google Business Profile optimization, compliance and Yelp profile management", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Google Business Profile & Yelp Management", serviceType: "Google Business Profile optimization, compliance and Yelp profile management", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -91,6 +91,14 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
 <main id="main" class="gbp">
   <section class="gbp-hero">
     <div class="wrap gbp-hero__grid">
+      <div>
+        <h1>Google Business Profile and Yelp management that protects your listing.</h1>
+        <p>MarcoSEO provides Google Business Profile management services across the United States, handling Google Business Profile optimization and Yelp upkeep every month while keeping Primary Ownership in your name.</p>
+        <div class="gbp-hero__acts">
+          <a class="btn btn--primary btn--big" href="book.html?service=gbp">${CTA}</a>
+          <a href="not-on-google-maps.html">Why am I missing on Maps?</a>
+        </div>
+      </div>
       <div class="gbp-diff" aria-label="Made-up before and after profile comparison">
         <article class="gbp-card">
           <small>Before</small>
@@ -112,14 +120,6 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
             <li>Fresh job photos, Q&amp;A and Yelp sync kept current</li>
           </ul>
         </article>
-      </div>
-      <div>
-        <h1>Google Business Profile and Yelp management that protects your listing.</h1>
-        <p>MarcoSEO sets up, cleans and maintains your Google Business Profile and Yelp listing every month while keeping Primary Ownership in your name.</p>
-        <div class="gbp-hero__acts">
-          <a class="btn btn--primary btn--big" href="book.html?service=gbp">${CTA}</a>
-          <a href="not-on-google-maps.html">Why am I missing on Maps?</a>
-        </div>
       </div>
     </div>
   </section>
@@ -155,7 +155,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap gbp-split">
       <div>
         <h2 id="gbp-two-h" class="rise"><span>Google Maps and Yelp do different jobs</span></h2>
-        <p style="margin-top:1rem;color:var(--muted);">Most agencies touch Google once at onboarding and ignore Yelp completely. We keep both accurate because homeowners use Google to check proximity and Yelp to double-check photos, response times and reviews.</p>
+        <p style="margin-top:1rem;color:var(--muted);">Most agencies touch Google once at onboarding and ignore Yelp completely. As a hands-on Google Business Profile management agency, we pair accurate listings with <a href="local-seo.html">local SEO pages</a> and <a href="review-management.html">steady review workflows</a> because homeowners use Google for proximity and Yelp to double-check photos and response times.</p>
       </div>
       <figure class="gbp-photo">
         <img src="assets/services/google-business-profile.jpg" width="1200" height="675" alt="Open canvas sign hanging in a local storefront window" loading="lazy">

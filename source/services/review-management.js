@@ -86,7 +86,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Google Review Management Service", serviceType: "Automated review requests, monitoring and policy-safe responses", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Google Review Management Service", serviceType: "Automated review requests, monitoring and policy-safe responses", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -104,7 +104,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       <div class="rv-banner">
         <div>
           <h1>Ask every customer for a review without awkward follow-ups or rule traps.</h1>
-          <p>MarcoSEO automates post-job review requests by text and helps you write calm, policy-safe replies across Google and Yelp.</p>
+          <p>MarcoSEO provides a compliant Google review management service for local businesses across the United States, automating post-job review requests by text and writing calm replies across <a href="google-business-profile.html">Google and Yelp profiles</a>.</p>
           <div class="rv-banner__acts">
             <a class="btn btn--primary btn--big" href="book.html?service=reviews">${CTA}</a>
             <a href="google-reviews-not-showing.html">Why are reviews missing?</a>
@@ -117,7 +117,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       </div>
 
       <div class="rv-flow" aria-label="Three steps after every finished job">
-        <article class="rv-node"><span>Step 1</span><h2>Job closes cleanly</h2><p>Send the short review link while the repair or install is still top of mind, not three weeks later.</p></article>
+        <article class="rv-node"><span>Step 1</span><h2>Job closes cleanly</h2><p>Pair review texts with <a href="missed-call-text-back.html">fast lead follow-up</a> and send the short review link while the repair or install is still top of mind, not three weeks later.</p></article>
         <article class="rv-node"><span>Step 2</span><h2>One tap straight to Google</h2><p>Your text opens your exact Google review box in one tap with zero login hurdles or gating surveys.</p></article>
         <article class="rv-node"><span>Step 3</span><h2>Calm reply in 48 hours</h2><p>Thank happy customers briefly and answer tough feedback calmly so future callers trust how you run work.</p></article>
       </div>

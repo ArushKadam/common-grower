@@ -90,7 +90,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Live Lead & Revenue Dashboard", serviceType: "Local SEO call, booking and revenue attribution dashboard", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Live Lead & Revenue Dashboard", serviceType: "Local SEO call, booking and revenue attribution dashboard", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -111,7 +111,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       <div class="db-hero__head">
         <h1>One live dashboard showing calls, bookings and what paid off.</h1>
         <div class="db-hero__side">
-          <p>MarcoSEO connects Google Search Console, call tracking, reviews and AI search checks into one plain ledger so you never wonder whether marketing worked.</p>
+          <p>MarcoSEO builds an SEO reporting dashboard for small business crews across the United States, combining local SEO lead tracking, call logs, reviews and AI search checks into one plain ledger.</p>
           <div class="db-hero__acts">
             <a class="btn btn--primary btn--big" href="book.html?service=dashboard">${CTA}</a>
             <a href="seo-cost-small-business.html">What SEO should pay back</a>
@@ -165,7 +165,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       <article class="db-card">
         <h3>What your MarcoSEO dashboard tracks</h3>
         <ul>
-          <li>Phone calls, missed-call text threads and calendar bookings</li>
+          <li>Phone calls, <a href="missed-call-text-back.html">missed-call text threads</a> and <a href="booking-scheduling.html">calendar bookings</a></li>
           <li>Source breakdown across Google Maps, organic pages, Yelp and ChatGPT</li>
           <li>Review counts, top queries and pages losing ground month over month</li>
         </ul>

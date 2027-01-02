@@ -95,7 +95,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Blog & Content Writing", serviceType: "Local service pages, guides and blog writing", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Blog & Content Writing", serviceType: "Local service pages, guides and blog writing", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -112,7 +112,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap">
       <div class="cw-hero__top">
         <h1>Blog posts and service pages written in your voice.</h1>
-        <p class="cw-hero__sub">MarcoSEO writes local service pages and helpful blog posts around your trade's real tools, prices and rules instead of generic filler.</p>
+        <p class="cw-hero__sub">MarcoSEO provides blog and content writing for small business owners across the United States, turning your trade's real tools, prices and rules into pages built around <a href="local-seo.html">local SEO</a> and <a href="aeo-services.html">AI search clarity</a> instead of generic filler.</p>
         <div class="cw-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=content">${CTA}</a>
           <a href="guides.html">Read our live owner guides</a>
@@ -138,8 +138,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
 
   <section class="ruled" aria-labelledby="cw-cad-h">
     <div class="wrap">
-      <h2 id="cw-cad-h" class="rise"><span>Pick the writing pace that fits your shop</span></h2>
-      <p class="lead">Click a plan to see how many pages, articles and updates you get each month.</p>
+      <h2 id="cw-cad-h" class="rise"><span>SEO content writing for small business teams at your pace</span></h2>
+      <p class="lead">Our local SEO content writing services scale from five core pages to full monthly guides. Click a plan to see how many pages, articles and updates you get each month.</p>
       <div class="cw-cadence">
         ${TIERS.map((t, i) => `<button type="button" class="cw-tier" aria-pressed="${i === 0 ? "true" : "false"}" data-head="${t.head}" data-detail="${t.detail}"><small>${t.badge}</small><h3>${t.name}</h3><p>${t.summary}</p></button>`).join("")}
       </div>

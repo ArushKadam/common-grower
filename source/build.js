@@ -96,7 +96,7 @@ const QA=[
   ["How do I get more Google reviews?","Ask every customer soon after the job and send a direct link. Never buy reviews or write your own. See how our <a href=\"review-management.html\">review management system works</a>."],
   ["Should I reply to bad reviews?","Yes, calmly and briefly. Future customers read your reply as closely as the review. Our guide shows <a href=\"remove-google-review.html\">which reviews Google will remove, and how to report one</a>."]]],
  ["Working with us",[
-  ["What happens on the free consultation?","You tell us about your business. We talk through how people find you and suggest a first step."],
+  ["What happens on the free consultation?","You tell us about your business. We talk through how people find you via <a href=\"local-seo.html\">local SEO</a>, <a href=\"web-design.html\">clear website pages</a> or <a href=\"booking-scheduling.html\">online booking</a>, and suggest a first step."],
   ["Who do you work with?","Small, local service businesses across home trades, healthcare and clinics, automotive, legal and financial firms, and local hospitality. Explore <a href=\"industries.html\">every industry we work with</a>, including <a href=\"home-service-seo.html\">home service SEO</a>, <a href=\"dental-seo.html\">dental practice SEO</a>, <a href=\"auto-detailing-seo.html\">auto detailing, PPF and ceramic coating</a>, <a href=\"hvac-seo.html\">HVAC companies</a>, and <a href=\"roofing-seo.html\">roofing companies</a>."]]]];
 // ---------- shared ----------
 const head=(title,desc,ogt,extra="",share="img/og.jpg")=>`<!DOCTYPE html>

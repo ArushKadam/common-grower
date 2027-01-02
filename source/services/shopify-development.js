@@ -35,7 +35,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Shopify Development", serviceType: "Fast Shopify theme development, local pickup setup and SEO optimization", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Shopify Development", serviceType: "Fast Shopify theme development, local pickup setup and SEO optimization", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -52,7 +52,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap sh-hero__grid">
       <div>
         <h1>Shopify storefronts built fast for shipping and local pickup.</h1>
-        <p class="sh-hero__sub">Whether you ship nationwide or offer in-store pickup at your local counter, MarcoSEO configures clean Liquid themes that load quickly and rank product collections on Google.</p>
+        <p class="sh-hero__sub">Whether you ship nationwide or offer in-store pickup across the United States, MarcoSEO delivers Shopify development for small business owners covering clean Shopify store setup and speed so product collections rank on Google.</p>
         <div class="sh-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=shopify">${CTA}</a>
           <a href="website-speed-optimization.html">Check store speed rules</a>
@@ -86,7 +86,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       <h2 id="sh-col-h" class="rise"><span>Three parts every local Shopify store needs right</span></h2>
       <div class="sh-cols">
         <article class="sh-col"><h3>Clean collection taxonomy</h3><p>Group products by how shoppers actually search instead of fifty overlapping filter tags that dilute Google indexing.</p></article>
-        <article class="sh-col"><h3>Lean Liquid templates</h3><p>Keep hero images sized properly, defer below-the-fold widgets and drop leftover scripts from uninstalled apps.</p></article>
+        <article class="sh-col"><h3>Lean Liquid templates</h3><p>Keep hero images sized properly, pair clean <a href="brand-identity-design.html">brand identity assets</a> with <a href="website-maintenance.html">monthly theme backups</a>, and drop leftover scripts from uninstalled apps.</p></article>
         <article class="sh-col"><h3>Matched schema &amp; pickup</h3><p>Show accurate in-stock status, local pickup availability and clean shipping rules before checkout.</p></article>
       </div>
     </div>

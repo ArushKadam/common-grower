@@ -26,7 +26,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Landing Page Design", serviceType: "Focused conversion landing pages for ads, promos and core local services", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Landing Page Design", serviceType: "Focused conversion landing pages for ads, promos and core local services", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -44,7 +44,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       <div class="lp-hero__head">
         <h1>Landing pages built for one clear offer and zero guesswork.</h1>
         <div class="lp-hero__side">
-          <p>When someone clicks an ad, mailer QR code or high-intent service link, sending them to a cluttered home page wastes the click. MarcoSEO designs focused pages around one next step.</p>
+          <p>When someone clicks an ad, <a href="print-signage-design.html">mailer QR code</a> or high-intent link, sending them to a busy home page wastes the click. MarcoSEO handles landing page design for local business campaigns across the United States, with conversion landing page design built around one next step or an <a href="saas-app-development.html">instant quote calculator</a>.</p>
           <div class="lp-hero__acts">
             <a class="btn btn--primary btn--big" href="book.html?service=landing-page">${CTA}</a>
             <a href="seo-dashboard.html">Track page conversions</a>

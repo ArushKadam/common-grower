@@ -52,7 +52,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Online Booking & Scheduling Systems", serviceType: "Online appointment scheduling, calendar sync, deposits and automated reminders", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Online Booking & Scheduling Systems", serviceType: "Online appointment scheduling, calendar sync, deposits and automated reminders", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -69,7 +69,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap bk2-hero__grid">
       <div>
         <h1>Online booking and scheduling that keeps trucks and chairs full.</h1>
-        <p class="bk2-hero__sub">Stop playing phone tag for three days over a 30-minute estimate. MarcoSEO puts live open slots, optional deposits and automatic reminders straight onto your website.</p>
+        <p class="bk2-hero__sub">Stop playing phone tag for three days over a 30-minute estimate. MarcoSEO installs an online booking system for service businesses across the United States with appointment scheduling with deposits and automatic reminders.</p>
         <div class="bk2-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=booking">${CTA}</a>
           <a href="missed-call-text-back.html">Pair with 24/7 text-back</a>
@@ -105,7 +105,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
       <div>
         <h2 id="bk2-what-h" class="rise"><span>Where scheduling breaks for local crews</span></h2>
         <p style="margin-top:1rem;color:var(--muted);">Most contact forms only send an email into your inbox. By the time you reply after hours, the homeowner already called two other companies.</p>
-        <p style="margin-top:.85rem;color:var(--muted);">Real scheduling ties your website straight to your live calendar, confirms the appointment immediately, collects a deposit when appropriate, and sends polite reminders before you roll a truck. For recurring work, keep cancellation and renewal terms clear in plain text per ${out("https://www.ftc.gov/news-events/topics/truth-advertising", "FTC advertising standards")}.</p>
+        <p style="margin-top:.85rem;color:var(--muted);">Real scheduling ties your <a href="web-design.html">website design</a> straight to your live calendar, confirms the appointment immediately, collects a deposit when appropriate, feeds your <a href="seo-dashboard.html">lead dashboard</a>, and sends polite reminders before you roll a truck. For recurring work, keep cancellation and renewal terms clear in plain text per ${out("https://www.ftc.gov/news-events/topics/truth-advertising", "FTC advertising standards")}.</p>
       </div>
     </div>
   </section>

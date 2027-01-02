@@ -42,7 +42,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Website Redesign Services", serviceType: "SEO-safe website redesign, URL redirect mapping and conversion overhaul", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Website Redesign Services", serviceType: "SEO-safe website redesign, URL redirect mapping and conversion overhaul", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -59,7 +59,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap wr-hero__grid">
       <div>
         <h1>Redesign your website without losing the rankings you already earned.</h1>
-        <p class="wr-hero__sub">A fresh look should bring more phone calls, not erase five years of Google history. MarcoSEO maps every old link, protects earning pages and rebuilds around clear buyer steps.</p>
+        <p class="wr-hero__sub">A small business website redesign should bring more phone calls, not erase five years of Google history. MarcoSEO runs website redesign SEO across the United States to protect earning pages, map every old link and rebuild around clear buyer steps.</p>
         <div class="wr-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=redesign">${CTA}</a>
           <a href="web-design.html">See how we build new sites</a>
@@ -101,7 +101,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       </figure>
       <div>
         <h2 id="wr-plan-h" class="rise"><span>What changes vs. what stays locked</span></h2>
-        <p style="margin-top:1rem;color:var(--muted);">A good redesign removes visual clutter, slow plugins and confusing menus while locking down the URLs, proven headings and local proof that already convert callers.</p>
+        <p style="margin-top:1rem;color:var(--muted);">A good redesign removes visual clutter, slow plugins and confusing menus while locking down the URLs, <a href="website-speed-optimization.html">fast Core Web Vitals</a>, <a href="ada-accessibility.html">accessible code</a> and local proof that already convert callers.</p>
       </div>
     </div>
 

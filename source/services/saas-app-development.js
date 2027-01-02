@@ -48,7 +48,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "SaaS & App Development", serviceType: "Custom web applications, instant quote tools and small-business portals", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "SaaS & App Development", serviceType: "Custom web applications, instant quote tools and small-business portals", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -67,7 +67,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap sa-hero__grid">
       <div>
         <h1>Custom web apps and quote tools built for real daily workflows.</h1>
-        <p class="sa-hero__sub">When spreadsheets break or off-the-shelf apps charge per seat for features you never open, MarcoSEO builds focused web tools, instant quote calculators and client portals you own outright.</p>
+        <p class="sa-hero__sub">When spreadsheets break or off-the-shelf apps charge per seat for features you never open, MarcoSEO delivers custom app development for service businesses across the United States, including an instant quote calculator and SaaS build you own outright.</p>
         <div class="sa-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=saas">${CTA}</a>
           <a href="seo-dashboard.html">See our lead dashboard</a>
@@ -96,7 +96,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
       </figure>
       <div>
         <h2 id="sa-how-h" class="rise"><span>When to build custom vs. buy off the shelf</span></h2>
-        <p style="margin-top:1rem;color:var(--muted);">Never rebuild Google Calendar or QuickBooks from scratch. Custom code pays off when it links your field data, pricing math or ${out("https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps", "installable web workflows")} directly to customer bookings.</p>
+        <p style="margin-top:1rem;color:var(--muted);">Never rebuild Google Calendar or QuickBooks from scratch. Custom code pays off when it links your field data, pricing math or ${out("https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps", "installable web workflows")} directly to <a href="booking-scheduling.html">online booking</a> and <a href="landing-page-design.html">conversion landing pages</a>.</p>
       </div>
     </div>
 

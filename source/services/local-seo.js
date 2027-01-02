@@ -63,7 +63,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Local SEO Services", serviceType: "Local search engine optimization for small service businesses", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Local SEO Services", serviceType: "Local search engine optimization for small service businesses", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -80,7 +80,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
     <div class="wrap ls-hero__grid">
       <div>
         <h1>Local SEO that puts your crews on the map.</h1>
-        <p class="ls-hero__sub">MarcoSEO helps local service businesses across the United States rank on Google Maps and organic search without doorway spam or guesswork.</p>
+        <p class="ls-hero__sub">As a local SEO agency, MarcoSEO provides local SEO services for small business teams across the United States so they rank on Google Maps and organic search without doorway spam or guesswork.</p>
         <div class="ls-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=local-seo">${CTA}</a>
           <a class="ls-hero__link" href="#ls-planner">Plan your pages free</a>
@@ -174,7 +174,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, I, plans, SALE, usd, END_FON
         <li><h3>Check your title tags</h3><p>Your main page title should state the exact job and city naturally instead of only your company name.</p></li>
         <li><h3>Delete or merge doorway copies</h3><p>If five city pages share 90% of the same sentences with swapped town names, fold them into stronger regional or service pages.</p></li>
         <li><h3>Match your phone and hours everywhere</h3><p>Keep the same business name, primary phone number and hours across Google, Yelp and your website footer.</p></li>
-        <li><h3>Fix unanswered calls first</h3><p>Better rankings waste money if callers hit voicemail. Pair SEO with <a href="missed-call-text-back.html">missed-call text-back</a> so leads hear back immediately.</p></li>
+        <li><h3>Fix unanswered calls first</h3><p>Better rankings waste money if callers hit voicemail. Pair SEO with <a href="missed-call-text-back.html">missed-call text-back</a>, <a href="google-business-profile.html">Google Business Profile management</a>, and <a href="review-management.html">review systems</a> so leads hear back immediately.</p></li>
       </ol>
     </div>
   </section>

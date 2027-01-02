@@ -93,7 +93,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Answer Engine Optimization (AEO)", serviceType: "AI search and answer engine optimization for local service businesses", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Answer Engine Optimization (AEO)", serviceType: "AI search and answer engine optimization for local service businesses", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -111,7 +111,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   <section class="aeo-hero">
     <div class="wrap">
       <h1>Answer engine optimization for local businesses.</h1>
-      <p class="aeo-hero__sub">When owners and homeowners ask ChatGPT or Google AI who to call, MarcoSEO structures your facts, schema and pages so AI tools can verify and recommend your business.</p>
+      <p class="aeo-hero__sub">When owners and homeowners across the United States ask ChatGPT or Google AI who to call, MarcoSEO delivers answer engine optimization services built by a hands-on AEO agency so AI tools can verify and recommend your business.</p>
       <div class="aeo-hero__acts">
         <a class="btn btn--primary btn--big" href="book.html?service=aeo">${CTA}</a>
         <a href="rank-in-chatgpt.html">Read the free ChatGPT guide</a>
@@ -138,8 +138,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   <section class="aeo-body ruled" aria-labelledby="aeo-def-h">
     <div class="wrap aeo-def">
       <div>
-        <h2 id="aeo-def-h" class="rise"><span>What AEO actually does</span></h2>
-        <p>Answer engine optimization organizes what your business sells, where you work and what it costs into direct passages that AI search tools can lift accurately. It is not magic code or secret prompts.</p>
+        <h2 id="aeo-def-h" class="rise"><span>What AEO services actually do</span></h2>
+        <p>Answer engine optimization organizes what your business sells, where you work and what it costs into direct passages that AI search tools can lift accurately alongside <a href="seo-content-writing.html">plain-spoken content writing</a>. It is not magic code or secret prompts.</p>
         <p>Tools like ChatGPT search the live web and read business profiles, including ${out("https://openai.com/business/businesses-in-chatgpt/", "OpenAI's business directory")}. If your best facts sit inside PDFs or vague slogans, AI moves on to a competitor who wrote plainly.</p>
         <p class="aeo-def__note">Workspace photo shows a typical desktop and phone research setup, not a MarcoSEO client.</p>
       </div>

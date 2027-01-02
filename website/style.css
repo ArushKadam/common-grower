@@ -441,7 +441,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .card h2, .card h3 { font-size: clamp(1.75rem, 2.5vw, 2.3rem); font-weight: 600; line-height: 1.1; }
 .card__text p { max-width: 27em; margin-top: .7rem; font-size: clamp(1.0625rem, 1.25vw, 1.15rem); line-height: 1.5; color: var(--muted); }
 .card__text .card__more { margin-top: .85rem; font-size: .95rem; font-weight: 500; color: var(--text); }
-.card__text .card__more a { text-decoration-color: var(--leaf); }
+.card__text .card__more a { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 0; text-decoration-color: var(--leaf); }
 .seen__say a { text-decoration-color: var(--leaf); }
 .work__more { margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.3rem, 2.5vw, 1.8rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
 .work__more h3 { font-size: 1.2rem; font-weight: 600; }
@@ -4731,6 +4731,9 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .gbp-step h3 { margin-top: .8rem; font-size: 1.2rem; }
 .gbp-step p { margin-top: .5rem; color: var(--muted); }
 
+@media (min-width: 901px) {
+  .gbp-diff { order: -1; }
+}
 @media (max-width: 900px) {
   .gbp-hero__grid, .gbp-diff, .gbp-check-grid, .gbp-split, .gbp-rhythm { grid-template-columns: minmax(0, 1fr); }
 }
@@ -4829,7 +4832,7 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .mcall .duo { padding-bottom: clamp(3.5rem, 7vh, 5rem); }
 .mcall .duo h1 { font-size: clamp(2.6rem, 4.7vw, 4.5rem); }
 .mc-from { margin: 1.1rem 0 0; font-size: 1rem; }
-.mc-from a { font-weight: 500; text-decoration-color: var(--leaf); }
+.mc-from a { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 0; font-weight: 500; text-decoration-color: var(--leaf); }
 
 .mc-show { padding: clamp(18px, 3vw, 28px); border-radius: var(--round); background: var(--stage); }
 .mc-tabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 14px; }
@@ -4838,6 +4841,7 @@ button.cal__day.on { background: var(--text); color: var(--on-accent); }
 .mc-thread { display: none; }
 .mc-thread.is-on { display: block; }
 .mc-phone { width: min(100%, 350px); margin-inline: auto; }
+.mc-phone .i-when { font-size: .75rem; }
 .mc-tag { margin: 8px 0 2px; font-size: .75rem; font-weight: 600; color: var(--muted); text-align: center; }
 .mc-show figcaption { margin-top: 10px; text-align: center; font-size: .85rem; color: var(--muted); }
 

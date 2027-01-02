@@ -50,7 +50,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Website Speed Optimization", serviceType: "Core Web Vitals tuning, image compression and script cleanup", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Website Speed Optimization", serviceType: "Core Web Vitals tuning, image compression and script cleanup", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -69,7 +69,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap ws-hero__grid">
       <div>
         <h1>Website speed tuning built for impatient phone callers.</h1>
-        <p class="ws-hero__sub">When water is leaking or a car will not start, nobody waits six seconds for a heavy background video to load. MarcoSEO strips bloat so your pages pass Core Web Vitals on cellular connections.</p>
+        <p class="ws-hero__sub">When water is leaking or a car will not start, nobody waits six seconds for a heavy background video to load. MarcoSEO runs a focused website speed optimization service for local businesses across the United States so your pages pass Core Web Vitals on cellular connections.</p>
         <div class="ws-hero__acts">
           <a class="btn btn--primary btn--big" href="book.html?service=speed">${CTA}</a>
           <a href="website-maintenance.html">Pair with monthly care</a>
@@ -94,7 +94,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, END_FONTS }) => {
     <div class="wrap ws-media">
       <div>
         <h2 id="ws-why-h" class="rise"><span>Where slow mobile sites lose real jobs</span></h2>
-        <p style="margin-top:1rem;color:var(--muted);">Most small business sites are slow for three boring reasons: oversized 4 MB photos uploaded straight from a phone, five stacked analytics or chat widgets, and custom fonts blocking text from painting.</p>
+        <p style="margin-top:1rem;color:var(--muted);">Most small business sites, <a href="landing-page-design.html">campaign landing pages</a> and <a href="shopify-development.html">Shopify storefronts</a> are slow for three boring reasons: oversized 4 MB photos uploaded straight from a phone, five stacked analytics or chat widgets, and custom fonts blocking text from painting.</p>
       </div>
       <figure class="ws-photo">
         <img src="assets/services/website-speed-optimization.jpg" width="1200" height="675" alt="Mechanical visual timer sitting on a wooden desk" loading="lazy">

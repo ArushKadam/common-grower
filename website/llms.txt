@@ -28,6 +28,7 @@ MarcoSEO works with owners of local service businesses who want more calls and b
 ## Pages
 
 - [Home](https://marcoseo.com/): services, a free visibility check, current plans and prices, and common questions.
+- [Industries Directory](https://marcoseo.com/industries.html): browse all 6 service sectors and 28 industry-specific local SEO playbooks.
 - [Answers](https://marcoseo.com/answers.html): short answers about Google Maps, SEO, AEO, showing up in ChatGPT and getting reviews.
 - [Auto detailing SEO](https://marcoseo.com/auto-detailing-seo.html): SEO for detailing, PPF and ceramic coating shops, with costs and free first steps.
 - [PPF marketing](https://marcoseo.com/ppf-marketing.html): marketing for paint protection film shops, with what a film page should answer, where jobs come from and costs.

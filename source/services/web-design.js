@@ -63,7 +63,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Web Design & Development", serviceType: "Fast, conversion-focused website design and development for local businesses", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Web Design & Development", serviceType: "Fast, conversion-focused website design and development for local businesses", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -81,7 +81,7 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
   <section class="wd-hero">
     <div class="wrap">
       <h1>Websites built to turn local searches into booked jobs.</h1>
-      <p class="wd-hero__sub">MarcoSEO designs fast, uncluttered websites around plain answers, tap-to-call buttons and clean technical code that Google reads on the first crawl.</p>
+      <p class="wd-hero__sub">MarcoSEO handles web design for local service businesses and small business website development across the United States, built around plain answers, tap-to-call buttons and clean technical code that Google reads on the first crawl.</p>
       <div class="wd-hero__acts">
         <a class="btn btn--primary btn--big" href="book.html?service=web-design">${CTA}</a>
         <a href="website-speed-optimization.html">See how fast our builds run</a>
@@ -133,8 +133,8 @@ module.exports = ({ head, nav, foot, end, ask, CTA, plans, SALE, usd, END_FONTS 
     <div class="wrap">
       <h2 id="wd-own-h" class="rise"><span>Included in every web build</span></h2>
       <div class="wd-own">
-        <article><h3>Mobile-first 375px layout</h3><p>Tested on phone screens first with 44px tap targets and readable body typography.</p></article>
-        <article><h3>Clean SEO plumbing</h3><p>Canonical tags, XML sitemap, Open Graph cards and matching structured data baked in.</p></article>
+        <article><h3>Mobile-first 375px layout</h3><p>Tested on phone screens first with 44px tap targets, <a href="ada-accessibility.html">ADA accessibility</a>, <a href="booking-scheduling.html">online booking</a> and consistent <a href="brand-identity-design.html">brand identity</a>.</p></article>
+        <article><h3>Clean SEO plumbing</h3><p>Canonical tags, XML sitemap, Open Graph cards and matching structured data baked in alongside <a href="website-maintenance.html">weekly site maintenance</a>.</p></article>
         <article><h3>Zero lock-in code</h3><p>Plain files and clean exports so you are never trapped on one proprietary builder.</p></article>
       </div>
     </div>

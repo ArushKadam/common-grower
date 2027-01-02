@@ -45,6 +45,9 @@
 .gbp-step h3 { margin-top: .8rem; font-size: 1.2rem; }
 .gbp-step p { margin-top: .5rem; color: var(--muted); }
 
+@media (min-width: 901px) {
+  .gbp-diff { order: -1; }
+}
 @media (max-width: 900px) {
   .gbp-hero__grid, .gbp-diff, .gbp-check-grid, .gbp-split, .gbp-rhythm { grid-template-columns: minmax(0, 1fr); }
 }

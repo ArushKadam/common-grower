@@ -101,7 +101,7 @@ module.exports = ({ head, nav, foot, end, ask, shots, CTA, I, plans, SALE, usd, 
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: "Missed Call Text Back & 24/7 Lead Follow-Up", serviceType: "Automatic text reply to missed calls and 24/7 booking follow-up", url, areaServed: "US", provider: { "@type": "Organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
+      { "@type": "Service", name: "Missed Call Text Back & 24/7 Lead Follow-Up", serviceType: "Automatic text reply to missed calls and 24/7 booking follow-up", url, areaServed: "US", provider: { "@type": "Organization", "@id": "https://marcoseo.com/#organization", name: "MarcoSEO", url: "https://marcoseo.com/" } },
       { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) }
     ]
   });
@@ -125,7 +125,7 @@ module.exports = ({ head, nav, foot, end, ask, shots, CTA, I, plans, SALE, usd, 
     <div class="duo__in">
       <div class="duo__copy">
         <h1>Missed call text back and 24/7 lead follow-up.</h1>
-        <p>You are on a ladder or under a sink and the phone rings out. MarcoSEO sends an instant text for you, asks what went wrong and keeps the caller off your competitor's line.</p>
+        <p>You are on a ladder or under a sink and the phone rings out. MarcoSEO sets up missed call text back for contractors across the United States with 24/7 lead follow up, keeping callers off your competitor's line.</p>
         <a class="btn btn--primary btn--big" href="book.html?service=follow-up">${CTA}</a>
         <p class="mc-from">Or <a href="#mc-write">write your own text free</a></p>
       </div>
@@ -145,7 +145,7 @@ module.exports = ({ head, nav, foot, end, ask, shots, CTA, I, plans, SALE, usd, 
       </figure>
       <div>
         <h2 id="mc-what-h" class="rise"><span>What it does, and when to skip it</span></h2>
-        <p class="mc-big" style="margin-top:1rem;">When an inbound call goes unanswered, software sends the caller a short text in seconds. They reply in the same thread, and you or our 24/7 receptionist get them booked.</p>
+        <p class="mc-big" style="margin-top:1rem;">When an inbound call goes unanswered, software sends the caller a short text in seconds. They reply in the same thread, and you or our 24/7 receptionist send them to <a href="booking-scheduling.html">online booking</a>. After the job wraps, follow up cleanly with <a href="review-management.html">review requests</a> or track results against your <a href="local-seo.html">local SEO</a>.</p>
         <div class="mc-fit">
           <p><b>It fits you if</b> you lose calls because you are driving, climbing or with a customer, and you can check replies or want 24/7 booking.</p>
           <p><b>Skip it if</b> an office dispatcher already answers every ring live, or if nobody reads replies within the hour.</p>
