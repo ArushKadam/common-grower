@@ -11,18 +11,63 @@ const BOOKING = {
   length: 30,                               // minutes per call
 };
 
-// Phone menu
+// Phone menu + desktop header dropdowns
 const menuBtn = document.querySelector(".menu-btn");
 const menu = document.getElementById("menu");
+const drops = [...document.querySelectorAll(".nav-drop")];
+const dropTimers = new WeakMap();
+function setDrop(drop, open) {
+  const btn = drop.querySelector(".nav-drop__tgl");
+  const panel = drop.querySelector(".mega");
+  drop.classList.toggle("is-open", open);
+  if (btn) btn.setAttribute("aria-expanded", String(open));
+  if (panel) panel.hidden = !open;
+}
+function closeDrops(except) {
+  drops.forEach((d) => { if (d !== except) setDrop(d, false); });
+}
+drops.forEach((drop) => {
+  const btn = drop.querySelector(".nav-drop__tgl");
+  if (!btn) return;
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = !drop.classList.contains("is-open");
+    closeDrops(drop);
+    setDrop(drop, open);
+  });
+  drop.addEventListener("mouseenter", () => {
+    if (window.innerWidth <= 900) return;
+    clearTimeout(dropTimers.get(drop));
+    closeDrops(drop);
+    setDrop(drop, true);
+  });
+  drop.addEventListener("mouseleave", () => {
+    if (window.innerWidth <= 900) return;
+    dropTimers.set(drop, setTimeout(() => setDrop(drop, false), 140));
+  });
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".nav-drop")) closeDrops(null);
+});
 function setMenu(open) {
   menu.classList.toggle("open", open);
   menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.firstElementChild.textContent = open ? "Close" : "Menu";
+  if (!open) closeDrops(null);
 }
 menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
-menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+menu.addEventListener("click", (e) => {
+  if (e.target.closest("a")) { setMenu(false); closeDrops(null); }
+});
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+  if (e.key !== "Escape") return;
+  const openDrop = drops.find((d) => d.classList.contains("is-open"));
+  if (openDrop) {
+    setDrop(openDrop, false);
+    const btn = openDrop.querySelector(".nav-drop__tgl");
+    if (btn && window.innerWidth > 900) btn.focus();
+  }
+  if (menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
 });
 
 // The free search on Home's first screen. Enter runs it and the three searches open in a panel right under the box.
