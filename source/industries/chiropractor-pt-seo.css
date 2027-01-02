@@ -1,0 +1,104 @@
+/* ---------- chiropractor-pt-seo.html ---------- */
+.chiro section[class^="ch-"] { padding-block: calc(var(--gap) * .8); }
+.chiro .duo { padding-bottom: clamp(3.5rem, 7vh, 5rem); }
+.chiro .duo h1 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); }
+.chiro h2 { max-width: 17em; font-size: clamp(2.1rem, 3.8vw, 3.4rem); }
+.chiro .quick h2 { margin-inline: auto; }
+.chiro .lead { max-width: 38em; margin-top: 1.1rem; }
+.chiro h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; }
+.chiro h4 { font-size: 1rem; font-weight: 600; line-height: 1.3; color: var(--text); }
+.chiro .duo__copy .ch-from { margin: 1.1rem 0 0; font-size: 1rem; }
+.ch-src { max-width: 50em; margin-top: 1.6rem; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.ch-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.8rem clamp(2rem, 6vw, 6rem); align-items: start; }
+
+/* What it is + honest fit */
+.chiro .ch-big { max-width: 44em; margin: 1.2rem 0 0; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.45; letter-spacing: -.015em; }
+.ch-fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem clamp(2rem, 5vw, 4rem); margin-top: clamp(2rem, 3.5vw, 3rem); padding-top: clamp(1.6rem, 3vw, 2.4rem); border-top: 1px solid var(--hair); }
+.ch-fit h3 { margin-bottom: 1rem; }
+.ch-wait { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.ch-wait li { position: relative; padding-left: 1.4rem; color: var(--muted); }
+.ch-wait li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+
+/* Interactive visit toggle */
+.ch-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(1.8rem, 3vw, 2.4rem); }
+.ch-tabs button { min-height: 46px; padding: .6rem 1.25rem; border: 1px solid var(--hair); border-radius: 99px; background: var(--card); color: var(--text); font: 500 1rem/1.2 var(--font); cursor: pointer; transition: background-color .2s, border-color .2s; }
+.ch-tabs button:hover { border-color: var(--text); }
+.ch-tabs button[aria-pressed="true"] { border-color: var(--text); background: var(--next); font-weight: 600; }
+.ch-panel { margin-top: 1.2rem; padding: clamp(1.4rem, 2.8vw, 2.2rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.ch-panel__head { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.2rem 2rem; align-items: start; padding-bottom: 1.4rem; border-bottom: 1px solid var(--hair); }
+.ch-q { display: inline-flex; justify-self: start; align-items: center; gap: .6rem; max-width: 100%; padding: .65rem 1.15rem .65rem .95rem; border: 1px solid var(--hair); border-radius: 99px; background: var(--raised); line-height: 1.35; overflow-wrap: anywhere; }
+.ch-q svg { flex: none; width: 18px; height: 18px; color: var(--muted); }
+.ch-panel__head h3 + p { margin-top: .3rem; color: var(--muted); }
+.ch-panel__body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem 2.4rem; margin-top: 1.4rem; align-items: start; }
+.ch-list { display: grid; gap: .6rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+.ch-list li { position: relative; padding-left: 1.35rem; color: var(--muted); }
+.ch-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); }
+.ch-reply-box { padding: 1.2rem 1.35rem; border-radius: var(--round); background: var(--raised); border: 1px solid var(--hair); }
+.ch-reply-box p { margin-top: .5rem; color: var(--text); }
+
+/* Months 1 to 3 */
+.ch-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.ch-card { padding: clamp(1.4rem, 2.6vw, 2rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); transition: border-color .2s var(--soft), transform .2s var(--soft); }
+.ch-card:hover { border-color: var(--text); transform: translateY(-2px); }
+.ch-card span { display: inline-block; padding: .28rem .75rem; border-radius: 99px; background: var(--next); font-size: .875rem; font-weight: 600; color: var(--text); }
+.ch-card h3 { margin-top: 1rem; }
+.ch-card p { margin-top: .6rem; color: var(--muted); }
+
+/* Example screens */
+.ch-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.ch-screens figure { display: grid; grid-template-rows: 1fr auto; padding: clamp(24px, 3.5vw, 44px) 18px clamp(20px, 2.5vw, 30px); border-radius: var(--round); background: var(--stage); }
+.ch-screens figure > div { display: grid; align-items: center; }
+.ch-phone { width: min(100%, 370px); }
+.ch-screens figcaption { max-width: 390px; margin: 1.8rem auto 0; text-align: center; }
+.ch-screens figcaption p { margin-top: .3rem; color: var(--muted); }
+
+/* Six free fixes */
+.ch-first h2 { max-width: 10em; }
+.ch-first ol { counter-reset: cjob; margin: 0; padding: 0; list-style: none; }
+.ch-first li { counter-increment: cjob; position: relative; padding: 0 0 1.7rem 3.6rem; }
+.ch-first li::before { content: counter(cjob); position: absolute; left: 0; top: -.35rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--next); font-weight: 600; }
+.ch-first li p { max-width: 36em; margin-top: .35rem; color: var(--muted); }
+
+/* Cost calculator + Starter plan */
+.ch-cost { scroll-margin-top: 3rem; }
+.ch-cost__in { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.ch-sum, .ch-price { padding: clamp(1.4rem, 2.8vw, 2.4rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.chiro :is(.ch-sum, .ch-price) h3 { font-size: 1.5rem; }
+.ch-sum label { display: block; margin: 1.2rem 0 .4rem; font-weight: 500; }
+.ch-sum :is(select, .ch-in) { width: 100%; min-height: 50px; border: 1px solid var(--muted); border-radius: 10px; background: var(--card); font: 400 1.0625rem/1.3 var(--font); color: var(--text); }
+.ch-sum select { padding: 0 .8rem; }
+.ch-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: end; }
+.ch-in { display: flex; align-items: center; gap: .3rem; padding-inline: 1rem; }
+.ch-in i { font-style: normal; color: var(--muted); }
+.ch-in input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; }
+.ch-in:focus-within { outline: 2px solid var(--text); outline-offset: 2px; }
+.ch-out { min-height: 6.4rem; margin-top: 1.5rem; padding: 1.2rem 1.4rem; border-radius: var(--round); background: var(--next); }
+.ch-out b { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.04em; }
+.ch-out p + p { margin-top: .5rem; }
+.ch-price__n { margin-top: .7rem; color: var(--muted); }
+.ch-price__n b { font: 600 clamp(2.2rem, 3vw, 2.7rem)/1 var(--font); letter-spacing: -.045em; color: var(--text); }
+.ch-price__s { margin-top: .4rem; font-size: .9375rem; color: var(--muted); }
+.ch-price .ticks { margin-top: 1.3rem; padding-top: 1.3rem; border-top: 1px solid var(--hair); }
+.ch-price .btn { width: 100%; margin-top: 1.5rem; }
+.ch-price__all { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .4rem; font-weight: 500; text-decoration-color: var(--leaf); }
+
+/* Five questions */
+.ch-ask dl { margin-top: clamp(2rem, 3.5vw, 3rem); border-bottom: 1px solid var(--hair); }
+.ch-ask dl div { display: grid; grid-template-columns: 1fr 1.35fr; gap: .4rem clamp(2rem, 6vw, 6rem); padding-block: 1.6rem; border-top: 1px solid var(--hair); }
+.ch-ask dt { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; text-wrap: balance; }
+.ch-ask dd { max-width: 40em; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .ch-split, .ch-fit, .ch-panel__head, .ch-panel__body, .ch-grid3, .ch-screens, .ch-cost__in { grid-template-columns: minmax(0, 1fr); }
+  .ch-first h2 { max-width: 14em; }
+}
+@media (max-width: 760px) {
+  .ch-ask dl div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .ch-pair { grid-template-columns: minmax(0, 1fr); }
+  .ch-tabs button { width: 100%; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-card { transition: none; transform: none; }
+}

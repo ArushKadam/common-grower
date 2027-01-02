@@ -1,0 +1,87 @@
+/* ---------- industries.html ---------- */
+.industries section[class^="id-"] { padding-block: calc(var(--gap) * .78); }
+.industries .id-hero { padding-top: clamp(7.5rem, 15vh, 10rem); padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+.industries .id-hero__in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: end; }
+.industries h1 { max-width: 14em; font-size: clamp(2.7rem, 5vw, 4.8rem); }
+.industries .id-hero__copy p { max-width: 38em; margin-top: 1.2rem; font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.5; color: var(--muted); }
+.industries .id-hero__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
+.industries h2 { max-width: 18em; font-size: clamp(2rem, 3.6vw, 3.2rem); }
+.industries h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; }
+.industries .lead { max-width: 40em; margin-top: 1rem; }
+.id-src { max-width: 52em; margin-top: 1.4rem; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+
+/* Summary stats card in hero */
+.id-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: clamp(1.3rem, 2.4vw, 1.8rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.id-stat { padding: 1rem; border-radius: 12px; background: var(--raised); }
+.id-stat b { display: block; font: 600 clamp(1.7rem, 2.6vw, 2.2rem)/1 var(--font); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--text); }
+.id-stat span { display: block; margin-top: .35rem; font-size: .9375rem; line-height: 1.35; color: var(--muted); }
+
+/* Filter toolbar & search */
+.id-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-top: clamp(1.8rem, 3vw, 2.6rem); }
+.id-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.id-tab { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--hair); border-radius: 99px; background: var(--card); color: var(--text); font: 500 .96875rem/1.2 var(--font); cursor: pointer; transition: background-color .2s var(--soft), border-color .2s var(--soft), transform .15s var(--soft); }
+.id-tab:hover { border-color: var(--text); transform: translateY(-1px); }
+.id-tab[aria-selected="true"] { border-color: var(--text); background: var(--next); color: var(--text); font-weight: 600; }
+.id-tab small { font-size: .8125rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.id-tab[aria-selected="true"] small { color: var(--text); }
+.id-search { position: relative; display: flex; align-items: center; min-width: min(100%, 290px); flex: 0 1 320px; }
+.id-search svg { position: absolute; left: 1rem; width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+.id-search input { width: 100%; min-height: 48px; padding: .55rem 1rem .55rem 2.7rem; border: 1px solid #868E96; border-radius: 99px; background: #FFFFFF; color: var(--text); font: 400 1rem/1.3 var(--font); }
+.id-count { margin-top: 1.2rem; font-size: .9375rem; font-weight: 500; color: var(--muted); }
+
+/* Dedicated trade playbooks grid */
+.id-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 1.4rem; }
+.id-card { display: flex; flex-direction: column; padding: clamp(1.3rem, 2.3vw, 1.8rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); transition: border-color .2s var(--soft), transform .2s var(--soft); }
+.id-card:hover { border-color: #9EA6AE; transform: translateY(-2px); }
+.id-card__top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.id-badge { display: inline-block; padding: .24rem .68rem; border-radius: 99px; background: var(--raised); font-size: .8125rem; font-weight: 600; color: var(--text); }
+.id-badge--live { background: var(--next); }
+.id-card h3 { margin-top: .9rem; }
+.id-card h3 a { text-decoration: none; }
+.id-card h3 a:hover { text-decoration: underline; text-decoration-color: var(--leaf); }
+.id-card p { margin-top: .5rem; color: var(--muted); flex: 1; }
+.id-card__foot { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--hair); }
+.id-card__link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: var(--leaf); text-underline-offset: .22em; }
+.id-card__link:hover { color: var(--leaf); }
+.id-empty { margin-top: 1.5rem; padding: 1.4rem 1.6rem; border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.id-empty p + p { margin-top: .5rem; color: var(--muted); }
+
+/* Six sectors overview */
+.id-sectors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.id-sec { padding: clamp(1.3rem, 2.3vw, 1.8rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.id-sec span { display: inline-block; padding: .24rem .68rem; border-radius: 99px; background: var(--next); font-size: .8125rem; font-weight: 600; color: var(--text); }
+.id-sec h3 { margin-top: .85rem; }
+.id-sec p { margin-top: .45rem; color: var(--muted); }
+.id-sec ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; padding: 0; list-style: none; }
+.id-sec li a { display: inline-flex; align-items: center; min-height: 36px; padding: .25rem .7rem; border: 1px solid var(--hair); border-radius: 99px; background: var(--raised); font-size: .875rem; font-weight: 500; text-decoration: none; }
+.id-sec li a:hover { border-color: var(--text); background: #FFFFFF; }
+
+/* Specialized niches mapped cleanly */
+.id-niches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.id-niche { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1.2rem; align-items: center; padding: 1rem 1.2rem; border: 1px solid var(--hair); border-radius: 12px; background: var(--card); }
+.id-niche b { display: block; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; }
+.id-niche small { display: block; margin-top: .15rem; font-size: .9375rem; color: var(--muted); }
+.id-niche a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .85rem; border-radius: 99px; background: var(--raised); font-size: .9375rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
+.id-niche a:hover { background: var(--next); }
+
+/* Honest answers */
+.id-ask dl { margin-top: clamp(2rem, 3.5vw, 3rem); border-bottom: 1px solid var(--hair); }
+.id-ask dl div { display: grid; grid-template-columns: 1fr 1.35fr; gap: .4rem clamp(2rem, 6vw, 6rem); padding-block: 1.5rem; border-top: 1px solid var(--hair); }
+.id-ask dt { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; text-wrap: balance; }
+.id-ask dd { max-width: 40em; color: var(--muted); }
+
+@media (max-width: 1000px) {
+  .industries .id-hero__in { grid-template-columns: minmax(0, 1fr); }
+  .id-grid, .id-sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .id-niches, .id-ask dl div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .id-grid, .id-sectors, .id-stats { grid-template-columns: minmax(0, 1fr); }
+  .id-niche { grid-template-columns: minmax(0, 1fr); }
+  .id-niche a { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .id-tab, .id-card { transition: none; transform: none; }
+}

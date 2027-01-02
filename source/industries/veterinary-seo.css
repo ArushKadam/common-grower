@@ -1,0 +1,97 @@
+/* ---------- veterinary-seo.html ---------- */
+.vet section[class^="vt-"] { padding-block: calc(var(--gap) * .8); }
+.vet .duo { padding-bottom: clamp(3.5rem, 7vh, 5rem); }
+.vet .duo h1 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); }
+.vet h2 { max-width: 17em; font-size: clamp(2.1rem, 3.8vw, 3.4rem); }
+.vet .quick h2 { margin-inline: auto; }
+.vet .lead { max-width: 38em; margin-top: 1.1rem; }
+.vet h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; }
+.vet .duo__copy .vt-from { margin: 1.1rem 0 0; font-size: 1rem; }
+.vt-src { max-width: 50em; margin-top: 1.6rem; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.vt-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.8rem clamp(2rem, 6vw, 6rem); align-items: start; }
+
+/* What it is + honest fit */
+.vet .vt-big { max-width: 44em; margin: 1.2rem 0 0; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.45; letter-spacing: -.015em; }
+.vt-fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem clamp(2rem, 5vw, 4rem); margin-top: clamp(2rem, 3.5vw, 3rem); padding-top: clamp(1.6rem, 3vw, 2.4rem); border-top: 1px solid var(--hair); }
+.vt-fit h3 { margin-bottom: 1rem; }
+.vt-wait { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.vt-wait li { position: relative; padding-left: 1.4rem; color: var(--muted); }
+.vt-wait li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+
+/* 3-track table */
+.vt-table { margin-top: clamp(2rem, 3.5vw, 3rem); border-bottom: 1px solid var(--hair); }
+.vt-row { display: grid; grid-template-columns: .95fr 1.2fr 1.2fr 1.35fr; gap: 0 2rem; align-items: start; padding-block: 1.5rem; border-top: 1px solid var(--hair); }
+.vt-row--h { padding-block: .8rem; border: 0; font-size: .9375rem; color: var(--muted); }
+.vt-row em { display: none; font-style: normal; }
+.vt-row p { color: var(--muted); }
+.vt-q { display: inline-flex; align-items: center; gap: .55rem; max-width: 100%; padding: .5rem 1rem .5rem .8rem; border: 1px solid var(--hair); border-radius: 99px; background: var(--card); color: var(--text); font-size: .9375rem; line-height: 1.35; overflow-wrap: anywhere; }
+.vt-q svg { flex: none; width: 16px; height: 16px; color: var(--muted); }
+
+/* Months 1 to 3 */
+.vt-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.vt-card { padding: clamp(1.4rem, 2.6vw, 2rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); transition: border-color .2s var(--soft), transform .2s var(--soft); }
+.vt-card:hover { border-color: var(--text); transform: translateY(-2px); }
+.vt-card span { display: inline-block; padding: .28rem .75rem; border-radius: 99px; background: var(--next); font-size: .875rem; font-weight: 600; color: var(--text); }
+.vt-card h3 { margin-top: 1rem; }
+.vt-card p { margin-top: .6rem; color: var(--muted); }
+
+/* Example screens */
+.vt-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.vt-screens figure { display: grid; grid-template-rows: 1fr auto; padding: clamp(24px, 3.5vw, 44px) 18px clamp(20px, 2.5vw, 30px); border-radius: var(--round); background: var(--stage); }
+.vt-screens figure > div { display: grid; align-items: center; }
+.vt-phone { width: min(100%, 370px); }
+.vt-screens figcaption { max-width: 390px; margin: 1.8rem auto 0; text-align: center; }
+.vt-screens figcaption p { margin-top: .3rem; color: var(--muted); }
+
+/* Six free fixes */
+.vt-first h2 { max-width: 10em; }
+.vt-first ol { counter-reset: vjob; margin: 0; padding: 0; list-style: none; }
+.vt-first li { counter-increment: vjob; position: relative; padding: 0 0 1.7rem 3.6rem; }
+.vt-first li::before { content: counter(vjob); position: absolute; left: 0; top: -.35rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--next); font-weight: 600; }
+.vt-first li p { max-width: 36em; margin-top: .35rem; color: var(--muted); }
+
+/* Cost calculator + Starter plan */
+.vt-cost { scroll-margin-top: 3rem; }
+.vt-cost__in { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.vt-sum, .vt-price { padding: clamp(1.4rem, 2.8vw, 2.4rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.vet :is(.vt-sum, .vt-price) h3 { font-size: 1.5rem; }
+.vt-sum label { display: block; margin: 1.2rem 0 .4rem; font-weight: 500; }
+.vt-sum :is(select, .vt-in) { width: 100%; min-height: 50px; border: 1px solid var(--muted); border-radius: 10px; background: var(--card); font: 400 1.0625rem/1.3 var(--font); color: var(--text); }
+.vt-sum select { padding: 0 .8rem; }
+.vt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: end; }
+.vt-in { display: flex; align-items: center; gap: .3rem; padding-inline: 1rem; }
+.vt-in i { font-style: normal; color: var(--muted); }
+.vt-in input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; }
+.vt-in:focus-within { outline: 2px solid var(--text); outline-offset: 2px; }
+.vt-out { min-height: 6.4rem; margin-top: 1.5rem; padding: 1.2rem 1.4rem; border-radius: var(--round); background: var(--next); }
+.vt-out b { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.04em; }
+.vt-out p + p { margin-top: .5rem; }
+.vt-price__n { margin-top: .7rem; color: var(--muted); }
+.vt-price__n b { font: 600 clamp(2.2rem, 3vw, 2.7rem)/1 var(--font); letter-spacing: -.045em; color: var(--text); }
+.vt-price__s { margin-top: .4rem; font-size: .9375rem; color: var(--muted); }
+.vt-price .ticks { margin-top: 1.3rem; padding-top: 1.3rem; border-top: 1px solid var(--hair); }
+.vt-price .btn { width: 100%; margin-top: 1.5rem; }
+.vt-price__all { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .4rem; font-weight: 500; text-decoration-color: var(--leaf); }
+
+/* Five questions */
+.vt-ask dl { margin-top: clamp(2rem, 3.5vw, 3rem); border-bottom: 1px solid var(--hair); }
+.vt-ask dl div { display: grid; grid-template-columns: 1fr 1.35fr; gap: .4rem clamp(2rem, 6vw, 6rem); padding-block: 1.6rem; border-top: 1px solid var(--hair); }
+.vt-ask dt { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; text-wrap: balance; }
+.vt-ask dd { max-width: 40em; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .vt-split, .vt-fit, .vt-grid3, .vt-screens, .vt-cost__in { grid-template-columns: minmax(0, 1fr); }
+  .vt-first h2 { max-width: 14em; }
+}
+@media (max-width: 760px) {
+  .vt-row--h { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .vt-row { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .vt-row em { display: block; margin-bottom: .25rem; font-size: .875rem; font-weight: 500; color: var(--text); }
+  .vt-ask dl div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .vt-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vt-card { transition: none; transform: none; }
+}

@@ -1,0 +1,98 @@
+/* ---------- law-firm-seo.html ---------- */
+.lawfirm section[class^="lw-"] { padding-block: calc(var(--gap) * .8); }
+.lawfirm .duo { padding-bottom: clamp(3.5rem, 7vh, 5rem); }
+.lawfirm .duo h1 { font-size: clamp(2.7rem, 4.8vw, 4.6rem); }
+.lawfirm h2 { max-width: 17em; font-size: clamp(2.1rem, 3.8vw, 3.4rem); }
+.lawfirm .quick h2 { margin-inline: auto; }
+.lawfirm .lead { max-width: 38em; margin-top: 1.1rem; }
+.lawfirm h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; }
+.lawfirm .duo__copy .lw-from { margin: 1.1rem 0 0; font-size: 1rem; }
+.lw-src { max-width: 50em; margin-top: 1.6rem; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.lw-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.8rem clamp(2rem, 6vw, 6rem); align-items: start; }
+
+/* What it is + honest fit */
+.lawfirm .lw-big { max-width: 44em; margin: 1.2rem 0 0; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.45; letter-spacing: -.015em; }
+.lw-fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem clamp(2rem, 5vw, 4rem); margin-top: clamp(2rem, 3.5vw, 3rem); padding-top: clamp(1.6rem, 3vw, 2.4rem); border-top: 1px solid var(--hair); }
+.lw-fit h3 { margin-bottom: 1rem; }
+.lw-wait { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.lw-wait li { position: relative; padding-left: 1.4rem; color: var(--muted); }
+.lw-wait li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+
+/* Practice-Area Page Silo Explorer */
+.lw-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(1.6rem, 3vw, 2.2rem); }
+.lw-tabs button { min-height: 44px; padding: 0 1.15rem; border: 1px solid var(--hair); border-radius: 99px; background: var(--card); color: var(--muted); font: 500 1rem/1 var(--font); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.lw-tabs button:hover { border-color: var(--text); color: var(--text); }
+.lw-tabs button[aria-pressed="true"] { border-color: var(--text); background: var(--next); color: var(--text); font-weight: 600; }
+.lw-silobox { margin-top: 1.4rem; padding: clamp(1.4rem, 2.8vw, 2.4rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.lw-silotop { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem 2rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--hair); }
+.lw-silotop small { display: block; font-size: .875rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.lw-silotop h3 { margin-top: .35rem; font-size: 1.5rem; }
+.lw-silotop p:not(.lw-q) { max-width: 40em; margin-top: .4rem; color: var(--muted); }
+.lw-q { display: inline-flex; align-items: center; gap: .55rem; padding: .55rem 1rem .55rem .8rem; border: 1px solid var(--hair); border-radius: 99px; background: #FFFFFF; font-size: .95rem; line-height: 1.3; }
+.lw-q svg { flex: none; width: 17px; height: 17px; color: var(--muted); }
+.lw-silopages { counter-reset: lwsilo; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.lw-silopages li { counter-increment: lwsilo; position: relative; padding: 1.1rem 1.2rem 1.1rem 3.4rem; border: 1px solid var(--hair); border-radius: 12px; background: var(--raised); }
+.lw-silopages li::before { content: counter(lwsilo); position: absolute; left: 1rem; top: 1.05rem; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--next); font-size: .875rem; font-weight: 600; }
+.lw-silopages b { display: block; font-weight: 600; color: var(--text); }
+.lw-silopages span { display: block; margin-top: .25rem; font-size: .95rem; color: var(--muted); }
+.lw-silotrust { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--hair); color: var(--muted); }
+.lw-silotrust b { color: var(--text); }
+
+/* Google Guarantee / Ad-Rule Checklist */
+.lw-chkscore { display: inline-block; margin-top: 1.4rem; padding: .45rem 1rem; border-radius: 99px; background: var(--next); font-weight: 600; font-size: .95rem; }
+.lw-chk { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.lw-chk label { display: flex; align-items: flex-start; gap: .9rem; min-height: 44px; padding: 1.1rem 1.25rem; border: 1px solid var(--hair); border-radius: 12px; background: var(--card); cursor: pointer; transition: border-color .2s; }
+.lw-chk label:hover { border-color: var(--text); }
+.lw-chk input[type="checkbox"] { flex: none; width: 22px; height: 22px; min-height: 0; margin: .15rem 0 0; accent-color: var(--text); cursor: pointer; }
+.lw-chk b { display: block; font-weight: 600; color: var(--text); }
+.lw-chk small { display: block; margin-top: .25rem; font-size: .95rem; line-height: 1.45; color: var(--muted); }
+
+/* Months 1 to 3 */
+.lw-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.lw-card { padding: clamp(1.4rem, 2.6vw, 2rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); transition: border-color .2s var(--soft), transform .2s var(--soft); }
+.lw-card:hover { border-color: #9EA6AE; transform: translateY(-2px); }
+.lw-card span { display: inline-block; padding: .28rem .75rem; border-radius: 99px; background: var(--next); font-size: .875rem; font-weight: 600; color: var(--text); }
+.lw-card h3 { margin-top: 1rem; }
+.lw-card p { margin-top: .6rem; color: var(--muted); }
+
+/* Cost calculator + Starter plan */
+.lw-cost { scroll-margin-top: 3rem; }
+.lw-cost__in { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.lw-sum, .lw-price { padding: clamp(1.4rem, 2.8vw, 2.4rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.lawfirm :is(.lw-sum, .lw-price) h3 { font-size: 1.5rem; }
+.lw-sum label { display: block; margin: 1.2rem 0 .4rem; font-weight: 500; }
+.lw-sum :is(select, .lw-in) { width: 100%; min-height: 50px; border: 1px solid #868E96; border-radius: 10px; background: #FFFFFF; font: 400 1.0625rem/1.3 var(--font); color: var(--text); }
+.lw-sum select { padding: 0 .8rem; }
+.lw-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: end; }
+.lw-in { display: flex; align-items: center; gap: .3rem; padding-inline: 1rem; }
+.lw-in i { font-style: normal; color: var(--muted); }
+.lw-in input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; }
+.lw-in:focus-within { outline: 2px solid var(--text); outline-offset: 2px; }
+.lw-out { min-height: 6.4rem; margin-top: 1.5rem; padding: 1.2rem 1.4rem; border-radius: 12px; background: var(--next); }
+.lw-out b { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.04em; }
+.lw-out p + p { margin-top: .45rem; }
+.lw-price__n { margin-top: .7rem; color: var(--muted); }
+.lw-price__n b { font: 600 clamp(2.2rem, 3vw, 2.7rem)/1 var(--font); letter-spacing: -.045em; color: var(--text); }
+.lw-price__s { margin-top: .4rem; font-size: .9375rem; color: var(--muted); }
+.lw-price .ticks { margin-top: 1.3rem; padding-top: 1.3rem; border-top: 1px solid var(--hair); }
+.lw-price .btn { width: 100%; margin-top: 1.5rem; }
+.lw-price__all { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .4rem; font-weight: 500; text-decoration-color: var(--leaf); }
+
+/* Five questions */
+.lw-ask dl { margin-top: clamp(2rem, 3.5vw, 3rem); border-bottom: 1px solid var(--hair); }
+.lw-ask dl div { display: grid; grid-template-columns: 1fr 1.35fr; gap: .4rem clamp(2rem, 6vw, 6rem); padding-block: 1.6rem; border-top: 1px solid var(--hair); }
+.lw-ask dt { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; text-wrap: balance; }
+.lw-ask dd { max-width: 40em; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .lw-split, .lw-fit, .lw-silopages, .lw-grid3, .lw-cost__in { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .lw-ask dl div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .lw-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lw-card { transition: none; transform: none; }
+}

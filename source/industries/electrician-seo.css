@@ -1,0 +1,116 @@
+/* ---------- electrician-seo.html ---------- */
+.electrician section[class^="el-"] { padding-block: calc(var(--gap) * .8); }
+.electrician .duo { padding-bottom: clamp(3.5rem, 7vh, 5rem); }
+.electrician .duo h1 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); }
+.electrician h2 { max-width: 17em; font-size: clamp(2.1rem, 3.8vw, 3.4rem); }
+.electrician .quick h2 { margin-inline: auto; }
+.electrician .lead { max-width: 38em; margin-top: 1.1rem; }
+.electrician h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; }
+.electrician .duo__copy .el-from { margin: 1.1rem 0 0; font-size: 1rem; }
+.el-src { max-width: 50em; margin-top: 1.6rem; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.el-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.8rem clamp(2rem, 6vw, 6rem); align-items: start; }
+
+/* Intent Switcher */
+.el-sw { padding: clamp(1.3rem, 2.6vw, 2rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.el-sw__head h2 { font-size: 1.5rem; max-width: none; }
+.el-sw__head p { margin-top: .35rem; font-size: .9375rem; color: var(--muted); }
+.el-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.1rem; }
+.el-swbtn { min-height: 44px; padding: .5rem .95rem; border: 1px solid var(--hair); border-radius: 99px; background: var(--raised); color: var(--text); font: 500 .9375rem/1 var(--font); cursor: pointer; transition: background-color .2s var(--soft), border-color .2s var(--soft); }
+.el-swbtn:hover { border-color: var(--text); }
+.el-swbtn[aria-pressed="true"] { border-color: var(--text); background: var(--next); font-weight: 600; }
+.el-sw__card { margin-top: 1.2rem; padding: 1.15rem; border: 1px solid var(--hair); border-radius: 14px; background: var(--raised); }
+.el-sw__tag { display: inline-block; padding: .24rem .7rem; border-radius: 99px; background: var(--text); color: #FFFFFF; font-size: .8125rem; font-weight: 600; }
+.el-sw__q { display: inline-flex; align-items: center; gap: .55rem; margin-top: .8rem; padding: .55rem 1rem .55rem .85rem; border: 1px solid var(--hair); border-radius: 99px; background: #FFFFFF; font-size: .9375rem; line-height: 1.3; }
+.el-sw__q svg { flex: none; width: 17px; height: 17px; color: var(--muted); }
+.el-sw__buyer { margin-top: .8rem; color: var(--muted); font-size: .9375rem; }
+.el-sw__card h3 { margin-top: 1rem; font-size: 1.05rem; }
+.el-sw__list { display: grid; gap: .5rem; margin-top: .55rem; }
+.el-sw__list li { position: relative; padding-left: 1.1rem; font-size: .9375rem; color: var(--text); }
+.el-sw__list li::before { content: ""; position: absolute; left: 0; top: .58em; width: 6px; height: 6px; border-radius: 50%; background: var(--leaf); }
+.el-sw__note { margin-top: .9rem; font-size: .875rem; color: var(--muted); }
+
+/* What it is + fit */
+.electrician .el-big { max-width: 44em; margin: 1.2rem 0 0; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.45; letter-spacing: -.015em; }
+.el-fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem clamp(2rem, 5vw, 4rem); margin-top: clamp(2rem, 3.5vw, 3rem); padding-top: clamp(1.6rem, 3vw, 2.4rem); border-top: 1px solid var(--hair); }
+.el-fit h3 { margin-bottom: 1rem; }
+.el-wait { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.el-wait li { position: relative; padding-left: 1.4rem; color: var(--muted); }
+.el-wait li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+
+/* Four searches */
+.el-calls ol { margin: clamp(2rem, 3.5vw, 3rem) 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--hair); }
+.el-calls ol > li { display: grid; grid-template-columns: 1.15fr 1fr 1.25fr; gap: 1rem 2.5rem; align-items: start; padding-block: 1.8rem; border-top: 1px solid var(--hair); }
+.el-q { display: inline-flex; justify-self: start; align-items: center; gap: .6rem; padding: .7rem 1.2rem .7rem 1rem; border: 1px solid var(--hair); border-radius: 99px; background: #FFFFFF; line-height: 1.3; transition: border-color .2s var(--soft), transform .2s var(--soft); }
+.el-q:hover { border-color: var(--text); transform: translateY(-1px); }
+.el-q svg { flex: none; width: 18px; height: 18px; color: var(--muted); }
+.el-calls h3 + p { margin-top: .3rem; color: var(--muted); }
+
+/* Months 1 to 3 */
+.el-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.el-card { padding: clamp(1.4rem, 2.6vw, 2rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); transition: border-color .2s var(--soft), transform .2s var(--soft); }
+.el-card:hover { border-color: #9EA6AE; transform: translateY(-2px); }
+.el-card span { display: inline-block; padding: .28rem .75rem; border-radius: 99px; background: var(--next); font-size: .875rem; font-weight: 600; color: var(--text); }
+.el-card h3 { margin-top: 1rem; }
+.el-card p { margin-top: .6rem; color: var(--muted); }
+
+/* Example screens */
+.el-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.el-phones figure { display: grid; grid-template-rows: 1fr auto; padding: clamp(24px, 3.5vw, 44px) 18px clamp(20px, 2.5vw, 30px); border-radius: var(--round); background: var(--stage); }
+.el-phones figure > div { display: grid; align-items: center; }
+.el-phone { width: min(100%, 370px); }
+.el-phones figcaption { max-width: 370px; margin: 1.8rem auto 0; text-align: center; }
+.el-phones figcaption p { margin-top: .3rem; color: var(--muted); }
+
+/* Six free fixes */
+.el-first h2 { max-width: 10em; }
+.el-first ol { counter-reset: ejob; margin: 0; padding: 0; list-style: none; }
+.el-first li { counter-increment: ejob; position: relative; padding: 0 0 1.7rem 3.6rem; }
+.el-first li::before { content: counter(ejob); position: absolute; left: 0; top: -.35rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--next); font-weight: 600; }
+.el-first li p { max-width: 36em; margin-top: .35rem; color: var(--muted); }
+
+/* Cost calculator + Starter plan */
+.el-cost { scroll-margin-top: 3rem; }
+.el-cost__in { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-top: clamp(2rem, 3.5vw, 3rem); }
+.el-sum, .el-price { padding: clamp(1.4rem, 2.8vw, 2.4rem); border: 1px solid var(--hair); border-radius: var(--round); background: var(--card); }
+.electrician :is(.el-sum, .el-price) h3 { font-size: 1.5rem; }
+.el-presets__lbl { margin-top: 1rem; font-size: .9375rem; color: var(--muted); }
+.el-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .55rem; }
+.el-preset { min-height: 44px; padding: .45rem .85rem; border: 1px solid var(--hair); border-radius: 99px; background: var(--raised); color: var(--text); font: 500 .875rem/1 var(--font); cursor: pointer; }
+.el-preset[aria-pressed="true"] { border-color: var(--text); background: var(--next); font-weight: 600; }
+.el-sum label { display: block; margin: 1.2rem 0 .4rem; font-weight: 500; }
+.el-sum :is(select, .el-in) { width: 100%; min-height: 50px; border: 1px solid #868E96; border-radius: 10px; background: #FFFFFF; font: 400 1.0625rem/1.3 var(--font); color: var(--text); }
+.el-sum select { padding: 0 .8rem; }
+.el-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: end; }
+.el-in { display: flex; align-items: center; gap: .3rem; padding-inline: 1rem; }
+.el-in i { font-style: normal; color: var(--muted); }
+.el-in input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: inherit; }
+.el-in:focus-within { outline: 2px solid var(--text); outline-offset: 2px; }
+.el-out { min-height: 6.4rem; margin-top: 1.5rem; padding: 1.2rem 1.4rem; border-radius: 12px; background: var(--next); }
+.el-out b { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.04em; }
+.el-price__n { margin-top: .7rem; color: var(--muted); }
+.el-price__n b { font: 600 clamp(2.2rem, 3vw, 2.7rem)/1 var(--font); letter-spacing: -.045em; color: var(--text); }
+.el-price__s { margin-top: .4rem; font-size: .9375rem; color: var(--muted); }
+.el-price .ticks { margin-top: 1.3rem; padding-top: 1.3rem; border-top: 1px solid var(--hair); }
+.el-price .btn { width: 100%; margin-top: 1.5rem; }
+.el-price__all { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .4rem; font-weight: 500; text-decoration-color: var(--leaf); }
+
+/* Five questions */
+.el-ask dl { margin-top: clamp(2rem, 3.5vw, 3rem); border-bottom: 1px solid var(--hair); }
+.el-ask dl div { display: grid; grid-template-columns: 1fr 1.35fr; gap: .4rem clamp(2rem, 6vw, 6rem); padding-block: 1.6rem; border-top: 1px solid var(--hair); }
+.el-ask dt { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; text-wrap: balance; }
+.el-ask dd { max-width: 40em; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .el-split, .el-fit, .el-grid3, .el-phones, .el-cost__in { grid-template-columns: minmax(0, 1fr); }
+  .el-first h2 { max-width: 14em; }
+  .el-calls ol > li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .el-ask dl div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .el-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .el-swbtn, .el-q, .el-card { transition: none; transform: none; }
+}
