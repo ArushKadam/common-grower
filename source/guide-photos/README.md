@@ -13,6 +13,7 @@ commercial use and changes, and does not ask for credit.
 | Missing reviews | Veronica Campoverde | https://unsplash.com/photos/W6NGECt_yE4 |
 | ChatGPT | Gilles Lambert | https://unsplash.com/photos/pb_lF8VWaPU |
 | SEO cost | Towfiqu barbhuiya | https://unsplash.com/photos/xkArbdUcUeE |
+| Choose an SEO company | Amari Shutters | https://unsplash.com/photos/9h8Nhj8fy_E |
 | Video steps: street sign | Grayson neill | https://unsplash.com/photos/rNg1TyoCWsA |
 | Video steps: van | Zhen Yao | https://unsplash.com/photos/e3X_0xDUE8E |
 | Video steps: tools | Kevin Grieve | https://unsplash.com/photos/3CKZS3-o3XU |

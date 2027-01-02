@@ -85,7 +85,7 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
 <li>How long am I signed up for, and how do I cancel?</li>
 <li>How will you measure it, and ${GO("will you share every change you make")}?</li>
 </ul>
-<p>Ask us the same five. If a company will not answer in plain words, keep looking.</p>`],
+<p>Ask us the same five. If a company will not answer in plain words, keep looking. See <a href="how-to-choose-an-seo-company.html">how to choose an SEO company</a>.</p>`],
   ["earn","Work out what it has to earn",`<p>Take the monthly price and divide it by what you keep from one job, after parts and labor. That is how many extra jobs a month it takes to break even.</p>
 <p>For example, say you keep $${usd(keep)} from a job. A plan at $${low} a month needs ${Math.ceil(lowN/keep)} extra jobs a month. At $500 a month, you need ${Math.ceil(500/keep)}. Setup is on top of that.</p>
 <p>SEO often takes months, so plan to pay for a while before those jobs come.</p>`]],
@@ -361,6 +361,66 @@ const list=({plans,SALE:sale,usd})=>{const now=p=>usd(p.price-sale),all=plans.ma
   ["Does ChatGPT use Google?",`OpenAI says ChatGPT ${CS("sometimes uses other search companies")}. That page links to the privacy policies of Microsoft, which runs Bing, and Shopify. It does not name Google. So do not count on a good Google spot carrying over, and check that your website is on Bing too.`],
   ["How long does it take?","Nobody can give you an honest date. Fixing wrong details can be quick once your business is claimed. Being suggested for a service is up to ChatGPT, so test it each month instead of guessing."],
   ["What if ChatGPT says something wrong about my business?",`Look at the websites it linked to and correct the wrong one. Then claim your business so you can ${CB("update your details")} in ChatGPT.`]]
+},{
+ // Main search: "how to choose an seo company". Also: "how to choose an seo agency", "local seo scams", "are seo companies a scam"
+ file:"how-to-choose-an-seo-company",spot:8,card:"Seven questions to ask, the warning signs Google lists, and how we answer the same questions.",
+   published:"2027-01-02",checked:"2027-01-01",checkedWords:"January 1, 2027",by:"Checked against Google's hiring guide on",
+   title:"How to Choose an SEO Company Without Getting Scammed | MarcoSEO",
+   desc:"Seven questions to ask before you hire an SEO company, the warning signs Google lists, and how MarcoSEO answers the same questions.",
+   h1:"How do I choose an SEO company without getting scammed?",
+   answer:"Choose an SEO company that tells you in writing what it will do each month, shows you every change, and leaves your website and Google profile in your name. Call its past clients before you pay. Walk away if it guarantees first place on Google, because nobody can. A small local business can also do much of this work itself.",
+   table:{h:"Where are you right now?",lead:"Start with the line that sounds like you.",
+    heads:["What is happening","Where to start"],
+    rows:[["A company emailed or called you first",'<a href="#flags">Check it for warning signs</a>'],
+     ["You are comparing two or three companies",'<a href="#questions">Ask each one the same seven questions</a>'],
+     ["You are about to sign",'<a href="#protect">Keep your accounts in your name</a>'],
+     ["You already paid and something feels wrong",'<a href="#burned">Take back control, then report it</a>'],
+     ["You are not sure you need anyone",'<a href="#gd-stop">See what you can do yourself</a>']]},
+   steps:[
+    ["flags","Walk away if you hear any of these",`<p>SEO is the work that helps people find you on Google. Google has ${GO("its own guide to hiring someone for it")}. These are warning signs from that guide:</p>
+<ul>
+<li><b>"We guarantee you first place."</b> Google says no one can guarantee that.</li>
+<li><b>"We have a special relationship with Google."</b> Google says to beware of this one, and of anyone selling a "priority submit".</li>
+<li><b>"We saw that your site is not listed."</b> Google says to be wary of SEO emails that come out of the blue. It gets them too.</li>
+<li><b>"We cannot tell you how we do it."</b> If a company tricks Google for you, your site can be removed from Google. You are responsible for what it does.</li>
+<li><b>"You have to link to us."</b> Google says you should never have to.</li>
+</ul>`],
+    ["questions","Ask every company these seven questions",`<p>The first five come from ${GO("Google's list")}. We added the last two, because they decide what happens when you leave.</p>
+<table class="gd-table"><thead><tr><th scope="col">Ask this</th><th scope="col">What a good answer sounds like</th></tr></thead><tbody>
+<tr><th scope="row">1. Can I see past work and call a client?</th><td>Names you can call. Ask those clients if the work helped and if the company was easy to deal with.</td></tr>
+<tr><th scope="row">2. Do you follow Google's rules?</th><td>Yes, and they can show you the Google page behind their advice.</td></tr>
+<tr><th scope="row">3. What results do you expect, by when, and how will you measure them?</th><td>A rough range, and a count of calls or jobs. Visits alone do not pay you.</td></tr>
+<tr><th scope="row">4. Do you know my trade and my city?</th><td>They ask about your jobs, your customers and who you lose work to.</td></tr>
+<tr><th scope="row">5. Will you show me every change, and why?</th><td>Yes, in words you can follow.</td></tr>
+<tr><th scope="row">6. What do I keep if I leave?</th><td>Your website, domain, Google profile and the work you paid for.</td></tr>
+<tr><th scope="row">7. How do I cancel, and what does it cost?</th><td>A clear number of days and a clear amount, written in the contract.</td></tr>
+</tbody></table>
+<p>If a company offers to check your site first, give it ${GO("read access only")} to Search Console. That is Google's free tool that shows how people find your site.</p>`],
+    ["ours","How we answer the same questions",`<p>We sell SEO, so read this with the same doubt.</p>
+<ul>
+<li><b>Past work:</b> we are a new company. We do not have client references to share yet. If that matters most to you, choose someone who does. If you still like us, check our work on this site and read the contract slowly.</li>
+<li><b>Google's rules:</b> we follow them, and our guides link to the page behind each fact so you can check.</li>
+<li><b>Results:</b> SEO often takes months, and ${GO("nobody can guarantee a spot on Google")}. Every plan has a dashboard that shows calls, reviews and rankings.</li>
+<li><b>What you keep:</b> your website, your domain, your Google profile and the work you have paid for.</li>
+<li><b>Leaving:</b> you can leave any time with 30 days' notice. Growth's setup fee is waived if you choose 6 months, so if you leave sooner you pay back part of that fee.</li>
+<li><b>Price:</b> $${low} to $${high} a month, plus setup. Dominate also needs money for ads. Our <a href="seo-cost-small-business.html">guide to SEO prices</a> shows what each plan includes.</li>
+</ul>
+<p>One more thing to question us on. Our Dominate plan has a guarantee: if you are not in the top 3 on Google Maps in 90 days, the next month is free. That is a promise about your bill, not about Google. Ask which searches and which area count, and get the answer in writing.</p>`],
+    ["protect","Keep your accounts in your own name",`<p>Do this before anyone starts work:</p>
+<ul>
+<li><b>Google profile:</b> stay the owner, and ${G("3403100","add the company as a manager")}. A manager cannot remove you or delete the profile.</li>
+<li><b>Domain and website:</b> register both with your own email and your own card.</li>
+<li><b>Contract:</b> read how long it runs, how to cancel and who owns the work before you pay.</li>
+</ul>`],
+    ["burned","If a company already took your money",`<p>First, make sure you can sign in to your Google profile, website and domain. Remove the company from each one. Save your contract, emails and receipts.</p>
+<p>Then report it if you were deceived. In the United States, ${GO("Google points owners to the FTC")}, the agency that handles complaints about dishonest business practices. You can file online or call 1-877-FTC-HELP.</p>`]],
+   stop:["When you do not need to hire anyone",`<p>Google says a small local business can ${GO("probably do much of the work")} itself. Your Google profile, your photos and your reviews cost nothing but time. Start with <a href="not-on-google-maps.html">the first checks for Google Maps</a>.</p>
+<p>Pay someone when you have done those and still want more calls, or when you do not have the hours. If you want to put the seven questions to us, <a href="book.html">book a free call</a>.</p>`],
+   faq:[
+    ["Are all SEO companies a scam?",`No. ${GO("Google says")} many provide useful services, and that some have given the industry a bad name. The seven questions help you tell which kind you are talking to.`],
+    ["Should I sign a 6-month or year-long contract?","Only if you know what it costs to leave early. SEO often takes months, so some companies ask for time. Get the cancel terms in writing first."],
+    ["Can a company promise to get me into ChatGPT?",`No. OpenAI says ${CS("placement is not guaranteed")}. A company can make your website easier for AI tools to read, but it cannot promise you a mention.`],
+    ["Will I lose my spot on Google if I change companies?","Nobody can promise either way. You are in a much better place if the website, domain and Google profile are yours, because the pages and reviews stay with you."]]
 }];};
 // guides.html: every guide in one list. spot is its place in the list, card is its one line there
 const hub=(all,{head,nav,foot,end,END_FONTS},art)=>{
