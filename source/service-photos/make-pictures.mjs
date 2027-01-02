@@ -31,7 +31,6 @@ const photos = {
   "ada-accessibility": { id: "q10VITrVYUM", lean: 0.7, warm: 1.1, light: 1.03 },
   "brand-identity-design": { id: "65jwd7uuznI", lean: 0.7, warm: 1.1, light: 1.02 },
   "print-signage-design": { id: "Tzm3Oyu_6sk", lean: 0.7, warm: 1.1, light: 1.03 },
-  "bilingual-marketing": { id: "ag5H7Nqbf9U", lean: 0.7, warm: 1.1, light: 1.03 },
   "saas-app-development": { id: "vpOeXr5wmR4", lean: 0.7, warm: 1.1, light: 1.03 },
 };
 

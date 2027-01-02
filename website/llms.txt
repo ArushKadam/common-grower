@@ -23,7 +23,6 @@ MarcoSEO works with owners of local service businesses who want more calls and b
 - [ADA website accessibility](https://marcoseo.com/ada-accessibility.html): contrast, keyboard and label fixes in code.
 - [Brand identity and logo design](https://marcoseo.com/brand-identity-design.html): vector marks, color palettes and type rules.
 - [Print and signage design](https://marcoseo.com/print-signage-design.html): yard signs, truck doors and EDDM print files.
-- [Spanish and bilingual marketing](https://marcoseo.com/bilingual-marketing.html): dedicated /es/ SEO pages and bilingual follow-up.
 - [SaaS and app development](https://marcoseo.com/saas-app-development.html): custom quote calculators, client portals and internal tools.
 
 ## Pages

@@ -23,7 +23,6 @@ None of them is made by AI, and none is shared across two service pages.
 | ADA Website Accessibility | Jess Bailey | https://unsplash.com/photos/pen-near-black-lined-paper-and-eyeglasses-q10VITrVYUM |
 | Brand Identity & Logo Design | Saifee Art | https://unsplash.com/photos/rolled-coral-and-orange-paper-sheets-65jwd7uuznI |
 | Print & Signage Design | Bank Phrom | https://unsplash.com/photos/printing-machine-Tzm3Oyu_6sk |
-| Spanish & Bilingual Marketing | Filipp Romanovski | https://unsplash.com/photos/woman-working-at-a-desk-with-craft-supplies-ag5H7Nqbf9U |
 | SaaS & App Development | James Harrison | https://unsplash.com/photos/black-laptop-computer-turned-on-on-table-vpOeXr5wmR4 |
 
 The people, vans and shops are strangers. Never write that they are clients or our team.
